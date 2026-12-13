@@ -2,6 +2,53 @@
 
 [Protocole fixé avant les essais](plans/v753-resilience.md) · [Feuille de route](ROADMAP.md) · [Étude précédente](v752-results.md)
 
+**Décision hors ligne : `hold`.** La sonde locale rétablit la couverture des prévisions courtes sur ces charges, mais les pointes passagères restent difficiles à distinguer des retards durables. Les erreurs et la latence de la passerelle restent vulnérables aux coupures. La réponse adaptative entraîne des rechutes dans la réplique. Aucune action automatique n’est autorisée.
+
+## Résultats sur les nouvelles charges
+
+Chaque régime comprend 1 200 charges dont 480 avec un retard de traitement. Les lignes dégradées réutilisent les mêmes offres et les mêmes résultats client. Les nombres ci-dessous comparent V7.5.2 et V7.5.3 sur ces mêmes données, pas sur les études précédentes.
+
+| Régime | Retards confirmés utilement V7.5.2 → V7.5.3 | Prévisions courtes utiles V7.5.2 → V7.5.3 | Précision courte V7.5.3 | Avance médiane | Non utiles / jour de prévision |
+|---|---:|---:|---:|---:|---:|
+| Progressif | 480 → 480 | 480 → 480 | 86,49 % | 114 s | 1,74 |
+| Progressif dégradé | 457 → 480 | 280 → 480 | 88,56 % | 114 s | 1,51 |
+| Brusque | 480 → 480 | 480 → 480 | 86,33 % | 139 s | 1,83 |
+| Brusque dégradé | 467 → 480 | 264 → 480 | 87,59 % | 134 s | 1,72 |
+
+**Dans la réplique dégradée, la file reste visible pendant environ 93 % du temps où le transport seul était aveugle.** Sur 5 400 000 secondes après préchauffage par régime, la durée sans mesure de file passe de 1 404 000 à 97 520 s en progressif et à 97 540 s en brusque. L’amélioration exige un autre chemin d’observation. Elle ne démontre pas une capacité à prédire sans données.
+
+Les 36 confirmations supplémentaires de retard (23 et 13) ne coûtent aucune confirmation perdue. Le P95 virtuel après confirmation reste toutefois de 61 s et 101,25 s sous dégradation. En régime brusque dégradé, les deux versions ne détectent que 535/720 incidents d’erreurs (74,31 %) et 520/720 incidents de latence (72,22 %), sous la cible de 80 %. Aucun des deux services n’a de notification d’incident non utile avec V7.5.3. Les avertissements prédictifs sont comptés séparément.
+
+### Le gain de couverture ne suffit pas à qualifier la prévision
+
+Avec pertes, le gain apparié de rappel court est de 41,67 points en progressif (IC 95 % : 37,29 à 45,83) et de 45 points en brusque (40,41 à 49,58). Parmi les 480 avertissements utiles par régime dégradé, 463 et 465 laissent plus de 30 s pour se préparer. Les 75, 62, 76 et 68 avertissements courts sans suite, dans l’ordre du tableau, proviennent tous du profil passager. La précision reste sous 90 % et le coût dépasse une émission non utile par jour admissible.
+
+| Régime | Longue utile / 480 | Proche utile / 480 | Imminente utile / 480 | Précision du concurrent empirique | Exposition empirique |
+|---|---:|---:|---:|---:|---:|
+| Progressif | 250 | 480 | 480 | 90,74 % | 2,01 j |
+| Progressif dégradé | 245 | 460 | 458 | 92,31 % | 1,82 j |
+| Brusque | 0 | 480 | 480 | 92,66 % | 1,53 j |
+| Brusque dégradé | 0 | 460 | 447 | 93,20 % | 1,39 j |
+
+Les diagnostics par bande peuvent concerner le même épisode. L’union des avertissements initiaux courts et longs couvre 480/480 épisodes par régime. Le modèle long reste silencieux lors des chocs. Le concurrent empirique signale également 480/480 épisodes par régime mais ne calcule une estimation que lorsque la pression est mesurable et la tranche suffisamment représentée. Son exposition reste très inférieure aux 30 jours requis ; il ne remplace pas le calcul FIFO.
+
+### Rétablissement et effets défavorables
+
+Les 480 épisodes de chaque ligne sont appariés. La durée moyenne passive atteint le plafond de 600 s dans les quatre régimes. Le tableau indique les durées moyennes restreintes, le gain de la réponse adaptative sur la trajectoire passive, puis le nombre de charges où l’on observe davantage d’épisodes distincts avec cette réponse qu’en restant passif.
+
+| Régime | Fixe | Préparée | Adaptative | Gain sur le passif | Charges avec épisode supplémentaire |
+|---|---:|---:|---:|---:|---:|
+| Progressif | 553,01 s | 531,31 s | 489,29 s | 18,45 % | 44 |
+| Progressif dégradé | 561,28 s | 540,22 s | 496,45 s | 17,26 % | 47 |
+| Brusque | 542,90 s | 523,15 s | 559,80 s | 6,70 % | 137 |
+| Brusque dégradé | 554,97 s | 538,33 s | 565,70 s | 5,72 % | 121 |
+
+Le meilleur gain est de **18,45 %** (IC 95 % : 17,54 à 19,32 %), sous l’objectif de 30 %. La réponse adaptative utilise de 162 240 à 203 640 secondes de capacité par régime contre 144 000 pour la réponse préparée. Toutes les commandes finissent dans la réplique. Le total des tâches tardives diminue, mais ce résultat masque des régressions : en régime brusque intact, 285 charges ont davantage de tâches tardives et 206 un rétablissement plus lent qu’avec la réponse préparée. Sur les 137 charges avec épisode supplémentaire, 106 sont des pointes de demande et 31 des ralentissements liés à la pression mémoire simulée.
+
+Le compteur `induced` du bras adaptatif compare le **nombre** d’épisodes au passif, ce qui inclut une rechute après une amélioration temporaire. Les bras historiques comptent seulement l’apparition d’un incident sur une charge initialement sans incident. Ces compteurs ne sont donc pas directement comparables. Avant tout essai d’action, il faudra contrôler la stabilité après libération et évaluer le coût à capacité égale.
+
+Le rapprochement des 4 800 observations et la réutilisation de l’évaluation ont confirmé le sceau `5760bc3d1c5bf666f5113993527f37f8145bc1f5814c671f6f582523d13d4cb0`.
+
 ## Lire le moniteur
 
 Préparer le modèle et l’étude avec les commandes ci-dessous. Démarrer la [boutique V7](v7-operations.md), ouvrir un autre terminal CMD à la racine du projet et utiliser le même profil :
