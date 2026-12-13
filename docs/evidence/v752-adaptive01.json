@@ -1,0 +1,4805 @@
+{
+  "conclusion": {
+    "authority": false,
+    "decision": "hold",
+    "reasons": [
+      "mixed:mitigation_target",
+      "mixed_stress:early:recall",
+      "mixed_stress:early:precision",
+      "mixed_stress:near:recall",
+      "mixed_stress:imminent:recall",
+      "mixed_stress:short:recall",
+      "mixed_stress:mitigation_target",
+      "abrupt:early:precision",
+      "abrupt:early:recall",
+      "abrupt:mitigation_target",
+      "abrupt_stress:checkout_errors:recall",
+      "abrupt_stress:early:precision",
+      "abrupt_stress:early:recall",
+      "abrupt_stress:near:recall",
+      "abrupt_stress:imminent:recall",
+      "abrupt_stress:short:recall",
+      "abrupt_stress:mitigation_target",
+      "live:checkout_errors:support",
+      "live:checkout_latency:support",
+      "live:fulfilment_delay:support",
+      "live:fulfilment_delay:latency",
+      "live:early:quality"
+    ]
+  },
+  "live": {
+    "accepted": 2463,
+    "attempts": 2488,
+    "authority": false,
+    "clock": "real",
+    "completed": 2463,
+    "early_outside_bands": 17,
+    "early_scored": 21,
+    "elapsed_s": 2162.1290756113594,
+    "end": 1797193035,
+    "episodes": [
+      {
+        "confirmed": 1797191165,
+        "family": "checkout_errors",
+        "onset": 1797191135,
+        "recovered": 1797191470
+      },
+      {
+        "confirmed": 1797191630,
+        "family": "checkout_latency",
+        "onset": 1797191600,
+        "recovered": 1797191955
+      },
+      {
+        "confirmed": 1797192270,
+        "family": "fulfilment_delay",
+        "onset": 1797192210,
+        "recovered": null
+      }
+    ],
+    "families": {
+      "checkout_errors": {
+        "v751": {
+          "counts": {
+            "useful": 1
+          },
+          "emitted": 1,
+          "exposure": 2160,
+          "onset_delays": [
+            30.016964435577393
+          ],
+          "p95_s": 0.016964435577392578,
+          "seconds": [
+            0.016964435577392578
+          ],
+          "total": 1
+        },
+        "v752": {
+          "counts": {
+            "useful": 1
+          },
+          "emitted": 1,
+          "exposure": 2160,
+          "onset_delays": [
+            30.016964435577393
+          ],
+          "p95_s": 0.016964435577392578,
+          "seconds": [
+            0.016964435577392578
+          ],
+          "total": 1
+        }
+      },
+      "checkout_latency": {
+        "v751": {
+          "counts": {
+            "useful": 1
+          },
+          "emitted": 1,
+          "exposure": 2160,
+          "onset_delays": [
+            30.021666288375854
+          ],
+          "p95_s": 0.021666288375854492,
+          "seconds": [
+            0.021666288375854492
+          ],
+          "total": 1
+        },
+        "v752": {
+          "counts": {
+            "useful": 1
+          },
+          "emitted": 1,
+          "exposure": 2160,
+          "onset_delays": [
+            30.021666288375854
+          ],
+          "p95_s": 0.021666288375854492,
+          "seconds": [
+            0.021666288375854492
+          ],
+          "total": 1
+        }
+      },
+      "fulfilment_delay": {
+        "v751": {
+          "counts": {
+            "useful": 1
+          },
+          "emitted": 1,
+          "exposure": 2160,
+          "onset_delays": [
+            65.03824520111084
+          ],
+          "p95_s": 5.03824520111084,
+          "seconds": [
+            5.03824520111084
+          ],
+          "total": 1
+        },
+        "v752": {
+          "counts": {
+            "useful": 1
+          },
+          "emitted": 1,
+          "exposure": 2160,
+          "onset_delays": [
+            65.03824520111084
+          ],
+          "p95_s": 5.03824520111084,
+          "seconds": [
+            5.03824520111084
+          ],
+          "total": 1
+        }
+      }
+    },
+    "forecasts": {
+      "combined": {
+        "any_operator_warning": 1,
+        "any_short_band": 1,
+        "early_and_short": 0,
+        "short_only": 1,
+        "urgency_updates": 1
+      },
+      "early": {
+        "counts": {
+          "late": 1
+        },
+        "exposure": 1260,
+        "opportunities": 1,
+        "seconds": [],
+        "setup_possible": 0,
+        "total": 1
+      },
+      "imminent": {
+        "counts": {
+          "useful": 1
+        },
+        "exposure": 440,
+        "opportunities": 1,
+        "seconds": [
+          39.9705855846405
+        ],
+        "setup_possible": 1,
+        "total": 1
+      },
+      "near": {
+        "counts": {
+          "useful": 1
+        },
+        "exposure": 440,
+        "opportunities": 1,
+        "seconds": [
+          99.96319198608398
+        ],
+        "setup_possible": 1,
+        "total": 1
+      },
+      "short": {
+        "counts": {
+          "useful": 1
+        },
+        "exposure": 440,
+        "opportunities": 1,
+        "seconds": [
+          99.96319198608398
+        ],
+        "setup_possible": 1,
+        "total": 1
+      }
+    },
+    "integrity": true,
+    "matched": 4926,
+    "missing": 0,
+    "offered": 2463,
+    "reconciled": true,
+    "seal": "cae544c2036adfe7afc6a9ce96d3dc674683a6791525a0d56d51aa7c856fef1c",
+    "short_signals": [
+      {
+        "band": "near",
+        "eta_s": 127.48,
+        "event": "warning",
+        "time_s": 1235.037
+      },
+      {
+        "band": "imminent",
+        "eta_s": 37.98,
+        "event": "urgency_update",
+        "time_s": 1295.029
+      }
+    ],
+    "stale": 0,
+    "start": 1797190875,
+    "starts": 0,
+    "tick_to_decision_p95_s": 0.06271553039550781,
+    "ticks": 432,
+    "unexpected": 0
+  },
+  "offline": {
+    "clock": "virtual",
+    "decision": {
+      "authority": false,
+      "offline": "hold",
+      "reasons": [
+        "mixed:mitigation_target",
+        "mixed_stress:early:recall",
+        "mixed_stress:early:precision",
+        "mixed_stress:near:recall",
+        "mixed_stress:imminent:recall",
+        "mixed_stress:short:recall",
+        "mixed_stress:mitigation_target",
+        "abrupt:early:precision",
+        "abrupt:early:recall",
+        "abrupt:mitigation_target",
+        "abrupt_stress:checkout_errors:recall",
+        "abrupt_stress:early:precision",
+        "abrupt_stress:early:recall",
+        "abrupt_stress:near:recall",
+        "abrupt_stress:imminent:recall",
+        "abrupt_stress:short:recall",
+        "abrupt_stress:mitigation_target"
+      ]
+    },
+    "results": {
+      "abrupt": {
+        "combined": {
+          "any_operator_warning": 480,
+          "any_short_band": 480,
+          "early_and_short": 0,
+          "short_only": 480,
+          "urgency_updates": 480
+        },
+        "detection": {
+          "checkout_errors": {
+            "fewer_pages_per_day_95": {
+              "bounds": [
+                0.0,
+                0.0
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "gain_95": {
+              "bounds": [
+                0.0,
+                0.0
+              ],
+              "draws": 1000,
+              "excluded": 0,
+              "extra_emissions": 0,
+              "extra_hits": 0
+            },
+            "v751": {
+              "burden": 0.0,
+              "burden_95": {
+                "bounds": [
+                  0.0,
+                  0.0
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "counts": {
+                "useful": 640
+              },
+              "coverage": 0.73636875,
+              "days": 61.3640625,
+              "emissions": 640,
+              "episodes": 640,
+              "events": {
+                "advisory": 640,
+                "initial": 640,
+                "recovered": 640,
+                "visibility_lost": 1600
+              },
+              "failures": [],
+              "missed": 0,
+              "p50_p95_seconds": [
+                1.0,
+                1.0
+              ],
+              "pessimistic_burden": 0.0,
+              "positive_runs": 320,
+              "precision": 1.0,
+              "precision_95": {
+                "bounds": [
+                  1.0,
+                  1.0
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "recall": 1.0,
+              "recall_95": {
+                "bounds": [
+                  1.0,
+                  1.0
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "runs": 1600,
+              "useful": 640
+            },
+            "v752": {
+              "burden": 0.0,
+              "burden_95": {
+                "bounds": [
+                  0.0,
+                  0.0
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "counts": {
+                "useful": 640
+              },
+              "coverage": 0.73636875,
+              "days": 61.3640625,
+              "emissions": 640,
+              "episodes": 640,
+              "events": {
+                "advisory": 640,
+                "initial": 640,
+                "recovered": 640,
+                "visibility_lost": 1600
+              },
+              "failures": [],
+              "missed": 0,
+              "p50_p95_seconds": [
+                1.0,
+                1.0
+              ],
+              "pessimistic_burden": 0.0,
+              "positive_runs": 320,
+              "precision": 1.0,
+              "precision_95": {
+                "bounds": [
+                  1.0,
+                  1.0
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "recall": 1.0,
+              "recall_95": {
+                "bounds": [
+                  1.0,
+                  1.0
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "runs": 1600,
+              "useful": 640
+            }
+          },
+          "checkout_latency": {
+            "fewer_pages_per_day_95": {
+              "bounds": [
+                0.0,
+                0.0
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "gain_95": {
+              "bounds": [
+                0.0,
+                0.0
+              ],
+              "draws": 1000,
+              "excluded": 0,
+              "extra_emissions": 0,
+              "extra_hits": 0
+            },
+            "v751": {
+              "burden": 0.0,
+              "burden_95": {
+                "bounds": [
+                  0.0,
+                  0.0
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "counts": {
+                "useful": 800
+              },
+              "coverage": 0.73636875,
+              "days": 61.3640625,
+              "emissions": 800,
+              "episodes": 800,
+              "events": {
+                "advisory": 800,
+                "initial": 800,
+                "recovered": 800,
+                "visibility_lost": 1600
+              },
+              "failures": [],
+              "missed": 0,
+              "p50_p95_seconds": [
+                1.0,
+                1.0
+              ],
+              "pessimistic_burden": 0.0,
+              "positive_runs": 480,
+              "precision": 1.0,
+              "precision_95": {
+                "bounds": [
+                  1.0,
+                  1.0
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "recall": 1.0,
+              "recall_95": {
+                "bounds": [
+                  1.0,
+                  1.0
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "runs": 1600,
+              "useful": 800
+            },
+            "v752": {
+              "burden": 0.0,
+              "burden_95": {
+                "bounds": [
+                  0.0,
+                  0.0
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "counts": {
+                "useful": 800
+              },
+              "coverage": 0.73636875,
+              "days": 61.3640625,
+              "emissions": 800,
+              "episodes": 800,
+              "events": {
+                "advisory": 800,
+                "initial": 800,
+                "recovered": 800,
+                "visibility_lost": 1600
+              },
+              "failures": [],
+              "missed": 0,
+              "p50_p95_seconds": [
+                1.0,
+                1.0
+              ],
+              "pessimistic_burden": 0.0,
+              "positive_runs": 480,
+              "precision": 1.0,
+              "precision_95": {
+                "bounds": [
+                  1.0,
+                  1.0
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "recall": 1.0,
+              "recall_95": {
+                "bounds": [
+                  1.0,
+                  1.0
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "runs": 1600,
+              "useful": 800
+            }
+          },
+          "fulfilment_delay": {
+            "fewer_pages_per_day_95": {
+              "bounds": [
+                5.6035132641812035,
+                5.925135421405831
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "gain_95": {
+              "bounds": [
+                0.0,
+                0.0
+              ],
+              "draws": 1000,
+              "excluded": 0,
+              "extra_emissions": -395,
+              "extra_hits": 0
+            },
+            "v751": {
+              "burden": 5.76449971496738,
+              "burden_95": {
+                "bounds": [
+                  5.6035132641812035,
+                  5.92513542140583
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "counts": {
+                "repeated": 395,
+                "useful": 480
+              },
+              "coverage": 0.8222743055555556,
+              "days": 68.52285879629629,
+              "emissions": 875,
+              "episodes": 480,
+              "events": {
+                "advisory": 480,
+                "escalation": 395,
+                "initial": 480,
+                "recovered": 251,
+                "visibility_lost": 1600
+              },
+              "failures": [
+                "precision",
+                "burden"
+              ],
+              "missed": 0,
+              "p50_p95_seconds": [
+                1.0,
+                1.0
+              ],
+              "pessimistic_burden": 5.76449971496738,
+              "positive_runs": 480,
+              "precision": 0.5485714285714286,
+              "precision_95": {
+                "bounds": [
+                  0.5417607223476298,
+                  0.5555716492854385
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "recall": 1.0,
+              "recall_95": {
+                "bounds": [
+                  1.0,
+                  1.0
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "runs": 1600,
+              "useful": 480
+            },
+            "v752": {
+              "burden": 0.0,
+              "burden_95": {
+                "bounds": [
+                  0.0,
+                  0.0
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "counts": {
+                "useful": 480
+              },
+              "coverage": 0.8222743055555556,
+              "days": 68.52285879629629,
+              "emissions": 480,
+              "episodes": 480,
+              "events": {
+                "advisory": 480,
+                "initial": 480,
+                "recovered": 251,
+                "severity_update": 480,
+                "visibility_lost": 1600,
+                "worsening_update": 395
+              },
+              "failures": [],
+              "missed": 0,
+              "p50_p95_seconds": [
+                1.0,
+                1.0
+              ],
+              "pessimistic_burden": 0.0,
+              "positive_runs": 480,
+              "precision": 1.0,
+              "precision_95": {
+                "bounds": [
+                  1.0,
+                  1.0
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "recall": 1.0,
+              "recall_95": {
+                "bounds": [
+                  1.0,
+                  1.0
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "runs": 1600,
+              "useful": 480
+            }
+          }
+        },
+        "forecasts": {
+          "early": {
+            "burden": 0.0,
+            "burden_95": {
+              "bounds": [
+                0.0,
+                0.0
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "counts": {},
+            "coverage": 1.0,
+            "days": 83.33333333333333,
+            "emissions": 0,
+            "episodes": 480,
+            "events": {},
+            "failures": [
+              "precision",
+              "recall"
+            ],
+            "missed": 480,
+            "opportunities": 480,
+            "p50_p95_seconds": null,
+            "pessimistic_burden": 0.0,
+            "positive_runs": 480,
+            "precision": null,
+            "precision_95": {
+              "bounds": null,
+              "draws": 1000,
+              "excluded": 1000
+            },
+            "recall": 0.0,
+            "recall_95": {
+              "bounds": [
+                0.0,
+                0.0
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "recall_observable": 0.0,
+            "runs": 1600,
+            "setup_possible": 0,
+            "useful": 0
+          },
+          "imminent": {
+            "burden": 0.0,
+            "burden_95": {
+              "bounds": [
+                0.0,
+                0.0
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "counts": {
+              "useful": 480
+            },
+            "coverage": 0.7003958333333333,
+            "days": 58.36631944444444,
+            "emissions": 480,
+            "episodes": 480,
+            "events": {},
+            "failures": [],
+            "missed": 0,
+            "opportunities": 480,
+            "p50_p95_seconds": [
+              29.0,
+              34.0
+            ],
+            "pessimistic_burden": 0.0,
+            "positive_runs": 480,
+            "precision": 1.0,
+            "precision_95": {
+              "bounds": [
+                1.0,
+                1.0
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "recall": 1.0,
+            "recall_95": {
+              "bounds": [
+                1.0,
+                1.0
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "recall_observable": 1.0,
+            "runs": 1600,
+            "setup_possible": 168,
+            "useful": 480
+          },
+          "near": {
+            "burden": 0.8052589309616586,
+            "burden_95": {
+              "bounds": [
+                0.6160450539015058,
+                1.010090552716677
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "counts": {
+              "unmatched": 47,
+              "useful": 480
+            },
+            "coverage": 0.7003958333333333,
+            "days": 58.36631944444444,
+            "emissions": 527,
+            "episodes": 480,
+            "events": {},
+            "failures": [],
+            "missed": 0,
+            "opportunities": 480,
+            "p50_p95_seconds": [
+              139.0,
+              144.0
+            ],
+            "pessimistic_burden": 0.8052589309616586,
+            "positive_runs": 480,
+            "precision": 0.9108159392789373,
+            "precision_95": {
+              "bounds": [
+                0.8905380333951762,
+                0.9302325581395349
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "recall": 1.0,
+            "recall_95": {
+              "bounds": [
+                1.0,
+                1.0
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "recall_observable": 1.0,
+            "runs": 1600,
+            "setup_possible": 480,
+            "useful": 480
+          },
+          "short": {
+            "burden": 0.8052589309616586,
+            "burden_95": {
+              "bounds": [
+                0.6160450539015058,
+                1.010090552716677
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "counts": {
+              "unmatched": 47,
+              "useful": 480
+            },
+            "coverage": 0.7003958333333333,
+            "days": 58.36631944444444,
+            "emissions": 527,
+            "episodes": 480,
+            "events": {},
+            "failures": [],
+            "missed": 0,
+            "opportunities": 480,
+            "p50_p95_seconds": [
+              139.0,
+              144.0
+            ],
+            "pessimistic_burden": 0.8052589309616586,
+            "positive_runs": 480,
+            "precision": 0.9108159392789373,
+            "precision_95": {
+              "bounds": [
+                0.8905380333951762,
+                0.9302325581395349
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "recall": 1.0,
+            "recall_95": {
+              "bounds": [
+                1.0,
+                1.0
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "recall_observable": 1.0,
+            "runs": 1600,
+            "setup_possible": 480,
+            "useful": 480
+          }
+        },
+        "mitigation": {
+          "arms": {
+            "fixed": {
+              "completed": 8280042,
+              "cost_s": 144000,
+              "delay_s": 237053733.12037617,
+              "induced": 0,
+              "late_jobs": 845436,
+              "mean_run_p95_s": 73.9388460444688,
+              "restricted_recovery_s": 547.1770833333334,
+              "starts": 480,
+              "unavailable": 42
+            },
+            "passive": {
+              "completed": 8280042,
+              "cost_s": 0,
+              "delay_s": 514187020.53044754,
+              "induced": 0,
+              "late_jobs": 1277735,
+              "mean_run_p95_s": 142.61508475118393,
+              "restricted_recovery_s": 600.0,
+              "starts": 0,
+              "unavailable": 0
+            },
+            "prepared": {
+              "completed": 8280042,
+              "cost_s": 144000,
+              "delay_s": 232164560.24881232,
+              "induced": 0,
+              "late_jobs": 788951,
+              "mean_run_p95_s": 74.14319536100778,
+              "restricted_recovery_s": 534.0729166666666,
+              "starts": 480,
+              "unavailable": 42
+            }
+          },
+          "authority": false,
+          "comparisons": {
+            "fixed": {
+              "faster_pairs": 183,
+              "reduction": 0.023948675969464487,
+              "reduction_95": {
+                "bounds": [
+                  0.020026809363618458,
+                  0.027881204066254696
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "slower_pairs": 0,
+              "supported": true
+            },
+            "passive": {
+              "faster_pairs": 194,
+              "reduction": 0.10987847222222222,
+              "reduction_95": {
+                "bounds": [
+                  0.10283940972222223,
+                  0.11654557291666666
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "slower_pairs": 0,
+              "supported": true
+            }
+          },
+          "missed_pages": 0,
+          "offered": 8280042,
+          "preparation_s": 95375,
+          "prepared_in_time": 480,
+          "runs": 1600,
+          "status": {
+            "no_incident": 1120,
+            "paired": 480
+          }
+        },
+        "profiles": {
+          "benign_peak": {
+            "detection": {
+              "checkout_errors": {
+                "v751": {},
+                "v752": {}
+              },
+              "checkout_latency": {
+                "v751": {},
+                "v752": {}
+              },
+              "fulfilment_delay": {
+                "v751": {},
+                "v752": {}
+              }
+            },
+            "forecasts": {
+              "early": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "imminent": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "near": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "short": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              }
+            },
+            "runs": 160
+          },
+          "capacity": {
+            "detection": {
+              "checkout_errors": {
+                "v751": {},
+                "v752": {}
+              },
+              "checkout_latency": {
+                "v751": {},
+                "v752": {}
+              },
+              "fulfilment_delay": {
+                "v751": {
+                  "repeated": 75,
+                  "useful": 160
+                },
+                "v752": {
+                  "useful": 160
+                }
+              }
+            },
+            "forecasts": {
+              "early": {
+                "emissions": 0,
+                "episodes": 160,
+                "hits": 0
+              },
+              "imminent": {
+                "emissions": 160,
+                "episodes": 160,
+                "hits": 160
+              },
+              "near": {
+                "emissions": 160,
+                "episodes": 160,
+                "hits": 160
+              },
+              "short": {
+                "emissions": 160,
+                "episodes": 160,
+                "hits": 160
+              }
+            },
+            "runs": 160
+          },
+          "checkout_errors": {
+            "detection": {
+              "checkout_errors": {
+                "v751": {
+                  "useful": 320
+                },
+                "v752": {
+                  "useful": 320
+                }
+              },
+              "checkout_latency": {
+                "v751": {},
+                "v752": {}
+              },
+              "fulfilment_delay": {
+                "v751": {},
+                "v752": {}
+              }
+            },
+            "forecasts": {
+              "early": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "imminent": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "near": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "short": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              }
+            },
+            "runs": 160
+          },
+          "compound": {
+            "detection": {
+              "checkout_errors": {
+                "v751": {},
+                "v752": {}
+              },
+              "checkout_latency": {
+                "v751": {
+                  "useful": 160
+                },
+                "v752": {
+                  "useful": 160
+                }
+              },
+              "fulfilment_delay": {
+                "v751": {
+                  "repeated": 160,
+                  "useful": 160
+                },
+                "v752": {
+                  "useful": 160
+                }
+              }
+            },
+            "forecasts": {
+              "early": {
+                "emissions": 0,
+                "episodes": 160,
+                "hits": 0
+              },
+              "imminent": {
+                "emissions": 160,
+                "episodes": 160,
+                "hits": 160
+              },
+              "near": {
+                "emissions": 160,
+                "episodes": 160,
+                "hits": 160
+              },
+              "short": {
+                "emissions": 160,
+                "episodes": 160,
+                "hits": 160
+              }
+            },
+            "runs": 160
+          },
+          "fast_recovery": {
+            "detection": {
+              "checkout_errors": {
+                "v751": {},
+                "v752": {}
+              },
+              "checkout_latency": {
+                "v751": {},
+                "v752": {}
+              },
+              "fulfilment_delay": {
+                "v751": {},
+                "v752": {}
+              }
+            },
+            "forecasts": {
+              "early": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "imminent": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "near": {
+                "emissions": 47,
+                "episodes": 0,
+                "hits": 0
+              },
+              "short": {
+                "emissions": 47,
+                "episodes": 0,
+                "hits": 0
+              }
+            },
+            "runs": 160
+          },
+          "healthy": {
+            "detection": {
+              "checkout_errors": {
+                "v751": {},
+                "v752": {}
+              },
+              "checkout_latency": {
+                "v751": {},
+                "v752": {}
+              },
+              "fulfilment_delay": {
+                "v751": {},
+                "v752": {}
+              }
+            },
+            "forecasts": {
+              "early": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "imminent": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "near": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "short": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              }
+            },
+            "runs": 160
+          },
+          "payment_latency": {
+            "detection": {
+              "checkout_errors": {
+                "v751": {},
+                "v752": {}
+              },
+              "checkout_latency": {
+                "v751": {
+                  "useful": 320
+                },
+                "v752": {
+                  "useful": 320
+                }
+              },
+              "fulfilment_delay": {
+                "v751": {},
+                "v752": {}
+              }
+            },
+            "forecasts": {
+              "early": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "imminent": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "near": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "short": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              }
+            },
+            "runs": 160
+          },
+          "surge": {
+            "detection": {
+              "checkout_errors": {
+                "v751": {},
+                "v752": {}
+              },
+              "checkout_latency": {
+                "v751": {},
+                "v752": {}
+              },
+              "fulfilment_delay": {
+                "v751": {
+                  "repeated": 160,
+                  "useful": 160
+                },
+                "v752": {
+                  "useful": 160
+                }
+              }
+            },
+            "forecasts": {
+              "early": {
+                "emissions": 0,
+                "episodes": 160,
+                "hits": 0
+              },
+              "imminent": {
+                "emissions": 160,
+                "episodes": 160,
+                "hits": 160
+              },
+              "near": {
+                "emissions": 160,
+                "episodes": 160,
+                "hits": 160
+              },
+              "short": {
+                "emissions": 160,
+                "episodes": 160,
+                "hits": 160
+              }
+            },
+            "runs": 160
+          },
+          "timeouts": {
+            "detection": {
+              "checkout_errors": {
+                "v751": {
+                  "useful": 320
+                },
+                "v752": {
+                  "useful": 320
+                }
+              },
+              "checkout_latency": {
+                "v751": {},
+                "v752": {}
+              },
+              "fulfilment_delay": {
+                "v751": {},
+                "v752": {}
+              }
+            },
+            "forecasts": {
+              "early": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "imminent": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "near": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "short": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              }
+            },
+            "runs": 160
+          },
+          "waves": {
+            "detection": {
+              "checkout_errors": {
+                "v751": {},
+                "v752": {}
+              },
+              "checkout_latency": {
+                "v751": {
+                  "useful": 320
+                },
+                "v752": {
+                  "useful": 320
+                }
+              },
+              "fulfilment_delay": {
+                "v751": {},
+                "v752": {}
+              }
+            },
+            "forecasts": {
+              "early": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "imminent": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "near": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "short": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              }
+            },
+            "runs": 160
+          }
+        },
+        "runs": 1600,
+        "services": {
+          "v751": {
+            "fulfilment": {
+              "burden": 5.764499714967379,
+              "days": 68.52285879629629,
+              "non_useful": 395
+            },
+            "gateway": {
+              "burden": 0.0,
+              "days": 61.3640625,
+              "non_useful": 0
+            }
+          },
+          "v752": {
+            "fulfilment": {
+              "burden": 0.0,
+              "days": 68.52285879629629,
+              "non_useful": 0
+            },
+            "gateway": {
+              "burden": 0.0,
+              "days": 61.3640625,
+              "non_useful": 0
+            }
+          }
+        }
+      },
+      "abrupt_stress": {
+        "combined": {
+          "any_operator_warning": 281,
+          "any_short_band": 281,
+          "early_and_short": 0,
+          "short_only": 281,
+          "urgency_updates": 196
+        },
+        "detection": {
+          "checkout_errors": {
+            "fewer_pages_per_day_95": {
+              "bounds": [
+                0.0,
+                0.0
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "gain_95": {
+              "bounds": [
+                0.0,
+                0.0
+              ],
+              "draws": 1000,
+              "excluded": 0,
+              "extra_emissions": 0,
+              "extra_hits": 0
+            },
+            "v751": {
+              "burden": 0.0,
+              "burden_95": {
+                "bounds": [
+                  0.0,
+                  0.0
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "counts": {
+                "useful": 500
+              },
+              "coverage": 0.6657291666666667,
+              "days": 55.47743055555556,
+              "emissions": 500,
+              "episodes": 640,
+              "events": {
+                "advisory": 550,
+                "initial": 500,
+                "recovered": 500,
+                "visibility_lost": 30401
+              },
+              "failures": [
+                "recall"
+              ],
+              "missed": 140,
+              "p50_p95_seconds": [
+                16.0,
+                121.0
+              ],
+              "pessimistic_burden": 0.0,
+              "positive_runs": 320,
+              "precision": 1.0,
+              "precision_95": {
+                "bounds": [
+                  1.0,
+                  1.0
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "recall": 0.78125,
+              "recall_95": {
+                "bounds": [
+                  0.7546484375,
+                  0.8062890625
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "runs": 1600,
+              "useful": 500
+            },
+            "v752": {
+              "burden": 0.0,
+              "burden_95": {
+                "bounds": [
+                  0.0,
+                  0.0
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "counts": {
+                "useful": 500
+              },
+              "coverage": 0.6657291666666667,
+              "days": 55.47743055555556,
+              "emissions": 500,
+              "episodes": 640,
+              "events": {
+                "advisory": 550,
+                "initial": 500,
+                "recovered": 500,
+                "visibility_lost": 30401
+              },
+              "failures": [
+                "recall"
+              ],
+              "missed": 140,
+              "p50_p95_seconds": [
+                16.0,
+                121.0
+              ],
+              "pessimistic_burden": 0.0,
+              "positive_runs": 320,
+              "precision": 1.0,
+              "precision_95": {
+                "bounds": [
+                  1.0,
+                  1.0
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "recall": 0.78125,
+              "recall_95": {
+                "bounds": [
+                  0.7546484375,
+                  0.8062890625
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "runs": 1600,
+              "useful": 500
+            }
+          },
+          "checkout_latency": {
+            "fewer_pages_per_day_95": {
+              "bounds": [
+                0.0,
+                0.0
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "gain_95": {
+              "bounds": [
+                0.0,
+                0.0
+              ],
+              "draws": 1000,
+              "excluded": 0,
+              "extra_emissions": 0,
+              "extra_hits": 0
+            },
+            "v751": {
+              "burden": 0.0,
+              "burden_95": {
+                "bounds": [
+                  0.0,
+                  0.0
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "counts": {
+                "useful": 671
+              },
+              "coverage": 0.6657284722222222,
+              "days": 55.47737268518519,
+              "emissions": 671,
+              "episodes": 800,
+              "events": {
+                "advisory": 720,
+                "initial": 671,
+                "recovered": 671,
+                "visibility_lost": 30402
+              },
+              "failures": [],
+              "missed": 129,
+              "p50_p95_seconds": [
+                21.0,
+                151.0
+              ],
+              "pessimistic_burden": 0.0,
+              "positive_runs": 480,
+              "precision": 1.0,
+              "precision_95": {
+                "bounds": [
+                  1.0,
+                  1.0
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "recall": 0.83875,
+              "recall_95": {
+                "bounds": [
+                  0.8175,
+                  0.85875
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "runs": 1600,
+              "useful": 671
+            },
+            "v752": {
+              "burden": 0.0,
+              "burden_95": {
+                "bounds": [
+                  0.0,
+                  0.0
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "counts": {
+                "useful": 671
+              },
+              "coverage": 0.6657284722222222,
+              "days": 55.47737268518519,
+              "emissions": 671,
+              "episodes": 800,
+              "events": {
+                "advisory": 720,
+                "initial": 671,
+                "recovered": 671,
+                "visibility_lost": 30402
+              },
+              "failures": [],
+              "missed": 129,
+              "p50_p95_seconds": [
+                21.0,
+                151.0
+              ],
+              "pessimistic_burden": 0.0,
+              "positive_runs": 480,
+              "precision": 1.0,
+              "precision_95": {
+                "bounds": [
+                  1.0,
+                  1.0
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "recall": 0.83875,
+              "recall_95": {
+                "bounds": [
+                  0.8175,
+                  0.85875
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "runs": 1600,
+              "useful": 671
+            }
+          },
+          "fulfilment_delay": {
+            "fewer_pages_per_day_95": {
+              "bounds": [
+                3.2367699254307576,
+                3.953775184518558
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "gain_95": {
+              "bounds": [
+                -0.041666666666666664,
+                -0.0125
+              ],
+              "draws": 1000,
+              "excluded": 0,
+              "extra_emissions": -199,
+              "extra_hits": -12
+            },
+            "v751": {
+              "burden": 3.740594500423573,
+              "burden_95": {
+                "bounds": [
+                  3.3825724487244684,
+                  4.1196663853577755
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "counts": {
+                "premature": 14,
+                "repeated": 194,
+                "useful": 478
+              },
+              "coverage": 0.667273611111111,
+              "days": 55.60613425925926,
+              "emissions": 686,
+              "episodes": 480,
+              "events": {
+                "advisory": 488,
+                "escalation": 206,
+                "initial": 480,
+                "recovered": 232,
+                "visibility_lost": 38685
+              },
+              "failures": [
+                "precision",
+                "burden"
+              ],
+              "missed": 2,
+              "p50_p95_seconds": [
+                116.0,
+                921.7499999999999
+              ],
+              "pessimistic_burden": 3.740594500423573,
+              "positive_runs": 480,
+              "precision": 0.6967930029154519,
+              "precision_95": {
+                "bounds": [
+                  0.6761343629961588,
+                  0.7174945124496693
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "recall": 0.9958333333333333,
+              "recall_95": {
+                "bounds": [
+                  0.9895833333333334,
+                  1.0
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "runs": 1600,
+              "useful": 478
+            },
+            "v752": {
+              "burden": 0.3776561755235338,
+              "burden_95": {
+                "bounds": [
+                  0.23374327807199502,
+                  0.5395870753726674
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "counts": {
+                "premature": 14,
+                "repeated": 7,
+                "useful": 466
+              },
+              "coverage": 0.667273611111111,
+              "days": 55.60613425925926,
+              "emissions": 487,
+              "episodes": 480,
+              "events": {
+                "advisory": 488,
+                "escalation": 7,
+                "initial": 480,
+                "recovered": 232,
+                "severity_update": 224,
+                "visibility_lost": 38685,
+                "worsening_update": 199
+              },
+              "failures": [],
+              "missed": 14,
+              "p50_p95_seconds": [
+                101.0,
+                831.0
+              ],
+              "pessimistic_burden": 0.3776561755235338,
+              "positive_runs": 480,
+              "precision": 0.9568788501026694,
+              "precision_95": {
+                "bounds": [
+                  0.9387755102040817,
+                  0.9731958762886598
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "recall": 0.9708333333333333,
+              "recall_95": {
+                "bounds": [
+                  0.9541666666666667,
+                  0.9833854166666666
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "runs": 1600,
+              "useful": 466
+            }
+          }
+        },
+        "forecasts": {
+          "early": {
+            "burden": 0.0,
+            "burden_95": {
+              "bounds": [
+                0.0,
+                0.0
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "counts": {},
+            "coverage": 0.8933333333333333,
+            "days": 74.44444444444444,
+            "emissions": 0,
+            "episodes": 480,
+            "events": {},
+            "failures": [
+              "precision",
+              "recall"
+            ],
+            "missed": 480,
+            "opportunities": 395,
+            "p50_p95_seconds": null,
+            "pessimistic_burden": 0.0,
+            "positive_runs": 480,
+            "precision": null,
+            "precision_95": {
+              "bounds": null,
+              "draws": 1000,
+              "excluded": 1000
+            },
+            "recall": 0.0,
+            "recall_95": {
+              "bounds": [
+                0.0,
+                0.0
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "recall_observable": 0.0,
+            "runs": 1600,
+            "setup_possible": 0,
+            "useful": 0
+          },
+          "imminent": {
+            "burden": 0.041403700455728235,
+            "burden_95": {
+              "bounds": [
+                0.0,
+                0.10418972041826784
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "counts": {
+              "ongoing": 2,
+              "useful": 234
+            },
+            "coverage": 0.5796583333333334,
+            "days": 48.30486111111111,
+            "emissions": 236,
+            "episodes": 480,
+            "events": {},
+            "failures": [
+              "recall"
+            ],
+            "missed": 246,
+            "opportunities": 252,
+            "p50_p95_seconds": [
+              29.0,
+              34.0
+            ],
+            "pessimistic_burden": 0.041403700455728235,
+            "positive_runs": 480,
+            "precision": 0.9915254237288136,
+            "precision_95": {
+              "bounds": [
+                0.9766243880729862,
+                1.0
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "recall": 0.4875,
+            "recall_95": {
+              "bounds": [
+                0.44166666666666665,
+                0.5313020833333333
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "recall_observable": 0.9285714285714286,
+            "runs": 1600,
+            "setup_possible": 79,
+            "useful": 234
+          },
+          "near": {
+            "burden": 0.4968444054687388,
+            "burden_95": {
+              "bounds": [
+                0.330917283154522,
+                0.6830013151854785
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "counts": {
+              "unmatched": 24,
+              "useful": 243
+            },
+            "coverage": 0.5796583333333334,
+            "days": 48.30486111111111,
+            "emissions": 267,
+            "episodes": 480,
+            "events": {},
+            "failures": [
+              "recall"
+            ],
+            "missed": 237,
+            "opportunities": 280,
+            "p50_p95_seconds": [
+              139.0,
+              144.0
+            ],
+            "pessimistic_burden": 0.4968444054687388,
+            "positive_runs": 480,
+            "precision": 0.9101123595505618,
+            "precision_95": {
+              "bounds": [
+                0.8796958180121838,
+                0.9396450866241145
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "recall": 0.50625,
+            "recall_95": {
+              "bounds": [
+                0.46458333333333335,
+                0.55
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "recall_observable": 0.8678571428571429,
+            "runs": 1600,
+            "setup_possible": 243,
+            "useful": 243
+          },
+          "short": {
+            "burden": 0.538248105924467,
+            "burden_95": {
+              "bounds": [
+                0.351958292739422,
+                0.7445672736018929
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "counts": {
+              "ongoing": 2,
+              "unmatched": 24,
+              "useful": 281
+            },
+            "coverage": 0.5796583333333334,
+            "days": 48.30486111111111,
+            "emissions": 307,
+            "episodes": 480,
+            "events": {},
+            "failures": [
+              "recall"
+            ],
+            "missed": 199,
+            "opportunities": 304,
+            "p50_p95_seconds": [
+              139.0,
+              144.0
+            ],
+            "pessimistic_burden": 0.538248105924467,
+            "positive_runs": 480,
+            "precision": 0.9153094462540716,
+            "precision_95": {
+              "bounds": [
+                0.8867169529499627,
+                0.9431485507246378
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "recall": 0.5854166666666667,
+            "recall_95": {
+              "bounds": [
+                0.5416666666666666,
+                0.6291666666666667
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "recall_observable": 0.9243421052631579,
+            "runs": 1600,
+            "setup_possible": 252,
+            "useful": 281
+          }
+        },
+        "mitigation": {
+          "arms": {
+            "fixed": {
+              "completed": 8280042,
+              "cost_s": 144000,
+              "delay_s": 296610812.83632696,
+              "induced": 0,
+              "late_jobs": 970620,
+              "mean_run_p95_s": 88.40921164865487,
+              "restricted_recovery_s": 574.0557939914163,
+              "starts": 480,
+              "unavailable": 42
+            },
+            "passive": {
+              "completed": 8280042,
+              "cost_s": 0,
+              "delay_s": 514187020.53044754,
+              "induced": 0,
+              "late_jobs": 1277735,
+              "mean_run_p95_s": 142.61508475118393,
+              "restricted_recovery_s": 600.0,
+              "starts": 0,
+              "unavailable": 0
+            },
+            "prepared": {
+              "completed": 8280042,
+              "cost_s": 144000,
+              "delay_s": 294882827.3001921,
+              "induced": 0,
+              "late_jobs": 949963,
+              "mean_run_p95_s": 88.48255730698267,
+              "restricted_recovery_s": 570.2682403433477,
+              "starts": 480,
+              "unavailable": 42
+            }
+          },
+          "authority": false,
+          "comparisons": {
+            "fixed": {
+              "faster_pairs": 62,
+              "reduction": 0.006597884191245187,
+              "reduction_95": {
+                "bounds": [
+                  0.004702441396798688,
+                  0.008859109964067096
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "slower_pairs": 0,
+              "supported": true
+            },
+            "passive": {
+              "faster_pairs": 97,
+              "reduction": 0.04955293276108727,
+              "reduction_95": {
+                "bounds": [
+                  0.04193256928614737,
+                  0.05711756917176514
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "slower_pairs": 0,
+              "supported": true
+            }
+          },
+          "missed_pages": 0,
+          "offered": 8280042,
+          "preparation_s": 32690,
+          "prepared_in_time": 183,
+          "runs": 1600,
+          "status": {
+            "no_incident": 1120,
+            "paired": 466,
+            "premature": 14
+          }
+        },
+        "profiles": {
+          "benign_peak": {
+            "detection": {
+              "checkout_errors": {
+                "v751": {},
+                "v752": {}
+              },
+              "checkout_latency": {
+                "v751": {},
+                "v752": {}
+              },
+              "fulfilment_delay": {
+                "v751": {},
+                "v752": {}
+              }
+            },
+            "forecasts": {
+              "early": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "imminent": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "near": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "short": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              }
+            },
+            "runs": 160
+          },
+          "capacity": {
+            "detection": {
+              "checkout_errors": {
+                "v751": {},
+                "v752": {}
+              },
+              "checkout_latency": {
+                "v751": {},
+                "v752": {}
+              },
+              "fulfilment_delay": {
+                "v751": {
+                  "premature": 9,
+                  "repeated": 29,
+                  "useful": 158
+                },
+                "v752": {
+                  "premature": 9,
+                  "repeated": 5,
+                  "useful": 151
+                }
+              }
+            },
+            "forecasts": {
+              "early": {
+                "emissions": 0,
+                "episodes": 160,
+                "hits": 0
+              },
+              "imminent": {
+                "emissions": 86,
+                "episodes": 160,
+                "hits": 86
+              },
+              "near": {
+                "emissions": 82,
+                "episodes": 160,
+                "hits": 82
+              },
+              "short": {
+                "emissions": 95,
+                "episodes": 160,
+                "hits": 95
+              }
+            },
+            "runs": 160
+          },
+          "checkout_errors": {
+            "detection": {
+              "checkout_errors": {
+                "v751": {
+                  "useful": 253
+                },
+                "v752": {
+                  "useful": 253
+                }
+              },
+              "checkout_latency": {
+                "v751": {},
+                "v752": {}
+              },
+              "fulfilment_delay": {
+                "v751": {},
+                "v752": {}
+              }
+            },
+            "forecasts": {
+              "early": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "imminent": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "near": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "short": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              }
+            },
+            "runs": 160
+          },
+          "compound": {
+            "detection": {
+              "checkout_errors": {
+                "v751": {},
+                "v752": {}
+              },
+              "checkout_latency": {
+                "v751": {
+                  "useful": 156
+                },
+                "v752": {
+                  "useful": 156
+                }
+              },
+              "fulfilment_delay": {
+                "v751": {
+                  "premature": 5,
+                  "repeated": 89,
+                  "useful": 160
+                },
+                "v752": {
+                  "premature": 5,
+                  "repeated": 2,
+                  "useful": 155
+                }
+              }
+            },
+            "forecasts": {
+              "early": {
+                "emissions": 0,
+                "episodes": 160,
+                "hits": 0
+              },
+              "imminent": {
+                "emissions": 79,
+                "episodes": 160,
+                "hits": 77
+              },
+              "near": {
+                "emissions": 77,
+                "episodes": 160,
+                "hits": 77
+              },
+              "short": {
+                "emissions": 92,
+                "episodes": 160,
+                "hits": 90
+              }
+            },
+            "runs": 160
+          },
+          "fast_recovery": {
+            "detection": {
+              "checkout_errors": {
+                "v751": {},
+                "v752": {}
+              },
+              "checkout_latency": {
+                "v751": {},
+                "v752": {}
+              },
+              "fulfilment_delay": {
+                "v751": {},
+                "v752": {}
+              }
+            },
+            "forecasts": {
+              "early": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "imminent": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "near": {
+                "emissions": 24,
+                "episodes": 0,
+                "hits": 0
+              },
+              "short": {
+                "emissions": 24,
+                "episodes": 0,
+                "hits": 0
+              }
+            },
+            "runs": 160
+          },
+          "healthy": {
+            "detection": {
+              "checkout_errors": {
+                "v751": {},
+                "v752": {}
+              },
+              "checkout_latency": {
+                "v751": {},
+                "v752": {}
+              },
+              "fulfilment_delay": {
+                "v751": {},
+                "v752": {}
+              }
+            },
+            "forecasts": {
+              "early": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "imminent": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "near": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "short": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              }
+            },
+            "runs": 160
+          },
+          "payment_latency": {
+            "detection": {
+              "checkout_errors": {
+                "v751": {},
+                "v752": {}
+              },
+              "checkout_latency": {
+                "v751": {
+                  "useful": 262
+                },
+                "v752": {
+                  "useful": 262
+                }
+              },
+              "fulfilment_delay": {
+                "v751": {},
+                "v752": {}
+              }
+            },
+            "forecasts": {
+              "early": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "imminent": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "near": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "short": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              }
+            },
+            "runs": 160
+          },
+          "surge": {
+            "detection": {
+              "checkout_errors": {
+                "v751": {},
+                "v752": {}
+              },
+              "checkout_latency": {
+                "v751": {},
+                "v752": {}
+              },
+              "fulfilment_delay": {
+                "v751": {
+                  "repeated": 76,
+                  "useful": 160
+                },
+                "v752": {
+                  "useful": 160
+                }
+              }
+            },
+            "forecasts": {
+              "early": {
+                "emissions": 0,
+                "episodes": 160,
+                "hits": 0
+              },
+              "imminent": {
+                "emissions": 71,
+                "episodes": 160,
+                "hits": 71
+              },
+              "near": {
+                "emissions": 84,
+                "episodes": 160,
+                "hits": 84
+              },
+              "short": {
+                "emissions": 96,
+                "episodes": 160,
+                "hits": 96
+              }
+            },
+            "runs": 160
+          },
+          "timeouts": {
+            "detection": {
+              "checkout_errors": {
+                "v751": {
+                  "useful": 247
+                },
+                "v752": {
+                  "useful": 247
+                }
+              },
+              "checkout_latency": {
+                "v751": {},
+                "v752": {}
+              },
+              "fulfilment_delay": {
+                "v751": {},
+                "v752": {}
+              }
+            },
+            "forecasts": {
+              "early": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "imminent": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "near": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "short": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              }
+            },
+            "runs": 160
+          },
+          "waves": {
+            "detection": {
+              "checkout_errors": {
+                "v751": {},
+                "v752": {}
+              },
+              "checkout_latency": {
+                "v751": {
+                  "useful": 253
+                },
+                "v752": {
+                  "useful": 253
+                }
+              },
+              "fulfilment_delay": {
+                "v751": {},
+                "v752": {}
+              }
+            },
+            "forecasts": {
+              "early": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "imminent": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "near": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "short": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              }
+            },
+            "runs": 160
+          }
+        },
+        "runs": 1600,
+        "services": {
+          "v751": {
+            "fulfilment": {
+              "burden": 3.7405945004235726,
+              "days": 55.60613425925926,
+              "non_useful": 208
+            },
+            "gateway": {
+              "burden": 0.0,
+              "days": 55.47743055555556,
+              "non_useful": 0
+            }
+          },
+          "v752": {
+            "fulfilment": {
+              "burden": 0.3776561755235338,
+              "days": 55.60613425925926,
+              "non_useful": 21
+            },
+            "gateway": {
+              "burden": 0.0,
+              "days": 55.47743055555556,
+              "non_useful": 0
+            }
+          }
+        }
+      },
+      "mixed": {
+        "combined": {
+          "any_operator_warning": 480,
+          "any_short_band": 480,
+          "early_and_short": 426,
+          "short_only": 54,
+          "urgency_updates": 480
+        },
+        "detection": {
+          "checkout_errors": {
+            "fewer_pages_per_day_95": {
+              "bounds": [
+                0.0,
+                0.0
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "gain_95": {
+              "bounds": [
+                0.0,
+                0.0
+              ],
+              "draws": 1000,
+              "excluded": 0,
+              "extra_emissions": 0,
+              "extra_hits": 0
+            },
+            "v751": {
+              "burden": 0.0,
+              "burden_95": {
+                "bounds": [
+                  0.0,
+                  0.0
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "counts": {
+                "useful": 320
+              },
+              "coverage": 0.7364402777777778,
+              "days": 61.37002314814815,
+              "emissions": 320,
+              "episodes": 320,
+              "events": {
+                "advisory": 320,
+                "initial": 320,
+                "recovered": 320,
+                "visibility_lost": 1600
+              },
+              "failures": [],
+              "missed": 0,
+              "p50_p95_seconds": [
+                1.0,
+                1.0
+              ],
+              "pessimistic_burden": 0.0,
+              "positive_runs": 320,
+              "precision": 1.0,
+              "precision_95": {
+                "bounds": [
+                  1.0,
+                  1.0
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "recall": 1.0,
+              "recall_95": {
+                "bounds": [
+                  1.0,
+                  1.0
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "runs": 1600,
+              "useful": 320
+            },
+            "v752": {
+              "burden": 0.0,
+              "burden_95": {
+                "bounds": [
+                  0.0,
+                  0.0
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "counts": {
+                "useful": 320
+              },
+              "coverage": 0.7364402777777778,
+              "days": 61.37002314814815,
+              "emissions": 320,
+              "episodes": 320,
+              "events": {
+                "advisory": 320,
+                "initial": 320,
+                "recovered": 320,
+                "visibility_lost": 1600
+              },
+              "failures": [],
+              "missed": 0,
+              "p50_p95_seconds": [
+                1.0,
+                1.0
+              ],
+              "pessimistic_burden": 0.0,
+              "positive_runs": 320,
+              "precision": 1.0,
+              "precision_95": {
+                "bounds": [
+                  1.0,
+                  1.0
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "recall": 1.0,
+              "recall_95": {
+                "bounds": [
+                  1.0,
+                  1.0
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "runs": 1600,
+              "useful": 320
+            }
+          },
+          "checkout_latency": {
+            "fewer_pages_per_day_95": {
+              "bounds": [
+                0.0,
+                0.0
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "gain_95": {
+              "bounds": [
+                0.0,
+                0.0
+              ],
+              "draws": 1000,
+              "excluded": 0,
+              "extra_emissions": 0,
+              "extra_hits": 0
+            },
+            "v751": {
+              "burden": 0.0,
+              "burden_95": {
+                "bounds": [
+                  0.0,
+                  0.0
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "counts": {
+                "useful": 480
+              },
+              "coverage": 0.7364402777777778,
+              "days": 61.37002314814815,
+              "emissions": 480,
+              "episodes": 480,
+              "events": {
+                "advisory": 480,
+                "initial": 480,
+                "recovered": 480,
+                "visibility_lost": 1600
+              },
+              "failures": [],
+              "missed": 0,
+              "p50_p95_seconds": [
+                1.0,
+                1.0
+              ],
+              "pessimistic_burden": 0.0,
+              "positive_runs": 480,
+              "precision": 1.0,
+              "precision_95": {
+                "bounds": [
+                  1.0,
+                  1.0
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "recall": 1.0,
+              "recall_95": {
+                "bounds": [
+                  1.0,
+                  1.0
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "runs": 1600,
+              "useful": 480
+            },
+            "v752": {
+              "burden": 0.0,
+              "burden_95": {
+                "bounds": [
+                  0.0,
+                  0.0
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "counts": {
+                "useful": 480
+              },
+              "coverage": 0.7364402777777778,
+              "days": 61.37002314814815,
+              "emissions": 480,
+              "episodes": 480,
+              "events": {
+                "advisory": 480,
+                "initial": 480,
+                "recovered": 480,
+                "visibility_lost": 1600
+              },
+              "failures": [],
+              "missed": 0,
+              "p50_p95_seconds": [
+                1.0,
+                1.0
+              ],
+              "pessimistic_burden": 0.0,
+              "positive_runs": 480,
+              "precision": 1.0,
+              "precision_95": {
+                "bounds": [
+                  1.0,
+                  1.0
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "recall": 1.0,
+              "recall_95": {
+                "bounds": [
+                  1.0,
+                  1.0
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "runs": 1600,
+              "useful": 480
+            }
+          },
+          "fulfilment_delay": {
+            "fewer_pages_per_day_95": {
+              "bounds": [
+                4.0422814894763155,
+                4.377850836272942
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "gain_95": {
+              "bounds": [
+                0.0,
+                0.0
+              ],
+              "draws": 1000,
+              "excluded": 0,
+              "extra_emissions": -288,
+              "extra_hits": 0
+            },
+            "v751": {
+              "burden": 4.202842127398314,
+              "burden_95": {
+                "bounds": [
+                  4.0422814894763155,
+                  4.377850836272943
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "counts": {
+                "repeated": 288,
+                "useful": 480
+              },
+              "coverage": 0.8223006944444444,
+              "days": 68.52505787037038,
+              "emissions": 768,
+              "episodes": 480,
+              "events": {
+                "advisory": 480,
+                "escalation": 288,
+                "initial": 480,
+                "recovered": 393,
+                "visibility_lost": 1600
+              },
+              "failures": [
+                "precision",
+                "burden"
+              ],
+              "missed": 0,
+              "p50_p95_seconds": [
+                1.0,
+                1.0
+              ],
+              "pessimistic_burden": 4.202842127398314,
+              "positive_runs": 480,
+              "precision": 0.625,
+              "precision_95": {
+                "bounds": [
+                  0.6153846153846154,
+                  0.6340819022457067
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "recall": 1.0,
+              "recall_95": {
+                "bounds": [
+                  1.0,
+                  1.0
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "runs": 1600,
+              "useful": 480
+            },
+            "v752": {
+              "burden": 0.0,
+              "burden_95": {
+                "bounds": [
+                  0.0,
+                  0.0
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "counts": {
+                "useful": 480
+              },
+              "coverage": 0.8223006944444444,
+              "days": 68.52505787037038,
+              "emissions": 480,
+              "episodes": 480,
+              "events": {
+                "advisory": 480,
+                "initial": 480,
+                "recovered": 393,
+                "severity_update": 480,
+                "visibility_lost": 1600,
+                "worsening_update": 288
+              },
+              "failures": [],
+              "missed": 0,
+              "p50_p95_seconds": [
+                1.0,
+                1.0
+              ],
+              "pessimistic_burden": 0.0,
+              "positive_runs": 480,
+              "precision": 1.0,
+              "precision_95": {
+                "bounds": [
+                  1.0,
+                  1.0
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "recall": 1.0,
+              "recall_95": {
+                "bounds": [
+                  1.0,
+                  1.0
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "runs": 1600,
+              "useful": 480
+            }
+          }
+        },
+        "forecasts": {
+          "early": {
+            "burden": 0.552,
+            "burden_95": {
+              "bounds": [
+                0.408,
+                0.72
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "counts": {
+              "late": 43,
+              "unmatched": 3,
+              "useful": 426
+            },
+            "coverage": 1.0,
+            "days": 83.33333333333333,
+            "emissions": 472,
+            "episodes": 480,
+            "events": {},
+            "failures": [],
+            "missed": 54,
+            "opportunities": 480,
+            "p50_p95_seconds": [
+              359.0,
+              432.75
+            ],
+            "pessimistic_burden": 0.552,
+            "positive_runs": 480,
+            "precision": 0.902542372881356,
+            "precision_95": {
+              "bounds": [
+                0.8742004264392325,
+                0.9284210526315789
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "recall": 0.8875,
+            "recall_95": {
+              "bounds": [
+                0.85625,
+                0.9145833333333333
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "recall_observable": 0.8875,
+            "runs": 1600,
+            "setup_possible": 426,
+            "useful": 426
+          },
+          "imminent": {
+            "burden": 0.0,
+            "burden_95": {
+              "bounds": [
+                0.0,
+                0.0
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "counts": {
+              "useful": 480
+            },
+            "coverage": 0.7330618055555556,
+            "days": 61.088483796296295,
+            "emissions": 480,
+            "episodes": 480,
+            "events": {},
+            "failures": [],
+            "missed": 0,
+            "opportunities": 480,
+            "p50_p95_seconds": [
+              24.0,
+              34.0
+            ],
+            "pessimistic_burden": 0.0,
+            "positive_runs": 480,
+            "precision": 1.0,
+            "precision_95": {
+              "bounds": [
+                1.0,
+                1.0
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "recall": 1.0,
+            "recall_95": {
+              "bounds": [
+                1.0,
+                1.0
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "recall_observable": 1.0,
+            "runs": 1600,
+            "setup_possible": 34,
+            "useful": 480
+          },
+          "near": {
+            "burden": 0.7038969921628179,
+            "burden_95": {
+              "bounds": [
+                0.5241624867688438,
+                0.899318424327409
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "counts": {
+              "unmatched": 43,
+              "useful": 480
+            },
+            "coverage": 0.7330618055555556,
+            "days": 61.088483796296295,
+            "emissions": 523,
+            "episodes": 480,
+            "events": {},
+            "failures": [],
+            "missed": 0,
+            "opportunities": 480,
+            "p50_p95_seconds": [
+              119.0,
+              124.0
+            ],
+            "pessimistic_burden": 0.7038969921628179,
+            "positive_runs": 480,
+            "precision": 0.9177820267686424,
+            "precision_95": {
+              "bounds": [
+                0.897196261682243,
+                0.9375
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "recall": 1.0,
+            "recall_95": {
+              "bounds": [
+                1.0,
+                1.0
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "recall_observable": 1.0,
+            "runs": 1600,
+            "setup_possible": 480,
+            "useful": 480
+          },
+          "short": {
+            "burden": 0.7038969921628179,
+            "burden_95": {
+              "bounds": [
+                0.5241624867688438,
+                0.899318424327409
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "counts": {
+              "unmatched": 43,
+              "useful": 480
+            },
+            "coverage": 0.7330618055555556,
+            "days": 61.088483796296295,
+            "emissions": 523,
+            "episodes": 480,
+            "events": {},
+            "failures": [],
+            "missed": 0,
+            "opportunities": 480,
+            "p50_p95_seconds": [
+              119.0,
+              124.0
+            ],
+            "pessimistic_burden": 0.7038969921628179,
+            "positive_runs": 480,
+            "precision": 0.9177820267686424,
+            "precision_95": {
+              "bounds": [
+                0.897196261682243,
+                0.9375
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "recall": 1.0,
+            "recall_95": {
+              "bounds": [
+                1.0,
+                1.0
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "recall_observable": 1.0,
+            "runs": 1600,
+            "setup_possible": 480,
+            "useful": 480
+          }
+        },
+        "mitigation": {
+          "arms": {
+            "fixed": {
+              "completed": 8135053,
+              "cost_s": 144000,
+              "delay_s": 108527062.84194905,
+              "induced": 0,
+              "late_jobs": 429981,
+              "mean_run_p95_s": 49.01392432486565,
+              "restricted_recovery_s": 563.3958333333334,
+              "starts": 480,
+              "unavailable": 48
+            },
+            "passive": {
+              "completed": 8135053,
+              "cost_s": 0,
+              "delay_s": 245441966.51034856,
+              "induced": 0,
+              "late_jobs": 790854,
+              "mean_run_p95_s": 103.36608470648954,
+              "restricted_recovery_s": 600.0,
+              "starts": 0,
+              "unavailable": 0
+            },
+            "prepared": {
+              "completed": 8135053,
+              "cost_s": 144000,
+              "delay_s": 102188326.69706592,
+              "induced": 0,
+              "late_jobs": 358441,
+              "mean_run_p95_s": 45.32896084076823,
+              "restricted_recovery_s": 531.0104166666666,
+              "starts": 480,
+              "unavailable": 48
+            }
+          },
+          "authority": false,
+          "comparisons": {
+            "fixed": {
+              "faster_pairs": 304,
+              "reduction": 0.0574825278260548,
+              "reduction_95": {
+                "bounds": [
+                  0.05320825752316745,
+                  0.06177776968645456
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "slower_pairs": 0,
+              "supported": true
+            },
+            "passive": {
+              "faster_pairs": 304,
+              "reduction": 0.11498263888888889,
+              "reduction_95": {
+                "bounds": [
+                  0.10911328125,
+                  0.12015755208333334
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "slower_pairs": 0,
+              "supported": true
+            }
+          },
+          "missed_pages": 0,
+          "offered": 8135053,
+          "preparation_s": 84865,
+          "prepared_in_time": 480,
+          "runs": 1600,
+          "status": {
+            "no_incident": 1120,
+            "paired": 480
+          }
+        },
+        "profiles": {
+          "benign_peak": {
+            "detection": {
+              "checkout_errors": {
+                "v751": {},
+                "v752": {}
+              },
+              "checkout_latency": {
+                "v751": {},
+                "v752": {}
+              },
+              "fulfilment_delay": {
+                "v751": {},
+                "v752": {}
+              }
+            },
+            "forecasts": {
+              "early": {
+                "emissions": 3,
+                "episodes": 0,
+                "hits": 0
+              },
+              "imminent": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "near": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "short": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              }
+            },
+            "runs": 160
+          },
+          "capacity": {
+            "detection": {
+              "checkout_errors": {
+                "v751": {},
+                "v752": {}
+              },
+              "checkout_latency": {
+                "v751": {},
+                "v752": {}
+              },
+              "fulfilment_delay": {
+                "v751": {
+                  "repeated": 1,
+                  "useful": 160
+                },
+                "v752": {
+                  "useful": 160
+                }
+              }
+            },
+            "forecasts": {
+              "early": {
+                "emissions": 158,
+                "episodes": 160,
+                "hits": 151
+              },
+              "imminent": {
+                "emissions": 160,
+                "episodes": 160,
+                "hits": 160
+              },
+              "near": {
+                "emissions": 160,
+                "episodes": 160,
+                "hits": 160
+              },
+              "short": {
+                "emissions": 160,
+                "episodes": 160,
+                "hits": 160
+              }
+            },
+            "runs": 160
+          },
+          "checkout_errors": {
+            "detection": {
+              "checkout_errors": {
+                "v751": {
+                  "useful": 160
+                },
+                "v752": {
+                  "useful": 160
+                }
+              },
+              "checkout_latency": {
+                "v751": {},
+                "v752": {}
+              },
+              "fulfilment_delay": {
+                "v751": {},
+                "v752": {}
+              }
+            },
+            "forecasts": {
+              "early": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "imminent": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "near": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "short": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              }
+            },
+            "runs": 160
+          },
+          "compound": {
+            "detection": {
+              "checkout_errors": {
+                "v751": {},
+                "v752": {}
+              },
+              "checkout_latency": {
+                "v751": {
+                  "useful": 160
+                },
+                "v752": {
+                  "useful": 160
+                }
+              },
+              "fulfilment_delay": {
+                "v751": {
+                  "repeated": 135,
+                  "useful": 160
+                },
+                "v752": {
+                  "useful": 160
+                }
+              }
+            },
+            "forecasts": {
+              "early": {
+                "emissions": 160,
+                "episodes": 160,
+                "hits": 133
+              },
+              "imminent": {
+                "emissions": 160,
+                "episodes": 160,
+                "hits": 160
+              },
+              "near": {
+                "emissions": 160,
+                "episodes": 160,
+                "hits": 160
+              },
+              "short": {
+                "emissions": 160,
+                "episodes": 160,
+                "hits": 160
+              }
+            },
+            "runs": 160
+          },
+          "fast_recovery": {
+            "detection": {
+              "checkout_errors": {
+                "v751": {},
+                "v752": {}
+              },
+              "checkout_latency": {
+                "v751": {},
+                "v752": {}
+              },
+              "fulfilment_delay": {
+                "v751": {},
+                "v752": {}
+              }
+            },
+            "forecasts": {
+              "early": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "imminent": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "near": {
+                "emissions": 43,
+                "episodes": 0,
+                "hits": 0
+              },
+              "short": {
+                "emissions": 43,
+                "episodes": 0,
+                "hits": 0
+              }
+            },
+            "runs": 160
+          },
+          "healthy": {
+            "detection": {
+              "checkout_errors": {
+                "v751": {},
+                "v752": {}
+              },
+              "checkout_latency": {
+                "v751": {},
+                "v752": {}
+              },
+              "fulfilment_delay": {
+                "v751": {},
+                "v752": {}
+              }
+            },
+            "forecasts": {
+              "early": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "imminent": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "near": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "short": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              }
+            },
+            "runs": 160
+          },
+          "payment_latency": {
+            "detection": {
+              "checkout_errors": {
+                "v751": {},
+                "v752": {}
+              },
+              "checkout_latency": {
+                "v751": {
+                  "useful": 160
+                },
+                "v752": {
+                  "useful": 160
+                }
+              },
+              "fulfilment_delay": {
+                "v751": {},
+                "v752": {}
+              }
+            },
+            "forecasts": {
+              "early": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "imminent": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "near": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "short": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              }
+            },
+            "runs": 160
+          },
+          "surge": {
+            "detection": {
+              "checkout_errors": {
+                "v751": {},
+                "v752": {}
+              },
+              "checkout_latency": {
+                "v751": {},
+                "v752": {}
+              },
+              "fulfilment_delay": {
+                "v751": {
+                  "repeated": 152,
+                  "useful": 160
+                },
+                "v752": {
+                  "useful": 160
+                }
+              }
+            },
+            "forecasts": {
+              "early": {
+                "emissions": 151,
+                "episodes": 160,
+                "hits": 142
+              },
+              "imminent": {
+                "emissions": 160,
+                "episodes": 160,
+                "hits": 160
+              },
+              "near": {
+                "emissions": 160,
+                "episodes": 160,
+                "hits": 160
+              },
+              "short": {
+                "emissions": 160,
+                "episodes": 160,
+                "hits": 160
+              }
+            },
+            "runs": 160
+          },
+          "timeouts": {
+            "detection": {
+              "checkout_errors": {
+                "v751": {
+                  "useful": 160
+                },
+                "v752": {
+                  "useful": 160
+                }
+              },
+              "checkout_latency": {
+                "v751": {},
+                "v752": {}
+              },
+              "fulfilment_delay": {
+                "v751": {},
+                "v752": {}
+              }
+            },
+            "forecasts": {
+              "early": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "imminent": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "near": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "short": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              }
+            },
+            "runs": 160
+          },
+          "waves": {
+            "detection": {
+              "checkout_errors": {
+                "v751": {},
+                "v752": {}
+              },
+              "checkout_latency": {
+                "v751": {
+                  "useful": 160
+                },
+                "v752": {
+                  "useful": 160
+                }
+              },
+              "fulfilment_delay": {
+                "v751": {},
+                "v752": {}
+              }
+            },
+            "forecasts": {
+              "early": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "imminent": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "near": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "short": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              }
+            },
+            "runs": 160
+          }
+        },
+        "runs": 1600,
+        "services": {
+          "v751": {
+            "fulfilment": {
+              "burden": 4.2028421273983145,
+              "days": 68.52505787037038,
+              "non_useful": 288
+            },
+            "gateway": {
+              "burden": 0.0,
+              "days": 61.37002314814815,
+              "non_useful": 0
+            }
+          },
+          "v752": {
+            "fulfilment": {
+              "burden": 0.0,
+              "days": 68.52505787037038,
+              "non_useful": 0
+            },
+            "gateway": {
+              "burden": 0.0,
+              "days": 61.37002314814815,
+              "non_useful": 0
+            }
+          }
+        }
+      },
+      "mixed_stress": {
+        "combined": {
+          "any_operator_warning": 356,
+          "any_short_band": 300,
+          "early_and_short": 179,
+          "short_only": 121,
+          "urgency_updates": 265
+        },
+        "detection": {
+          "checkout_errors": {
+            "fewer_pages_per_day_95": {
+              "bounds": [
+                0.0,
+                0.0
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "gain_95": {
+              "bounds": [
+                0.0,
+                0.0
+              ],
+              "draws": 1000,
+              "excluded": 0,
+              "extra_emissions": 0,
+              "extra_hits": 0
+            },
+            "v751": {
+              "burden": 0.0,
+              "burden_95": {
+                "bounds": [
+                  0.0,
+                  0.0
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "counts": {
+                "useful": 320
+              },
+              "coverage": 0.6657520833333334,
+              "days": 55.47934027777778,
+              "emissions": 320,
+              "episodes": 320,
+              "events": {
+                "advisory": 329,
+                "initial": 320,
+                "recovered": 320,
+                "visibility_lost": 30402
+              },
+              "failures": [],
+              "missed": 0,
+              "p50_p95_seconds": [
+                21.0,
+                246.0
+              ],
+              "pessimistic_burden": 0.0,
+              "positive_runs": 320,
+              "precision": 1.0,
+              "precision_95": {
+                "bounds": [
+                  1.0,
+                  1.0
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "recall": 1.0,
+              "recall_95": {
+                "bounds": [
+                  1.0,
+                  1.0
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "runs": 1600,
+              "useful": 320
+            },
+            "v752": {
+              "burden": 0.0,
+              "burden_95": {
+                "bounds": [
+                  0.0,
+                  0.0
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "counts": {
+                "useful": 320
+              },
+              "coverage": 0.6657520833333334,
+              "days": 55.47934027777778,
+              "emissions": 320,
+              "episodes": 320,
+              "events": {
+                "advisory": 329,
+                "initial": 320,
+                "recovered": 320,
+                "visibility_lost": 30402
+              },
+              "failures": [],
+              "missed": 0,
+              "p50_p95_seconds": [
+                21.0,
+                246.0
+              ],
+              "pessimistic_burden": 0.0,
+              "positive_runs": 320,
+              "precision": 1.0,
+              "precision_95": {
+                "bounds": [
+                  1.0,
+                  1.0
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "recall": 1.0,
+              "recall_95": {
+                "bounds": [
+                  1.0,
+                  1.0
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "runs": 1600,
+              "useful": 320
+            }
+          },
+          "checkout_latency": {
+            "fewer_pages_per_day_95": {
+              "bounds": [
+                0.0,
+                0.0
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "gain_95": {
+              "bounds": [
+                0.0,
+                0.0
+              ],
+              "draws": 1000,
+              "excluded": 0,
+              "extra_emissions": 0,
+              "extra_hits": 0
+            },
+            "v751": {
+              "burden": 0.0,
+              "burden_95": {
+                "bounds": [
+                  0.0,
+                  0.0
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "counts": {
+                "useful": 476
+              },
+              "coverage": 0.6657506944444445,
+              "days": 55.479224537037034,
+              "emissions": 476,
+              "episodes": 480,
+              "events": {
+                "advisory": 484,
+                "initial": 476,
+                "recovered": 476,
+                "visibility_lost": 30403
+              },
+              "failures": [],
+              "missed": 4,
+              "p50_p95_seconds": [
+                21.0,
+                226.0
+              ],
+              "pessimistic_burden": 0.0,
+              "positive_runs": 480,
+              "precision": 1.0,
+              "precision_95": {
+                "bounds": [
+                  1.0,
+                  1.0
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "recall": 0.9916666666666667,
+              "recall_95": {
+                "bounds": [
+                  0.9833333333333333,
+                  0.9979166666666667
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "runs": 1600,
+              "useful": 476
+            },
+            "v752": {
+              "burden": 0.0,
+              "burden_95": {
+                "bounds": [
+                  0.0,
+                  0.0
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "counts": {
+                "useful": 476
+              },
+              "coverage": 0.6657506944444445,
+              "days": 55.479224537037034,
+              "emissions": 476,
+              "episodes": 480,
+              "events": {
+                "advisory": 484,
+                "initial": 476,
+                "recovered": 476,
+                "visibility_lost": 30403
+              },
+              "failures": [],
+              "missed": 4,
+              "p50_p95_seconds": [
+                21.0,
+                226.0
+              ],
+              "pessimistic_burden": 0.0,
+              "positive_runs": 480,
+              "precision": 1.0,
+              "precision_95": {
+                "bounds": [
+                  1.0,
+                  1.0
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "recall": 0.9916666666666667,
+              "recall_95": {
+                "bounds": [
+                  0.9833333333333333,
+                  0.9979166666666667
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "runs": 1600,
+              "useful": 476
+            }
+          },
+          "fulfilment_delay": {
+            "fewer_pages_per_day_95": {
+              "bounds": [
+                2.5358363505935095,
+                3.147801950692796
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "gain_95": {
+              "bounds": [
+                -0.027083333333333334,
+                -0.004166666666666667
+              ],
+              "draws": 1000,
+              "excluded": 0,
+              "extra_emissions": -158,
+              "extra_hits": -7
+            },
+            "v751": {
+              "burden": 2.9494867914631073,
+              "burden_95": {
+                "bounds": [
+                  2.6426738096307014,
+                  3.273715305347213
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "counts": {
+                "premature": 13,
+                "repeated": 151,
+                "useful": 474
+              },
+              "coverage": 0.6672347222222222,
+              "days": 55.60289351851852,
+              "emissions": 638,
+              "episodes": 480,
+              "events": {
+                "advisory": 506,
+                "escalation": 158,
+                "initial": 480,
+                "recovered": 364,
+                "visibility_lost": 40062
+              },
+              "failures": [
+                "precision",
+                "burden"
+              ],
+              "missed": 6,
+              "p50_p95_seconds": [
+                31.0,
+                926.499999999999
+              ],
+              "pessimistic_burden": 2.9494867914631073,
+              "positive_runs": 480,
+              "precision": 0.7429467084639498,
+              "precision_95": {
+                "bounds": [
+                  0.7221310819276548,
+                  0.764054397147796
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "recall": 0.9875,
+              "recall_95": {
+                "bounds": [
+                  0.9770833333333333,
+                  0.9958333333333333
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "runs": 1600,
+              "useful": 474
+            },
+            "v752": {
+              "burden": 0.23380078225012438,
+              "burden_95": {
+                "bounds": [
+                  0.12585322367979845,
+                  0.3598153705715984
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "counts": {
+                "premature": 13,
+                "useful": 467
+              },
+              "coverage": 0.6672347222222222,
+              "days": 55.60289351851852,
+              "emissions": 480,
+              "episodes": 480,
+              "events": {
+                "advisory": 506,
+                "initial": 480,
+                "recovered": 364,
+                "severity_update": 331,
+                "visibility_lost": 40062,
+                "worsening_update": 158
+              },
+              "failures": [],
+              "missed": 13,
+              "p50_p95_seconds": [
+                26.0,
+                736.0
+              ],
+              "pessimistic_burden": 0.23380078225012438,
+              "positive_runs": 480,
+              "precision": 0.9729166666666667,
+              "precision_95": {
+                "bounds": [
+                  0.9583333333333334,
+                  0.9854166666666667
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "recall": 0.9729166666666667,
+              "recall_95": {
+                "bounds": [
+                  0.9583333333333334,
+                  0.9854166666666667
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "runs": 1600,
+              "useful": 467
+            }
+          }
+        },
+        "forecasts": {
+          "early": {
+            "burden": 0.5507462686567164,
+            "burden_95": {
+              "bounds": [
+                0.40298507462686567,
+                0.7122761194029847
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "counts": {
+              "late": 40,
+              "unmatched": 1,
+              "useful": 235
+            },
+            "coverage": 0.8933333333333333,
+            "days": 74.44444444444444,
+            "emissions": 276,
+            "episodes": 480,
+            "events": {},
+            "failures": [
+              "recall",
+              "precision"
+            ],
+            "missed": 245,
+            "opportunities": 400,
+            "p50_p95_seconds": [
+              364.0,
+              445.4999999999999
+            ],
+            "pessimistic_burden": 0.5507462686567164,
+            "positive_runs": 480,
+            "precision": 0.8514492753623188,
+            "precision_95": {
+              "bounds": [
+                0.8084274500380473,
+                0.8901378446115288
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "recall": 0.4895833333333333,
+            "recall_95": {
+              "bounds": [
+                0.44583333333333336,
+                0.53125
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "recall_observable": 0.5875,
+            "runs": 1600,
+            "setup_possible": 235,
+            "useful": 235
+          },
+          "imminent": {
+            "burden": 0.0,
+            "burden_95": {
+              "bounds": [
+                0.0,
+                0.0
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "counts": {
+              "useful": 300
+            },
+            "coverage": 0.5980958333333334,
+            "days": 49.841319444444444,
+            "emissions": 300,
+            "episodes": 480,
+            "events": {},
+            "failures": [
+              "recall"
+            ],
+            "missed": 180,
+            "opportunities": 300,
+            "p50_p95_seconds": [
+              24.0,
+              34.0
+            ],
+            "pessimistic_burden": 0.0,
+            "positive_runs": 480,
+            "precision": 1.0,
+            "precision_95": {
+              "bounds": [
+                1.0,
+                1.0
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "recall": 0.625,
+            "recall_95": {
+              "bounds": [
+                0.5833333333333334,
+                0.6708333333333333
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "recall_observable": 1.0,
+            "runs": 1600,
+            "setup_possible": 24,
+            "useful": 300
+          },
+          "near": {
+            "burden": 0.32101878879499524,
+            "burden_95": {
+              "bounds": [
+                0.18059155756791326,
+                0.48140761799893667
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "counts": {
+              "unmatched": 16,
+              "useful": 265
+            },
+            "coverage": 0.5980958333333334,
+            "days": 49.841319444444444,
+            "emissions": 281,
+            "episodes": 480,
+            "events": {},
+            "failures": [
+              "recall"
+            ],
+            "missed": 215,
+            "opportunities": 277,
+            "p50_p95_seconds": [
+              114.0,
+              124.0
+            ],
+            "pessimistic_burden": 0.32101878879499524,
+            "positive_runs": 480,
+            "precision": 0.9430604982206405,
+            "precision_95": {
+              "bounds": [
+                0.9166514598540145,
+                0.9669147947640595
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "recall": 0.5520833333333334,
+            "recall_95": {
+              "bounds": [
+                0.5083333333333333,
+                0.5979166666666667
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "recall_observable": 0.9566787003610109,
+            "runs": 1600,
+            "setup_possible": 265,
+            "useful": 265
+          },
+          "short": {
+            "burden": 0.32101878879499524,
+            "burden_95": {
+              "bounds": [
+                0.18059155756791326,
+                0.48140761799893667
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "counts": {
+              "unmatched": 16,
+              "useful": 300
+            },
+            "coverage": 0.5980958333333334,
+            "days": 49.841319444444444,
+            "emissions": 316,
+            "episodes": 480,
+            "events": {},
+            "failures": [
+              "recall"
+            ],
+            "missed": 180,
+            "opportunities": 301,
+            "p50_p95_seconds": [
+              114.0,
+              124.0
+            ],
+            "pessimistic_burden": 0.32101878879499524,
+            "positive_runs": 480,
+            "precision": 0.9493670886075949,
+            "precision_95": {
+              "bounds": [
+                0.9260363055359222,
+                0.9705882352941176
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "recall": 0.625,
+            "recall_95": {
+              "bounds": [
+                0.5833333333333334,
+                0.6708333333333333
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "recall_observable": 0.9966777408637874,
+            "runs": 1600,
+            "setup_possible": 269,
+            "useful": 300
+          }
+        },
+        "mitigation": {
+          "arms": {
+            "fixed": {
+              "completed": 8135053,
+              "cost_s": 144000,
+              "delay_s": 131120878.02652727,
+              "induced": 0,
+              "late_jobs": 504800,
+              "mean_run_p95_s": 60.28480980708037,
+              "restricted_recovery_s": 581.4346895074947,
+              "starts": 480,
+              "unavailable": 48
+            },
+            "passive": {
+              "completed": 8135053,
+              "cost_s": 0,
+              "delay_s": 245441966.51034856,
+              "induced": 0,
+              "late_jobs": 790854,
+              "mean_run_p95_s": 103.36608470648954,
+              "restricted_recovery_s": 600.0,
+              "starts": 0,
+              "unavailable": 0
+            },
+            "prepared": {
+              "completed": 8135053,
+              "cost_s": 144000,
+              "delay_s": 127202704.73805872,
+              "induced": 0,
+              "late_jobs": 466149,
+              "mean_run_p95_s": 57.95974447678435,
+              "restricted_recovery_s": 565.1820128479658,
+              "starts": 480,
+              "unavailable": 48
+            }
+          },
+          "authority": false,
+          "comparisons": {
+            "fixed": {
+              "faster_pairs": 158,
+              "reduction": 0.02795271240746879,
+              "reduction_95": {
+                "bounds": [
+                  0.02438622737828916,
+                  0.031762496155184464
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "slower_pairs": 0,
+              "supported": true
+            },
+            "passive": {
+              "faster_pairs": 164,
+              "reduction": 0.05802997858672377,
+              "reduction_95": {
+                "bounds": [
+                  0.05133458102407147,
+                  0.06511103889255714
+                ],
+                "draws": 1000,
+                "excluded": 0
+              },
+              "slower_pairs": 0,
+              "supported": true
+            }
+          },
+          "missed_pages": 0,
+          "offered": 8135053,
+          "preparation_s": 52830,
+          "prepared_in_time": 297,
+          "runs": 1600,
+          "status": {
+            "no_incident": 1120,
+            "paired": 467,
+            "premature": 13
+          }
+        },
+        "profiles": {
+          "benign_peak": {
+            "detection": {
+              "checkout_errors": {
+                "v751": {},
+                "v752": {}
+              },
+              "checkout_latency": {
+                "v751": {},
+                "v752": {}
+              },
+              "fulfilment_delay": {
+                "v751": {},
+                "v752": {}
+              }
+            },
+            "forecasts": {
+              "early": {
+                "emissions": 1,
+                "episodes": 0,
+                "hits": 0
+              },
+              "imminent": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "near": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "short": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              }
+            },
+            "runs": 160
+          },
+          "capacity": {
+            "detection": {
+              "checkout_errors": {
+                "v751": {},
+                "v752": {}
+              },
+              "checkout_latency": {
+                "v751": {},
+                "v752": {}
+              },
+              "fulfilment_delay": {
+                "v751": {
+                  "premature": 3,
+                  "useful": 157
+                },
+                "v752": {
+                  "premature": 3,
+                  "useful": 157
+                }
+              }
+            },
+            "forecasts": {
+              "early": {
+                "emissions": 88,
+                "episodes": 160,
+                "hits": 74
+              },
+              "imminent": {
+                "emissions": 103,
+                "episodes": 160,
+                "hits": 103
+              },
+              "near": {
+                "emissions": 89,
+                "episodes": 160,
+                "hits": 89
+              },
+              "short": {
+                "emissions": 103,
+                "episodes": 160,
+                "hits": 103
+              }
+            },
+            "runs": 160
+          },
+          "checkout_errors": {
+            "detection": {
+              "checkout_errors": {
+                "v751": {
+                  "useful": 160
+                },
+                "v752": {
+                  "useful": 160
+                }
+              },
+              "checkout_latency": {
+                "v751": {},
+                "v752": {}
+              },
+              "fulfilment_delay": {
+                "v751": {},
+                "v752": {}
+              }
+            },
+            "forecasts": {
+              "early": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "imminent": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "near": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "short": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              }
+            },
+            "runs": 160
+          },
+          "compound": {
+            "detection": {
+              "checkout_errors": {
+                "v751": {},
+                "v752": {}
+              },
+              "checkout_latency": {
+                "v751": {
+                  "useful": 156
+                },
+                "v752": {
+                  "useful": 156
+                }
+              },
+              "fulfilment_delay": {
+                "v751": {
+                  "premature": 9,
+                  "repeated": 64,
+                  "useful": 158
+                },
+                "v752": {
+                  "premature": 9,
+                  "useful": 151
+                }
+              }
+            },
+            "forecasts": {
+              "early": {
+                "emissions": 92,
+                "episodes": 160,
+                "hits": 71
+              },
+              "imminent": {
+                "emissions": 98,
+                "episodes": 160,
+                "hits": 98
+              },
+              "near": {
+                "emissions": 87,
+                "episodes": 160,
+                "hits": 87
+              },
+              "short": {
+                "emissions": 98,
+                "episodes": 160,
+                "hits": 98
+              }
+            },
+            "runs": 160
+          },
+          "fast_recovery": {
+            "detection": {
+              "checkout_errors": {
+                "v751": {},
+                "v752": {}
+              },
+              "checkout_latency": {
+                "v751": {},
+                "v752": {}
+              },
+              "fulfilment_delay": {
+                "v751": {},
+                "v752": {}
+              }
+            },
+            "forecasts": {
+              "early": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "imminent": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "near": {
+                "emissions": 16,
+                "episodes": 0,
+                "hits": 0
+              },
+              "short": {
+                "emissions": 16,
+                "episodes": 0,
+                "hits": 0
+              }
+            },
+            "runs": 160
+          },
+          "healthy": {
+            "detection": {
+              "checkout_errors": {
+                "v751": {},
+                "v752": {}
+              },
+              "checkout_latency": {
+                "v751": {},
+                "v752": {}
+              },
+              "fulfilment_delay": {
+                "v751": {},
+                "v752": {}
+              }
+            },
+            "forecasts": {
+              "early": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "imminent": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "near": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "short": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              }
+            },
+            "runs": 160
+          },
+          "payment_latency": {
+            "detection": {
+              "checkout_errors": {
+                "v751": {},
+                "v752": {}
+              },
+              "checkout_latency": {
+                "v751": {
+                  "useful": 160
+                },
+                "v752": {
+                  "useful": 160
+                }
+              },
+              "fulfilment_delay": {
+                "v751": {},
+                "v752": {}
+              }
+            },
+            "forecasts": {
+              "early": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "imminent": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "near": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "short": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              }
+            },
+            "runs": 160
+          },
+          "surge": {
+            "detection": {
+              "checkout_errors": {
+                "v751": {},
+                "v752": {}
+              },
+              "checkout_latency": {
+                "v751": {},
+                "v752": {}
+              },
+              "fulfilment_delay": {
+                "v751": {
+                  "premature": 1,
+                  "repeated": 87,
+                  "useful": 159
+                },
+                "v752": {
+                  "premature": 1,
+                  "useful": 159
+                }
+              }
+            },
+            "forecasts": {
+              "early": {
+                "emissions": 95,
+                "episodes": 160,
+                "hits": 90
+              },
+              "imminent": {
+                "emissions": 99,
+                "episodes": 160,
+                "hits": 99
+              },
+              "near": {
+                "emissions": 89,
+                "episodes": 160,
+                "hits": 89
+              },
+              "short": {
+                "emissions": 99,
+                "episodes": 160,
+                "hits": 99
+              }
+            },
+            "runs": 160
+          },
+          "timeouts": {
+            "detection": {
+              "checkout_errors": {
+                "v751": {
+                  "useful": 160
+                },
+                "v752": {
+                  "useful": 160
+                }
+              },
+              "checkout_latency": {
+                "v751": {},
+                "v752": {}
+              },
+              "fulfilment_delay": {
+                "v751": {},
+                "v752": {}
+              }
+            },
+            "forecasts": {
+              "early": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "imminent": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "near": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "short": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              }
+            },
+            "runs": 160
+          },
+          "waves": {
+            "detection": {
+              "checkout_errors": {
+                "v751": {},
+                "v752": {}
+              },
+              "checkout_latency": {
+                "v751": {
+                  "useful": 160
+                },
+                "v752": {
+                  "useful": 160
+                }
+              },
+              "fulfilment_delay": {
+                "v751": {},
+                "v752": {}
+              }
+            },
+            "forecasts": {
+              "early": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "imminent": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "near": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              },
+              "short": {
+                "emissions": 0,
+                "episodes": 0,
+                "hits": 0
+              }
+            },
+            "runs": 160
+          }
+        },
+        "runs": 1600,
+        "services": {
+          "v751": {
+            "fulfilment": {
+              "burden": 2.9494867914631073,
+              "days": 55.60289351851852,
+              "non_useful": 164
+            },
+            "gateway": {
+              "burden": 0.0,
+              "days": 55.47934027777778,
+              "non_useful": 0
+            }
+          },
+          "v752": {
+            "fulfilment": {
+              "burden": 0.23380078225012438,
+              "days": 55.60289351851852,
+              "non_useful": 13
+            },
+            "gateway": {
+              "burden": 0.0,
+              "days": 55.47934027777778,
+              "non_useful": 0
+            }
+          }
+        }
+      }
+    },
+    "seal": "4862d6e369c7c5a77389c7456c339cb34a7ff2de723f0cc42ffd150daf859e7e",
+    "stress_copies": 3200,
+    "workloads": 3200
+  }
+}
