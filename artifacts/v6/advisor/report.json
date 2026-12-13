@@ -1,0 +1,113 @@
+{
+  "abstentions": 8,
+  "agreement": 0,
+  "p50_p95_s": [
+    14.3834,
+    14.684280000000001
+  ],
+  "records": [
+    {
+      "agree": false,
+      "controller": "observe",
+      "error": "unsupported",
+      "key": "0000ffda0c1c81d9d4dcfef61d6be1ce4b37424e069f9f320cb2c1ad6e53fbaf",
+      "overruled": "observe",
+      "pressure": true,
+      "seconds": 14.269,
+      "status": "invalid",
+      "timely": false,
+      "warning": false
+    },
+    {
+      "agree": false,
+      "controller": "observe",
+      "error": "unsupported",
+      "key": "0005f7580d605b5d4fa996fe712698e7fa0f74f095d3b87c625214bdd55ac198",
+      "overruled": "observe",
+      "pressure": false,
+      "seconds": 13.8169,
+      "status": "invalid",
+      "timely": false,
+      "warning": false
+    },
+    {
+      "agree": false,
+      "controller": "observe",
+      "error": "unsupported",
+      "key": "0007205364f5b9a40e98614460a7c9520a6f19781231a10bf1d8722fc5f9f29d",
+      "overruled": "observe",
+      "pressure": false,
+      "seconds": 14.5254,
+      "status": "invalid",
+      "timely": false,
+      "warning": false
+    },
+    {
+      "agree": false,
+      "controller": "observe",
+      "error": "unsupported",
+      "key": "000810bfae41918159721c0b73087db47358ff4a980763834921d5c7b3b4d432",
+      "overruled": "observe",
+      "pressure": false,
+      "seconds": 14.7484,
+      "status": "invalid",
+      "timely": false,
+      "warning": false
+    },
+    {
+      "agree": false,
+      "controller": "observe",
+      "error": "unsupported",
+      "key": "000a4f06b5aa1b98c72cbd29810c36f7f34d154d8464fc59e96fee4c7025951d",
+      "overruled": "observe",
+      "pressure": false,
+      "seconds": 13.3688,
+      "status": "invalid",
+      "timely": false,
+      "warning": false
+    },
+    {
+      "agree": false,
+      "controller": "observe",
+      "error": "unsupported",
+      "key": "001d6cf9ba665aba673ba119b5b56ba240d1e27b19f49c550c568f5ff68cee22",
+      "overruled": "observe",
+      "pressure": true,
+      "seconds": 14.5652,
+      "status": "invalid",
+      "timely": false,
+      "warning": false
+    },
+    {
+      "agree": false,
+      "controller": "observe",
+      "error": "unsupported",
+      "key": "002004e6ff0196ccab64d2d4ffa0e82253ebbbe2eb1d7080da37b21240c43663",
+      "overruled": "observe",
+      "pressure": true,
+      "seconds": 14.4978,
+      "status": "invalid",
+      "timely": false,
+      "warning": false
+    },
+    {
+      "agree": false,
+      "controller": "observe",
+      "error": "unsupported",
+      "key": "00215360943b3eaeeee078d07a8a9c7e6bd21ee436e6d55b9436e0b84a7bb1e6",
+      "overruled": "observe",
+      "pressure": true,
+      "seconds": 13.5582,
+      "status": "invalid",
+      "timely": false,
+      "warning": false
+    }
+  ],
+  "scope": "offline_shadow",
+  "source": "local_ollama",
+  "statuses": {
+    "invalid": 8
+  },
+  "timely_fraction": 0.0,
+  "unsupported_requests": 0
+}

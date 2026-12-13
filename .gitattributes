@@ -1,0 +1,6 @@
+# Preserve the exact bytes used by the published artifact and source seals.
+* -text
+*.png binary
+*.pdf binary
+*.docx binary
+*.pkl binary

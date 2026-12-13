@@ -1,0 +1,24 @@
+{
+  "digest": "968ce10fda5d841567aeee2109da4880dce9ae693b240c732449819a65ef962e",
+  "files": {
+    "report.json": "5ffb5bfd2e0d1dd6a9cd2471e03f0a0e814610218c4ac1c376a70f785d733638"
+  },
+  "inputs": {
+    "code": {
+      "api.py": "272f38dcfec906ce914fbd8469763ba81aae46a7b72458509e517e4560ce31f5",
+      "broker.py": "8cc110c11c17ed993c3bb4a22f8a4a6a9eafff508b2d1130b22d2ccaee76dc9b",
+      "emitter.py": "1e64ad1c2c1806d142ce8ebb00ce69d077f74983e8ec4445a1bdf7449950c8f4",
+      "lakehouse_source.py": "eb271bfc1141ab4ba63aa316031e2864ef8e92d7f8100c5570420c5ec8fd951d",
+      "qwen_worker.py": "5350f0aa5b0ffec42f273a4705248143a6609059a1e2a62a603aa3ca87e0fe2b",
+      "rehearse.py": "6faedef1ee0ebbf29cd4dcff4d0405dd3bc2cf1112a92a1b83f8508f13f22c95",
+      "replay.py": "50610fd4f125353508cf681c68c61a948a73a9f3a5c16e178ee8f3b7e9cd7eec",
+      "scenario.py": "e43bfc484fc11a3fea57dbfbfeaeba5f53687d75d109c55073b34adeb84b7241",
+      "scoring.py": "aa70e24a88070ddb8b5c0d5b182b087f39626339c7b063ab0753583d74dadfe9",
+      "service.py": "65ad6a41610e2a4d8750affcc098c61a685cb163dcbe6f76840b74ea6256c671",
+      "warning_timing.py": "adf044aad411808900979275dcbcecdd9865a217b865f9aed5aee9d40d0a605f"
+    },
+    "mode": "full",
+    "scenario": "a18c283b18f4f0692cf1ae53458ca928a1df701502acc5f1f77041e59e26069d",
+    "timeout": 120
+  }
+}

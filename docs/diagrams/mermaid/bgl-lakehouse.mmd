@@ -1,0 +1,15 @@
+flowchart LR
+    accTitle: Chaîne analytique Spark et Delta Lake
+    accDescr: Spark consomme Kafka vers Bronze avec un checkpoint. Silver sépare les événements valides des rejets ; les données validées alimentent Gold et l’export de rejeu.
+
+    kafka["Kafka et Spark<br/>Ingestion avec checkpoint"]
+    kafka --> bronze[("Bronze<br/>Enveloppes et offsets")]
+    bronze --> silver[("Silver<br/>Logs validés et dédupliqués")]
+    bronze -.-> quarantine[("Quarantaine<br/>Rejets motivés")]
+    silver --> gold[("Gold<br/>Fenêtres, agrégats et scores")]
+    silver --> export["Export Silver<br/>Rejeu ou scoring Python"]
+
+    classDef delta fill:#eaf0f7,stroke:#627e9c
+    classDef reject fill:#fbf3e4,stroke:#a2753d
+    class bronze,silver,gold delta
+    class quarantine reject

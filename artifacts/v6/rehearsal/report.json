@@ -1,0 +1,518 @@
+{
+  "counts": {
+    "cancelled": 0,
+    "completed": 10,
+    "expired": 33,
+    "failed": 23,
+    "lines_analyzed": 35,
+    "lines_queued": 35,
+    "lines_validated": 11,
+    "scheduled": 33
+  },
+  "decisions": 773,
+  "drained": true,
+  "embedding_device": "cpu",
+  "expired_as_current": false,
+  "kafka_done_s": 287.544,
+  "logs": 35,
+  "max_pending": 30,
+  "ollama_ps": "NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \nqwen3.5:4b    d8b0f5e9760c    3.1 GB    100% CPU     4096       llamacpp    4 minutes from now",
+  "p50_p95_s": [
+    57.232,
+    106.92665999999997
+  ],
+  "publications": [
+    {
+      "after_replay": false,
+      "decision": "warn",
+      "first_seen_wall_s": 92.197,
+      "late": true,
+      "lines": 1,
+      "publication_cursor": 1132860900,
+      "seconds": 64.7234,
+      "status": "valid",
+      "tick": 1132791180
+    },
+    {
+      "after_replay": false,
+      "first_seen_wall_s": 189.151,
+      "late": true,
+      "lines": 2,
+      "publication_cursor": 1133012520,
+      "rejection": "unknown_id",
+      "seconds": 96.8569,
+      "stage": "decision",
+      "status": "invalid",
+      "tick": 1132791480
+    },
+    {
+      "after_replay": true,
+      "first_seen_wall_s": 311.183,
+      "late": true,
+      "lines": 1,
+      "publication_cursor": 1133410800,
+      "rejection": "unknown_id",
+      "seconds": 122.0313,
+      "stage": "decision",
+      "status": "invalid",
+      "tick": 1132791540
+    },
+    {
+      "after_replay": true,
+      "first_seen_wall_s": 439.295,
+      "late": true,
+      "lines": 1,
+      "publication_cursor": 1133410800,
+      "rejection": "unknown_id",
+      "seconds": 128.4594,
+      "stage": "decision",
+      "status": "invalid",
+      "tick": 1132791840
+    },
+    {
+      "after_replay": true,
+      "first_seen_wall_s": 494.622,
+      "late": true,
+      "lines": 1,
+      "publication_cursor": 1133410800,
+      "rejection": "unknown_id",
+      "seconds": 55.1728,
+      "stage": "decision",
+      "status": "invalid",
+      "tick": 1132799460
+    },
+    {
+      "after_replay": true,
+      "decision": "warn",
+      "first_seen_wall_s": 579.254,
+      "late": true,
+      "lines": 2,
+      "publication_cursor": 1133410800,
+      "seconds": 84.3845,
+      "status": "valid",
+      "tick": 1132799520
+    },
+    {
+      "after_replay": true,
+      "first_seen_wall_s": 626.487,
+      "late": true,
+      "lines": 1,
+      "publication_cursor": 1133410800,
+      "rejection": "unknown_id",
+      "seconds": 47.631,
+      "stage": "decision",
+      "status": "invalid",
+      "tick": 1132807380
+    },
+    {
+      "after_replay": true,
+      "first_seen_wall_s": 667.69,
+      "late": true,
+      "lines": 1,
+      "publication_cursor": 1133410800,
+      "rejection": "unknown_id",
+      "seconds": 41.0642,
+      "stage": "decision",
+      "status": "invalid",
+      "tick": 1132824840
+    },
+    {
+      "after_replay": true,
+      "decision": "warn",
+      "first_seen_wall_s": 730.007,
+      "late": true,
+      "lines": 1,
+      "publication_cursor": 1133410800,
+      "seconds": 62.1773,
+      "status": "valid",
+      "tick": 1132870740
+    },
+    {
+      "after_replay": true,
+      "first_seen_wall_s": 777.296,
+      "late": true,
+      "lines": 1,
+      "publication_cursor": 1133410800,
+      "rejection": "unknown_id",
+      "seconds": 47.2889,
+      "stage": "decision",
+      "status": "invalid",
+      "tick": 1132884960
+    },
+    {
+      "after_replay": true,
+      "first_seen_wall_s": 838.224,
+      "late": true,
+      "lines": 1,
+      "publication_cursor": 1133410800,
+      "rejection": "unknown_id",
+      "seconds": 61.0312,
+      "stage": "decision",
+      "status": "invalid",
+      "tick": 1132898880
+    },
+    {
+      "after_replay": true,
+      "first_seen_wall_s": 894.714,
+      "late": true,
+      "lines": 1,
+      "publication_cursor": 1133410800,
+      "rejection": "unknown_id",
+      "seconds": 56.235,
+      "stage": "decision",
+      "status": "invalid",
+      "tick": 1132900800
+    },
+    {
+      "after_replay": true,
+      "first_seen_wall_s": 960.633,
+      "late": true,
+      "lines": 1,
+      "publication_cursor": 1133410800,
+      "rejection": "unknown_id",
+      "seconds": 66.1833,
+      "stage": "decision",
+      "status": "invalid",
+      "tick": 1132912200
+    },
+    {
+      "after_replay": true,
+      "first_seen_wall_s": 1009.896,
+      "late": true,
+      "lines": 1,
+      "publication_cursor": 1133410800,
+      "rejection": "unknown_id",
+      "seconds": 49.1184,
+      "stage": "decision",
+      "status": "invalid",
+      "tick": 1132938060
+    },
+    {
+      "after_replay": true,
+      "first_seen_wall_s": 1066.135,
+      "late": true,
+      "lines": 1,
+      "publication_cursor": 1133410800,
+      "rejection": "unknown_id",
+      "seconds": 56.4589,
+      "stage": "decision",
+      "status": "invalid",
+      "tick": 1132940760
+    },
+    {
+      "after_replay": true,
+      "decision": "warn",
+      "first_seen_wall_s": 1127.813,
+      "late": true,
+      "lines": 1,
+      "publication_cursor": 1133410800,
+      "seconds": 61.4397,
+      "status": "valid",
+      "tick": 1132941240
+    },
+    {
+      "after_replay": true,
+      "decision": "warn",
+      "first_seen_wall_s": 1183.54,
+      "late": true,
+      "lines": 1,
+      "publication_cursor": 1133410800,
+      "seconds": 55.7669,
+      "status": "valid",
+      "tick": 1132950240
+    },
+    {
+      "after_replay": true,
+      "first_seen_wall_s": 1232.412,
+      "late": true,
+      "lines": 1,
+      "publication_cursor": 1133410800,
+      "rejection": "unknown_id",
+      "seconds": 49.0447,
+      "stage": "decision",
+      "status": "invalid",
+      "tick": 1132960620
+    },
+    {
+      "after_replay": true,
+      "decision": "warn",
+      "first_seen_wall_s": 1287.637,
+      "late": true,
+      "lines": 1,
+      "publication_cursor": 1133410800,
+      "seconds": 55.1863,
+      "status": "valid",
+      "tick": 1132969200
+    },
+    {
+      "after_replay": true,
+      "first_seen_wall_s": 1354.395,
+      "late": true,
+      "lines": 1,
+      "publication_cursor": 1133410800,
+      "rejection": "unknown_id",
+      "seconds": 66.8965,
+      "stage": "decision",
+      "status": "invalid",
+      "tick": 1133009520
+    },
+    {
+      "after_replay": true,
+      "first_seen_wall_s": 1405.853,
+      "late": true,
+      "lines": 1,
+      "publication_cursor": 1133410800,
+      "rejection": "unknown_id",
+      "seconds": 51.2042,
+      "stage": "decision",
+      "status": "invalid",
+      "tick": 1133011800
+    },
+    {
+      "after_replay": true,
+      "first_seen_wall_s": 1473.234,
+      "late": true,
+      "lines": 1,
+      "publication_cursor": 1133410800,
+      "rejection": "unknown_id",
+      "seconds": 67.6686,
+      "stage": "decision",
+      "status": "invalid",
+      "tick": 1133204100
+    },
+    {
+      "after_replay": true,
+      "first_seen_wall_s": 1530.556,
+      "late": true,
+      "lines": 1,
+      "publication_cursor": 1133410800,
+      "rejection": "unknown_id",
+      "seconds": 57.232,
+      "stage": "decision",
+      "status": "invalid",
+      "tick": 1133224440
+    },
+    {
+      "after_replay": true,
+      "decision": "no_warning",
+      "first_seen_wall_s": 1588.314,
+      "late": true,
+      "lines": 1,
+      "publication_cursor": 1133410800,
+      "seconds": 57.7669,
+      "status": "valid",
+      "tick": 1133300340
+    },
+    {
+      "after_replay": true,
+      "first_seen_wall_s": 1635.09,
+      "late": true,
+      "lines": 1,
+      "publication_cursor": 1133410800,
+      "rejection": "unknown_id",
+      "seconds": 46.8205,
+      "stage": "decision",
+      "status": "invalid",
+      "tick": 1133304240
+    },
+    {
+      "after_replay": true,
+      "first_seen_wall_s": 1690.028,
+      "late": true,
+      "lines": 1,
+      "publication_cursor": 1133410800,
+      "rejection": "unknown_id",
+      "seconds": 54.9936,
+      "stage": "decision",
+      "status": "invalid",
+      "tick": 1133306340
+    },
+    {
+      "after_replay": true,
+      "decision": "no_warning",
+      "first_seen_wall_s": 1760.295,
+      "late": true,
+      "lines": 1,
+      "publication_cursor": 1133410800,
+      "seconds": 70.0636,
+      "status": "valid",
+      "tick": 1133306820
+    },
+    {
+      "after_replay": true,
+      "first_seen_wall_s": 1824.843,
+      "late": true,
+      "lines": 1,
+      "publication_cursor": 1133410800,
+      "rejection": "unknown_id",
+      "seconds": 64.3977,
+      "stage": "decision",
+      "status": "invalid",
+      "tick": 1133314680
+    },
+    {
+      "after_replay": true,
+      "first_seen_wall_s": 1873.929,
+      "late": true,
+      "lines": 1,
+      "publication_cursor": 1133410800,
+      "rejection": "unknown_id",
+      "seconds": 49.3407,
+      "stage": "decision",
+      "status": "invalid",
+      "tick": 1133317740
+    },
+    {
+      "after_replay": true,
+      "first_seen_wall_s": 1921.844,
+      "late": true,
+      "lines": 1,
+      "publication_cursor": 1133410800,
+      "rejection": "unknown_id",
+      "seconds": 47.9349,
+      "stage": "decision",
+      "status": "invalid",
+      "tick": 1133355480
+    },
+    {
+      "after_replay": true,
+      "first_seen_wall_s": 1970.092,
+      "late": true,
+      "lines": 1,
+      "publication_cursor": 1133410800,
+      "rejection": "unknown_id",
+      "seconds": 48.0502,
+      "stage": "decision",
+      "status": "invalid",
+      "tick": 1133409360
+    },
+    {
+      "after_replay": true,
+      "decision": "warn",
+      "first_seen_wall_s": 2038.998,
+      "late": true,
+      "lines": 1,
+      "publication_cursor": 1133410800,
+      "seconds": 68.7422,
+      "status": "valid",
+      "tick": 1133409480
+    },
+    {
+      "after_replay": true,
+      "decision": "warn",
+      "first_seen_wall_s": 2122.946,
+      "late": true,
+      "lines": 1,
+      "publication_cursor": 1133410800,
+      "seconds": 84.2478,
+      "status": "valid",
+      "tick": 1133409780
+    }
+  ],
+  "qwen_warnings": [
+    {
+      "forecast_end": 1133410380,
+      "lead_seconds": null,
+      "onset": null,
+      "published": 1133410800,
+      "tag": "unmatched",
+      "tick": 1133409780,
+      "variant": "qwen"
+    },
+    {
+      "forecast_end": 1133410080,
+      "lead_seconds": null,
+      "onset": null,
+      "published": 1133410800,
+      "tag": "unmatched",
+      "tick": 1133409480,
+      "variant": "qwen"
+    },
+    {
+      "forecast_end": 1132969800,
+      "lead_seconds": null,
+      "onset": null,
+      "published": 1133410800,
+      "tag": "unmatched",
+      "tick": 1132969200,
+      "variant": "qwen"
+    },
+    {
+      "forecast_end": 1132950840,
+      "lead_seconds": null,
+      "onset": null,
+      "published": 1133410800,
+      "tag": "unmatched",
+      "tick": 1132950240,
+      "variant": "qwen"
+    },
+    {
+      "forecast_end": 1132941840,
+      "lead_seconds": -470059,
+      "onset": 1132940741,
+      "published": 1133410800,
+      "tag": "late",
+      "tick": 1132941240,
+      "variant": "qwen"
+    },
+    {
+      "forecast_end": 1132871340,
+      "lead_seconds": null,
+      "onset": null,
+      "published": 1133410800,
+      "tag": "unmatched",
+      "tick": 1132870740,
+      "variant": "qwen"
+    },
+    {
+      "forecast_end": 1132800120,
+      "lead_seconds": -611287,
+      "onset": 1132799513,
+      "published": 1133410800,
+      "tag": "late",
+      "tick": 1132799520,
+      "variant": "qwen"
+    }
+  ],
+  "rejection_counts": {
+    "decision:unknown_id": 23
+  },
+  "run_id": "9a8016bab33f4c59910eaf69985c7251",
+  "runtime": {
+    "adapter": "structured",
+    "details": {
+      "context_length": 262144,
+      "embedding_length": 2560,
+      "families": [
+        "qwen35"
+      ],
+      "family": "qwen35",
+      "format": "gguf",
+      "parameter_size": "4.2B",
+      "parent_model": "model.gguf",
+      "quantization_level": "Q4_K_M",
+      "runner": "llamacpp"
+    },
+    "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+    "graph_version": 1,
+    "model": "qwen3.5:4b",
+    "ollama": "0.40.3",
+    "packages": {
+      "langchain-core": "1.8.5",
+      "langchain-ollama": "1.2.0",
+      "langgraph": "1.2.24"
+    },
+    "prompt_hash": "48ba5329685029fe9e617ccc4a52f22a77e8190eefb55a5b9578b4a3ba45061d",
+    "settings": {
+      "keep_alive": "5m",
+      "num_ctx": 4096,
+      "num_predict": 256,
+      "reasoning": false,
+      "seed": 42,
+      "temperature": 0
+    }
+  },
+  "state": "completed",
+  "valid": 10,
+  "wall_s": 2122.946
+}

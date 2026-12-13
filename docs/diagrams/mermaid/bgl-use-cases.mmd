@@ -1,0 +1,22 @@
+flowchart TB
+    accTitle: Cas d’utilisation du prototype BGL
+    accDescr: L’opérateur pilote le rejeu, l’ingénieur prépare les scénarios et l’évaluateur consulte les résultats reproductibles.
+
+    operator["Opérateur"]
+    engineer["Ingénieur de données"]
+    reviewer["Évaluateur"]
+
+    subgraph system["Rejeu BGL"]
+        control(["Configurer et piloter le rejeu"])
+        watch(["Consulter les résultats"])
+        prepare(["Préparer un scénario"])
+        compare(["Reproduire l’évaluation"])
+    end
+
+    operator --- control
+    operator --- watch
+    engineer --- prepare
+    reviewer --- compare
+
+    classDef actor fill:#eaf0f7,stroke:#627e9c
+    class operator,engineer,reviewer actor

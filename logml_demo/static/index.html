@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="oklch(96% 0.008 242)">
+    <meta name="description" content="Démonstration locale : rejeu de logs BGL via Kafka, scores calculés en direct et résultats V1 complets.">
+    <title>Rejeu BGL — démonstration Kafka</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/static/demo.css">
+    <script defer src="/static/demo.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Aller au contenu principal</a>
+    <main id="main-content">
+      <section class="replay-overview" aria-labelledby="page-title">
+        <div class="control-main">
+          <div class="control-copy">
+            <div class="title-row">
+              <h1 id="page-title">Rejeu BGL</h1>
+              <div class="connection-state" id="connection-state" data-state="loading">
+                <span class="state-mark" aria-hidden="true"></span>
+                <span id="connection-label">Vérification de Kafka…</span>
+              </div>
+            </div>
+            <p>Suivez le traitement des logs, ligne par ligne.</p>
+            <p class="scope-note" id="replay-duration"></p>
+            <a class="lab-link" href="#prevention">Laboratoire de prévention · simulation →</a>
+          </div>
+          <div class="action-group">
+            <button class="button button-secondary" id="monitor-button" type="button" disabled>
+              Surveiller BGL
+            </button>
+            <button class="button button-primary" id="simulate-button" type="button" disabled>
+              <span class="button-play" aria-hidden="true">▶</span>
+              Tester les modèles
+            </button>
+            <button class="button button-secondary" id="simulate-full-button" type="button" disabled>
+              Tester les modèles + agents Qwen
+            </button>
+            <button class="button button-secondary" id="stop-button" type="button" disabled>
+              Arrêter
+            </button>
+          </div>
+        </div>
+        <div class="panel-note">
+          <label for="log-source">Source</label>
+          <select id="log-source">
+            <option value="bgl">BGL — rejeu de référence</option>
+            <option value="delta" hidden>Export Delta — BGL</option>
+            <option value="synthetic">Application simulée</option>
+          </select>
+          <span id="synthetic-options" hidden>
+            <label for="synthetic-scenario">Scénario</label>
+            <select id="synthetic-scenario">
+              <option value="degradation-with-incident">Dégradation avec incident</option>
+              <option value="degradation-without-incident">Dégradation sans incident</option>
+              <option value="healthy">Activité normale</option>
+              <option value="benign-spike">Pic bénin</option>
+            </select>
+          </span>
+          <p id="synthetic-note" hidden>Scénario synthétique : les modèles BGL sont utilisés pour démontrer la chaîne, sans validation prédictive sur cette source.</p>
+          <p>Surveillance : règle de sévérité seule, sur BGL ou son export Delta.</p>
+        </div>
+        <p class="panel-note" id="qwen-availability" hidden>Le mode Qwen est désactivé sur ce serveur.</p>
+        <div class="run-state-line">
+          <span class="run-state-badge" id="run-state-badge" data-state="idle">EN ATTENTE</span>
+          <strong id="run-mode" hidden></strong>
+          <p id="run-state-copy">Vérification du broker et du scénario…</p>
+          <span class="run-id" id="run-id"></span>
+        </div>
+        <div class="health-error" id="health-error" hidden>
+          <p id="error-message" role="alert"></p>
+          <button type="button" class="button button-secondary" id="retry-health" hidden>Vérifier Kafka</button>
+        </div>
+      </section>
+
+      <section class="panel prediction-panel" aria-labelledby="prediction-heading">
+        <header class="panel-heading">
+          <div class="title-row">
+            <h2 id="prediction-heading">Prédiction en direct</h2>
+            <span class="prediction-badge" id="prediction-badge" role="status"
+                  data-state="waiting" aria-describedby="prediction-status-description">En attente</span>
+          </div>
+          <span class="panel-count" id="prediction-tick">En attente du rejeu</span>
+        </header>
+        <dl class="run-metrics">
+          <div class="metric metric-primary">
+            <dt>Lignes traitées</dt>
+            <dd id="logs-consumed">0</dd>
+          </div>
+          <div class="metric metric-warning">
+            <dt>Avertissements des logs</dt>
+            <dd id="log-warnings">0</dd>
+          </div>
+          <div class="metric metric-error">
+            <dt>Erreurs et lignes critiques</dt>
+            <dd id="log-errors">0</dd>
+          </div>
+          <div class="metric">
+            <dt id="observed-alarms-label">Alarmes BGL observées</dt>
+            <dd id="observed-alarms">0</dd>
+          </div>
+        </dl>
+        <p class="panel-note" id="prediction-status-description">En attente de logs à analyser.</p>
+        <p class="panel-note" id="reference-rule"></p>
+        <p class="panel-note" id="reference-note">Les erreurs sont comptées d’après les niveaux des logs. Les alarmes BGL correspondent aux épisodes annotés.</p>
+        <div class="prediction-action">
+          <p>Demandes de vérification simulées · aucune action</p>
+          <strong id="prevention-action">En attente d’une analyse.</strong>
+          <p class="panel-note" id="prevention-history" role="status">0 demande de vérification.</p>
+          <p class="panel-note" id="prevention-observed">Aucun épisode de référence observé.</p>
+        </div>
+        <p class="scope-note prediction-scope">Les vérifications simulées n’agissent pas sur le système rejoué.</p>
+      </section>
+
+      <section class="panel stream-panel" aria-labelledby="stream-heading">
+        <header class="panel-heading">
+          <h2 id="stream-heading">Flux de logs</h2>
+          <span class="panel-count">Horloge UTC · <span id="replay-clock">—</span></span>
+        </header>
+        <div class="progress-wrap" id="progress-wrap" hidden>
+          <progress id="replay-progress" max="100" value="0" aria-label="Progression du traitement"></progress>
+          <span id="progress-label">0 %</span>
+        </div>
+        <p class="panel-note" id="log-history-note" hidden>Seules les 200 dernières lignes sont affichées. Les totaux couvrent tout le rejeu.</p>
+        <div class="log-region" role="region" aria-label="Logs traités, dans l’ordre du rejeu" tabindex="0">
+          <ol class="log-feed" id="log-feed">
+            <li class="empty-message" id="log-empty">Choisissez un mode de test pour lancer le traitement.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="panel severity-panel" aria-labelledby="severity-heading">
+        <header class="panel-heading">
+          <h2 id="severity-heading">Gravité observée</h2>
+          <span class="severity-label" id="severity-label" data-severity="none">En attente</span>
+        </header>
+        <p class="panel-note" id="severity-description">La gravité correspond au niveau le plus élevé dans les lignes traitées.</p>
+        <p class="scope-note">Cette classification décrit les logs observés. Les modèles prévoient des épisodes d’alerte BGL, pas des crashes serveur.</p>
+      </section>
+
+        <details class="panel score-panel">
+          <summary id="scores-heading">Résultats des modèles</summary>
+          <p class="panel-note" id="score-explanation">
+            Chaque minute, les variantes utilisent les 30 dernières minutes de logs pour chercher les signes
+            d’une alerte BGL dans les 10 minutes suivantes. Chaque ligne affiche la première décision calculée
+            après sa réception : plusieurs lignes peuvent donc partager les mêmes scores.
+          </p>
+          <dl class="variant-guide" aria-label="Ce que chaque variante mesure">
+            <div>
+              <dt>Règle de sévérité · référence</dt>
+              <dd>Compte les lignes <code>WARNING</code>, <code>SEVERE</code>, <code>ERROR</code>, <code>FATAL</code> et <code>FAILURE</code>. C’est le point de comparaison sans apprentissage.</dd>
+            </div>
+             <div data-comparison-only>
+               <dt>Forêt numérique · chiffres seuls</dt>
+              <dd>Une forêt aléatoire apprend à combiner les volumes de logs, les niveaux, le nombre de composants, les messages vides et le temps depuis le dernier log. Elle teste l’apport de l’apprentissage sans lire le texte.</dd>
+            </div>
+             <div data-comparison-only>
+               <dt>Forêt + embeddings · chiffres et texte</dt>
+              <dd>MiniLM convertit les messages en vecteurs numériques ; leur moyenne est ajoutée aux mêmes variables. La forêt fait la prédiction. Cette variante teste l’apport du texte ; il n’y a pas de classificateur texte seul.</dd>
+            </div>
+          </dl>
+           <p class="panel-note" data-comparison-only>
+            <strong>Score</strong> : nombre de lignes pour la règle, indice de 0 à 1 pour les modèles entraînés
+            (sans calibration en probabilité). <strong>Seuil</strong> : valeur à atteindre pour signaler une alerte.
+            Chaque variante a son propre seuil, choisi sur les données de validation.
+          </p>
+           <p class="panel-note" data-comparison-only>
+            Lorsqu’il apparaît, le <strong>modèle expérimental V3</strong> utilise une régression logistique sur des
+            variables numériques. L’expérience V3 compare les compteurs sur 30 minutes avec ou sans compteurs
+            sur les 5 dernières minutes, pour tester si une hausse récente aide à anticiper les alertes.
+          </p>
+          <p class="panel-note" id="score-empty">Les lignes apparaîtront à mesure que le rejeu les traite.</p>
+          <p class="panel-note" id="score-history-note" hidden>Seules les 200 dernières lignes sont affichées.</p>
+          <div class="table-region score-region" id="score-region" role="region" aria-label="Scores par ligne de log, dans l’ordre du rejeu" tabindex="0" hidden>
+            <table class="score-table" aria-describedby="score-explanation">
+               <colgroup span="4"></colgroup>
+               <colgroup span="2"></colgroup>
+               <colgroup span="2" data-comparison-only></colgroup>
+               <colgroup span="2" data-comparison-only></colgroup>
+              <colgroup span="2" class="experimental-column"></colgroup>
+              <thead>
+                <tr>
+                  <th scope="col" rowspan="2">Log (UTC)</th>
+                  <th scope="col" rowspan="2">Niveau</th>
+                  <th scope="col" rowspan="2">Message</th>
+                  <th scope="col" rowspan="2">Décision (UTC)</th>
+                  <th scope="colgroup" colspan="2">Règle de sévérité</th>
+                   <th scope="colgroup" colspan="2" data-comparison-only>Forêt numérique</th>
+                   <th scope="colgroup" colspan="2" data-comparison-only>Forêt + embeddings</th>
+                  <th scope="colgroup" colspan="2" class="experimental-column">Modèle expérimental V3</th>
+                </tr>
+                <tr>
+                   <th scope="col">Score</th>
+                   <th scope="col">Seuil</th>
+                   <th scope="col" data-comparison-only>Score</th>
+                   <th scope="col" data-comparison-only>Seuil</th>
+                   <th scope="col" data-comparison-only>Score</th>
+                   <th scope="col" data-comparison-only>Seuil</th>
+                  <th scope="col" class="experimental-column">Score</th>
+                  <th scope="col" class="experimental-column">Seuil</th>
+                </tr>
+              </thead>
+              <tbody id="score-body"></tbody>
+            </table>
+          </div>
+          <section class="decision-detail" aria-labelledby="warnings-heading">
+            <h3 id="warnings-heading">Avertissements simulés</h3>
+            <div class="warning-list" id="warning-list"></div>
+          </section>
+          <section class="decision-detail" aria-labelledby="warning-timing-heading">
+            <h3 id="warning-timing-heading">Quand l’avertissement est-il arrivé ?</h3>
+            <p class="panel-note">Avant l’épisode : anticipation dès 60 s d’avance, alerte imminente entre 1 et 59 s. À partir du début de l’épisode : détection tardive. Les trois comptent ; le délai est vérifié après observation.</p>
+            <p id="timing-totals"></p>
+            <p class="panel-note" id="timing-episodes"></p>
+            <ul id="timing-by-model"></ul>
+            <details><summary>Derniers avertissements et heures du rejeu</summary>
+              <ol id="timing-items"></ol>
+            </details>
+          </section>
+          <section class="decision-detail" aria-labelledby="review-groups-heading">
+            <h3 id="review-groups-heading">Vérifications simulées · regroupées par logs</h3>
+            <p class="panel-note">Les demandes répétées à partir des mêmes lignes sont regroupées ici. Le compteur de prédiction conserve chaque émission.</p>
+            <ul class="review-groups" id="review-groups"></ul>
+          </section>
+          <section class="decision-detail" aria-labelledby="reference-heading">
+            <h3 id="reference-heading">Alertes BGL observées</h3>
+            <p class="panel-note">Suivi historique des variantes V1 ; le bilan par délai figure dans la section précédente.</p>
+            <p class="panel-note" id="reference-empty">Aucune alerte révélée par l’horloge du rejeu.</p>
+            <ol id="reference-items"></ol>
+          </section>
+        </details>
+
+       <section class="panel qwen-panel" aria-labelledby="qwen-heading" data-comparison-only>
+        <header class="panel-heading">
+          <h2 id="qwen-heading">Analyse Qwen — mode expérimental</h2>
+          <span class="panel-count">Qwen3.5:4B</span>
+        </header>
+        <p class="panel-note" id="qwen-status" role="status">Qwen non lancé.</p>
+        <p class="panel-note" id="qwen-activity" hidden></p>
+        <p class="panel-note" id="qwen-timing-note" hidden>
+          Les nouvelles lignes d’une même minute partagent une analyse. Qwen traite la file même après la fin du rejeu.
+          Les réponses arrivées après l’horizon de 10 minutes du rejeu restent consultables dans l’historique.
+        </p>
+        <div id="qwen-result" hidden>
+          <p id="qwen-decision"></p>
+          <p class="panel-note" id="qwen-explanation"></p>
+          <ul class="qwen-evidence" id="qwen-evidence"></ul>
+        </div>
+        <details class="qwen-history" id="qwen-history" hidden>
+          <summary>Historique des décisions Qwen</summary>
+          <ol id="qwen-history-items"></ol>
+        </details>
+        <p class="scope-note">Cette analyse tourne en arrière-plan. Elle ne change ni le statut principal ni les vérifications simulées.</p>
+      </section>
+
+      <details class="panel timeline-panel">
+        <summary id="timeline-heading">Évolution des scores</summary>
+        <p class="panel-note">
+          <strong>Axe vertical : coefficient (score ÷ seuil).</strong> À 1.0, le seuil d’alerte est atteint ; à 2.0,
+          le score vaut deux fois le seuil. L’axe horizontal suit l’heure du rejeu (UTC).
+          Les traits relient les scores calculés, même entre deux périodes d’activité.
+          Survolez les points pour lire les valeurs mesurées.
+        </p>
+        <ul class="chart-legend" aria-label="Légende du graphique">
+          <li><span class="legend-line rule" aria-hidden="true"></span>Règle de sévérité · nombre de lignes</li>
+           <li data-comparison-only><span class="legend-line structured" aria-hidden="true"></span>Forêt numérique · chiffres seuls</li>
+           <li data-comparison-only><span class="legend-line hybrid" aria-hidden="true"></span>Forêt + embeddings · chiffres et texte</li>
+          <li><span class="legend-line threshold" aria-hidden="true"></span>Seuil d’alerte (1.0)</li>
+          <li><span class="legend-warning" aria-hidden="true">▲</span>Avertissement simulé</li>
+          <li><span class="legend-reference" aria-hidden="true"></span>Alerte BGL observée</li>
+        </ul>
+         <p class="panel-note" data-comparison-only>Le graphique montre les trois variantes V1. Le modèle V3 apparaît dans le tableau des scores lorsqu’il est disponible.</p>
+        <div class="chart-region">
+          <p id="chart-empty" class="chart-placeholder">Vérification de la disponibilité du rejeu…</p>
+          <svg id="score-chart" role="img" aria-labelledby="timeline-heading" aria-describedby="chart-text-summary" hidden></svg>
+          <div class="chart-tooltip" id="chart-tooltip" aria-hidden="true" hidden></div>
+        </div>
+        <p class="chart-caption" id="chart-text-summary">Aucune décision pour le moment.</p>
+      </details>
+
+      <section class="panel" aria-labelledby="worker-heading">
+        <h2 id="worker-heading">Expérience worker V5 · hors ligne</h2>
+        <p>Blocage d’une file simulée dans les 10 minutes ; avance utile d’au moins 2 minutes.
+          Verdict : observation seule. Ces résultats restent séparés des scores BGL.</p>
+        <p><a href="/worker-report">Lire le rapport de l’expérience worker</a></p>
+        <a class="lab-link" href="#prevention">Ouvrir le laboratoire V6 →</a>
+      </section>
+
+      <details class="panel benchmark-section">
+        <summary>Résultats du test complet V1</summary>
+        <div class="benchmark-intro">
+          <p id="benchmark-scope">
+            Cible : futur épisode d’alerte BGL, pas un crash serveur. Lecture du rapport gelé.
+          </p>
+        </div>
+        <dl class="benchmark-facts" id="benchmark-facts">
+          <div><dt>Fenêtres de logs évaluées</dt><dd id="benchmark-windows">Chargement…</dd></div>
+          <div><dt>Épisodes observés</dt><dd id="benchmark-episodes">—</dd></div>
+          <div><dt>Épisodes avec des logs avant l’alerte</dt><dd id="benchmark-eligible">—</dd></div>
+          <div><dt>Période</dt><dd id="benchmark-period">—</dd></div>
+        </dl>
+        <p class="panel-note" id="benchmark-metrics">
+          <strong>Anticipés</strong> : épisodes signalés avant leur début ; « couverts » signifie qu’au moins une
+          décision était possible avant l’alerte. <strong>Rappel</strong> : part des épisodes anticipés, parmi
+          les couverts ou parmi tous les épisodes. <strong>Avance médiane</strong> : temps d’avance typique
+          parmi les épisodes anticipés.
+        </p>
+        <p class="panel-note" id="benchmark-metrics-extra">
+          <strong>Fausses notifications</strong> : alertes sans anticipation utile, y compris les répétitions.
+          <strong>Précision moyenne (AP)</strong> : qualité du classement des fenêtres positives sur l’ensemble
+          des seuils. Plus elle est élevée, mieux le score distingue les fenêtres qui précèdent une alerte.
+        </p>
+        <div class="table-region benchmark-table-region" role="region" aria-label="Résultats complets de la V1" tabindex="0">
+          <table class="benchmark-table" aria-describedby="benchmark-metrics benchmark-metrics-extra">
+            <thead>
+              <tr>
+                <th scope="col">Variante</th>
+                <th scope="col">Anticipés / couverts</th>
+                <th scope="col">Rappel sur les couverts</th>
+                <th scope="col">Rappel sur tous les épisodes</th>
+                <th scope="col">Fausses notifications par jour et par emplacement</th>
+                <th scope="col">Avance médiane</th>
+                <th scope="col">Précision moyenne (AP)</th>
+              </tr>
+            </thead>
+            <tbody id="benchmark-body">
+              <tr><td colspan="7">Chargement du rapport V1…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="benchmark-conclusion" id="benchmark-conclusion">
+          Les embeddings n’ont pas amélioré la généralisation sur le test BGL.
+        </p>
+        <p class="benchmark-limitation">
+          BGL contient des marqueurs d’alerte, pas des labels de crash. Cet extrait est une illustration
+          sélectionnée, non un échantillon aléatoire ; il ne mesure pas à lui seul la performance générale.
+        </p>
+      </details>
+      <section id="prevention" hidden aria-labelledby="lab-heading">
+        <a class="lab-link" href="#main-content">← Retour au rejeu BGL</a>
+        <h1 id="lab-heading" tabindex="-1">Laboratoire de prévention <span>· simulation</span></h1>
+        <p class="lab-intro">Même file FIFO, mêmes arrivées, deux exécutions. Un observateur indépendant confirme un blocage après 120 s sans tâche terminée alors que la file reste occupée.</p>
+        <div class="health-error" id="lab-error" role="alert" hidden></div>
+        <button type="button" class="button button-secondary" id="lab-retry" hidden>Réessayer</button>
+        <section class="panel lab-summary" aria-labelledby="lab-verdict">
+          <h2 id="lab-verdict">Vérification des résultats…</h2>
+          <p id="lab-cohort"></p>
+          <p class="panel-note" id="lab-method"></p>
+        </section>
+        <section class="panel lab-study" aria-labelledby="lab-pair">
+          <div class="panel-heading">
+            <h2 id="lab-pair">Comparaison synchronisée</h2>
+            <strong id="lab-status" role="status">En attente</strong>
+          </div>
+          <div class="action-group lab-actions">
+            <label for="lab-case">Exemple</label>
+            <select id="lab-case" disabled></select>
+            <button type="button" class="button button-primary" id="lab-start" disabled>Simuler la paire</button>
+            <button type="button" class="button button-secondary" id="lab-stop" disabled>Arrêter la paire</button>
+          </div>
+          <p id="lab-source" class="panel-note"></p>
+          <p id="lab-empty">Choisissez une charge pour comparer les files d’attente.</p>
+          <div id="lab-data" hidden>
+            <div class="lab-clock">
+              <label for="lab-time">Minute <output id="lab-minute" for="lab-time"></output></label>
+              <input id="lab-time" type="range" min="0" max="0" value="0" disabled>
+            </div>
+            <div class="lab-traces">
+              <section>
+                <h3>Sans intervention</h3>
+                <svg viewBox="0 0 500 105" role="img" aria-label="Tâches en attente, file de référence" id="lab-passive"></svg>
+                <p id="lab-passive-text"></p>
+              </section>
+              <section>
+                <h3>Avec agent</h3>
+                <svg viewBox="0 0 500 105" role="img" aria-label="Tâches en attente, file avec agent" id="lab-feedback"></svg>
+                <p id="lab-feedback-text"></p>
+              </section>
+            </div>
+            <p class="panel-note" id="lab-scale"></p>
+            <dl class="lab-decision">
+              <div><dt>Détecteur</dt><dd id="lab-score"></dd></div>
+              <div><dt>Agent déterministe</dt><dd id="lab-proposal"></dd></div>
+              <div><dt>Contrôleur</dt><dd id="lab-authority"></dd></div>
+              <div><dt>Coût de la réserve</dt><dd id="lab-cost"></dd></div>
+            </dl>
+            <p id="lab-observer"></p>
+            <ol id="lab-events"></ol>
+          </div>
+        </section>
+        <p class="panel-note">Qwen : avis expérimental hors ligne uniquement, indisponible pour l’exécution. Aucun ordre n’est envoyé à un service réel.</p>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <span id="scenario-description">Extrait illustratif du test BGL · Préchauffage de 30 min</span>
+      <span><span id="logs-sent">0</span> logs acquittés · <span id="decision-count">0</span> décisions scorées</span>
+      <span id="broker-endpoint">Broker : vérification en cours</span>
+    </footer>
+    <p class="sr-only" id="live-announcer" role="status" aria-live="polite" aria-atomic="true"></p>
+  </body>
+</html>

@@ -1,0 +1,97 @@
+{
+  "logs": 35,
+  "levels": {
+    "INFO": 23,
+    "FATAL": 12
+  },
+  "marked_fatal": 9,
+  "episodes": 9,
+  "reviews": [
+    {
+      "tick": 1133409480,
+      "evidence": [
+        "bgl:4318996",
+        "bgl:4319747"
+      ],
+      "new_ids": [
+        "bgl:4318996",
+        "bgl:4319747"
+      ],
+      "previous_tick": null,
+      "repeated": false,
+      "next_onset": null,
+      "lead_seconds": null,
+      "outcome": "unmatched",
+      "horizon_observed": true
+    },
+    {
+      "tick": 1133409780,
+      "evidence": [
+        "bgl:4318996",
+        "bgl:4319747",
+        "bgl:4321532"
+      ],
+      "new_ids": [
+        "bgl:4321532"
+      ],
+      "previous_tick": 1133409480,
+      "repeated": false,
+      "next_onset": null,
+      "lead_seconds": null,
+      "outcome": "unmatched",
+      "horizon_observed": true
+    },
+    {
+      "tick": 1133410080,
+      "evidence": [
+        "bgl:4318996",
+        "bgl:4319747",
+        "bgl:4321532"
+      ],
+      "new_ids": [],
+      "previous_tick": 1133409780,
+      "repeated": true,
+      "next_onset": null,
+      "lead_seconds": null,
+      "outcome": "unmatched",
+      "horizon_observed": true
+    },
+    {
+      "tick": 1133410380,
+      "evidence": [
+        "bgl:4318996",
+        "bgl:4319747",
+        "bgl:4321532"
+      ],
+      "new_ids": [],
+      "previous_tick": 1133410080,
+      "repeated": true,
+      "next_onset": null,
+      "lead_seconds": null,
+      "outcome": "horizon_truncated",
+      "horizon_observed": false
+    },
+    {
+      "tick": 1133410680,
+      "evidence": [
+        "bgl:4318996",
+        "bgl:4319747",
+        "bgl:4321532"
+      ],
+      "new_ids": [],
+      "previous_tick": 1133410380,
+      "repeated": true,
+      "next_onset": null,
+      "lead_seconds": null,
+      "outcome": "horizon_truncated",
+      "horizon_observed": false
+    }
+  ],
+  "actionable_episodes": 0,
+  "full_test_without_new_severity": {
+    "unmatched": 902,
+    "duplicate": 16,
+    "late": 1,
+    "actionable": 1
+  }
+}

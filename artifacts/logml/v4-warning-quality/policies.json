@@ -1,0 +1,925 @@
+{
+  "selected": "cooldown_15m",
+  "validation": {
+    "baseline": {
+      "threshold": 2.0,
+      "episodes_total": 623,
+      "episodes_covered": 90,
+      "coverage_fraction": 0.14446227929373998,
+      "actionable": 2,
+      "missed_covered": 88,
+      "missed_all": 621,
+      "recall_covered": 0.022222222222222223,
+      "recall_all": 0.0032102728731942215,
+      "late": 0,
+      "duplicate": 0,
+      "unmatched": 2968,
+      "warnings": 2970,
+      "non_actionable": 2968,
+      "monitored_location_days": 3097,
+      "non_actionable_per_day": 0.9583467872134324,
+      "within_budget": true,
+      "median_lead_seconds": 508.5,
+      "lead_times": [
+        516,
+        501
+      ],
+      "episode_lead_changes": [
+        {
+          "location": "R61-M1-NC-I:J18-U11",
+          "onset": 1132234596,
+          "baseline": 516,
+          "candidate": 516
+        },
+        {
+          "location": "R65-M0-N4-I:J18-U01",
+          "onset": 1132234581,
+          "baseline": 501,
+          "candidate": 501
+        }
+      ]
+    },
+    "cooldown_10m": {
+      "threshold": 2.0,
+      "episodes_total": 623,
+      "episodes_covered": 90,
+      "coverage_fraction": 0.14446227929373998,
+      "actionable": 0,
+      "missed_covered": 90,
+      "missed_all": 623,
+      "recall_covered": 0.0,
+      "recall_all": 0.0,
+      "late": 0,
+      "duplicate": 0,
+      "unmatched": 1495,
+      "warnings": 1495,
+      "non_actionable": 1495,
+      "monitored_location_days": 3097,
+      "non_actionable_per_day": 0.4827252179528576,
+      "within_budget": true,
+      "median_lead_seconds": null,
+      "lead_times": [],
+      "episode_lead_changes": [
+        {
+          "location": "R61-M1-NC-I:J18-U11",
+          "onset": 1132234596,
+          "baseline": 516,
+          "candidate": null
+        },
+        {
+          "location": "R65-M0-N4-I:J18-U01",
+          "onset": 1132234581,
+          "baseline": 501,
+          "candidate": null
+        }
+      ]
+    },
+    "cooldown_15m": {
+      "threshold": 2.0,
+      "episodes_total": 623,
+      "episodes_covered": 90,
+      "coverage_fraction": 0.14446227929373998,
+      "actionable": 2,
+      "missed_covered": 88,
+      "missed_all": 621,
+      "recall_covered": 0.022222222222222223,
+      "recall_all": 0.0032102728731942215,
+      "late": 0,
+      "duplicate": 0,
+      "unmatched": 1024,
+      "warnings": 1026,
+      "non_actionable": 1024,
+      "monitored_location_days": 3097,
+      "non_actionable_per_day": 0.3306425573135292,
+      "within_budget": true,
+      "median_lead_seconds": 508.5,
+      "lead_times": [
+        516,
+        501
+      ],
+      "episode_lead_changes": [
+        {
+          "location": "R61-M1-NC-I:J18-U11",
+          "onset": 1132234596,
+          "baseline": 516,
+          "candidate": 516
+        },
+        {
+          "location": "R65-M0-N4-I:J18-U01",
+          "onset": 1132234581,
+          "baseline": 501,
+          "candidate": 501
+        }
+      ]
+    },
+    "new_evidence": {
+      "threshold": 2.0,
+      "episodes_total": 623,
+      "episodes_covered": 90,
+      "coverage_fraction": 0.14446227929373998,
+      "actionable": 0,
+      "missed_covered": 90,
+      "missed_all": 623,
+      "recall_covered": 0.0,
+      "recall_all": 0.0,
+      "late": 0,
+      "duplicate": 0,
+      "unmatched": 562,
+      "warnings": 562,
+      "non_actionable": 562,
+      "monitored_location_days": 3097,
+      "non_actionable_per_day": 0.18146593477558928,
+      "within_budget": true,
+      "median_lead_seconds": null,
+      "lead_times": [],
+      "episode_lead_changes": [
+        {
+          "location": "R61-M1-NC-I:J18-U11",
+          "onset": 1132234596,
+          "baseline": 516,
+          "candidate": null
+        },
+        {
+          "location": "R65-M0-N4-I:J18-U01",
+          "onset": 1132234581,
+          "baseline": 501,
+          "candidate": null
+        }
+      ]
+    },
+    "v3_recent": {
+      "threshold": 0.9253153582297252,
+      "episodes_total": 623,
+      "episodes_covered": 90,
+      "coverage_fraction": 0.14446227929373998,
+      "actionable": 11,
+      "missed_covered": 79,
+      "missed_all": 612,
+      "recall_covered": 0.12222222222222222,
+      "recall_all": 0.01765650080256822,
+      "late": 0,
+      "duplicate": 0,
+      "unmatched": 1167,
+      "warnings": 1178,
+      "non_actionable": 1167,
+      "monitored_location_days": 3097,
+      "non_actionable_per_day": 0.3768162738133678,
+      "within_budget": true,
+      "median_lead_seconds": 541.0
+    }
+  },
+  "retrospective_test": {
+    "baseline": {
+      "threshold": 2.0,
+      "episodes_total": 1592,
+      "episodes_covered": 78,
+      "coverage_fraction": 0.048994974874371856,
+      "actionable": 23,
+      "missed_covered": 55,
+      "missed_all": 1569,
+      "recall_covered": 0.2948717948717949,
+      "recall_all": 0.014447236180904523,
+      "late": 1,
+      "duplicate": 16,
+      "unmatched": 1330,
+      "warnings": 1370,
+      "non_actionable": 1347,
+      "monitored_location_days": 6209,
+      "non_actionable_per_day": 0.21694314704461265,
+      "within_budget": true,
+      "median_lead_seconds": 371.0,
+      "lead_times": [
+        366,
+        370,
+        371,
+        369,
+        190,
+        385,
+        447,
+        446,
+        436,
+        241,
+        388,
+        196,
+        433,
+        402,
+        238,
+        362,
+        194,
+        383,
+        341,
+        438,
+        266,
+        422,
+        542
+      ],
+      "episode_lead_changes": [
+        {
+          "location": "R41-M1-N4-I:J18-U01",
+          "onset": 1133727126,
+          "baseline": 366,
+          "candidate": 366
+        },
+        {
+          "location": "R42-M1-N8-I:J18-U11",
+          "onset": 1133727130,
+          "baseline": 370,
+          "candidate": 370
+        },
+        {
+          "location": "R44-M0-N4-I:J18-U11",
+          "onset": 1133727131,
+          "baseline": 371,
+          "candidate": 371
+        },
+        {
+          "location": "R44-M1-N0-I:J18-U11",
+          "onset": 1133726709,
+          "baseline": 369,
+          "candidate": 369
+        },
+        {
+          "location": "R44-M1-N0-I:J18-U11",
+          "onset": 1133727130,
+          "baseline": 190,
+          "candidate": 190
+        },
+        {
+          "location": "R45-M1-N0-I:J18-U01",
+          "onset": 1133727145,
+          "baseline": 385,
+          "candidate": 385
+        },
+        {
+          "location": "R46-M0-NC-I:J18-U11",
+          "onset": 1133727147,
+          "baseline": 447,
+          "candidate": 447
+        },
+        {
+          "location": "R47-M0-N0-I:J18-U11",
+          "onset": 1133727146,
+          "baseline": 446,
+          "candidate": 446
+        },
+        {
+          "location": "R51-M0-N8-I:J18-U01",
+          "onset": 1133726716,
+          "baseline": 436,
+          "candidate": 436
+        },
+        {
+          "location": "R51-M0-N8-I:J18-U01",
+          "onset": 1133727121,
+          "baseline": 241,
+          "candidate": 241
+        },
+        {
+          "location": "R51-M1-N8-I:J18-U11",
+          "onset": 1133726728,
+          "baseline": 388,
+          "candidate": 388
+        },
+        {
+          "location": "R51-M1-N8-I:J18-U11",
+          "onset": 1133727136,
+          "baseline": 196,
+          "candidate": 196
+        },
+        {
+          "location": "R52-M0-NC-I:J18-U01",
+          "onset": 1133727133,
+          "baseline": 433,
+          "candidate": 433
+        },
+        {
+          "location": "R53-M1-N8-I:J18-U01",
+          "onset": 1133726682,
+          "baseline": 402,
+          "candidate": 402
+        },
+        {
+          "location": "R53-M1-N8-I:J18-U01",
+          "onset": 1133727118,
+          "baseline": 238,
+          "candidate": 238
+        },
+        {
+          "location": "R54-M0-NC-I:J18-U11",
+          "onset": 1133726702,
+          "baseline": 362,
+          "candidate": 362
+        },
+        {
+          "location": "R54-M0-NC-I:J18-U11",
+          "onset": 1133727134,
+          "baseline": 194,
+          "candidate": 194
+        },
+        {
+          "location": "R55-M0-NC-I:J18-U11",
+          "onset": 1133727143,
+          "baseline": 383,
+          "candidate": 383
+        },
+        {
+          "location": "R55-M1-NC-I:J18-U01",
+          "onset": 1133727101,
+          "baseline": 341,
+          "candidate": 341
+        },
+        {
+          "location": "R57-M1-N0-I:J18-U11",
+          "onset": 1133726718,
+          "baseline": 438,
+          "candidate": 438
+        },
+        {
+          "location": "R57-M1-N0-I:J18-U11",
+          "onset": 1133727146,
+          "baseline": 266,
+          "candidate": 266
+        },
+        {
+          "location": "R57-M1-N4-I:J18-U11",
+          "onset": 1133727122,
+          "baseline": 422,
+          "candidate": 422
+        },
+        {
+          "location": "R63-M0-N4-I:J18-U11",
+          "onset": 1133200922,
+          "baseline": 542,
+          "candidate": 542
+        }
+      ]
+    },
+    "cooldown_10m": {
+      "threshold": 2.0,
+      "episodes_total": 1592,
+      "episodes_covered": 78,
+      "coverage_fraction": 0.048994974874371856,
+      "actionable": 23,
+      "missed_covered": 55,
+      "missed_all": 1569,
+      "recall_covered": 0.2948717948717949,
+      "recall_all": 0.014447236180904523,
+      "late": 0,
+      "duplicate": 0,
+      "unmatched": 677,
+      "warnings": 700,
+      "non_actionable": 677,
+      "monitored_location_days": 6209,
+      "non_actionable_per_day": 0.10903527138025447,
+      "within_budget": true,
+      "median_lead_seconds": 370.0,
+      "lead_times": [
+        366,
+        370,
+        371,
+        369,
+        190,
+        385,
+        447,
+        446,
+        436,
+        241,
+        388,
+        196,
+        433,
+        402,
+        238,
+        362,
+        194,
+        383,
+        341,
+        438,
+        266,
+        422,
+        242
+      ],
+      "episode_lead_changes": [
+        {
+          "location": "R41-M1-N4-I:J18-U01",
+          "onset": 1133727126,
+          "baseline": 366,
+          "candidate": 366
+        },
+        {
+          "location": "R42-M1-N8-I:J18-U11",
+          "onset": 1133727130,
+          "baseline": 370,
+          "candidate": 370
+        },
+        {
+          "location": "R44-M0-N4-I:J18-U11",
+          "onset": 1133727131,
+          "baseline": 371,
+          "candidate": 371
+        },
+        {
+          "location": "R44-M1-N0-I:J18-U11",
+          "onset": 1133726709,
+          "baseline": 369,
+          "candidate": 369
+        },
+        {
+          "location": "R44-M1-N0-I:J18-U11",
+          "onset": 1133727130,
+          "baseline": 190,
+          "candidate": 190
+        },
+        {
+          "location": "R45-M1-N0-I:J18-U01",
+          "onset": 1133727145,
+          "baseline": 385,
+          "candidate": 385
+        },
+        {
+          "location": "R46-M0-NC-I:J18-U11",
+          "onset": 1133727147,
+          "baseline": 447,
+          "candidate": 447
+        },
+        {
+          "location": "R47-M0-N0-I:J18-U11",
+          "onset": 1133727146,
+          "baseline": 446,
+          "candidate": 446
+        },
+        {
+          "location": "R51-M0-N8-I:J18-U01",
+          "onset": 1133726716,
+          "baseline": 436,
+          "candidate": 436
+        },
+        {
+          "location": "R51-M0-N8-I:J18-U01",
+          "onset": 1133727121,
+          "baseline": 241,
+          "candidate": 241
+        },
+        {
+          "location": "R51-M1-N8-I:J18-U11",
+          "onset": 1133726728,
+          "baseline": 388,
+          "candidate": 388
+        },
+        {
+          "location": "R51-M1-N8-I:J18-U11",
+          "onset": 1133727136,
+          "baseline": 196,
+          "candidate": 196
+        },
+        {
+          "location": "R52-M0-NC-I:J18-U01",
+          "onset": 1133727133,
+          "baseline": 433,
+          "candidate": 433
+        },
+        {
+          "location": "R53-M1-N8-I:J18-U01",
+          "onset": 1133726682,
+          "baseline": 402,
+          "candidate": 402
+        },
+        {
+          "location": "R53-M1-N8-I:J18-U01",
+          "onset": 1133727118,
+          "baseline": 238,
+          "candidate": 238
+        },
+        {
+          "location": "R54-M0-NC-I:J18-U11",
+          "onset": 1133726702,
+          "baseline": 362,
+          "candidate": 362
+        },
+        {
+          "location": "R54-M0-NC-I:J18-U11",
+          "onset": 1133727134,
+          "baseline": 194,
+          "candidate": 194
+        },
+        {
+          "location": "R55-M0-NC-I:J18-U11",
+          "onset": 1133727143,
+          "baseline": 383,
+          "candidate": 383
+        },
+        {
+          "location": "R55-M1-NC-I:J18-U01",
+          "onset": 1133727101,
+          "baseline": 341,
+          "candidate": 341
+        },
+        {
+          "location": "R57-M1-N0-I:J18-U11",
+          "onset": 1133726718,
+          "baseline": 438,
+          "candidate": 438
+        },
+        {
+          "location": "R57-M1-N0-I:J18-U11",
+          "onset": 1133727146,
+          "baseline": 266,
+          "candidate": 266
+        },
+        {
+          "location": "R57-M1-N4-I:J18-U11",
+          "onset": 1133727122,
+          "baseline": 422,
+          "candidate": 422
+        },
+        {
+          "location": "R63-M0-N4-I:J18-U11",
+          "onset": 1133200922,
+          "baseline": 542,
+          "candidate": 242
+        }
+      ]
+    },
+    "cooldown_15m": {
+      "threshold": 2.0,
+      "episodes_total": 1592,
+      "episodes_covered": 78,
+      "coverage_fraction": 0.048994974874371856,
+      "actionable": 16,
+      "missed_covered": 62,
+      "missed_all": 1576,
+      "recall_covered": 0.20512820512820512,
+      "recall_all": 0.010050251256281407,
+      "late": 0,
+      "duplicate": 0,
+      "unmatched": 461,
+      "warnings": 477,
+      "non_actionable": 461,
+      "monitored_location_days": 6209,
+      "non_actionable_per_day": 0.07424706071831212,
+      "within_budget": true,
+      "median_lead_seconds": 386.5,
+      "lead_times": [
+        366,
+        370,
+        371,
+        369,
+        385,
+        447,
+        446,
+        436,
+        388,
+        433,
+        402,
+        362,
+        383,
+        341,
+        438,
+        422
+      ],
+      "episode_lead_changes": [
+        {
+          "location": "R41-M1-N4-I:J18-U01",
+          "onset": 1133727126,
+          "baseline": 366,
+          "candidate": 366
+        },
+        {
+          "location": "R42-M1-N8-I:J18-U11",
+          "onset": 1133727130,
+          "baseline": 370,
+          "candidate": 370
+        },
+        {
+          "location": "R44-M0-N4-I:J18-U11",
+          "onset": 1133727131,
+          "baseline": 371,
+          "candidate": 371
+        },
+        {
+          "location": "R44-M1-N0-I:J18-U11",
+          "onset": 1133726709,
+          "baseline": 369,
+          "candidate": 369
+        },
+        {
+          "location": "R44-M1-N0-I:J18-U11",
+          "onset": 1133727130,
+          "baseline": 190,
+          "candidate": null
+        },
+        {
+          "location": "R45-M1-N0-I:J18-U01",
+          "onset": 1133727145,
+          "baseline": 385,
+          "candidate": 385
+        },
+        {
+          "location": "R46-M0-NC-I:J18-U11",
+          "onset": 1133727147,
+          "baseline": 447,
+          "candidate": 447
+        },
+        {
+          "location": "R47-M0-N0-I:J18-U11",
+          "onset": 1133727146,
+          "baseline": 446,
+          "candidate": 446
+        },
+        {
+          "location": "R51-M0-N8-I:J18-U01",
+          "onset": 1133726716,
+          "baseline": 436,
+          "candidate": 436
+        },
+        {
+          "location": "R51-M0-N8-I:J18-U01",
+          "onset": 1133727121,
+          "baseline": 241,
+          "candidate": null
+        },
+        {
+          "location": "R51-M1-N8-I:J18-U11",
+          "onset": 1133726728,
+          "baseline": 388,
+          "candidate": 388
+        },
+        {
+          "location": "R51-M1-N8-I:J18-U11",
+          "onset": 1133727136,
+          "baseline": 196,
+          "candidate": null
+        },
+        {
+          "location": "R52-M0-NC-I:J18-U01",
+          "onset": 1133727133,
+          "baseline": 433,
+          "candidate": 433
+        },
+        {
+          "location": "R53-M1-N8-I:J18-U01",
+          "onset": 1133726682,
+          "baseline": 402,
+          "candidate": 402
+        },
+        {
+          "location": "R53-M1-N8-I:J18-U01",
+          "onset": 1133727118,
+          "baseline": 238,
+          "candidate": null
+        },
+        {
+          "location": "R54-M0-NC-I:J18-U11",
+          "onset": 1133726702,
+          "baseline": 362,
+          "candidate": 362
+        },
+        {
+          "location": "R54-M0-NC-I:J18-U11",
+          "onset": 1133727134,
+          "baseline": 194,
+          "candidate": null
+        },
+        {
+          "location": "R55-M0-NC-I:J18-U11",
+          "onset": 1133727143,
+          "baseline": 383,
+          "candidate": 383
+        },
+        {
+          "location": "R55-M1-NC-I:J18-U01",
+          "onset": 1133727101,
+          "baseline": 341,
+          "candidate": 341
+        },
+        {
+          "location": "R57-M1-N0-I:J18-U11",
+          "onset": 1133726718,
+          "baseline": 438,
+          "candidate": 438
+        },
+        {
+          "location": "R57-M1-N0-I:J18-U11",
+          "onset": 1133727146,
+          "baseline": 266,
+          "candidate": null
+        },
+        {
+          "location": "R57-M1-N4-I:J18-U11",
+          "onset": 1133727122,
+          "baseline": 422,
+          "candidate": 422
+        },
+        {
+          "location": "R63-M0-N4-I:J18-U11",
+          "onset": 1133200922,
+          "baseline": 542,
+          "candidate": null
+        }
+      ]
+    },
+    "new_evidence": {
+      "threshold": 2.0,
+      "episodes_total": 1592,
+      "episodes_covered": 78,
+      "coverage_fraction": 0.048994974874371856,
+      "actionable": 22,
+      "missed_covered": 56,
+      "missed_all": 1570,
+      "recall_covered": 0.28205128205128205,
+      "recall_all": 0.013819095477386936,
+      "late": 0,
+      "duplicate": 0,
+      "unmatched": 429,
+      "warnings": 451,
+      "non_actionable": 429,
+      "monitored_location_days": 6209,
+      "non_actionable_per_day": 0.0690932517313577,
+      "within_budget": true,
+      "median_lead_seconds": 384.0,
+      "lead_times": [
+        366,
+        370,
+        371,
+        369,
+        370,
+        385,
+        447,
+        446,
+        436,
+        361,
+        388,
+        376,
+        433,
+        402,
+        418,
+        362,
+        374,
+        383,
+        341,
+        438,
+        386,
+        422
+      ],
+      "episode_lead_changes": [
+        {
+          "location": "R41-M1-N4-I:J18-U01",
+          "onset": 1133727126,
+          "baseline": 366,
+          "candidate": 366
+        },
+        {
+          "location": "R42-M1-N8-I:J18-U11",
+          "onset": 1133727130,
+          "baseline": 370,
+          "candidate": 370
+        },
+        {
+          "location": "R44-M0-N4-I:J18-U11",
+          "onset": 1133727131,
+          "baseline": 371,
+          "candidate": 371
+        },
+        {
+          "location": "R44-M1-N0-I:J18-U11",
+          "onset": 1133726709,
+          "baseline": 369,
+          "candidate": 369
+        },
+        {
+          "location": "R44-M1-N0-I:J18-U11",
+          "onset": 1133727130,
+          "baseline": 190,
+          "candidate": 370
+        },
+        {
+          "location": "R45-M1-N0-I:J18-U01",
+          "onset": 1133727145,
+          "baseline": 385,
+          "candidate": 385
+        },
+        {
+          "location": "R46-M0-NC-I:J18-U11",
+          "onset": 1133727147,
+          "baseline": 447,
+          "candidate": 447
+        },
+        {
+          "location": "R47-M0-N0-I:J18-U11",
+          "onset": 1133727146,
+          "baseline": 446,
+          "candidate": 446
+        },
+        {
+          "location": "R51-M0-N8-I:J18-U01",
+          "onset": 1133726716,
+          "baseline": 436,
+          "candidate": 436
+        },
+        {
+          "location": "R51-M0-N8-I:J18-U01",
+          "onset": 1133727121,
+          "baseline": 241,
+          "candidate": 361
+        },
+        {
+          "location": "R51-M1-N8-I:J18-U11",
+          "onset": 1133726728,
+          "baseline": 388,
+          "candidate": 388
+        },
+        {
+          "location": "R51-M1-N8-I:J18-U11",
+          "onset": 1133727136,
+          "baseline": 196,
+          "candidate": 376
+        },
+        {
+          "location": "R52-M0-NC-I:J18-U01",
+          "onset": 1133727133,
+          "baseline": 433,
+          "candidate": 433
+        },
+        {
+          "location": "R53-M1-N8-I:J18-U01",
+          "onset": 1133726682,
+          "baseline": 402,
+          "candidate": 402
+        },
+        {
+          "location": "R53-M1-N8-I:J18-U01",
+          "onset": 1133727118,
+          "baseline": 238,
+          "candidate": 418
+        },
+        {
+          "location": "R54-M0-NC-I:J18-U11",
+          "onset": 1133726702,
+          "baseline": 362,
+          "candidate": 362
+        },
+        {
+          "location": "R54-M0-NC-I:J18-U11",
+          "onset": 1133727134,
+          "baseline": 194,
+          "candidate": 374
+        },
+        {
+          "location": "R55-M0-NC-I:J18-U11",
+          "onset": 1133727143,
+          "baseline": 383,
+          "candidate": 383
+        },
+        {
+          "location": "R55-M1-NC-I:J18-U01",
+          "onset": 1133727101,
+          "baseline": 341,
+          "candidate": 341
+        },
+        {
+          "location": "R57-M1-N0-I:J18-U11",
+          "onset": 1133726718,
+          "baseline": 438,
+          "candidate": 438
+        },
+        {
+          "location": "R57-M1-N0-I:J18-U11",
+          "onset": 1133727146,
+          "baseline": 266,
+          "candidate": 386
+        },
+        {
+          "location": "R57-M1-N4-I:J18-U11",
+          "onset": 1133727122,
+          "baseline": 422,
+          "candidate": 422
+        },
+        {
+          "location": "R63-M0-N4-I:J18-U11",
+          "onset": 1133200922,
+          "baseline": 542,
+          "candidate": null
+        }
+      ]
+    },
+    "v3_recent": {
+      "threshold": 0.9253153582297252,
+      "episodes_total": 1592,
+      "episodes_covered": 78,
+      "coverage_fraction": 0.048994974874371856,
+      "actionable": 3,
+      "missed_covered": 75,
+      "missed_all": 1589,
+      "recall_covered": 0.038461538461538464,
+      "recall_all": 0.0018844221105527637,
+      "late": 0,
+      "duplicate": 0,
+      "unmatched": 2288,
+      "warnings": 2291,
+      "non_actionable": 2288,
+      "monitored_location_days": 6209,
+      "non_actionable_per_day": 0.3684973425672411,
+      "within_budget": true,
+      "median_lead_seconds": 135.0
+    }
+  }
+}

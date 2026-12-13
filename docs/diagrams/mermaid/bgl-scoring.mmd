@@ -1,0 +1,17 @@
+flowchart LR
+    accTitle: Calcul des scores et circuit Qwen
+    accDescr: Le tick et les événements consommés définissent une fenêtre causale. La règle est toujours calculée, les modèles s’ajoutent en mode comparaison et Qwen en mode complet.
+
+    window["Logs consommés<br/>Fenêtre de 30 min avant t"]
+    window --> rule["Règle de sévérité<br/>Tous les modes"]
+    window --> models["Forêts V1 et logistique V3<br/>Modes de comparaison"]
+    window --> queue["File asynchrone<br/>Mode complet"]
+    rule --> live["Scores et seuils BGL"]
+    models --> live
+    queue --> agents["Qwen<br/>Classement puis décision"]
+    agents --> validation["Vérifier les citations<br/>Valider ou motiver le rejet"]
+
+    classDef comparison fill:#eaf0f7,stroke:#627e9c
+    classDef qwen fill:#f4f0f8,stroke:#8c76a3
+    class rule,models,live comparison
+    class queue,agents,validation qwen

@@ -1,0 +1,121 @@
+{
+  "status": "trained",
+  "target": "bgl_future_alert_episode",
+  "target_semantics": "future BGL alert episode, not server crash",
+  "cohort_percent": 5,
+  "bounds": {
+    "train": [
+      1117838570,
+      1130824800
+    ],
+    "validation": [
+      1130824800,
+      1132680000
+    ],
+    "test": [
+      1132680000,
+      1136390406
+    ]
+  },
+  "feature_names": [
+    "n_logs",
+    "n_warning",
+    "n_severe",
+    "n_error",
+    "n_fatal",
+    "n_failure",
+    "n_components",
+    "message_missing_fraction",
+    "seconds_since_last_log"
+  ],
+  "embedding": {
+    "model": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "dimensions": 384,
+    "normalizer": "bgl-text-v1"
+  },
+  "forest_parameters": {
+    "n_estimators": 120,
+    "max_depth": 10,
+    "min_samples_leaf": 5,
+    "max_features": 0.5,
+    "class_weight": "balanced_subsample",
+    "random_state": 42,
+    "n_jobs": 2
+  },
+  "training": {
+    "seed": 42,
+    "negative_positive_cap": 5,
+    "available_positive_windows": 19854,
+    "available_negative_windows": 2732393,
+    "sample_positive_windows": 19854,
+    "sample_negative_windows": 99270,
+    "sample_rows": 119124,
+    "sample_keys_sha256": "2a19f2e2c834655306c74e3288eb6f2445433ac66a3621e2e00f973d000abff8"
+  },
+  "models": {
+    "structured": {
+      "file": "forest-structured.pkl",
+      "sha256": "c46b4fa4516a41ff3b52bb5e30e14acb4cd365f8777554bb4c5f39d69b0cd48e"
+    },
+    "hybrid": {
+      "file": "forest-hybrid.pkl",
+      "sha256": "2c4a076ada250dd414cb7c61b934895aaa7e18a99d914896fa39567c69a7d313"
+    }
+  },
+  "threshold_policy": {
+    "budget_false_notifications_per_location_day": 1.0,
+    "cooldown_seconds": 300,
+    "horizon_seconds": 600,
+    "candidate_method": "up to 51 validation-score quantiles plus never-alert",
+    "selection": "maximum episode recall within budget; tie-break fewer false notifications, then higher threshold"
+  },
+  "validation_thresholds": {
+    "rule": {
+      "threshold": 2.0,
+      "eligible_episodes": 91,
+      "matched_episodes": 2,
+      "episode_recall": 0.02197802197802198,
+      "false_notifications": 2968,
+      "monitored_location_days": 3097,
+      "false_notification_budget": 3097,
+      "within_budget": true,
+      "notification_count": 2970,
+      "median_lead_seconds": 508.5
+    },
+    "structured": {
+      "threshold": 0.8359894156455994,
+      "eligible_episodes": 91,
+      "matched_episodes": 43,
+      "episode_recall": 0.4725274725274725,
+      "false_notifications": 2700,
+      "monitored_location_days": 3097,
+      "false_notification_budget": 3097,
+      "within_budget": true,
+      "notification_count": 2743,
+      "median_lead_seconds": 189.0
+    },
+    "hybrid": {
+      "threshold": 0.20824521780014038,
+      "eligible_episodes": 91,
+      "matched_episodes": 34,
+      "episode_recall": 0.37362637362637363,
+      "false_notifications": 1642,
+      "monitored_location_days": 3097,
+      "false_notification_budget": 3097,
+      "within_budget": true,
+      "notification_count": 1676,
+      "median_lead_seconds": 459.0
+    }
+  },
+  "validation_pr_auc": {
+    "rule": 0.0100288446679333,
+    "structured": 0.012392280606386377,
+    "hybrid": 0.01714460967773394
+  },
+  "versions": {
+    "scikit_learn": "1.9.1",
+    "numpy": "2.4.4"
+  },
+  "validation_scores_sha256": "aae04936f1b5a89c2325637e28e516fcad8590405e1180a1ec614dac8daf0967"
+}

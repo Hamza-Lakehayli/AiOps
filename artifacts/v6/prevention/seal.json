@@ -1,0 +1,4363 @@
+{
+  "digest": "254352015d20770ae2a3973ea621afa4a553669303fd87fa37444973dd6970c0",
+  "files": {
+    "examples.json": "ecddb5362a954c5cf68ea21517e281b82c9f7212922498c2d4fc8f913ec465f4",
+    "ledger.jsonl": "f7c156ebf2e7ea72a2ac9f453ad8cce11934253d2ab25a22da8d7e88e3f54ce5",
+    "pairs.jsonl": "08553242662118b880a6de33ecee88fbcaf8448336250f6946f3fe5e0c824d34",
+    "summary.json": "a65762bc8b510cef38a290d46092cf3fd3fdbf90a554fbd829dd05aeff3cdea4",
+    "wall.json": "bdd985e439e0e7b9c8d82ff421de50f6a06895ce298147cb7b98620df61c1cac"
+  },
+  "inputs": {
+    "arms": [
+      "passive",
+      "shadow",
+      "fixed",
+      "feedback",
+      "reactive"
+    ],
+    "authority": "2b3a19924c484d98cc0af16bc9bb96f8c32b52a7b5a8433c5d2e333cb06b942d",
+    "code": {
+      "prevention_agent": "24f1e51b14bc0f025c6bf73b42f73e9416056565c0c3531e897747bc088fa2be",
+      "prevention_benchmark": "cff92e3934c9e936066b36e307e14fca001757ec8ddafd6ee5072e56a5399b98",
+      "prevention_loop": "7e89020149eb819996c5f35640c3f986d003c87273a83031f980ed606bc96146",
+      "prevention_metrics": "5c6e501b26f82fe78c27c4334119970cbd1b7d12d2e0b001f1a3778865fd5aa3",
+      "prevention_policy": "611b134d9c7306b778efcf90d4738f9b67988cd5c10e6fa7221a2c4f64e2b945",
+      "v6_evidence": "2057b45145705a22c3c3b40cbef4d525390ad483dc4f3691288b69810888faa6"
+    },
+    "delay": 30,
+    "diagnostic": "reactive",
+    "draws": 1000,
+    "duty": 0.1,
+    "fit": "0bc16023541a56ce78c68307c15e33f9199f00881ffd63890cd73010851777ed",
+    "lease": 300,
+    "limit": 2,
+    "primary": "any_confirmed_stall",
+    "records": [
+      {
+        "capacity": "brief",
+        "family": "burst",
+        "intensity": 0.045,
+        "repetition": 0,
+        "seed": 220000,
+        "split": "primary",
+        "tape": "f21a0010be030bbb53dacb4179afa620f64aec2c3aa41438402470644eaaf9a7"
+      },
+      {
+        "capacity": "brief",
+        "family": "burst",
+        "intensity": 0.045,
+        "repetition": 1,
+        "seed": 220001,
+        "split": "primary",
+        "tape": "a03ef4ee0c83ae8f38b49b956b8579101e8963430610b9ca2e87b8cd75791c27"
+      },
+      {
+        "capacity": "brief",
+        "family": "burst",
+        "intensity": 0.045,
+        "repetition": 2,
+        "seed": 220002,
+        "split": "primary",
+        "tape": "64924fdb0a9586035cf887434563a997015522f598c704027b6eb0272d285292"
+      },
+      {
+        "capacity": "brief",
+        "family": "burst",
+        "intensity": 0.045,
+        "repetition": 3,
+        "seed": 220003,
+        "split": "primary",
+        "tape": "58dca23292de70c5e78e614ed24dfffd61f389fbdfbfe38a80edc723652ff5b7"
+      },
+      {
+        "capacity": "brief",
+        "family": "burst",
+        "intensity": 0.045,
+        "repetition": 4,
+        "seed": 220004,
+        "split": "primary",
+        "tape": "ea6cf7a512c81e080288533ff4d7c8405be7dfbbb3578ffdaf092f4ea40e730c"
+      },
+      {
+        "capacity": "brief",
+        "family": "burst",
+        "intensity": 0.045,
+        "repetition": 5,
+        "seed": 220005,
+        "split": "primary",
+        "tape": "75cc4587f71823e786c78f0f8fe121b970b799fb1ff725b7ba54e38bc3d5e721"
+      },
+      {
+        "capacity": "brief",
+        "family": "burst",
+        "intensity": 0.045,
+        "repetition": 6,
+        "seed": 220006,
+        "split": "primary",
+        "tape": "16f0c816896e6b8c4abbf09d3e974d5e7ad4c45230273dc482dd958f8b894b2b"
+      },
+      {
+        "capacity": "brief",
+        "family": "burst",
+        "intensity": 0.045,
+        "repetition": 7,
+        "seed": 220007,
+        "split": "primary",
+        "tape": "7b89f0ec194068cdc193b99fcef83dced0c3d16af7beb077971b046badfabb3b"
+      },
+      {
+        "capacity": "brief",
+        "family": "burst",
+        "intensity": 0.045,
+        "repetition": 8,
+        "seed": 220008,
+        "split": "primary",
+        "tape": "9fd6e221e674285a8c0bfa6c75c4013cef813b46cdb8363c0f0a290df10900f9"
+      },
+      {
+        "capacity": "brief",
+        "family": "burst",
+        "intensity": 0.045,
+        "repetition": 9,
+        "seed": 220009,
+        "split": "primary",
+        "tape": "07c0cf60d68070819977f77eba5ccd434bb8efe363ac3e199445b654fe029b9c"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "burst",
+        "intensity": 0.045,
+        "repetition": 0,
+        "seed": 220010,
+        "split": "primary",
+        "tape": "a2f19e4e4da08b89c8dd3b01781ad9900e5cfed96af39efb71e5ae97c39b5886"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "burst",
+        "intensity": 0.045,
+        "repetition": 1,
+        "seed": 220011,
+        "split": "primary",
+        "tape": "14a15b66514f9834e3eb9cff327709a175dc394ab27c3d5d3a8e6dbd1e6e4f75"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "burst",
+        "intensity": 0.045,
+        "repetition": 2,
+        "seed": 220012,
+        "split": "primary",
+        "tape": "81cc203649b5cdc902008d02e979a399dd1f4d488ed69228c77f119994c09bbf"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "burst",
+        "intensity": 0.045,
+        "repetition": 3,
+        "seed": 220013,
+        "split": "primary",
+        "tape": "dc910c4fad7e13fcf33a0b8547f9a9b78947f3905270c6d5aa33db8a8bf31ca2"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "burst",
+        "intensity": 0.045,
+        "repetition": 4,
+        "seed": 220014,
+        "split": "primary",
+        "tape": "ebeae7c86ceabc692ea2b46332ee039d3c8317e4df5c8888bd298041f4da308c"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "burst",
+        "intensity": 0.045,
+        "repetition": 5,
+        "seed": 220015,
+        "split": "primary",
+        "tape": "51970bfa277b09be22e67426a329f8a2ef7556702d0441cf910437a18659b988"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "burst",
+        "intensity": 0.045,
+        "repetition": 6,
+        "seed": 220016,
+        "split": "primary",
+        "tape": "c4380964f477e6e9925e6e0fb631ab0ce896f510bc6a0c99fde84283c4b1db97"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "burst",
+        "intensity": 0.045,
+        "repetition": 7,
+        "seed": 220017,
+        "split": "primary",
+        "tape": "5b097b2bccc6376ff5bf8c5c01095256f24242c4359d5768cf3679dc66bbcb11"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "burst",
+        "intensity": 0.045,
+        "repetition": 8,
+        "seed": 220018,
+        "split": "primary",
+        "tape": "d8e33d7aa6803fed562dd6fd914bbc31ba727e656259fee643b30498673abba3"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "burst",
+        "intensity": 0.045,
+        "repetition": 9,
+        "seed": 220019,
+        "split": "primary",
+        "tape": "2f16d76150bacae6957351a3dbb0d1e464af7a585d9b7d3ebbd4c0a4cf76a334"
+      },
+      {
+        "capacity": "normal",
+        "family": "burst",
+        "intensity": 0.045,
+        "repetition": 0,
+        "seed": 220020,
+        "split": "primary",
+        "tape": "f38380f77dbcaa6b556b22593fc072914fdb6b3ab55cbd26deabef78773fa6ab"
+      },
+      {
+        "capacity": "normal",
+        "family": "burst",
+        "intensity": 0.045,
+        "repetition": 1,
+        "seed": 220021,
+        "split": "primary",
+        "tape": "3b6c31023d605b0a8d3c7f6c84b74c7331a707f4a970b16fb3faa2c86c1ce7e2"
+      },
+      {
+        "capacity": "normal",
+        "family": "burst",
+        "intensity": 0.045,
+        "repetition": 2,
+        "seed": 220022,
+        "split": "primary",
+        "tape": "8c1dd4135103a6620bfb2b2d4b98ca7805f72f3a179ba3158e752b5d0848fdeb"
+      },
+      {
+        "capacity": "normal",
+        "family": "burst",
+        "intensity": 0.045,
+        "repetition": 3,
+        "seed": 220023,
+        "split": "primary",
+        "tape": "2158b641a0dc15a25e977077f9af7ff5ab4bb225134946bcbeb3aa66022f8d2a"
+      },
+      {
+        "capacity": "normal",
+        "family": "burst",
+        "intensity": 0.045,
+        "repetition": 4,
+        "seed": 220024,
+        "split": "primary",
+        "tape": "87bb26bea41e50e0a1cd3fe1b734df73cacc2aa9fd9683b01c57c10e1713450a"
+      },
+      {
+        "capacity": "normal",
+        "family": "burst",
+        "intensity": 0.045,
+        "repetition": 5,
+        "seed": 220025,
+        "split": "primary",
+        "tape": "577f97dcbcbee2c40f7e5a3b869c8cfff257c01341c77a14321f990362a90ef0"
+      },
+      {
+        "capacity": "normal",
+        "family": "burst",
+        "intensity": 0.045,
+        "repetition": 6,
+        "seed": 220026,
+        "split": "primary",
+        "tape": "3fb72501d07664b66638d2a394ba589e31618b4a5ebad16715daa213e4da092c"
+      },
+      {
+        "capacity": "normal",
+        "family": "burst",
+        "intensity": 0.045,
+        "repetition": 7,
+        "seed": 220027,
+        "split": "primary",
+        "tape": "5ff71d5ea8f4546874abdc2331a348b57e47003d40526e474ea2d4839054ce47"
+      },
+      {
+        "capacity": "normal",
+        "family": "burst",
+        "intensity": 0.045,
+        "repetition": 8,
+        "seed": 220028,
+        "split": "primary",
+        "tape": "d02f40e56035b75939b539f5c10c41fd6e07908c0c7d9f28f7ca2981cbb6fb59"
+      },
+      {
+        "capacity": "normal",
+        "family": "burst",
+        "intensity": 0.045,
+        "repetition": 9,
+        "seed": 220029,
+        "split": "primary",
+        "tape": "533ff8f56ffc78a8c7a084400f44e292947978f359a41793c9f85f4eb90ff87f"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "burst",
+        "intensity": 0.045,
+        "repetition": 0,
+        "seed": 220030,
+        "split": "primary",
+        "tape": "0d8c82c617c724b4ae2587578db42458fa4c69e6c29321570f64100de4f627a1"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "burst",
+        "intensity": 0.045,
+        "repetition": 1,
+        "seed": 220031,
+        "split": "primary",
+        "tape": "2a6c907e8eb55dfc3a317bb6b9c1b016b8b35bc318ce37cfa1a7c23dd89db41c"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "burst",
+        "intensity": 0.045,
+        "repetition": 2,
+        "seed": 220032,
+        "split": "primary",
+        "tape": "199d09cd1ffb97c7213d6241b0c8a7699bb042b3db612a133c77b7821e0a5a99"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "burst",
+        "intensity": 0.045,
+        "repetition": 3,
+        "seed": 220033,
+        "split": "primary",
+        "tape": "373b8038087da70e2b57d628b9d5be9cd1880df7d4ea1c68d3a5faa372d956c9"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "burst",
+        "intensity": 0.045,
+        "repetition": 4,
+        "seed": 220034,
+        "split": "primary",
+        "tape": "2ab9744b84bfb966328c2e36d58a6955f8cae1395307d77117dc6fb2c93cafdb"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "burst",
+        "intensity": 0.045,
+        "repetition": 5,
+        "seed": 220035,
+        "split": "primary",
+        "tape": "71176d91cf860482829352a114d0603a00854f4543a80386feb1f254f34775e9"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "burst",
+        "intensity": 0.045,
+        "repetition": 6,
+        "seed": 220036,
+        "split": "primary",
+        "tape": "1531e7d1cc59034e8490f599d6ea6a8677e411dc1f8289df17067d5726c8f064"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "burst",
+        "intensity": 0.045,
+        "repetition": 7,
+        "seed": 220037,
+        "split": "primary",
+        "tape": "a2aa8eebc0ac5b6767261872d41212cd3b740dc0129f801f4a02a75b46a02a54"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "burst",
+        "intensity": 0.045,
+        "repetition": 8,
+        "seed": 220038,
+        "split": "primary",
+        "tape": "3db0b3c1bb9ea9e60416daaabca374e57c23395780ce7f2226465189d661352c"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "burst",
+        "intensity": 0.045,
+        "repetition": 9,
+        "seed": 220039,
+        "split": "primary",
+        "tape": "9f79f9de3920cc7bd91a65d893068a9537291f2a2cab5d88acd2f4de764043f5"
+      },
+      {
+        "capacity": "brief",
+        "family": "burst",
+        "intensity": 0.085,
+        "repetition": 0,
+        "seed": 220040,
+        "split": "primary",
+        "tape": "4eabbc156f709281452bab91bbdd1187f74435e38090c2922e647f5ed066fbed"
+      },
+      {
+        "capacity": "brief",
+        "family": "burst",
+        "intensity": 0.085,
+        "repetition": 1,
+        "seed": 220041,
+        "split": "primary",
+        "tape": "b65153a633c0807b15d1db8f4d85a7f442c45c1efcd87c198d554f4ed2c0e70b"
+      },
+      {
+        "capacity": "brief",
+        "family": "burst",
+        "intensity": 0.085,
+        "repetition": 2,
+        "seed": 220042,
+        "split": "primary",
+        "tape": "4d7021a98ecf060f2c0ecc9ea216f3e93a64d62e4fc7e0e920a6149abd997f18"
+      },
+      {
+        "capacity": "brief",
+        "family": "burst",
+        "intensity": 0.085,
+        "repetition": 3,
+        "seed": 220043,
+        "split": "primary",
+        "tape": "4d73c601c5f5a0ceeb19ba4c0087d7084c8728e093b3ec468437934e2f28ab39"
+      },
+      {
+        "capacity": "brief",
+        "family": "burst",
+        "intensity": 0.085,
+        "repetition": 4,
+        "seed": 220044,
+        "split": "primary",
+        "tape": "2903e1bed898406e5e940560c5dc98071826404efe8f03ff5fbcba6f1f1b4577"
+      },
+      {
+        "capacity": "brief",
+        "family": "burst",
+        "intensity": 0.085,
+        "repetition": 5,
+        "seed": 220045,
+        "split": "primary",
+        "tape": "243ae337d33e09252f2b30aca243c50e5af1139aeee2ef652d3956cf03c60a35"
+      },
+      {
+        "capacity": "brief",
+        "family": "burst",
+        "intensity": 0.085,
+        "repetition": 6,
+        "seed": 220046,
+        "split": "primary",
+        "tape": "7e236e707c08b20135ebe419ea3ea37aa754753780c433adb86a2f5c43c51e9a"
+      },
+      {
+        "capacity": "brief",
+        "family": "burst",
+        "intensity": 0.085,
+        "repetition": 7,
+        "seed": 220047,
+        "split": "primary",
+        "tape": "f2b5d76bd0815a7fa4edf942d034458e891050f60affa7709e92506001174967"
+      },
+      {
+        "capacity": "brief",
+        "family": "burst",
+        "intensity": 0.085,
+        "repetition": 8,
+        "seed": 220048,
+        "split": "primary",
+        "tape": "fb6035b10517e4d0706e502f714a0294234c69ac8fb8a658d42e3de2917819a3"
+      },
+      {
+        "capacity": "brief",
+        "family": "burst",
+        "intensity": 0.085,
+        "repetition": 9,
+        "seed": 220049,
+        "split": "primary",
+        "tape": "a9cc29843b56a5c892b945df98ecf5fa2a40133279e4b88e578f089bfae851ef"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "burst",
+        "intensity": 0.085,
+        "repetition": 0,
+        "seed": 220050,
+        "split": "primary",
+        "tape": "7949e5d86ce42787f7694ea31f17bc8a320849ce12d084b28f1cf7fa99241b8a"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "burst",
+        "intensity": 0.085,
+        "repetition": 1,
+        "seed": 220051,
+        "split": "primary",
+        "tape": "227c7ec6c37e12496de9889a39f3cf5f0a34f42bb8972f67e1ac484d39581fe7"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "burst",
+        "intensity": 0.085,
+        "repetition": 2,
+        "seed": 220052,
+        "split": "primary",
+        "tape": "84934f848252eafd5ae8b9e2097fb807f8d4f10c8c7ba45dc52b78221c631d9c"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "burst",
+        "intensity": 0.085,
+        "repetition": 3,
+        "seed": 220053,
+        "split": "primary",
+        "tape": "488b624f3fe1bc13462850d1d87c868156d77c5704ec0d75746398100e82c280"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "burst",
+        "intensity": 0.085,
+        "repetition": 4,
+        "seed": 220054,
+        "split": "primary",
+        "tape": "dc87aaf3ab57fea8c5cc0762574051db7e0a68df2a35223c5e19a4ff5d5c96ee"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "burst",
+        "intensity": 0.085,
+        "repetition": 5,
+        "seed": 220055,
+        "split": "primary",
+        "tape": "8fafd62387603f6981241ca76d587c50eb958548cece8435239797680e7f8051"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "burst",
+        "intensity": 0.085,
+        "repetition": 6,
+        "seed": 220056,
+        "split": "primary",
+        "tape": "9ae0815ceac13a41ee91fd77392c269e91306f00d1ab8e783f975751cd2e74f6"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "burst",
+        "intensity": 0.085,
+        "repetition": 7,
+        "seed": 220057,
+        "split": "primary",
+        "tape": "ac633dd3c523d9f2486fc1d44282dd49c7cb749c9c99ab2bc2f565dd5009d8da"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "burst",
+        "intensity": 0.085,
+        "repetition": 8,
+        "seed": 220058,
+        "split": "primary",
+        "tape": "80a69e7098019f2ec8f57dfffff4dde3a3b871aa8b1f24ada680ec25cc963ee4"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "burst",
+        "intensity": 0.085,
+        "repetition": 9,
+        "seed": 220059,
+        "split": "primary",
+        "tape": "2f40d384558113ba790c5a5a23afa04338e7b1adf257bf05dc34e12a8ac6ce9e"
+      },
+      {
+        "capacity": "normal",
+        "family": "burst",
+        "intensity": 0.085,
+        "repetition": 0,
+        "seed": 220060,
+        "split": "primary",
+        "tape": "a665b293cc713b4f8b0c5d94a4c14c99701aef36f5df09be1da5899b0457ea79"
+      },
+      {
+        "capacity": "normal",
+        "family": "burst",
+        "intensity": 0.085,
+        "repetition": 1,
+        "seed": 220061,
+        "split": "primary",
+        "tape": "5608358a0ebde780d6297309396423a36ca78bba4690483cb6e05e9976da8ca2"
+      },
+      {
+        "capacity": "normal",
+        "family": "burst",
+        "intensity": 0.085,
+        "repetition": 2,
+        "seed": 220062,
+        "split": "primary",
+        "tape": "62ac73592b30ce376c7260b0c2fce4529fe0d4c90d214dc1cbec49b2ead40684"
+      },
+      {
+        "capacity": "normal",
+        "family": "burst",
+        "intensity": 0.085,
+        "repetition": 3,
+        "seed": 220063,
+        "split": "primary",
+        "tape": "a0cc228aeed120f654f630f10750bf6d3b48b4456c860f9477e0b020c22105e1"
+      },
+      {
+        "capacity": "normal",
+        "family": "burst",
+        "intensity": 0.085,
+        "repetition": 4,
+        "seed": 220064,
+        "split": "primary",
+        "tape": "2d10d489ab524f980f93e931af50531a687edf2a13e009a6abbdd4159d617912"
+      },
+      {
+        "capacity": "normal",
+        "family": "burst",
+        "intensity": 0.085,
+        "repetition": 5,
+        "seed": 220065,
+        "split": "primary",
+        "tape": "054bada3bf7d2f5fec1d592405f5ace7a82edc856eb467d4d4cdc26a2c8cea5f"
+      },
+      {
+        "capacity": "normal",
+        "family": "burst",
+        "intensity": 0.085,
+        "repetition": 6,
+        "seed": 220066,
+        "split": "primary",
+        "tape": "341631b566d0d7f8bfa848782d164054d61da2478208bf26dcdfdb451a6e2916"
+      },
+      {
+        "capacity": "normal",
+        "family": "burst",
+        "intensity": 0.085,
+        "repetition": 7,
+        "seed": 220067,
+        "split": "primary",
+        "tape": "d1c7e3c21dbe84d94240558eb6d49868c44cfe39f995633eecd9da237eb1b8b8"
+      },
+      {
+        "capacity": "normal",
+        "family": "burst",
+        "intensity": 0.085,
+        "repetition": 8,
+        "seed": 220068,
+        "split": "primary",
+        "tape": "8fa112b38d50d0345dff2ca13548142ec7ed079b08cd25172f0454b6baffe9ee"
+      },
+      {
+        "capacity": "normal",
+        "family": "burst",
+        "intensity": 0.085,
+        "repetition": 9,
+        "seed": 220069,
+        "split": "primary",
+        "tape": "4d8d93d76c30db916e87bd1a8e51e8032e1694aea5b8992e1ccca16144ff72cb"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "burst",
+        "intensity": 0.085,
+        "repetition": 0,
+        "seed": 220070,
+        "split": "primary",
+        "tape": "2cca734f6327bd320905981a507dfbb30b022c44e026028d517360462e5820e9"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "burst",
+        "intensity": 0.085,
+        "repetition": 1,
+        "seed": 220071,
+        "split": "primary",
+        "tape": "3f5991869bf64f2c9ea78710d4b579664f947257d75ed23ab6c0bee5baa88e43"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "burst",
+        "intensity": 0.085,
+        "repetition": 2,
+        "seed": 220072,
+        "split": "primary",
+        "tape": "a47de1ac0d7682207717eefdb6dda4e068c893b1f8d79bf7a2b3866d10931d45"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "burst",
+        "intensity": 0.085,
+        "repetition": 3,
+        "seed": 220073,
+        "split": "primary",
+        "tape": "7b347abad8eb75a4dc38d007a6a7e7b3fdb467ec37feb1366009cde2d35948fd"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "burst",
+        "intensity": 0.085,
+        "repetition": 4,
+        "seed": 220074,
+        "split": "primary",
+        "tape": "0dcee9dd63b8618b0f7f6ead322a1abfc41c861ccb4191d5fa8a71ffc45963d4"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "burst",
+        "intensity": 0.085,
+        "repetition": 5,
+        "seed": 220075,
+        "split": "primary",
+        "tape": "2dbb93a1d7cc87c8732d2fe2e6b5356e00f27bf3006764639e7cd187ddb2b83c"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "burst",
+        "intensity": 0.085,
+        "repetition": 6,
+        "seed": 220076,
+        "split": "primary",
+        "tape": "25049d5c99030ca04ae91373588d138125a83223e2881aa869174ca82b54a5b9"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "burst",
+        "intensity": 0.085,
+        "repetition": 7,
+        "seed": 220077,
+        "split": "primary",
+        "tape": "5cb5864e2a87d765d4dd9d177bea6efeb5a319932c814d23a0832569aa7c79d3"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "burst",
+        "intensity": 0.085,
+        "repetition": 8,
+        "seed": 220078,
+        "split": "primary",
+        "tape": "cd68ddbba48bee3ce650b2c7277cab36968c45b43b2156af62ef836af3e603c9"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "burst",
+        "intensity": 0.085,
+        "repetition": 9,
+        "seed": 220079,
+        "split": "primary",
+        "tape": "8571920a282e3e4d1f3174343e93f37ab1f447de552ee7d790cd25bbc63c9b63"
+      },
+      {
+        "capacity": "brief",
+        "family": "burst",
+        "intensity": 0.13,
+        "repetition": 0,
+        "seed": 220080,
+        "split": "primary",
+        "tape": "1fb59a33002c9aaec80a14d5486965ec6802e6076ac19a2183e9660c8c654930"
+      },
+      {
+        "capacity": "brief",
+        "family": "burst",
+        "intensity": 0.13,
+        "repetition": 1,
+        "seed": 220081,
+        "split": "primary",
+        "tape": "8c03fd8b670b9e815218e79e76208b58440155f03391246897ede602dc3f1e79"
+      },
+      {
+        "capacity": "brief",
+        "family": "burst",
+        "intensity": 0.13,
+        "repetition": 2,
+        "seed": 220082,
+        "split": "primary",
+        "tape": "8ee806c6628039b7070e337c7b599c178568c531f8caf179319688fecde4c24d"
+      },
+      {
+        "capacity": "brief",
+        "family": "burst",
+        "intensity": 0.13,
+        "repetition": 3,
+        "seed": 220083,
+        "split": "primary",
+        "tape": "32aa7b8cf06d0edb59e66ce2664d41d2d657005feb95a885476a73c812c0a2e2"
+      },
+      {
+        "capacity": "brief",
+        "family": "burst",
+        "intensity": 0.13,
+        "repetition": 4,
+        "seed": 220084,
+        "split": "primary",
+        "tape": "d23548e50ec450f6b00baed3f0a8825c8111d03fc853fe6993b8add19351d150"
+      },
+      {
+        "capacity": "brief",
+        "family": "burst",
+        "intensity": 0.13,
+        "repetition": 5,
+        "seed": 220085,
+        "split": "primary",
+        "tape": "18b5bf3fd9a06049f82bf2a83b59ee595eb93c53a60ce20c7c506c2cabbe6715"
+      },
+      {
+        "capacity": "brief",
+        "family": "burst",
+        "intensity": 0.13,
+        "repetition": 6,
+        "seed": 220086,
+        "split": "primary",
+        "tape": "a9d31e428c9d97227ccf13daa87de5c1b5f4a23ed40dc3351ec4ad6a59907910"
+      },
+      {
+        "capacity": "brief",
+        "family": "burst",
+        "intensity": 0.13,
+        "repetition": 7,
+        "seed": 220087,
+        "split": "primary",
+        "tape": "a5f28c4e015a5465cc06e1bbbebd0332a78a88b5987164d08a6a36f34bb0d0eb"
+      },
+      {
+        "capacity": "brief",
+        "family": "burst",
+        "intensity": 0.13,
+        "repetition": 8,
+        "seed": 220088,
+        "split": "primary",
+        "tape": "e18983bf3099061789b36cccb0412213e2b237e2a851e3627b5c840e57490810"
+      },
+      {
+        "capacity": "brief",
+        "family": "burst",
+        "intensity": 0.13,
+        "repetition": 9,
+        "seed": 220089,
+        "split": "primary",
+        "tape": "0967854228bf109599ab3a01381df832b3cf7fd95892f6fb870077138010dcc1"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "burst",
+        "intensity": 0.13,
+        "repetition": 0,
+        "seed": 220090,
+        "split": "primary",
+        "tape": "19ac33bf7e3ec48d86fa65b6887132b9035fc0a6b53f821188aa24d9dbe02f2a"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "burst",
+        "intensity": 0.13,
+        "repetition": 1,
+        "seed": 220091,
+        "split": "primary",
+        "tape": "2427f072935735820bd6431298719e60af931955d9baf37f3e6f026a190025f4"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "burst",
+        "intensity": 0.13,
+        "repetition": 2,
+        "seed": 220092,
+        "split": "primary",
+        "tape": "3c1295dece68b13bbff2d367524730eec2da1625b14f275e13595cfab7a87a03"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "burst",
+        "intensity": 0.13,
+        "repetition": 3,
+        "seed": 220093,
+        "split": "primary",
+        "tape": "187d427214e0b599583f3b53416aed2a7b040af0360682e061a01f2b165c2c1b"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "burst",
+        "intensity": 0.13,
+        "repetition": 4,
+        "seed": 220094,
+        "split": "primary",
+        "tape": "da3218df835e1f8cb3e379ac9e87b2cdaba841d2cfa707a4b77774bc5df79c45"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "burst",
+        "intensity": 0.13,
+        "repetition": 5,
+        "seed": 220095,
+        "split": "primary",
+        "tape": "d0a9db8b4bfefcb4c361a489c961887a22dd00fef1f70d6fc9208f031fcff4d8"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "burst",
+        "intensity": 0.13,
+        "repetition": 6,
+        "seed": 220096,
+        "split": "primary",
+        "tape": "b90db2a82d8221dc26846655bf8442a59a2b530f6adaf43d92e94a867a944c77"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "burst",
+        "intensity": 0.13,
+        "repetition": 7,
+        "seed": 220097,
+        "split": "primary",
+        "tape": "9bb422e88e2d74dd1cabc33e77d6e56baefa1606c962c153ea3fa74cb5c706aa"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "burst",
+        "intensity": 0.13,
+        "repetition": 8,
+        "seed": 220098,
+        "split": "primary",
+        "tape": "7d25342a348716748745bab6866a536ca0bf37f55e37ed66dd8270244d496925"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "burst",
+        "intensity": 0.13,
+        "repetition": 9,
+        "seed": 220099,
+        "split": "primary",
+        "tape": "81da9d6066f0a81fabab7225d6bb69da47b7fe6defdf809e6dfee183648a8cea"
+      },
+      {
+        "capacity": "normal",
+        "family": "burst",
+        "intensity": 0.13,
+        "repetition": 0,
+        "seed": 220100,
+        "split": "primary",
+        "tape": "ec996f6483074f3e69394977b85300cbf45e9d8cdcc5bc92176ede902f200a79"
+      },
+      {
+        "capacity": "normal",
+        "family": "burst",
+        "intensity": 0.13,
+        "repetition": 1,
+        "seed": 220101,
+        "split": "primary",
+        "tape": "c4124ba845dc1bbcab93e4aec6a12a9163acdfd83003c8bcc4d868858d135103"
+      },
+      {
+        "capacity": "normal",
+        "family": "burst",
+        "intensity": 0.13,
+        "repetition": 2,
+        "seed": 220102,
+        "split": "primary",
+        "tape": "efaa33c3eea04948689adffda97e0b60d9057b0506e12de76d6820b3aab3dbfb"
+      },
+      {
+        "capacity": "normal",
+        "family": "burst",
+        "intensity": 0.13,
+        "repetition": 3,
+        "seed": 220103,
+        "split": "primary",
+        "tape": "f343850ed8d7a49639b3cbf6776764fccc46b6ad984da7de973b2f95fbb0ee70"
+      },
+      {
+        "capacity": "normal",
+        "family": "burst",
+        "intensity": 0.13,
+        "repetition": 4,
+        "seed": 220104,
+        "split": "primary",
+        "tape": "a72c0b3df172ed20de26b04612f27ecfcca6ea0d0f44a3a606904853fecff32e"
+      },
+      {
+        "capacity": "normal",
+        "family": "burst",
+        "intensity": 0.13,
+        "repetition": 5,
+        "seed": 220105,
+        "split": "primary",
+        "tape": "26f7f2841b5c9a87fa89f9f174a2e6a9a976efa4469b860ecf0cf5857143a2db"
+      },
+      {
+        "capacity": "normal",
+        "family": "burst",
+        "intensity": 0.13,
+        "repetition": 6,
+        "seed": 220106,
+        "split": "primary",
+        "tape": "39889c6696584d269bda13e025b6d7ff567755ae6081cf4c12214a2a51cf27f5"
+      },
+      {
+        "capacity": "normal",
+        "family": "burst",
+        "intensity": 0.13,
+        "repetition": 7,
+        "seed": 220107,
+        "split": "primary",
+        "tape": "f578854e2e9b8cedf041a6ce5812d827da3b820181197eb0d97bf6085f78983f"
+      },
+      {
+        "capacity": "normal",
+        "family": "burst",
+        "intensity": 0.13,
+        "repetition": 8,
+        "seed": 220108,
+        "split": "primary",
+        "tape": "0fcaa1b4e902c9b9a38c2801906a82a82718b7117568a0a71a255cbb7d17b956"
+      },
+      {
+        "capacity": "normal",
+        "family": "burst",
+        "intensity": 0.13,
+        "repetition": 9,
+        "seed": 220109,
+        "split": "primary",
+        "tape": "a672c473a1493b5ffd5a863af33ad111082a612a2dab501b29867cfefaa213cb"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "burst",
+        "intensity": 0.13,
+        "repetition": 0,
+        "seed": 220110,
+        "split": "primary",
+        "tape": "f404e428f96be451c3d1a0e5e075d370f58773a8b424acc7463917329eac560a"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "burst",
+        "intensity": 0.13,
+        "repetition": 1,
+        "seed": 220111,
+        "split": "primary",
+        "tape": "1d41d7a4bd0b0a2dc7cea0b7d3691b5013fe214f1a3ec6cf04ea9cf5cf468cd4"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "burst",
+        "intensity": 0.13,
+        "repetition": 2,
+        "seed": 220112,
+        "split": "primary",
+        "tape": "25601b2f6504df2101a7c1b7e060b92feafee68469aef91171d03a13d1a3571e"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "burst",
+        "intensity": 0.13,
+        "repetition": 3,
+        "seed": 220113,
+        "split": "primary",
+        "tape": "cbd622ef8f5616f04153e4615231e0433cf52f47bef2864cd898339ba1f69668"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "burst",
+        "intensity": 0.13,
+        "repetition": 4,
+        "seed": 220114,
+        "split": "primary",
+        "tape": "4dcd3f85c9332acab05f4ac2be74a6e36752808b0f2b3a1219e0e5f3ffb30764"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "burst",
+        "intensity": 0.13,
+        "repetition": 5,
+        "seed": 220115,
+        "split": "primary",
+        "tape": "ff257e18efc66bf7ed215b38b7e78f873c96f1b3695818c0461330b7f06ad6dc"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "burst",
+        "intensity": 0.13,
+        "repetition": 6,
+        "seed": 220116,
+        "split": "primary",
+        "tape": "08edc2aa8063e87dadfeb6e9cdeb7502bf78b210ecf7a15a98c5e77014da3fcd"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "burst",
+        "intensity": 0.13,
+        "repetition": 7,
+        "seed": 220117,
+        "split": "primary",
+        "tape": "fa58fa19b688e28beb7187cbbd28696c8c423b4d87f02f6977cdc38463e1b650"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "burst",
+        "intensity": 0.13,
+        "repetition": 8,
+        "seed": 220118,
+        "split": "primary",
+        "tape": "fd7c0e2cb9b58877327307eb5573d8ba5949ead8785c2241ea393ac0eb8d96bb"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "burst",
+        "intensity": 0.13,
+        "repetition": 9,
+        "seed": 220119,
+        "split": "primary",
+        "tape": "52a3092fd7acc92df7a4b70bc703a587b2c31668045823ee74cb897cb975377d"
+      },
+      {
+        "capacity": "brief",
+        "family": "constant",
+        "intensity": 0.045,
+        "repetition": 0,
+        "seed": 220120,
+        "split": "primary",
+        "tape": "129c0920016940db3548672eec32cc81d92531539c7542acf542ccd6aab402a7"
+      },
+      {
+        "capacity": "brief",
+        "family": "constant",
+        "intensity": 0.045,
+        "repetition": 1,
+        "seed": 220121,
+        "split": "primary",
+        "tape": "b7ba943d7b745c21cc2c33487a2312fe776287c5fb517525a32b0627213bcaf7"
+      },
+      {
+        "capacity": "brief",
+        "family": "constant",
+        "intensity": 0.045,
+        "repetition": 2,
+        "seed": 220122,
+        "split": "primary",
+        "tape": "896d7caeb6d183138582c5c2f2bc3c9228ea75557533c5adfa53ea32f6a2293e"
+      },
+      {
+        "capacity": "brief",
+        "family": "constant",
+        "intensity": 0.045,
+        "repetition": 3,
+        "seed": 220123,
+        "split": "primary",
+        "tape": "2e4f6c752de56d2d408c7feb90be407d596e5e90b4400be6d9d0e0e780974d70"
+      },
+      {
+        "capacity": "brief",
+        "family": "constant",
+        "intensity": 0.045,
+        "repetition": 4,
+        "seed": 220124,
+        "split": "primary",
+        "tape": "86a93301eecb8f88fe5cf8c86366f0fd53aedf4f83d0191c3555b6899c5c080f"
+      },
+      {
+        "capacity": "brief",
+        "family": "constant",
+        "intensity": 0.045,
+        "repetition": 5,
+        "seed": 220125,
+        "split": "primary",
+        "tape": "fa92f0eae1726c18fc65e8da23f820fca363355683ce62d4fea46057a0afbba1"
+      },
+      {
+        "capacity": "brief",
+        "family": "constant",
+        "intensity": 0.045,
+        "repetition": 6,
+        "seed": 220126,
+        "split": "primary",
+        "tape": "2726be0c20a8a673295fd2eb8cb910d22f880bd77ae1f596276a0110ba647433"
+      },
+      {
+        "capacity": "brief",
+        "family": "constant",
+        "intensity": 0.045,
+        "repetition": 7,
+        "seed": 220127,
+        "split": "primary",
+        "tape": "c9aa8174e4fa64bcc29bcdee85c73aff6864b761996ce86a286277f266251944"
+      },
+      {
+        "capacity": "brief",
+        "family": "constant",
+        "intensity": 0.045,
+        "repetition": 8,
+        "seed": 220128,
+        "split": "primary",
+        "tape": "9cd167e90ad1253463488c638539736b784aabe1d22d7032b95823b980a70f33"
+      },
+      {
+        "capacity": "brief",
+        "family": "constant",
+        "intensity": 0.045,
+        "repetition": 9,
+        "seed": 220129,
+        "split": "primary",
+        "tape": "f16b3b5606f15f73ab7f70fa8fecd4ba42dc0bc722e1c0551238f8f850eb8376"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "constant",
+        "intensity": 0.045,
+        "repetition": 0,
+        "seed": 220130,
+        "split": "primary",
+        "tape": "78b60e06f38f61aadf162072d01da3096a75bf60ee009fe8c92313890fd3e129"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "constant",
+        "intensity": 0.045,
+        "repetition": 1,
+        "seed": 220131,
+        "split": "primary",
+        "tape": "35d04b4d9d91934cf66c1b0c48efc1faf3c2cfb45f6b7d04a6341e6e9a5f47f1"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "constant",
+        "intensity": 0.045,
+        "repetition": 2,
+        "seed": 220132,
+        "split": "primary",
+        "tape": "6618d2a274f0463d2b45b67a6d687ccb158e62e388f63cdcbf104bf3d208bc93"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "constant",
+        "intensity": 0.045,
+        "repetition": 3,
+        "seed": 220133,
+        "split": "primary",
+        "tape": "5f5780ad61891f19ed817b552bdfef895d4bc32f5e5c233f025d6eab6a61e1af"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "constant",
+        "intensity": 0.045,
+        "repetition": 4,
+        "seed": 220134,
+        "split": "primary",
+        "tape": "af06a16865a19b05d58338b88079f44c700d2148a939e985c11b8930dedb5f26"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "constant",
+        "intensity": 0.045,
+        "repetition": 5,
+        "seed": 220135,
+        "split": "primary",
+        "tape": "7d69bc356772d2b9998172940c04faff5f7b005627ebcebe5240d9e549dadde8"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "constant",
+        "intensity": 0.045,
+        "repetition": 6,
+        "seed": 220136,
+        "split": "primary",
+        "tape": "60b19ce92d90abd6882e4024c7755f83449b0e252d94f3d1bc6ba88ce2d28dfb"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "constant",
+        "intensity": 0.045,
+        "repetition": 7,
+        "seed": 220137,
+        "split": "primary",
+        "tape": "4e85beac71b928858bb9c9378208ba92b2888ea8902a313d5d4db6f5e60a7d4a"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "constant",
+        "intensity": 0.045,
+        "repetition": 8,
+        "seed": 220138,
+        "split": "primary",
+        "tape": "429c5ae9cf1cb48fb7137878924b7f1995b69db09745b78b65d5b1c695cf6d80"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "constant",
+        "intensity": 0.045,
+        "repetition": 9,
+        "seed": 220139,
+        "split": "primary",
+        "tape": "1c34d017ee74bec73b0ee9fc30f40be19d22378b2aca99d7ab3e7dc14a7b1d68"
+      },
+      {
+        "capacity": "normal",
+        "family": "constant",
+        "intensity": 0.045,
+        "repetition": 0,
+        "seed": 220140,
+        "split": "primary",
+        "tape": "37666485eed36d48e2f94ba014882263db979efc0750220ac1a7bff1549a1168"
+      },
+      {
+        "capacity": "normal",
+        "family": "constant",
+        "intensity": 0.045,
+        "repetition": 1,
+        "seed": 220141,
+        "split": "primary",
+        "tape": "e62ae240b74bc52f77588ef72bcda7f135c7d24baa2d6df8c223a44da692bd05"
+      },
+      {
+        "capacity": "normal",
+        "family": "constant",
+        "intensity": 0.045,
+        "repetition": 2,
+        "seed": 220142,
+        "split": "primary",
+        "tape": "9cc75283035b08db7e610f8c7394e67c04c6ec1250a8f9a1b37ad262c92a472c"
+      },
+      {
+        "capacity": "normal",
+        "family": "constant",
+        "intensity": 0.045,
+        "repetition": 3,
+        "seed": 220143,
+        "split": "primary",
+        "tape": "59737a1ceef4cc1985bdca505d69ae6790135c72756aab78a0c64d21e10d8507"
+      },
+      {
+        "capacity": "normal",
+        "family": "constant",
+        "intensity": 0.045,
+        "repetition": 4,
+        "seed": 220144,
+        "split": "primary",
+        "tape": "96ead56129c868964837bde36a782c71e6b5fcda3b64653731b8c073b21ffb13"
+      },
+      {
+        "capacity": "normal",
+        "family": "constant",
+        "intensity": 0.045,
+        "repetition": 5,
+        "seed": 220145,
+        "split": "primary",
+        "tape": "cbcf1edb3a26e4ef29e4a5c745b4f163facae5efaf1f8f27477bc3219ea1a99e"
+      },
+      {
+        "capacity": "normal",
+        "family": "constant",
+        "intensity": 0.045,
+        "repetition": 6,
+        "seed": 220146,
+        "split": "primary",
+        "tape": "238935b600066af63d9d20783a080b29ce29cf736e9e14570a3d931604a6da0e"
+      },
+      {
+        "capacity": "normal",
+        "family": "constant",
+        "intensity": 0.045,
+        "repetition": 7,
+        "seed": 220147,
+        "split": "primary",
+        "tape": "31e6235399ed368de8bef279efd5c07e4fc2116e95346fd43995c5ffed97e2f1"
+      },
+      {
+        "capacity": "normal",
+        "family": "constant",
+        "intensity": 0.045,
+        "repetition": 8,
+        "seed": 220148,
+        "split": "primary",
+        "tape": "924c240dc2ab6bfc8f08acbbc8288e0089b07ff8bdfec9e8f744bb31e9d056b2"
+      },
+      {
+        "capacity": "normal",
+        "family": "constant",
+        "intensity": 0.045,
+        "repetition": 9,
+        "seed": 220149,
+        "split": "primary",
+        "tape": "4e9e07079fdff6b4705f5d3c1aca074bbf43dbd114751207e6e6002622754c5d"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "constant",
+        "intensity": 0.045,
+        "repetition": 0,
+        "seed": 220150,
+        "split": "primary",
+        "tape": "f3a7896687c71b08f689a7abaf1d53d6647df24544e28b27c332cb4b801d3bca"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "constant",
+        "intensity": 0.045,
+        "repetition": 1,
+        "seed": 220151,
+        "split": "primary",
+        "tape": "3f9d7692e3930909cbb2df2d7136ebf424237f41eac22b3886f86f5b2349babf"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "constant",
+        "intensity": 0.045,
+        "repetition": 2,
+        "seed": 220152,
+        "split": "primary",
+        "tape": "dca5d9f9106cd1c1242cc544fb4e68e04a09804c3a7030fdf8655f8cb474b605"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "constant",
+        "intensity": 0.045,
+        "repetition": 3,
+        "seed": 220153,
+        "split": "primary",
+        "tape": "50a07fc1cc778a71d18a1f9e849fa7346e5e23b46b7c90f47d3b70f91fae5b60"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "constant",
+        "intensity": 0.045,
+        "repetition": 4,
+        "seed": 220154,
+        "split": "primary",
+        "tape": "bf9e1529687ab64c6e27b936eee0a14066e8cee40faecd12047423046a2aee0e"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "constant",
+        "intensity": 0.045,
+        "repetition": 5,
+        "seed": 220155,
+        "split": "primary",
+        "tape": "7a1152056346da75d2757321480921a7b5d068eb7eb3eabab011217572e4d2d6"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "constant",
+        "intensity": 0.045,
+        "repetition": 6,
+        "seed": 220156,
+        "split": "primary",
+        "tape": "129747e65531349e5ff4c6b64dc7c37a8fb952d8cc8f7a3d86e0d5bc729b2a81"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "constant",
+        "intensity": 0.045,
+        "repetition": 7,
+        "seed": 220157,
+        "split": "primary",
+        "tape": "47c0684722effff92d553209f8f8b9ed3a54c9b16e8062cbb95b289b63b5d193"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "constant",
+        "intensity": 0.045,
+        "repetition": 8,
+        "seed": 220158,
+        "split": "primary",
+        "tape": "0f7e3fcdcda9a0ee86e84955b5e5ba8ecca69e96d7e16e23e2d4982823f5fbab"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "constant",
+        "intensity": 0.045,
+        "repetition": 9,
+        "seed": 220159,
+        "split": "primary",
+        "tape": "8a842a388a9dd2692ce926907a1ed93c9c0d103d7b04797a8b91821cef85bf85"
+      },
+      {
+        "capacity": "brief",
+        "family": "constant",
+        "intensity": 0.085,
+        "repetition": 0,
+        "seed": 220160,
+        "split": "primary",
+        "tape": "e70d0c89fc1bea6e9144a69da0674860ab1998c3b875aa880d6372e5e7693091"
+      },
+      {
+        "capacity": "brief",
+        "family": "constant",
+        "intensity": 0.085,
+        "repetition": 1,
+        "seed": 220161,
+        "split": "primary",
+        "tape": "889892f27a8d2a95fa0cf920054505b2af0ad21b21aac6e6f72d51edafed0b66"
+      },
+      {
+        "capacity": "brief",
+        "family": "constant",
+        "intensity": 0.085,
+        "repetition": 2,
+        "seed": 220162,
+        "split": "primary",
+        "tape": "9a07ce522bf242c7278c82a718b0e23286e668fe1f074295465b4c93234faffa"
+      },
+      {
+        "capacity": "brief",
+        "family": "constant",
+        "intensity": 0.085,
+        "repetition": 3,
+        "seed": 220163,
+        "split": "primary",
+        "tape": "0252e5d37a0f8d64dc6546796cb60d3970ecba91b86ab1313caf0c406410955c"
+      },
+      {
+        "capacity": "brief",
+        "family": "constant",
+        "intensity": 0.085,
+        "repetition": 4,
+        "seed": 220164,
+        "split": "primary",
+        "tape": "500371add3599b0deb0828efadb865f03913a09da6600497c68f8cb03510a0c0"
+      },
+      {
+        "capacity": "brief",
+        "family": "constant",
+        "intensity": 0.085,
+        "repetition": 5,
+        "seed": 220165,
+        "split": "primary",
+        "tape": "34bf5e0705fca60294a443b3509bcf76d00ef0243baa0ef23f03c67dedc2cb24"
+      },
+      {
+        "capacity": "brief",
+        "family": "constant",
+        "intensity": 0.085,
+        "repetition": 6,
+        "seed": 220166,
+        "split": "primary",
+        "tape": "bbfb13bfec0a7c92ea31c05f8d28fcb51c644b95da31a785f3ff32f016b7c428"
+      },
+      {
+        "capacity": "brief",
+        "family": "constant",
+        "intensity": 0.085,
+        "repetition": 7,
+        "seed": 220167,
+        "split": "primary",
+        "tape": "0a2493c9256edf79011503c81c8a570680139a58a3cea74ab7bf79e239ae834b"
+      },
+      {
+        "capacity": "brief",
+        "family": "constant",
+        "intensity": 0.085,
+        "repetition": 8,
+        "seed": 220168,
+        "split": "primary",
+        "tape": "c778814716471d37c803678eef4c6603c6d5c936749285299c6bd14720b7865d"
+      },
+      {
+        "capacity": "brief",
+        "family": "constant",
+        "intensity": 0.085,
+        "repetition": 9,
+        "seed": 220169,
+        "split": "primary",
+        "tape": "a289aa50cb9c5ddb57ec9154d6dc5b0cf651b0c266104d8f309a03f109d7ce87"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "constant",
+        "intensity": 0.085,
+        "repetition": 0,
+        "seed": 220170,
+        "split": "primary",
+        "tape": "55d811c1dc9e5381d7a10304201362acb2f30859476c7b0474256a25b999cf4c"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "constant",
+        "intensity": 0.085,
+        "repetition": 1,
+        "seed": 220171,
+        "split": "primary",
+        "tape": "a414ad4701ef284dc8c038ab1a37cde143cfcf1b80f56c084b41c4848edc37b5"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "constant",
+        "intensity": 0.085,
+        "repetition": 2,
+        "seed": 220172,
+        "split": "primary",
+        "tape": "76e79854e3cf225dc88b72a74d31c7dfcbfc432873012bed62bfbadc5b688769"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "constant",
+        "intensity": 0.085,
+        "repetition": 3,
+        "seed": 220173,
+        "split": "primary",
+        "tape": "c76f8d12f8744b75cb2693a370bbbbcf4d678d9f86c8649306ba4012f5dcb044"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "constant",
+        "intensity": 0.085,
+        "repetition": 4,
+        "seed": 220174,
+        "split": "primary",
+        "tape": "d3f3059f9f71a23a6a61b539eeb81cd3b14c5748e90c955aefbe570b744d82b6"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "constant",
+        "intensity": 0.085,
+        "repetition": 5,
+        "seed": 220175,
+        "split": "primary",
+        "tape": "2d7dcef9bc6eb72262a877df42de22fca63551bdd21e1cf9bc10348c809f416a"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "constant",
+        "intensity": 0.085,
+        "repetition": 6,
+        "seed": 220176,
+        "split": "primary",
+        "tape": "2fbf80060a388da28015de56b254c7407342d8bec49169da9a80fbd7146ed5d6"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "constant",
+        "intensity": 0.085,
+        "repetition": 7,
+        "seed": 220177,
+        "split": "primary",
+        "tape": "14857bbffcbe3616be560d3cf02c672613c95d983bedabb0d65713ac10087831"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "constant",
+        "intensity": 0.085,
+        "repetition": 8,
+        "seed": 220178,
+        "split": "primary",
+        "tape": "24f9acd9e907208ee7738ebb6d93150773b685677fec93fcbda73a6211cd8edf"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "constant",
+        "intensity": 0.085,
+        "repetition": 9,
+        "seed": 220179,
+        "split": "primary",
+        "tape": "efbecbb941e837063595ad561bc86d143f9848908f21b27074d7fae8bac51425"
+      },
+      {
+        "capacity": "normal",
+        "family": "constant",
+        "intensity": 0.085,
+        "repetition": 0,
+        "seed": 220180,
+        "split": "primary",
+        "tape": "6f3ab29b27f16e364471898c4782d1a260cd03649e7264660daa8c2020159062"
+      },
+      {
+        "capacity": "normal",
+        "family": "constant",
+        "intensity": 0.085,
+        "repetition": 1,
+        "seed": 220181,
+        "split": "primary",
+        "tape": "70c5f068ea5790e4fbb32ce4458837099476e1e39521f39560af08afd75b96e1"
+      },
+      {
+        "capacity": "normal",
+        "family": "constant",
+        "intensity": 0.085,
+        "repetition": 2,
+        "seed": 220182,
+        "split": "primary",
+        "tape": "ad634e40ae902bd9e7d620c90aacda4f95608406f4146ff314f42e73507c8281"
+      },
+      {
+        "capacity": "normal",
+        "family": "constant",
+        "intensity": 0.085,
+        "repetition": 3,
+        "seed": 220183,
+        "split": "primary",
+        "tape": "537ca8a6696c61c6ded273c0997a934835a29cddff418c899600fd40ab22d876"
+      },
+      {
+        "capacity": "normal",
+        "family": "constant",
+        "intensity": 0.085,
+        "repetition": 4,
+        "seed": 220184,
+        "split": "primary",
+        "tape": "3202fe42c64e9f18c5dd943ec5881d062dc50fa0fd12d27ae9ff4c05fa874f59"
+      },
+      {
+        "capacity": "normal",
+        "family": "constant",
+        "intensity": 0.085,
+        "repetition": 5,
+        "seed": 220185,
+        "split": "primary",
+        "tape": "b1946dcc0392f2998d1946b48c6b08bd0f7a191c8771604db1244702d11fe069"
+      },
+      {
+        "capacity": "normal",
+        "family": "constant",
+        "intensity": 0.085,
+        "repetition": 6,
+        "seed": 220186,
+        "split": "primary",
+        "tape": "43b6638790edef9404b81c035d696eaea47824b7d975a1b94cfd8cc36f1ab2bd"
+      },
+      {
+        "capacity": "normal",
+        "family": "constant",
+        "intensity": 0.085,
+        "repetition": 7,
+        "seed": 220187,
+        "split": "primary",
+        "tape": "0cff4b108d3cef07772828bf2de64d38dc28e038b706f6ac507b45a64ed81a59"
+      },
+      {
+        "capacity": "normal",
+        "family": "constant",
+        "intensity": 0.085,
+        "repetition": 8,
+        "seed": 220188,
+        "split": "primary",
+        "tape": "2bb8849f23b02c50ff3c81b67748af6e8891c798da09ad3eae150ff21454e87e"
+      },
+      {
+        "capacity": "normal",
+        "family": "constant",
+        "intensity": 0.085,
+        "repetition": 9,
+        "seed": 220189,
+        "split": "primary",
+        "tape": "bc6575836481df2933fc6b489e8034d40c1bf4417e0c277ba77579511cac14b6"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "constant",
+        "intensity": 0.085,
+        "repetition": 0,
+        "seed": 220190,
+        "split": "primary",
+        "tape": "9e5e144916e5b4efa9d0936a0b2567e875ccc80da8fd99c3cc2cc16fd60b66a6"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "constant",
+        "intensity": 0.085,
+        "repetition": 1,
+        "seed": 220191,
+        "split": "primary",
+        "tape": "5867ea43fbcc072b9bd6f6ffe88da7447d152cd1f0c7a13abf0986ac329f2f42"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "constant",
+        "intensity": 0.085,
+        "repetition": 2,
+        "seed": 220192,
+        "split": "primary",
+        "tape": "5e7a99503db1cf741de7908a2220b566c669772306048b48ba4686ce815a4e5e"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "constant",
+        "intensity": 0.085,
+        "repetition": 3,
+        "seed": 220193,
+        "split": "primary",
+        "tape": "f61df46b79fc870134ba4092b14642e1e789b3151a565bea7d99a017ffe1bab6"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "constant",
+        "intensity": 0.085,
+        "repetition": 4,
+        "seed": 220194,
+        "split": "primary",
+        "tape": "24a3338842e7452412251916c557c438cf21662593dc120ecf0a92c083559e3a"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "constant",
+        "intensity": 0.085,
+        "repetition": 5,
+        "seed": 220195,
+        "split": "primary",
+        "tape": "ac95584b96909d5d416716e8db68ce29be72ff87f25f7cb967c1e4aa8f64aa46"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "constant",
+        "intensity": 0.085,
+        "repetition": 6,
+        "seed": 220196,
+        "split": "primary",
+        "tape": "bc6d050c6f602f7efdca718ca1a2ea43fce60f1ca4637ec7763f899cec36f73d"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "constant",
+        "intensity": 0.085,
+        "repetition": 7,
+        "seed": 220197,
+        "split": "primary",
+        "tape": "ae49b90fa918292d5df0bf205346f782b51a38bc9c14ef4fd7d519a5f62816fe"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "constant",
+        "intensity": 0.085,
+        "repetition": 8,
+        "seed": 220198,
+        "split": "primary",
+        "tape": "efcffada1236f1f375fbc52709083d0ac84fd9d1e4040fe93ccbf36f1cb57515"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "constant",
+        "intensity": 0.085,
+        "repetition": 9,
+        "seed": 220199,
+        "split": "primary",
+        "tape": "46d1614c5c36642bebf8f8a030c5b790965d7cf277320557f7dc7848d42e3a75"
+      },
+      {
+        "capacity": "brief",
+        "family": "constant",
+        "intensity": 0.13,
+        "repetition": 0,
+        "seed": 220200,
+        "split": "primary",
+        "tape": "b080c75ad8bac4f1734603da277a62f1f3ec1999f69bb3b11b4eb04b7cbe144c"
+      },
+      {
+        "capacity": "brief",
+        "family": "constant",
+        "intensity": 0.13,
+        "repetition": 1,
+        "seed": 220201,
+        "split": "primary",
+        "tape": "c5e6b45c3589bd430772fea93c33b107eb68bebe886db8d773db289c3903a2c0"
+      },
+      {
+        "capacity": "brief",
+        "family": "constant",
+        "intensity": 0.13,
+        "repetition": 2,
+        "seed": 220202,
+        "split": "primary",
+        "tape": "fe5b4ae9102d56c83865584897c70e8c78197b9a5044d6cc514c3acbb891f459"
+      },
+      {
+        "capacity": "brief",
+        "family": "constant",
+        "intensity": 0.13,
+        "repetition": 3,
+        "seed": 220203,
+        "split": "primary",
+        "tape": "079e5e95a0a2adf798ffc6b1b993bd1afc49e2cc262866add6817262006f2182"
+      },
+      {
+        "capacity": "brief",
+        "family": "constant",
+        "intensity": 0.13,
+        "repetition": 4,
+        "seed": 220204,
+        "split": "primary",
+        "tape": "29efd71515dd26c033fb8214a487e294ac93abb035bc9a4925a3dd3b3751020f"
+      },
+      {
+        "capacity": "brief",
+        "family": "constant",
+        "intensity": 0.13,
+        "repetition": 5,
+        "seed": 220205,
+        "split": "primary",
+        "tape": "9675549065a2e758c8c70a72db8f8be0670f4e4e89dac5d4bea3436b7fdee762"
+      },
+      {
+        "capacity": "brief",
+        "family": "constant",
+        "intensity": 0.13,
+        "repetition": 6,
+        "seed": 220206,
+        "split": "primary",
+        "tape": "a3fbdde6e36206fd6337231296970924b518f85e4aafbb4cb48d4a404ce2f93c"
+      },
+      {
+        "capacity": "brief",
+        "family": "constant",
+        "intensity": 0.13,
+        "repetition": 7,
+        "seed": 220207,
+        "split": "primary",
+        "tape": "aa9cac98200a8a968d017124b92fa89a440fc8f193f92de6ed3a1f7eae5a4468"
+      },
+      {
+        "capacity": "brief",
+        "family": "constant",
+        "intensity": 0.13,
+        "repetition": 8,
+        "seed": 220208,
+        "split": "primary",
+        "tape": "0fad61dcae006f4e69f2c073396864e53666d6c22508ba3e2def01d40809c144"
+      },
+      {
+        "capacity": "brief",
+        "family": "constant",
+        "intensity": 0.13,
+        "repetition": 9,
+        "seed": 220209,
+        "split": "primary",
+        "tape": "09e5e1ddc01c58d124d59436180dc03682506f91b24f7765eb6503ca4aa0276f"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "constant",
+        "intensity": 0.13,
+        "repetition": 0,
+        "seed": 220210,
+        "split": "primary",
+        "tape": "387a9895b68fefac81a45ca388002fdbae6a88dbba5ca443b04c43d57e6bbc35"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "constant",
+        "intensity": 0.13,
+        "repetition": 1,
+        "seed": 220211,
+        "split": "primary",
+        "tape": "324fff872d7371d465f8b4c6526db5c4a2340b58d52225447a484e10e129de5d"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "constant",
+        "intensity": 0.13,
+        "repetition": 2,
+        "seed": 220212,
+        "split": "primary",
+        "tape": "ef9d948ac2aeba469e660e7f5d2cc7f2eeb13d2b4d680f106cdd6c4ee3b02563"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "constant",
+        "intensity": 0.13,
+        "repetition": 3,
+        "seed": 220213,
+        "split": "primary",
+        "tape": "b9a498e422e82ac8f67f1a5285d5fc7deeb8ce58f80a3c547db5361e498c40b5"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "constant",
+        "intensity": 0.13,
+        "repetition": 4,
+        "seed": 220214,
+        "split": "primary",
+        "tape": "e6fe4f4d5850b8c6c2c17f548894a53b5139a8ff39c947ba657e9ec4cfe5e673"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "constant",
+        "intensity": 0.13,
+        "repetition": 5,
+        "seed": 220215,
+        "split": "primary",
+        "tape": "94234340a3098601fcf512454fab24d7b8a53ae8768cc92de8bb0360330fb93c"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "constant",
+        "intensity": 0.13,
+        "repetition": 6,
+        "seed": 220216,
+        "split": "primary",
+        "tape": "fdf53e209ac579b6d91be9542ff936757bf3f83097d4cb8371d7e2b623c03b58"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "constant",
+        "intensity": 0.13,
+        "repetition": 7,
+        "seed": 220217,
+        "split": "primary",
+        "tape": "5d4a2087898ede9b32f7dee47c2cf3a5e8aa356fc05a3f28408de94a2f87ced0"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "constant",
+        "intensity": 0.13,
+        "repetition": 8,
+        "seed": 220218,
+        "split": "primary",
+        "tape": "7678a8932dd66cd6c7543100df4bf195f673ddddc52aa6da2e2e450fa4cb26e5"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "constant",
+        "intensity": 0.13,
+        "repetition": 9,
+        "seed": 220219,
+        "split": "primary",
+        "tape": "3c8ec2ad065bf2abf1fdf4398d183f60709a22b821aab8986c30f1117c33ce2c"
+      },
+      {
+        "capacity": "normal",
+        "family": "constant",
+        "intensity": 0.13,
+        "repetition": 0,
+        "seed": 220220,
+        "split": "primary",
+        "tape": "cd7ea59f9fe3df377a379b0c6cdb3846af774fc9d5b3f093b830db680016774a"
+      },
+      {
+        "capacity": "normal",
+        "family": "constant",
+        "intensity": 0.13,
+        "repetition": 1,
+        "seed": 220221,
+        "split": "primary",
+        "tape": "9a19ab1dbc0092bb0a4d2f61dc088730bd57d64432dd887c1e29d811f4d3e5c1"
+      },
+      {
+        "capacity": "normal",
+        "family": "constant",
+        "intensity": 0.13,
+        "repetition": 2,
+        "seed": 220222,
+        "split": "primary",
+        "tape": "82679c40020789e6f0f15734d4cbbffbb9c99af1d4171f8fc1bc7aa7f8204d4d"
+      },
+      {
+        "capacity": "normal",
+        "family": "constant",
+        "intensity": 0.13,
+        "repetition": 3,
+        "seed": 220223,
+        "split": "primary",
+        "tape": "5d526e2b858f9ad89e1e8cef4b89cd78a2f272287a14cb3792199cd493a200ca"
+      },
+      {
+        "capacity": "normal",
+        "family": "constant",
+        "intensity": 0.13,
+        "repetition": 4,
+        "seed": 220224,
+        "split": "primary",
+        "tape": "b676f1a7f86d07b3c6b84abe3019d922ddfe9c8136b3af815084a775ebc492f9"
+      },
+      {
+        "capacity": "normal",
+        "family": "constant",
+        "intensity": 0.13,
+        "repetition": 5,
+        "seed": 220225,
+        "split": "primary",
+        "tape": "d8f600145155bb356baca6c4978a49459b4f3bde3c4c3ae9e101174fce7cdd23"
+      },
+      {
+        "capacity": "normal",
+        "family": "constant",
+        "intensity": 0.13,
+        "repetition": 6,
+        "seed": 220226,
+        "split": "primary",
+        "tape": "841c93cbcc372805ac0f4f1e63216533beab1d5742d009b92aef5a28c3ca0354"
+      },
+      {
+        "capacity": "normal",
+        "family": "constant",
+        "intensity": 0.13,
+        "repetition": 7,
+        "seed": 220227,
+        "split": "primary",
+        "tape": "f3cee3e840730f373f34a9ffc817340ebffa7902e851bce46688f0a490f6c452"
+      },
+      {
+        "capacity": "normal",
+        "family": "constant",
+        "intensity": 0.13,
+        "repetition": 8,
+        "seed": 220228,
+        "split": "primary",
+        "tape": "932a6953db53ae4fedddd7063b79e0b7302db863979da738db58af6f68d85727"
+      },
+      {
+        "capacity": "normal",
+        "family": "constant",
+        "intensity": 0.13,
+        "repetition": 9,
+        "seed": 220229,
+        "split": "primary",
+        "tape": "739cb4b686e202a66b5cc3d3e0dc40183d973afc727c8e8d704e6db605b95259"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "constant",
+        "intensity": 0.13,
+        "repetition": 0,
+        "seed": 220230,
+        "split": "primary",
+        "tape": "fbcdb7065f205bd119affbe039b38df6cf92e6a29c53422cc560ac44c41abe81"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "constant",
+        "intensity": 0.13,
+        "repetition": 1,
+        "seed": 220231,
+        "split": "primary",
+        "tape": "a478fc6a98597b99e3a06c8474deb77ad51f93af0ff812c91ccb6e0b82e2d8b0"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "constant",
+        "intensity": 0.13,
+        "repetition": 2,
+        "seed": 220232,
+        "split": "primary",
+        "tape": "393eb936e5a05c7f0c88ebbd33756813ea3e2e0965dce427f2702f1b6b9131b0"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "constant",
+        "intensity": 0.13,
+        "repetition": 3,
+        "seed": 220233,
+        "split": "primary",
+        "tape": "4294b621af69441daca72d8ff2d8e83af4fd6fd8d680cbb028d3f8da797a10f9"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "constant",
+        "intensity": 0.13,
+        "repetition": 4,
+        "seed": 220234,
+        "split": "primary",
+        "tape": "bece1eac459d0906ca89c3519804d490da32adb8622f6178372e7afaccb4de6d"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "constant",
+        "intensity": 0.13,
+        "repetition": 5,
+        "seed": 220235,
+        "split": "primary",
+        "tape": "6fd07c4388b5d6db6a3efc367a62708898e57383a71ae514cdd11286645eabdc"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "constant",
+        "intensity": 0.13,
+        "repetition": 6,
+        "seed": 220236,
+        "split": "primary",
+        "tape": "dcbc622a175afb2106ab64bebff378c6d9c09956fdb808de732128131cc4bcbb"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "constant",
+        "intensity": 0.13,
+        "repetition": 7,
+        "seed": 220237,
+        "split": "primary",
+        "tape": "090ea388247b9c5a1aa7a1d58dce7907410b3267fa8613f4a9bf85ddcc90ba58"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "constant",
+        "intensity": 0.13,
+        "repetition": 8,
+        "seed": 220238,
+        "split": "primary",
+        "tape": "a325e6f30eae55f3581b8762672f19e59ad92799e4a38d21039aa2f0844e1f1e"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "constant",
+        "intensity": 0.13,
+        "repetition": 9,
+        "seed": 220239,
+        "split": "primary",
+        "tape": "8244a1e50d845090b4d087746953036c2cf58c5814945054ea8f0a9846ebe283"
+      },
+      {
+        "capacity": "brief",
+        "family": "ramp",
+        "intensity": 0.045,
+        "repetition": 0,
+        "seed": 220240,
+        "split": "primary",
+        "tape": "5a3d80cf03c6de83acac03d3f1197e493d7f6c8a6add7749ad1ba3f606438283"
+      },
+      {
+        "capacity": "brief",
+        "family": "ramp",
+        "intensity": 0.045,
+        "repetition": 1,
+        "seed": 220241,
+        "split": "primary",
+        "tape": "e3e583efe584f2740a674f1c9cd7de23c0421ca0827f4464f4c0310199ec8c26"
+      },
+      {
+        "capacity": "brief",
+        "family": "ramp",
+        "intensity": 0.045,
+        "repetition": 2,
+        "seed": 220242,
+        "split": "primary",
+        "tape": "5dc908ad7b174ce7d92030dcef60deb261d507d517ec194aac1849c6eb18e84b"
+      },
+      {
+        "capacity": "brief",
+        "family": "ramp",
+        "intensity": 0.045,
+        "repetition": 3,
+        "seed": 220243,
+        "split": "primary",
+        "tape": "c3034eabead40f5300d06c0192a54e6a0040286fdfb3477539d46c353cdeb25f"
+      },
+      {
+        "capacity": "brief",
+        "family": "ramp",
+        "intensity": 0.045,
+        "repetition": 4,
+        "seed": 220244,
+        "split": "primary",
+        "tape": "86d18311ef9530ecc9f3e4c477c734578c80b455630bb10ce95f9e5747d8044e"
+      },
+      {
+        "capacity": "brief",
+        "family": "ramp",
+        "intensity": 0.045,
+        "repetition": 5,
+        "seed": 220245,
+        "split": "primary",
+        "tape": "8a4f0ca10e02e1af39dd6a7ff9bdd9ceeb351c12283c6e21cd87d76075a116e5"
+      },
+      {
+        "capacity": "brief",
+        "family": "ramp",
+        "intensity": 0.045,
+        "repetition": 6,
+        "seed": 220246,
+        "split": "primary",
+        "tape": "1552db0338bfb0ad0ba2ba888e095e48335536b6f0bf0b057a149add7b563e0e"
+      },
+      {
+        "capacity": "brief",
+        "family": "ramp",
+        "intensity": 0.045,
+        "repetition": 7,
+        "seed": 220247,
+        "split": "primary",
+        "tape": "227624af3254645a368f581860648fd2ccaea523c21675bcac0f48e57570c16a"
+      },
+      {
+        "capacity": "brief",
+        "family": "ramp",
+        "intensity": 0.045,
+        "repetition": 8,
+        "seed": 220248,
+        "split": "primary",
+        "tape": "21ab6d65a4322c76fdfc4791d0980cb97695524ee8851a8c99a2707cb89e526c"
+      },
+      {
+        "capacity": "brief",
+        "family": "ramp",
+        "intensity": 0.045,
+        "repetition": 9,
+        "seed": 220249,
+        "split": "primary",
+        "tape": "a92ee5ba2bf5331378dabef796034a7de3e56170b37d7221dfe5b738629fa912"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "ramp",
+        "intensity": 0.045,
+        "repetition": 0,
+        "seed": 220250,
+        "split": "primary",
+        "tape": "e8b28c3ee3bde36c9c46b80bd03efc84ac407fcf28eef7c26c783306135e27e1"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "ramp",
+        "intensity": 0.045,
+        "repetition": 1,
+        "seed": 220251,
+        "split": "primary",
+        "tape": "c1c119ee0c9e58a27dbc1f31878688887c724118b502e37e45dd84012adc5e09"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "ramp",
+        "intensity": 0.045,
+        "repetition": 2,
+        "seed": 220252,
+        "split": "primary",
+        "tape": "fd68457266137c655014161a9bd276b114ee833b7b7508625c2dca3647f5269c"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "ramp",
+        "intensity": 0.045,
+        "repetition": 3,
+        "seed": 220253,
+        "split": "primary",
+        "tape": "9eb16e31b215175035af77e3e8cac8847db3623924ebc234110afce0a5be6d6d"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "ramp",
+        "intensity": 0.045,
+        "repetition": 4,
+        "seed": 220254,
+        "split": "primary",
+        "tape": "61571a1e4f8f072c61be33997c94fe52052114b9a22bd25f04ed72463111cb5a"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "ramp",
+        "intensity": 0.045,
+        "repetition": 5,
+        "seed": 220255,
+        "split": "primary",
+        "tape": "8098a12f800a6d96ff0547f92613bf2a13a53180767b1de0e1b73222ac54b0a3"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "ramp",
+        "intensity": 0.045,
+        "repetition": 6,
+        "seed": 220256,
+        "split": "primary",
+        "tape": "d50584f51d4b740c62fcf38d638367366850454bcc2996f8a9104768eec64928"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "ramp",
+        "intensity": 0.045,
+        "repetition": 7,
+        "seed": 220257,
+        "split": "primary",
+        "tape": "5c4fb83ad50948684ceee01f2ef90598934bc9237831170b76f07aa26c67b0f1"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "ramp",
+        "intensity": 0.045,
+        "repetition": 8,
+        "seed": 220258,
+        "split": "primary",
+        "tape": "bceb829159ec79bdb9d8f62d1ecb0379f81dc469b081135fcbab90feb462bd5b"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "ramp",
+        "intensity": 0.045,
+        "repetition": 9,
+        "seed": 220259,
+        "split": "primary",
+        "tape": "47217c6cc039ddd66d79dc839c2c52b8605d45c9f29c1165bd0200c7c0cff6fd"
+      },
+      {
+        "capacity": "normal",
+        "family": "ramp",
+        "intensity": 0.045,
+        "repetition": 0,
+        "seed": 220260,
+        "split": "primary",
+        "tape": "b8b93eb89ee2f4ba65b80090788e8cb4537bd2a7143a81b97849a1d00d1b16b9"
+      },
+      {
+        "capacity": "normal",
+        "family": "ramp",
+        "intensity": 0.045,
+        "repetition": 1,
+        "seed": 220261,
+        "split": "primary",
+        "tape": "0e3d8b7c46131411b9674458e73d3ef12f7f2e6cdafd1c38b933c3ba2ac2cf5b"
+      },
+      {
+        "capacity": "normal",
+        "family": "ramp",
+        "intensity": 0.045,
+        "repetition": 2,
+        "seed": 220262,
+        "split": "primary",
+        "tape": "aa1c093a825c26aab934c4d4aeefc67ca0183b5ad0c772519d352b4d3d09ce33"
+      },
+      {
+        "capacity": "normal",
+        "family": "ramp",
+        "intensity": 0.045,
+        "repetition": 3,
+        "seed": 220263,
+        "split": "primary",
+        "tape": "7c1342413dbd45b27c90e2ad29ac3e3d34e5e02b6ac7c4a5cfaffa02ef7cf345"
+      },
+      {
+        "capacity": "normal",
+        "family": "ramp",
+        "intensity": 0.045,
+        "repetition": 4,
+        "seed": 220264,
+        "split": "primary",
+        "tape": "d5763a82463b32b09e0e0a7ca6a4ea253d45f0b2ea5fdbb98cb30e34e035f959"
+      },
+      {
+        "capacity": "normal",
+        "family": "ramp",
+        "intensity": 0.045,
+        "repetition": 5,
+        "seed": 220265,
+        "split": "primary",
+        "tape": "b6ca34a9381cc45bace9c83d3c31e4911d361f0053718ff09611e085ca0fbb84"
+      },
+      {
+        "capacity": "normal",
+        "family": "ramp",
+        "intensity": 0.045,
+        "repetition": 6,
+        "seed": 220266,
+        "split": "primary",
+        "tape": "d8eb1e3f368dcd5e16e6e58f0d78e8bc0e54c9428dec6e1d31cb435e3eaffc31"
+      },
+      {
+        "capacity": "normal",
+        "family": "ramp",
+        "intensity": 0.045,
+        "repetition": 7,
+        "seed": 220267,
+        "split": "primary",
+        "tape": "285d44eaa3245c819f539896b939ed4b870434b6fb058001a63a3c566da0b2ea"
+      },
+      {
+        "capacity": "normal",
+        "family": "ramp",
+        "intensity": 0.045,
+        "repetition": 8,
+        "seed": 220268,
+        "split": "primary",
+        "tape": "347a7a37380d50827be0c3354d513b341b2516a400bf95eddf245b37072d1807"
+      },
+      {
+        "capacity": "normal",
+        "family": "ramp",
+        "intensity": 0.045,
+        "repetition": 9,
+        "seed": 220269,
+        "split": "primary",
+        "tape": "16895a4d0734e3e4247ebcb6465ed0b21b635bfc9ced1fdae1a8b209e0b38f65"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "ramp",
+        "intensity": 0.045,
+        "repetition": 0,
+        "seed": 220270,
+        "split": "primary",
+        "tape": "a6775d1152f6c6fc5e75930c079cae897a127b727a4f7431257132a55c3e8c7e"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "ramp",
+        "intensity": 0.045,
+        "repetition": 1,
+        "seed": 220271,
+        "split": "primary",
+        "tape": "05e1463032fbe890b58721061dfd3d70958e2bda7381df69ee592c7fc91e3756"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "ramp",
+        "intensity": 0.045,
+        "repetition": 2,
+        "seed": 220272,
+        "split": "primary",
+        "tape": "8763f005f282d60509af83baa91484657f6f12de49da28c16013e1bfbe058832"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "ramp",
+        "intensity": 0.045,
+        "repetition": 3,
+        "seed": 220273,
+        "split": "primary",
+        "tape": "5414ea653a5fa0ade15c3283b2e531e22779b9f42da84d9ecc8299645a0e0c89"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "ramp",
+        "intensity": 0.045,
+        "repetition": 4,
+        "seed": 220274,
+        "split": "primary",
+        "tape": "b94d467118ab987a867b348403c042a2e739e7d898b2a0e11474cda50f72ddbc"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "ramp",
+        "intensity": 0.045,
+        "repetition": 5,
+        "seed": 220275,
+        "split": "primary",
+        "tape": "3a505b20cea0c13771703ce1d944a9ccd2b9a3348dbfe06930ea0c3235e77215"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "ramp",
+        "intensity": 0.045,
+        "repetition": 6,
+        "seed": 220276,
+        "split": "primary",
+        "tape": "98c032424a67537e871d0a549d0ff45f888f4a1a89f452b71d2efd380adfeedd"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "ramp",
+        "intensity": 0.045,
+        "repetition": 7,
+        "seed": 220277,
+        "split": "primary",
+        "tape": "ea369fc27ae8c288efe5305bb31156f749af4a9d1f4fe0aa8c92c09b0f074905"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "ramp",
+        "intensity": 0.045,
+        "repetition": 8,
+        "seed": 220278,
+        "split": "primary",
+        "tape": "5a2a3cfa815a7d8551d24f1cc07aa9c1373312390af43e81a9f0101cfae5aa0f"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "ramp",
+        "intensity": 0.045,
+        "repetition": 9,
+        "seed": 220279,
+        "split": "primary",
+        "tape": "281a6d82e2760e8dcfde1b2e7a88d4b188ef86bacf2bad3132e005fb7018bf3f"
+      },
+      {
+        "capacity": "brief",
+        "family": "ramp",
+        "intensity": 0.085,
+        "repetition": 0,
+        "seed": 220280,
+        "split": "primary",
+        "tape": "971d45f021ef801952e964eb22a1b469ad9531389b2340df82e798b491f424c2"
+      },
+      {
+        "capacity": "brief",
+        "family": "ramp",
+        "intensity": 0.085,
+        "repetition": 1,
+        "seed": 220281,
+        "split": "primary",
+        "tape": "312800b364f6f9cac3a0b0af200512033f95bd1f0ecc5d7e9fbc1278ecb2f824"
+      },
+      {
+        "capacity": "brief",
+        "family": "ramp",
+        "intensity": 0.085,
+        "repetition": 2,
+        "seed": 220282,
+        "split": "primary",
+        "tape": "d4a99d8234f54c01043e1c17820e981d3ede3ba31118ccb8e77b3d61fa80119e"
+      },
+      {
+        "capacity": "brief",
+        "family": "ramp",
+        "intensity": 0.085,
+        "repetition": 3,
+        "seed": 220283,
+        "split": "primary",
+        "tape": "87c00392c6f07f573d1313b2824c5990e606020add0b6332cfcd08ccb6c1c862"
+      },
+      {
+        "capacity": "brief",
+        "family": "ramp",
+        "intensity": 0.085,
+        "repetition": 4,
+        "seed": 220284,
+        "split": "primary",
+        "tape": "ad7b8d472780f6749d79b95c0a39418e8457ca9265bb5a5684c110842619ca4b"
+      },
+      {
+        "capacity": "brief",
+        "family": "ramp",
+        "intensity": 0.085,
+        "repetition": 5,
+        "seed": 220285,
+        "split": "primary",
+        "tape": "0ae7e13e8c468ae2b81e7be3a58145a7fd503c77dd8fabca5af796909ba145de"
+      },
+      {
+        "capacity": "brief",
+        "family": "ramp",
+        "intensity": 0.085,
+        "repetition": 6,
+        "seed": 220286,
+        "split": "primary",
+        "tape": "7c76a44281425433bb87ebbf0903cbc0319768eeedd798286af4ae5d4c51f24b"
+      },
+      {
+        "capacity": "brief",
+        "family": "ramp",
+        "intensity": 0.085,
+        "repetition": 7,
+        "seed": 220287,
+        "split": "primary",
+        "tape": "06159085a9362928d714108af21dad90f29db2b12cb0758f9b7804c434efd241"
+      },
+      {
+        "capacity": "brief",
+        "family": "ramp",
+        "intensity": 0.085,
+        "repetition": 8,
+        "seed": 220288,
+        "split": "primary",
+        "tape": "34ecef388351215954aee9a6a34780cf857cdf66a4ea0260e86de80a8cdfdc32"
+      },
+      {
+        "capacity": "brief",
+        "family": "ramp",
+        "intensity": 0.085,
+        "repetition": 9,
+        "seed": 220289,
+        "split": "primary",
+        "tape": "e4e5c5358630642247fe5852f5078186e5d82589e1166100dc18d25bb38fb375"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "ramp",
+        "intensity": 0.085,
+        "repetition": 0,
+        "seed": 220290,
+        "split": "primary",
+        "tape": "04f282ecfebd2ca1bd17e33f31d52352da52ef023ade1da2d28b6396c9e108bc"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "ramp",
+        "intensity": 0.085,
+        "repetition": 1,
+        "seed": 220291,
+        "split": "primary",
+        "tape": "328b0d6130db0363ed1feb06e667d56fcb7db58d4ebc02201acaa525c6629818"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "ramp",
+        "intensity": 0.085,
+        "repetition": 2,
+        "seed": 220292,
+        "split": "primary",
+        "tape": "1c5bb42dc00e24dc2af23f530965460179ee97b9c2f5bb904506243bde8bd997"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "ramp",
+        "intensity": 0.085,
+        "repetition": 3,
+        "seed": 220293,
+        "split": "primary",
+        "tape": "b96f9bdaddd6c329218f070dc76e613358773f51bfcc6bf93e59a72b86908ef1"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "ramp",
+        "intensity": 0.085,
+        "repetition": 4,
+        "seed": 220294,
+        "split": "primary",
+        "tape": "32a1f0f342e3492de7f5f90a903800094f2296b9a0f110e5b015ee4a87ccfa6e"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "ramp",
+        "intensity": 0.085,
+        "repetition": 5,
+        "seed": 220295,
+        "split": "primary",
+        "tape": "972f544113604ddaef55add9b445a85b57b1df578a30b4f6baa821ee9ee7f6ad"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "ramp",
+        "intensity": 0.085,
+        "repetition": 6,
+        "seed": 220296,
+        "split": "primary",
+        "tape": "2b4e8e6aa762a3831f6ec69d63635c2295f76c4a3b1f2c062b0a0c1b5d8ac364"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "ramp",
+        "intensity": 0.085,
+        "repetition": 7,
+        "seed": 220297,
+        "split": "primary",
+        "tape": "a315416d7a841e550f37f5b821803d4919ae3b9b529dbf4f899c3af7a9f05e16"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "ramp",
+        "intensity": 0.085,
+        "repetition": 8,
+        "seed": 220298,
+        "split": "primary",
+        "tape": "96abf64cd3681b41cff8f9276d4d661adffb5c5427def6b9a2db687e16a59eb7"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "ramp",
+        "intensity": 0.085,
+        "repetition": 9,
+        "seed": 220299,
+        "split": "primary",
+        "tape": "be29d613983a32f346ad3508c042c0353569b10d455c83daf6a621b4eb93f9a7"
+      },
+      {
+        "capacity": "normal",
+        "family": "ramp",
+        "intensity": 0.085,
+        "repetition": 0,
+        "seed": 220300,
+        "split": "primary",
+        "tape": "c83a9048af9e5b10aebc63104bf3e4f1a6d643bef927da9893aff577f2836e1c"
+      },
+      {
+        "capacity": "normal",
+        "family": "ramp",
+        "intensity": 0.085,
+        "repetition": 1,
+        "seed": 220301,
+        "split": "primary",
+        "tape": "8c6b3eafcea0d4c747083626a84db75ade3997441c38209356d7e4954807da50"
+      },
+      {
+        "capacity": "normal",
+        "family": "ramp",
+        "intensity": 0.085,
+        "repetition": 2,
+        "seed": 220302,
+        "split": "primary",
+        "tape": "383bed199ecbdd3a3ee1fac6ccf06ca7f87ecc784e6f965ca6962d4fcbe64189"
+      },
+      {
+        "capacity": "normal",
+        "family": "ramp",
+        "intensity": 0.085,
+        "repetition": 3,
+        "seed": 220303,
+        "split": "primary",
+        "tape": "e441278a6a3fe3441a57e8bca3828259d0ac893fb2f20e813c345ea20be6d770"
+      },
+      {
+        "capacity": "normal",
+        "family": "ramp",
+        "intensity": 0.085,
+        "repetition": 4,
+        "seed": 220304,
+        "split": "primary",
+        "tape": "aa1b06dd2fb07c9ad29fc27c68d006dff6d230788b9c302daddf5469080a38c7"
+      },
+      {
+        "capacity": "normal",
+        "family": "ramp",
+        "intensity": 0.085,
+        "repetition": 5,
+        "seed": 220305,
+        "split": "primary",
+        "tape": "82d35b66fcf8d822eb273cf735ad695a66009c81b945f9c99c3f184b54f93e4e"
+      },
+      {
+        "capacity": "normal",
+        "family": "ramp",
+        "intensity": 0.085,
+        "repetition": 6,
+        "seed": 220306,
+        "split": "primary",
+        "tape": "e7ce08f69df1e3ba92f5e39628e46fe578a52f221244b44f7737830812e8caf0"
+      },
+      {
+        "capacity": "normal",
+        "family": "ramp",
+        "intensity": 0.085,
+        "repetition": 7,
+        "seed": 220307,
+        "split": "primary",
+        "tape": "a5d732f0a935f132757b263c4a6e6fe772f9be6c7c348fd738bf280671cbb47a"
+      },
+      {
+        "capacity": "normal",
+        "family": "ramp",
+        "intensity": 0.085,
+        "repetition": 8,
+        "seed": 220308,
+        "split": "primary",
+        "tape": "4bcfca41f239396e300b49381bd4f9d8028fbdea3033eb93ebabfdc09d8a5c4f"
+      },
+      {
+        "capacity": "normal",
+        "family": "ramp",
+        "intensity": 0.085,
+        "repetition": 9,
+        "seed": 220309,
+        "split": "primary",
+        "tape": "d51d56a419807ec4d0860e22a2fd4d8e93f7a92f2362f27a4e758d0fe61e14f8"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "ramp",
+        "intensity": 0.085,
+        "repetition": 0,
+        "seed": 220310,
+        "split": "primary",
+        "tape": "cca2521cc871761e0f505e9b17b260a00875658fbbd884decc43db269d24985d"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "ramp",
+        "intensity": 0.085,
+        "repetition": 1,
+        "seed": 220311,
+        "split": "primary",
+        "tape": "d8a61b7e84f5d04431fd31e92ff3d9ba61a5e056f1f592072fa9514107aa0dc7"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "ramp",
+        "intensity": 0.085,
+        "repetition": 2,
+        "seed": 220312,
+        "split": "primary",
+        "tape": "8ce1e372fe323e893e231ea9818cfd7b95e51c0626f6658166eb5a20dbab7fa6"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "ramp",
+        "intensity": 0.085,
+        "repetition": 3,
+        "seed": 220313,
+        "split": "primary",
+        "tape": "e106694664feee098a1d753150d2db9b3dff0f81b12a26f39d6351c3a92e63b1"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "ramp",
+        "intensity": 0.085,
+        "repetition": 4,
+        "seed": 220314,
+        "split": "primary",
+        "tape": "a24ccc9279aac6e47194e53c2738d37675789b3cd246ad4ab127b257d36b4ed5"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "ramp",
+        "intensity": 0.085,
+        "repetition": 5,
+        "seed": 220315,
+        "split": "primary",
+        "tape": "c1f98ccf3f29a7926894057e739f12030153fa824088545e36c74e8286d83f35"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "ramp",
+        "intensity": 0.085,
+        "repetition": 6,
+        "seed": 220316,
+        "split": "primary",
+        "tape": "aa81c919666be11448243ba3774ae519ef368e79e895fb6a6f6061a1311d41c8"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "ramp",
+        "intensity": 0.085,
+        "repetition": 7,
+        "seed": 220317,
+        "split": "primary",
+        "tape": "28cafe38db0559d8fe6bedfbf7e39b61e149ba06ed90102885b8c5b3e17f6534"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "ramp",
+        "intensity": 0.085,
+        "repetition": 8,
+        "seed": 220318,
+        "split": "primary",
+        "tape": "7b3f7c545f1b80156263b19258c6957e3c9a9de231e59511d7dcbcb8586b4bfa"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "ramp",
+        "intensity": 0.085,
+        "repetition": 9,
+        "seed": 220319,
+        "split": "primary",
+        "tape": "ed0d756e5f583f10b1ebaf2b371abac7a8d7639632f8e52d935bf3786ed7ee2c"
+      },
+      {
+        "capacity": "brief",
+        "family": "ramp",
+        "intensity": 0.13,
+        "repetition": 0,
+        "seed": 220320,
+        "split": "primary",
+        "tape": "f85b918a8f4c41f4b851804083246582a8fcbc626c3653f243bcaaaa28a437ac"
+      },
+      {
+        "capacity": "brief",
+        "family": "ramp",
+        "intensity": 0.13,
+        "repetition": 1,
+        "seed": 220321,
+        "split": "primary",
+        "tape": "d939a1e436dcc3fdb07c4422a335f8f0d9e6b820b5e80877a5d32d4ecdd33309"
+      },
+      {
+        "capacity": "brief",
+        "family": "ramp",
+        "intensity": 0.13,
+        "repetition": 2,
+        "seed": 220322,
+        "split": "primary",
+        "tape": "ff7488b4073a9298b4658d4d8a3aa62e5f696f7aa934631b479e8cebf166cfd0"
+      },
+      {
+        "capacity": "brief",
+        "family": "ramp",
+        "intensity": 0.13,
+        "repetition": 3,
+        "seed": 220323,
+        "split": "primary",
+        "tape": "6e7ba3bdf1e816aab8de4fa8246444a57568e54cd5661009d17fc316fdefe27b"
+      },
+      {
+        "capacity": "brief",
+        "family": "ramp",
+        "intensity": 0.13,
+        "repetition": 4,
+        "seed": 220324,
+        "split": "primary",
+        "tape": "bd1d5c127c8cd790a7027f627a7144520225223b2faa74e30f34bb8189f0d9b9"
+      },
+      {
+        "capacity": "brief",
+        "family": "ramp",
+        "intensity": 0.13,
+        "repetition": 5,
+        "seed": 220325,
+        "split": "primary",
+        "tape": "f2799b28813f9dad2478a2eb741b55e1f02edcbf81e2d34eed638baec831dc97"
+      },
+      {
+        "capacity": "brief",
+        "family": "ramp",
+        "intensity": 0.13,
+        "repetition": 6,
+        "seed": 220326,
+        "split": "primary",
+        "tape": "6e2c6e29435f93901048d3985ab9047be75a9d75be89b7f84407feb0e44aa89f"
+      },
+      {
+        "capacity": "brief",
+        "family": "ramp",
+        "intensity": 0.13,
+        "repetition": 7,
+        "seed": 220327,
+        "split": "primary",
+        "tape": "39b78b506049476d610a1d01f3f60ae127726bcdedd196361ffd5b74dc578227"
+      },
+      {
+        "capacity": "brief",
+        "family": "ramp",
+        "intensity": 0.13,
+        "repetition": 8,
+        "seed": 220328,
+        "split": "primary",
+        "tape": "1f651e5d3ce0d2e6af0fa66c8a150f0e2bd7c4d9bb1d93b2209cb27012878209"
+      },
+      {
+        "capacity": "brief",
+        "family": "ramp",
+        "intensity": 0.13,
+        "repetition": 9,
+        "seed": 220329,
+        "split": "primary",
+        "tape": "0e2d242c2f1d7b08f7583dadc13c68f090e6a492f47ee3e881d068ac06b122ac"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "ramp",
+        "intensity": 0.13,
+        "repetition": 0,
+        "seed": 220330,
+        "split": "primary",
+        "tape": "50ec4df880ea3f5d3329ff8f11d449283467cc67a96a0dfb25e255f64592f149"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "ramp",
+        "intensity": 0.13,
+        "repetition": 1,
+        "seed": 220331,
+        "split": "primary",
+        "tape": "cfaf0137c4f43424365a4691f6b54c5915747d49851465cce7e56ee5e268b05b"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "ramp",
+        "intensity": 0.13,
+        "repetition": 2,
+        "seed": 220332,
+        "split": "primary",
+        "tape": "0beeec98ea2efba047d007a119bad45fb4a20bcb32896ee807aadc9319398007"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "ramp",
+        "intensity": 0.13,
+        "repetition": 3,
+        "seed": 220333,
+        "split": "primary",
+        "tape": "a80cab9801fef3cd4e441f2c27bdb0798f9377f11aca451462a94c6968801749"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "ramp",
+        "intensity": 0.13,
+        "repetition": 4,
+        "seed": 220334,
+        "split": "primary",
+        "tape": "5fd4a988a6fb590790e62338178286df70fb0f8009863681b8e9522b3c981cb5"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "ramp",
+        "intensity": 0.13,
+        "repetition": 5,
+        "seed": 220335,
+        "split": "primary",
+        "tape": "bf87ab2fa4903568835e373223ccc6ba5c66dc52c122d1f09456330c5761e926"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "ramp",
+        "intensity": 0.13,
+        "repetition": 6,
+        "seed": 220336,
+        "split": "primary",
+        "tape": "2ea869651c6d51820eed85b3d8e16ba88a361854f3a463274b49476c0f029092"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "ramp",
+        "intensity": 0.13,
+        "repetition": 7,
+        "seed": 220337,
+        "split": "primary",
+        "tape": "669b2402b407742d09e4c0b7c32628f0f7ebfccd890015712f1f50fd2179adcb"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "ramp",
+        "intensity": 0.13,
+        "repetition": 8,
+        "seed": 220338,
+        "split": "primary",
+        "tape": "af4e5de7986f43866226d2587fbb2ece5ca1825e8b7e9f8491f5d2abf0e85e20"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "ramp",
+        "intensity": 0.13,
+        "repetition": 9,
+        "seed": 220339,
+        "split": "primary",
+        "tape": "e602c65db5d9e13f68c548c6232be96ee1b8c8de9f798ca7b91c51b7123d11a9"
+      },
+      {
+        "capacity": "normal",
+        "family": "ramp",
+        "intensity": 0.13,
+        "repetition": 0,
+        "seed": 220340,
+        "split": "primary",
+        "tape": "3a61ee93fde9a08b685ace2e291575762a734f9ea1032495181b11ad8398d061"
+      },
+      {
+        "capacity": "normal",
+        "family": "ramp",
+        "intensity": 0.13,
+        "repetition": 1,
+        "seed": 220341,
+        "split": "primary",
+        "tape": "b89fadb07fb5a2cf705c647fa2066e4b2340d4101099651a09e3a5240febafba"
+      },
+      {
+        "capacity": "normal",
+        "family": "ramp",
+        "intensity": 0.13,
+        "repetition": 2,
+        "seed": 220342,
+        "split": "primary",
+        "tape": "eecdc5bb23e5107f66b21409b778d72b4372b20c710b2c2bce7a9ae6725eda6b"
+      },
+      {
+        "capacity": "normal",
+        "family": "ramp",
+        "intensity": 0.13,
+        "repetition": 3,
+        "seed": 220343,
+        "split": "primary",
+        "tape": "d9619d1c8146e196109bbaf5a82fc6089e5a9277855e4ff75b32d749cedb1b55"
+      },
+      {
+        "capacity": "normal",
+        "family": "ramp",
+        "intensity": 0.13,
+        "repetition": 4,
+        "seed": 220344,
+        "split": "primary",
+        "tape": "40271771c17094e171b932e05bd97066ac6e4606e6779e656545573ffd5522bf"
+      },
+      {
+        "capacity": "normal",
+        "family": "ramp",
+        "intensity": 0.13,
+        "repetition": 5,
+        "seed": 220345,
+        "split": "primary",
+        "tape": "5cb291db0dba841ee4adf785a29c0c6ea44edd1372f6bdfa775d23b9f990ddf2"
+      },
+      {
+        "capacity": "normal",
+        "family": "ramp",
+        "intensity": 0.13,
+        "repetition": 6,
+        "seed": 220346,
+        "split": "primary",
+        "tape": "2985cf37a645ea6480e606956eab29af63252a3610c454205ed94062cad5f156"
+      },
+      {
+        "capacity": "normal",
+        "family": "ramp",
+        "intensity": 0.13,
+        "repetition": 7,
+        "seed": 220347,
+        "split": "primary",
+        "tape": "3e4a1049eded03574e9a7797b0b121f180e7bc5b004fd86ee0302e8e6eacf9ca"
+      },
+      {
+        "capacity": "normal",
+        "family": "ramp",
+        "intensity": 0.13,
+        "repetition": 8,
+        "seed": 220348,
+        "split": "primary",
+        "tape": "06e4cc110b776bb4a1ed96f6914a51c301e594faa7f500ff346d86f6d4ea95ef"
+      },
+      {
+        "capacity": "normal",
+        "family": "ramp",
+        "intensity": 0.13,
+        "repetition": 9,
+        "seed": 220349,
+        "split": "primary",
+        "tape": "84f2428dd3f9f0e0988a56ec05a729e449c38dd22f1a6aeb1a4f145588f107b4"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "ramp",
+        "intensity": 0.13,
+        "repetition": 0,
+        "seed": 220350,
+        "split": "primary",
+        "tape": "8c503a151d06429a28d2266ce3c43b2f1c4e6b086280035995b0e1d704847a9b"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "ramp",
+        "intensity": 0.13,
+        "repetition": 1,
+        "seed": 220351,
+        "split": "primary",
+        "tape": "63bce4868648056b0982b3eef07c312478895104f62838d0e035671bc862b41c"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "ramp",
+        "intensity": 0.13,
+        "repetition": 2,
+        "seed": 220352,
+        "split": "primary",
+        "tape": "543c11466838365ece7eb8cf774c5cd8b8f9b1de3033424f02c349164bc722d5"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "ramp",
+        "intensity": 0.13,
+        "repetition": 3,
+        "seed": 220353,
+        "split": "primary",
+        "tape": "0182b578faf2afeb47e143abfc29832997ca609c75f9715f36b7b8eb22c63079"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "ramp",
+        "intensity": 0.13,
+        "repetition": 4,
+        "seed": 220354,
+        "split": "primary",
+        "tape": "c817b5fe7c936127d237a76e1c6a1192c0b994f5483f2584be381db97c611928"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "ramp",
+        "intensity": 0.13,
+        "repetition": 5,
+        "seed": 220355,
+        "split": "primary",
+        "tape": "22b414b6a7e9ff7fd118563a44d4531e812c8696f0ee74bdb7fa0dc646dc0b60"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "ramp",
+        "intensity": 0.13,
+        "repetition": 6,
+        "seed": 220356,
+        "split": "primary",
+        "tape": "c49336aae6948e342a20b4fd809fdd446b17ec9a73e5b93a6b2bdd821a4f8ee4"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "ramp",
+        "intensity": 0.13,
+        "repetition": 7,
+        "seed": 220357,
+        "split": "primary",
+        "tape": "872c599d1a549fb15fbb9f105cb47fce20f9cf800cc8d5d9023ff32f927de95a"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "ramp",
+        "intensity": 0.13,
+        "repetition": 8,
+        "seed": 220358,
+        "split": "primary",
+        "tape": "8deea6eae7968c63069c0e8c2bdeb3900c6c2a4e7fcb6d966c32df69f7d31ab6"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "ramp",
+        "intensity": 0.13,
+        "repetition": 9,
+        "seed": 220359,
+        "split": "primary",
+        "tape": "0d7223db50e29c2bee78ec06705bd93fac5b34ed6eb241b6688604ebb6a00339"
+      },
+      {
+        "capacity": "brief",
+        "family": "double_burst",
+        "intensity": 0.045,
+        "repetition": 0,
+        "seed": 220360,
+        "split": "shift",
+        "tape": "11d2ac2cc2cec0966557c7702494fa8578cce5abe6782d7fb3b37a4b0f50d864"
+      },
+      {
+        "capacity": "brief",
+        "family": "double_burst",
+        "intensity": 0.045,
+        "repetition": 1,
+        "seed": 220361,
+        "split": "shift",
+        "tape": "4d5adeddc5e60dd3664e3d7bcb7c306e979a0094344a1d4bed0ad6b41d917e04"
+      },
+      {
+        "capacity": "brief",
+        "family": "double_burst",
+        "intensity": 0.045,
+        "repetition": 2,
+        "seed": 220362,
+        "split": "shift",
+        "tape": "1f15033ecb8be0d468ff83beafdde3f773be05ec1adc3273f047ae090916b4a7"
+      },
+      {
+        "capacity": "brief",
+        "family": "double_burst",
+        "intensity": 0.045,
+        "repetition": 3,
+        "seed": 220363,
+        "split": "shift",
+        "tape": "52a3a6357ec0a81314c9a67c56c82f5d482f57c411413242629c9d3c13c0ec6f"
+      },
+      {
+        "capacity": "brief",
+        "family": "double_burst",
+        "intensity": 0.045,
+        "repetition": 4,
+        "seed": 220364,
+        "split": "shift",
+        "tape": "28cc3845b43db9371ea8e1250311951f431bd8f2480dc36e8abb50b8508dd92b"
+      },
+      {
+        "capacity": "brief",
+        "family": "double_burst",
+        "intensity": 0.045,
+        "repetition": 5,
+        "seed": 220365,
+        "split": "shift",
+        "tape": "1eaa85540a04d283c25496a593501d35678020a14723f7610d09311fcc27d6be"
+      },
+      {
+        "capacity": "brief",
+        "family": "double_burst",
+        "intensity": 0.045,
+        "repetition": 6,
+        "seed": 220366,
+        "split": "shift",
+        "tape": "ea3e8077a4f03dc6e3df15db9b0bbd9373af53322cb82e5960c7f028aa05e555"
+      },
+      {
+        "capacity": "brief",
+        "family": "double_burst",
+        "intensity": 0.045,
+        "repetition": 7,
+        "seed": 220367,
+        "split": "shift",
+        "tape": "49f5481f3691aa894d4675670b856e373cde7a5510ce81dc9ee37a996a680abf"
+      },
+      {
+        "capacity": "brief",
+        "family": "double_burst",
+        "intensity": 0.045,
+        "repetition": 8,
+        "seed": 220368,
+        "split": "shift",
+        "tape": "f72b143bd6659ebca7e33ab5ff2d77affa1c6da040355e869432d50350a33744"
+      },
+      {
+        "capacity": "brief",
+        "family": "double_burst",
+        "intensity": 0.045,
+        "repetition": 9,
+        "seed": 220369,
+        "split": "shift",
+        "tape": "545c2f73b1ac9b6b76c3e1103039e360c8e0f4a34e51d4e9c37fdc066bc51660"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "double_burst",
+        "intensity": 0.045,
+        "repetition": 0,
+        "seed": 220370,
+        "split": "shift",
+        "tape": "10fc8ad340d0604aad87ec892de3db750a9ee1b9f4d4de706338702f2e78f7e6"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "double_burst",
+        "intensity": 0.045,
+        "repetition": 1,
+        "seed": 220371,
+        "split": "shift",
+        "tape": "a31b0dc76aad3aed47cd82658cb0abd931fb81ff5a68090dcfb885071605c64d"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "double_burst",
+        "intensity": 0.045,
+        "repetition": 2,
+        "seed": 220372,
+        "split": "shift",
+        "tape": "564678a5e651a0cb9fd283f2e035fd4560c0b86ef2280c465e0db60aa5874e66"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "double_burst",
+        "intensity": 0.045,
+        "repetition": 3,
+        "seed": 220373,
+        "split": "shift",
+        "tape": "bfe4bcbd8efa13d229b48e1123670bea01335ea6351fb5319b60014d31ade368"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "double_burst",
+        "intensity": 0.045,
+        "repetition": 4,
+        "seed": 220374,
+        "split": "shift",
+        "tape": "31478d2a7577c3e99eb3d8054db452fe3911b7d11d0a2feac69a7db44dd1fafb"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "double_burst",
+        "intensity": 0.045,
+        "repetition": 5,
+        "seed": 220375,
+        "split": "shift",
+        "tape": "76254525f5a8149ee92724fb5f680c6fde4f95b5e8f34a0e9fb8ca2c5c91e0eb"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "double_burst",
+        "intensity": 0.045,
+        "repetition": 6,
+        "seed": 220376,
+        "split": "shift",
+        "tape": "94e605767ea5838f343234e1773a1b82047cee8ce4d143366a36c61a200fe32d"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "double_burst",
+        "intensity": 0.045,
+        "repetition": 7,
+        "seed": 220377,
+        "split": "shift",
+        "tape": "b7ab4c2e272c3e5a8dd7c4f3231c1a160495c61255d4521b35b68c3279ba52f9"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "double_burst",
+        "intensity": 0.045,
+        "repetition": 8,
+        "seed": 220378,
+        "split": "shift",
+        "tape": "e904cea98c1013dd0a74ffae6305f496477d59efbd9f6532749ab54fcce96adc"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "double_burst",
+        "intensity": 0.045,
+        "repetition": 9,
+        "seed": 220379,
+        "split": "shift",
+        "tape": "94601cc1a02947f4d30e44ba9d4bad1b69eaaed0e0a8cc455d34d1853851a158"
+      },
+      {
+        "capacity": "normal",
+        "family": "double_burst",
+        "intensity": 0.045,
+        "repetition": 0,
+        "seed": 220380,
+        "split": "shift",
+        "tape": "d32a3111b0fa043d33122ef8a2689cc555630cd31145262617b71e197f13abab"
+      },
+      {
+        "capacity": "normal",
+        "family": "double_burst",
+        "intensity": 0.045,
+        "repetition": 1,
+        "seed": 220381,
+        "split": "shift",
+        "tape": "31b722e553d2c9f2b51a3e0398b3191514e4f0765470619c65b1698c1b4de189"
+      },
+      {
+        "capacity": "normal",
+        "family": "double_burst",
+        "intensity": 0.045,
+        "repetition": 2,
+        "seed": 220382,
+        "split": "shift",
+        "tape": "e736f50c9b6aec0bdb679b66e0a7a3da07fd1627e579ad0203847faa00bc5c59"
+      },
+      {
+        "capacity": "normal",
+        "family": "double_burst",
+        "intensity": 0.045,
+        "repetition": 3,
+        "seed": 220383,
+        "split": "shift",
+        "tape": "5ebe76852b8c1f77c598fe247b73252a3bf39640c114b3ca59fdf9b3ab88974f"
+      },
+      {
+        "capacity": "normal",
+        "family": "double_burst",
+        "intensity": 0.045,
+        "repetition": 4,
+        "seed": 220384,
+        "split": "shift",
+        "tape": "804c17a1264a19fea41288cb1ca673ae7a5a0bb369a176231c2e17793908d7a3"
+      },
+      {
+        "capacity": "normal",
+        "family": "double_burst",
+        "intensity": 0.045,
+        "repetition": 5,
+        "seed": 220385,
+        "split": "shift",
+        "tape": "b1e4136ccfb07184babf6438f99dc0996e84ef4728b877c8ed154816061cee19"
+      },
+      {
+        "capacity": "normal",
+        "family": "double_burst",
+        "intensity": 0.045,
+        "repetition": 6,
+        "seed": 220386,
+        "split": "shift",
+        "tape": "1e51f91ad13e777641c6ae0d14928500640fe73accf1330af2dcf03dd288cfc4"
+      },
+      {
+        "capacity": "normal",
+        "family": "double_burst",
+        "intensity": 0.045,
+        "repetition": 7,
+        "seed": 220387,
+        "split": "shift",
+        "tape": "b788364a03bc4e2519f5f68d70c43dd5ec50d81768d0ca48f55219c4df51b4dc"
+      },
+      {
+        "capacity": "normal",
+        "family": "double_burst",
+        "intensity": 0.045,
+        "repetition": 8,
+        "seed": 220388,
+        "split": "shift",
+        "tape": "e2b3e87aafce64d0ac0eb8fdeac386cee87d1fa2802ebdd96d145c6de6bd2341"
+      },
+      {
+        "capacity": "normal",
+        "family": "double_burst",
+        "intensity": 0.045,
+        "repetition": 9,
+        "seed": 220389,
+        "split": "shift",
+        "tape": "d83323911be541508275151bfd2b7f00f4036a2de2d9876b974081925e337615"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "double_burst",
+        "intensity": 0.045,
+        "repetition": 0,
+        "seed": 220390,
+        "split": "shift",
+        "tape": "4328b5bf2a5e3826305163d43c5e5e4d7d4f1bb95d597bfd9be6879e36de26f2"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "double_burst",
+        "intensity": 0.045,
+        "repetition": 1,
+        "seed": 220391,
+        "split": "shift",
+        "tape": "a48c813001bb1d2765e41d1910be155da93b55f914498d36c06767aadfe85673"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "double_burst",
+        "intensity": 0.045,
+        "repetition": 2,
+        "seed": 220392,
+        "split": "shift",
+        "tape": "ecc54c96063fea33f67b10b29755dceb225228cb1af50305e3ef5c92c8314c6f"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "double_burst",
+        "intensity": 0.045,
+        "repetition": 3,
+        "seed": 220393,
+        "split": "shift",
+        "tape": "509f34ee128c44bbeaf6cadfb8946fbd515f88eaa29552f7a044ccca96ec0183"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "double_burst",
+        "intensity": 0.045,
+        "repetition": 4,
+        "seed": 220394,
+        "split": "shift",
+        "tape": "537ca96b2e2bf103744ad06463c56d28393981c6e5dc622ec0353fdae5d1c514"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "double_burst",
+        "intensity": 0.045,
+        "repetition": 5,
+        "seed": 220395,
+        "split": "shift",
+        "tape": "556f102abda4d799425008204776fe81c3195bdde3d699f43fa0e64cdaa15491"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "double_burst",
+        "intensity": 0.045,
+        "repetition": 6,
+        "seed": 220396,
+        "split": "shift",
+        "tape": "8eb6057021025cf226d9f2bd0176593ed91ea016af4cb771e9c72afacffdc5c7"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "double_burst",
+        "intensity": 0.045,
+        "repetition": 7,
+        "seed": 220397,
+        "split": "shift",
+        "tape": "671009a6cce82f97b46fa32fc72c5ccccc90b435af89e24f707dd64215d8b019"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "double_burst",
+        "intensity": 0.045,
+        "repetition": 8,
+        "seed": 220398,
+        "split": "shift",
+        "tape": "aa4f6651838fbcfed177fa1b6f246f2f3b1b98fc9332134295a05e3549a8421d"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "double_burst",
+        "intensity": 0.045,
+        "repetition": 9,
+        "seed": 220399,
+        "split": "shift",
+        "tape": "324e773246032955329a27fb2f3485f0050a56eaf4cfcb10e9904656c3cf6baf"
+      },
+      {
+        "capacity": "brief",
+        "family": "double_burst",
+        "intensity": 0.085,
+        "repetition": 0,
+        "seed": 220400,
+        "split": "shift",
+        "tape": "48bd1d2743da972c3dd39e079994e532dbfd176f1eff3c3875b1e70d0635757d"
+      },
+      {
+        "capacity": "brief",
+        "family": "double_burst",
+        "intensity": 0.085,
+        "repetition": 1,
+        "seed": 220401,
+        "split": "shift",
+        "tape": "28485ea15cb3aa1fd0cc7935d5319d601ab1f239d6c029a3bfe47e473d3eea91"
+      },
+      {
+        "capacity": "brief",
+        "family": "double_burst",
+        "intensity": 0.085,
+        "repetition": 2,
+        "seed": 220402,
+        "split": "shift",
+        "tape": "7262aaf6ff646dde588c278546ecaff06ba37b38b3350ed8be89c87515ff9c4b"
+      },
+      {
+        "capacity": "brief",
+        "family": "double_burst",
+        "intensity": 0.085,
+        "repetition": 3,
+        "seed": 220403,
+        "split": "shift",
+        "tape": "b32dcdce20e77cc6ee8f6db889a67ca122b73abdaf54eb3e9eb5ff8d079e7250"
+      },
+      {
+        "capacity": "brief",
+        "family": "double_burst",
+        "intensity": 0.085,
+        "repetition": 4,
+        "seed": 220404,
+        "split": "shift",
+        "tape": "97c5ee52fc1f3d6bd4ca613a43745b4d5cffab60a0e792a6a187ce292863f208"
+      },
+      {
+        "capacity": "brief",
+        "family": "double_burst",
+        "intensity": 0.085,
+        "repetition": 5,
+        "seed": 220405,
+        "split": "shift",
+        "tape": "b6018a79958f22fc774d3bf0c1fd78134e122c8e24bc4d756a82c7452247e2d1"
+      },
+      {
+        "capacity": "brief",
+        "family": "double_burst",
+        "intensity": 0.085,
+        "repetition": 6,
+        "seed": 220406,
+        "split": "shift",
+        "tape": "9ba6ee4bceb9bee300b842cc21ad302b1d00a0c975174c8896c59515edaeeaee"
+      },
+      {
+        "capacity": "brief",
+        "family": "double_burst",
+        "intensity": 0.085,
+        "repetition": 7,
+        "seed": 220407,
+        "split": "shift",
+        "tape": "6e6758a78d3e9f14355e42d28ca1b588769262f80f892037d11e59c0c90c5159"
+      },
+      {
+        "capacity": "brief",
+        "family": "double_burst",
+        "intensity": 0.085,
+        "repetition": 8,
+        "seed": 220408,
+        "split": "shift",
+        "tape": "99618c6a75952010f8ce72c1d3f622a65bf96785b1726f95cfabdda77a1207fb"
+      },
+      {
+        "capacity": "brief",
+        "family": "double_burst",
+        "intensity": 0.085,
+        "repetition": 9,
+        "seed": 220409,
+        "split": "shift",
+        "tape": "15571da237511c0b4d01972427fb52b725b9bca0fba46e9bf4e60bcae366007d"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "double_burst",
+        "intensity": 0.085,
+        "repetition": 0,
+        "seed": 220410,
+        "split": "shift",
+        "tape": "6a9e0d7f3c56f5b55b17986f4b45aba5b772dd092f09cf7d49622ac14f186d8e"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "double_burst",
+        "intensity": 0.085,
+        "repetition": 1,
+        "seed": 220411,
+        "split": "shift",
+        "tape": "9780fa58524451ffb5a9af1fb2f41df4d0655febb05f70727b145abfb1551116"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "double_burst",
+        "intensity": 0.085,
+        "repetition": 2,
+        "seed": 220412,
+        "split": "shift",
+        "tape": "9f5b76f4ab84b6cb114b4e01355675a5746737b4254ab9162425e268d2acae84"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "double_burst",
+        "intensity": 0.085,
+        "repetition": 3,
+        "seed": 220413,
+        "split": "shift",
+        "tape": "45fbc8fc9a66ca9d311a8c398c3a6bb445175f9ce270d1d70a6d42ccfe9ddbd7"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "double_burst",
+        "intensity": 0.085,
+        "repetition": 4,
+        "seed": 220414,
+        "split": "shift",
+        "tape": "1fcb7be3cb7f604252ab6a2f9048ceb69e423a244fc616ab3962d7df4f510544"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "double_burst",
+        "intensity": 0.085,
+        "repetition": 5,
+        "seed": 220415,
+        "split": "shift",
+        "tape": "0b96ca3b1f9b33f0384736f39ac28960faa07babd48fc208026a934cd1ca9d20"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "double_burst",
+        "intensity": 0.085,
+        "repetition": 6,
+        "seed": 220416,
+        "split": "shift",
+        "tape": "f6ec09c09dafa908d8e11707cea1f2f2b10940bb81f377dbcc48882dacbb4dd4"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "double_burst",
+        "intensity": 0.085,
+        "repetition": 7,
+        "seed": 220417,
+        "split": "shift",
+        "tape": "862c06040770aa7af665225dfd17a6669b79bac672b5ac3eb635e7c2ceb7ec47"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "double_burst",
+        "intensity": 0.085,
+        "repetition": 8,
+        "seed": 220418,
+        "split": "shift",
+        "tape": "df1f1ebece77a68910e52063eff464039081168e7881ce8d5f264c2bd40dfceb"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "double_burst",
+        "intensity": 0.085,
+        "repetition": 9,
+        "seed": 220419,
+        "split": "shift",
+        "tape": "9e020653564f4919cc6e0a84bcaff4d007bba760d0bcd53ea950a838c4e32a29"
+      },
+      {
+        "capacity": "normal",
+        "family": "double_burst",
+        "intensity": 0.085,
+        "repetition": 0,
+        "seed": 220420,
+        "split": "shift",
+        "tape": "c397e130287b3640496c247af180488c5b2e407da7c116c3b015e450222ce3f6"
+      },
+      {
+        "capacity": "normal",
+        "family": "double_burst",
+        "intensity": 0.085,
+        "repetition": 1,
+        "seed": 220421,
+        "split": "shift",
+        "tape": "f4b8f00ee83f7d58b41f2c83d4ee398f13687f68adb519b51a14c35e50b20b23"
+      },
+      {
+        "capacity": "normal",
+        "family": "double_burst",
+        "intensity": 0.085,
+        "repetition": 2,
+        "seed": 220422,
+        "split": "shift",
+        "tape": "9228b0ce6e570a1f280fbd18bf3402c3294cb1951f7006fe719aab728a0795dc"
+      },
+      {
+        "capacity": "normal",
+        "family": "double_burst",
+        "intensity": 0.085,
+        "repetition": 3,
+        "seed": 220423,
+        "split": "shift",
+        "tape": "a54aa02c9c241b1ae8ac700d8f0027a2b503295bfdd87f744628e69872f39157"
+      },
+      {
+        "capacity": "normal",
+        "family": "double_burst",
+        "intensity": 0.085,
+        "repetition": 4,
+        "seed": 220424,
+        "split": "shift",
+        "tape": "ea13e6990e3b0e564b3f0ec481fcd7e58401db6b8ce7523228af532af543adf4"
+      },
+      {
+        "capacity": "normal",
+        "family": "double_burst",
+        "intensity": 0.085,
+        "repetition": 5,
+        "seed": 220425,
+        "split": "shift",
+        "tape": "f169281117e56bb6e1ad10864071c8d9138fdcfcf63dc7cb46c2af2d616d6c8b"
+      },
+      {
+        "capacity": "normal",
+        "family": "double_burst",
+        "intensity": 0.085,
+        "repetition": 6,
+        "seed": 220426,
+        "split": "shift",
+        "tape": "98679f25a912d001399112633ba6628eea33ea617438c358cc94e99b7acc0791"
+      },
+      {
+        "capacity": "normal",
+        "family": "double_burst",
+        "intensity": 0.085,
+        "repetition": 7,
+        "seed": 220427,
+        "split": "shift",
+        "tape": "2256fe168dd56ec1974e6c6e02bba827beee0da2ef763e0395e3501ad3a03006"
+      },
+      {
+        "capacity": "normal",
+        "family": "double_burst",
+        "intensity": 0.085,
+        "repetition": 8,
+        "seed": 220428,
+        "split": "shift",
+        "tape": "a6412afeb0b3eb966c0bf3c344c0b79bc2aa667a7f355c9c3f6ee49656071e5c"
+      },
+      {
+        "capacity": "normal",
+        "family": "double_burst",
+        "intensity": 0.085,
+        "repetition": 9,
+        "seed": 220429,
+        "split": "shift",
+        "tape": "76cc5c9921d5aa3ec224869498f78ab8f6e7adc959aa731df71c8d79d30ad642"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "double_burst",
+        "intensity": 0.085,
+        "repetition": 0,
+        "seed": 220430,
+        "split": "shift",
+        "tape": "19899004fde2173b516f932a046123f5e251e009f411e8557afe889936407b65"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "double_burst",
+        "intensity": 0.085,
+        "repetition": 1,
+        "seed": 220431,
+        "split": "shift",
+        "tape": "7993ac51f79506ffc0af05b75c6cd46fb2e7048a4b9bcc2ba2b98dccdfab9ef6"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "double_burst",
+        "intensity": 0.085,
+        "repetition": 2,
+        "seed": 220432,
+        "split": "shift",
+        "tape": "ab220c5ba65b37826809fb7b919ff55a45e3954572b7b3108a51733b2a0174f0"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "double_burst",
+        "intensity": 0.085,
+        "repetition": 3,
+        "seed": 220433,
+        "split": "shift",
+        "tape": "d14b5708271d1eea1b19bdec0c0919456dba8a6a9fef2f79c1224f6091b2c817"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "double_burst",
+        "intensity": 0.085,
+        "repetition": 4,
+        "seed": 220434,
+        "split": "shift",
+        "tape": "c889f11a85acb38b7d9f219e21d037b9fcd99ca68e4179b4f763833739b5afb1"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "double_burst",
+        "intensity": 0.085,
+        "repetition": 5,
+        "seed": 220435,
+        "split": "shift",
+        "tape": "5b32acb1b89c9775616904302e6b028babfc6655e683159a344e2540cacc5e95"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "double_burst",
+        "intensity": 0.085,
+        "repetition": 6,
+        "seed": 220436,
+        "split": "shift",
+        "tape": "4e1de465d81edc5a217a35c4fa8de9a451690c94d1d8cda04b6477064a893c09"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "double_burst",
+        "intensity": 0.085,
+        "repetition": 7,
+        "seed": 220437,
+        "split": "shift",
+        "tape": "cee270f8cf3f937531131afad2b39c0f36759475c244ff4f649659f484e97aa8"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "double_burst",
+        "intensity": 0.085,
+        "repetition": 8,
+        "seed": 220438,
+        "split": "shift",
+        "tape": "cb8c05a5918d2ed420a69fec01572d979e15d75323c6219c01c7d14d435b07c9"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "double_burst",
+        "intensity": 0.085,
+        "repetition": 9,
+        "seed": 220439,
+        "split": "shift",
+        "tape": "4feb45eeac675e8e8482994ea2865244275d548ba2a885b14332bf1f7b56ff42"
+      },
+      {
+        "capacity": "brief",
+        "family": "double_burst",
+        "intensity": 0.13,
+        "repetition": 0,
+        "seed": 220440,
+        "split": "shift",
+        "tape": "ac79b6717ea7362f81eb2900d961ea31b51abc9330b42331b61536e8eadf8989"
+      },
+      {
+        "capacity": "brief",
+        "family": "double_burst",
+        "intensity": 0.13,
+        "repetition": 1,
+        "seed": 220441,
+        "split": "shift",
+        "tape": "e1117fd972c87ec151417cb6470fcf985e767562c337cf6cf5a43187862f8b8e"
+      },
+      {
+        "capacity": "brief",
+        "family": "double_burst",
+        "intensity": 0.13,
+        "repetition": 2,
+        "seed": 220442,
+        "split": "shift",
+        "tape": "dd5201438f7a1600456dad2f1b480f036537ea7da54a42e1c01ced8e842213be"
+      },
+      {
+        "capacity": "brief",
+        "family": "double_burst",
+        "intensity": 0.13,
+        "repetition": 3,
+        "seed": 220443,
+        "split": "shift",
+        "tape": "a6f06fdf6e6314e377e7db28829b220c4e5aa50012f658cf44a98fb44ed0cd09"
+      },
+      {
+        "capacity": "brief",
+        "family": "double_burst",
+        "intensity": 0.13,
+        "repetition": 4,
+        "seed": 220444,
+        "split": "shift",
+        "tape": "4a1bde39cdb87d7085068e2b877eda61d038574ef0c3495d05d26bacef660ac1"
+      },
+      {
+        "capacity": "brief",
+        "family": "double_burst",
+        "intensity": 0.13,
+        "repetition": 5,
+        "seed": 220445,
+        "split": "shift",
+        "tape": "c4eb512e69c6de1e8a9881efbe8472cfc7dd6aa68c52b4face436ecbeac25dfc"
+      },
+      {
+        "capacity": "brief",
+        "family": "double_burst",
+        "intensity": 0.13,
+        "repetition": 6,
+        "seed": 220446,
+        "split": "shift",
+        "tape": "537b3a8d598de7d772cb609180a513f65ea0a4e6f5e3b9aba136d56d74ac7934"
+      },
+      {
+        "capacity": "brief",
+        "family": "double_burst",
+        "intensity": 0.13,
+        "repetition": 7,
+        "seed": 220447,
+        "split": "shift",
+        "tape": "0bfaf08718e74cfd0bd47260ec6aeb97c3640ba883604d9ddfb8ac10350b5059"
+      },
+      {
+        "capacity": "brief",
+        "family": "double_burst",
+        "intensity": 0.13,
+        "repetition": 8,
+        "seed": 220448,
+        "split": "shift",
+        "tape": "81a5e20fc8185ad6da166a7aae94676acc209ab81b9832b152209039bde388bf"
+      },
+      {
+        "capacity": "brief",
+        "family": "double_burst",
+        "intensity": 0.13,
+        "repetition": 9,
+        "seed": 220449,
+        "split": "shift",
+        "tape": "d5bf3817d408345d178604a5c250863cd5c5c86e0dddbb91562cb87b9d548ce8"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "double_burst",
+        "intensity": 0.13,
+        "repetition": 0,
+        "seed": 220450,
+        "split": "shift",
+        "tape": "02f266e1f2bb54fd763fa45f295031c87164831077aba63a1481dd7aec6790c7"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "double_burst",
+        "intensity": 0.13,
+        "repetition": 1,
+        "seed": 220451,
+        "split": "shift",
+        "tape": "6d945def22d11f713e2dab28e07b4ec4c9f86f54a4d9a6a21c24714b488b6d7d"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "double_burst",
+        "intensity": 0.13,
+        "repetition": 2,
+        "seed": 220452,
+        "split": "shift",
+        "tape": "c0a746db6994c4efc065971d04c50b8f44f90b3e94c136277595154e57786102"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "double_burst",
+        "intensity": 0.13,
+        "repetition": 3,
+        "seed": 220453,
+        "split": "shift",
+        "tape": "ab173367e541524c1a7a0fa1363dace98b9e1d532bf9521677cc37550ef9a761"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "double_burst",
+        "intensity": 0.13,
+        "repetition": 4,
+        "seed": 220454,
+        "split": "shift",
+        "tape": "22f8013ed9f4e983f42fa1c89cdeb496f5a656642185f66b99a16523eafeee79"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "double_burst",
+        "intensity": 0.13,
+        "repetition": 5,
+        "seed": 220455,
+        "split": "shift",
+        "tape": "00bd435a5158c85cfba7e247095bb01010000cdf696faafd5fdc31274e804a88"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "double_burst",
+        "intensity": 0.13,
+        "repetition": 6,
+        "seed": 220456,
+        "split": "shift",
+        "tape": "7a5bc3943dbb7fb7d57b5935666a5df6130c84441d0b96a25f1ca43313ccbbd9"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "double_burst",
+        "intensity": 0.13,
+        "repetition": 7,
+        "seed": 220457,
+        "split": "shift",
+        "tape": "6a4cc2889b5a2013664f9b2d3347bd03711aef07842e5dedbfb4881e8e3a7787"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "double_burst",
+        "intensity": 0.13,
+        "repetition": 8,
+        "seed": 220458,
+        "split": "shift",
+        "tape": "1fd3456da9e460c4a0ea981492c3c7ed82f07ee24f6823c2d2716f64b1f462a6"
+      },
+      {
+        "capacity": "interrupted",
+        "family": "double_burst",
+        "intensity": 0.13,
+        "repetition": 9,
+        "seed": 220459,
+        "split": "shift",
+        "tape": "b3ed5ce0286671e34fad74e23fd3e13c422ac0094f2b2f4b7c9c50ad7c998579"
+      },
+      {
+        "capacity": "normal",
+        "family": "double_burst",
+        "intensity": 0.13,
+        "repetition": 0,
+        "seed": 220460,
+        "split": "shift",
+        "tape": "9a7920a913fe7605f66b896174b2941638c122aabf6d1992eaba709a56944aa7"
+      },
+      {
+        "capacity": "normal",
+        "family": "double_burst",
+        "intensity": 0.13,
+        "repetition": 1,
+        "seed": 220461,
+        "split": "shift",
+        "tape": "f8d0d8c0d80e27fb07ecb13be1e5cc533f1db1f5bd9b81ca2a1d8d1e5a52b8f3"
+      },
+      {
+        "capacity": "normal",
+        "family": "double_burst",
+        "intensity": 0.13,
+        "repetition": 2,
+        "seed": 220462,
+        "split": "shift",
+        "tape": "aeed7c0181716724d0e39ef61af87809bac5048f4471d3d3fef4b8d4c61f0840"
+      },
+      {
+        "capacity": "normal",
+        "family": "double_burst",
+        "intensity": 0.13,
+        "repetition": 3,
+        "seed": 220463,
+        "split": "shift",
+        "tape": "c13cc5bf7561ca205c594ebab92469da0e2e2615f13a97e8ff562c1bead5b72a"
+      },
+      {
+        "capacity": "normal",
+        "family": "double_burst",
+        "intensity": 0.13,
+        "repetition": 4,
+        "seed": 220464,
+        "split": "shift",
+        "tape": "43d4dd2569eb7861cfd6a7acbb156887c6ba6c8c51444992e1dd1d61482a421c"
+      },
+      {
+        "capacity": "normal",
+        "family": "double_burst",
+        "intensity": 0.13,
+        "repetition": 5,
+        "seed": 220465,
+        "split": "shift",
+        "tape": "9c4e40632a865fc60bf6da44124556d861f531096e9dfbba60f0a946b8ccfb7e"
+      },
+      {
+        "capacity": "normal",
+        "family": "double_burst",
+        "intensity": 0.13,
+        "repetition": 6,
+        "seed": 220466,
+        "split": "shift",
+        "tape": "748ba1e4ab5d9098476d8d84bc0696724bdbbee9b3566931443f22780defbb5f"
+      },
+      {
+        "capacity": "normal",
+        "family": "double_burst",
+        "intensity": 0.13,
+        "repetition": 7,
+        "seed": 220467,
+        "split": "shift",
+        "tape": "399741c3033de4a41d0662ee616d85599d7cd7299b5c3519b1dc31ea49057e5f"
+      },
+      {
+        "capacity": "normal",
+        "family": "double_burst",
+        "intensity": 0.13,
+        "repetition": 8,
+        "seed": 220468,
+        "split": "shift",
+        "tape": "fff7ae8f746de42319dfecda39a0176981e7ea64346449fb682c7ef140464561"
+      },
+      {
+        "capacity": "normal",
+        "family": "double_burst",
+        "intensity": 0.13,
+        "repetition": 9,
+        "seed": 220469,
+        "split": "shift",
+        "tape": "d0bc9027e8b5d166ea408344bd29229416fffd59712727ce3322cb4d140f4e09"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "double_burst",
+        "intensity": 0.13,
+        "repetition": 0,
+        "seed": 220470,
+        "split": "shift",
+        "tape": "3c46f9b70357641d76607a9909e8047a6ee6054c97001aff5618c9116de65165"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "double_burst",
+        "intensity": 0.13,
+        "repetition": 1,
+        "seed": 220471,
+        "split": "shift",
+        "tape": "6b439ee11cc774b4669efac5f658cf1ed665dd7e76fb7c0e672b9521855d2d21"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "double_burst",
+        "intensity": 0.13,
+        "repetition": 2,
+        "seed": 220472,
+        "split": "shift",
+        "tape": "82d0de192cdf93dc1e3d030e8bd982fb71874b706ddd180a2981ca5b1a97d707"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "double_burst",
+        "intensity": 0.13,
+        "repetition": 3,
+        "seed": 220473,
+        "split": "shift",
+        "tape": "f4c21013c843418246f100be2174e7e3f5d042239d87692b318e00204c3aaf47"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "double_burst",
+        "intensity": 0.13,
+        "repetition": 4,
+        "seed": 220474,
+        "split": "shift",
+        "tape": "2acb203f2e7a90e7a6468062945d133127e75ba3551960fe65f1df8b705ddc50"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "double_burst",
+        "intensity": 0.13,
+        "repetition": 5,
+        "seed": 220475,
+        "split": "shift",
+        "tape": "08f4e8aaf42c313f4f527fab0bdebf98bc5752eff870a574e922c0f9833f87b6"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "double_burst",
+        "intensity": 0.13,
+        "repetition": 6,
+        "seed": 220476,
+        "split": "shift",
+        "tape": "372ed4e46a77cde79c75ed4d4512722c8fba92f5909da10e5ab7ebc25b826cfd"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "double_burst",
+        "intensity": 0.13,
+        "repetition": 7,
+        "seed": 220477,
+        "split": "shift",
+        "tape": "357f1c7c135179f71a7a416cd0dd387d11fb2baef55a9393680ad97d89ae62ec"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "double_burst",
+        "intensity": 0.13,
+        "repetition": 8,
+        "seed": 220478,
+        "split": "shift",
+        "tape": "ef93445aa6805a405c5a5fc057851ec1e5a4831c7cc1857d26dbde75e0869afd"
+      },
+      {
+        "capacity": "prolonged",
+        "family": "double_burst",
+        "intensity": 0.13,
+        "repetition": 9,
+        "seed": 220479,
+        "split": "shift",
+        "tape": "f8190ee0a5cb48348d065e9a79cad65c592f80786e16d2f5635e7b614bef90e4"
+      }
+    ],
+    "reserve_units": 12,
+    "restricted_limit": 1.05,
+    "seed": 42,
+    "spacing": 600,
+    "test": "1e33a47878bdb6dad370dce8d33497e3d074303f4969b41adc2835e6f757ceca"
+  }
+}

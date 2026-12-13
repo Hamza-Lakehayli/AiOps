@@ -1,0 +1,61 @@
+{
+  "target": "bgl_future_alert_episode",
+  "cohort_percent": 5,
+  "bounds": {
+    "train": [
+      1117838570,
+      1130824800
+    ],
+    "validation": [
+      1130824800,
+      1132680000
+    ],
+    "test": [
+      1132680000,
+      1136390406
+    ]
+  },
+  "counts": {
+    "train": {
+      "episodes": 7649,
+      "covered_5m": 760,
+      "covered_30m": 2447,
+      "windows": 2752247,
+      "positive_windows": 19854,
+      "monitored_location_days": 45553
+    },
+    "validation": {
+      "windows": 177524,
+      "positive_windows": 690,
+      "episodes": 623,
+      "covered_5m": 44,
+      "covered_30m": 91,
+      "monitored_location_days": 3097
+    },
+    "test": {
+      "windows": 379243,
+      "positive_windows": 512,
+      "episodes": 1592,
+      "covered_5m": 148,
+      "covered_30m": 155,
+      "monitored_location_days": 6209
+    }
+  },
+  "purged_episodes": 0,
+  "window_seconds": 1800,
+  "step_seconds": 60,
+  "horizon_seconds": 600,
+  "episode_gap_seconds": 300,
+  "development_sufficient": true,
+  "numeric_features": [
+    "n_logs",
+    "n_warning",
+    "n_severe",
+    "n_error",
+    "n_fatal",
+    "n_failure",
+    "n_components",
+    "message_missing_fraction",
+    "seconds_since_last_log"
+  ]
+}

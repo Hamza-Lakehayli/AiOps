@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1000" viewBox="0 0 1440 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Calcul des scores et analyse Qwen pendant le rejeu BGL</title>
+  <desc id="desc">Chaque tick délimite une fenêtre de 30 minutes pour un emplacement. La règle, les deux forêts V1 et la régression V3 calculent les scores. Le mode complet prépare les logs, classe les indices, produit une décision et valide les citations. Les références et les logs futurs sont exclus du scoring.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#2d6768"/>
+    </marker>
+    <marker id="qwen-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#6a538d"/>
+    </marker>
+    <style>
+      text { font-family: "Segoe UI", Arial, sans-serif; fill: #142c39; }
+      .title { font-size: 42px; font-weight: 750; letter-spacing: -1px; }
+      .subtitle { font-size: 18px; fill: #435c65; }
+      .section, .tag, .code { font-family: Consolas, "Liberation Mono", monospace; }
+      .section { font-size: 14px; font-weight: 700; letter-spacing: 1.5px; fill: #1a6161; }
+      .tag, .code { font-size: 13px; fill: #435c65; }
+      .heading { font-size: 20px; font-weight: 700; }
+      .copy { font-size: 16px; fill: #314a57; }
+      .small { font-size: 14px; fill: #435c65; }
+      .box { fill: #fbfdfb; stroke: #acc9c6; stroke-width: 1.5; }
+      .agent { fill: #e9e0f6; stroke: #b8a4d0; stroke-width: 1.5; }
+      .deterministic { fill: #fcfaff; stroke: #c8b9d9; stroke-width: 1.5; }
+      .trunk, .edge, .qwen-edge { fill: none; stroke-width: 2; stroke-linejoin: round; }
+      .trunk, .edge { stroke: #2d6768; }
+      .edge { marker-end: url(#arrow); }
+      .qwen-edge { stroke: #6a538d; marker-end: url(#qwen-arrow); }
+      .qwen-copy { fill: #523b73; }
+    </style>
+  </defs>
+
+  <rect width="1440" height="1000" fill="#f3f8f5"/>
+  <rect x="48" y="36" width="7" height="86" rx="3" fill="#24837d"/>
+  <text x="72" y="51" class="section">SURVEILLANCE DES LOGS BGL / 02</text>
+  <text x="72" y="91" class="title">Modèles et agents Qwen</text>
+  <text x="72" y="120" class="subtitle">Des fenêtres de logs aux avertissements d’épisode BGL</text>
+  <text x="1380" y="53" class="tag" text-anchor="end">FONCTIONNEMENT DU REJEU</text>
+
+  <rect x="64" y="150" width="1312" height="84" rx="13" fill="#153c44"/>
+  <text x="86" y="182" class="heading" style="fill:#fff">Logs consommés via Kafka et tick minute t</text>
+  <text x="86" y="207" class="copy" style="fill:#e1f3ee">Un emplacement · 30 minutes · logs strictement antérieurs à t</text>
+  <text x="1354" y="182" text-anchor="end" class="tag" style="fill:#cce5df">HORIZON : 10 MINUTES</text>
+  <text x="1354" y="207" text-anchor="end" class="small" style="fill:#e1f3ee">Aucun score si la fenêtre est vide.</text>
+
+  <rect x="32" y="257" width="1376" height="296" rx="16" fill="#e5efeb"/>
+  <rect x="32" y="578" width="1376" height="351" rx="16" fill="#f0eaf7"/>
+  <path class="trunk" d="M720 234V321M218 321H1230"/>
+  <path class="edge" d="M218 321V339"/>
+  <path class="edge" d="M555 321V339"/>
+  <path class="edge" d="M892 321V339"/>
+  <path class="edge" d="M1230 321V339"/>
+  <path class="qwen-edge" d="M77 234V245H44V692H61"/>
+  <text x="64" y="285" class="section">01 / SCORES · LES DEUX MODES</text>
+  <text x="64" y="308" class="small">Scores recalculés avec les modèles et seuils gelés. Le mode rapide ne sollicite pas Ollama.</text>
+  <text x="1376" y="302" text-anchor="end" class="code">logml_demo/scoring.py</text>
+
+  <g transform="translate(64 342)">
+    <rect class="box" width="300" height="135" rx="12"/>
+    <text x="16" y="25" class="tag">RÉFÉRENCE · SANS ENTRAÎNEMENT</text>
+    <text x="16" y="51" class="heading">Règle de sévérité</text>
+    <text x="16" y="77" class="copy">Compte WARNING, SEVERE, ERROR,</text>
+    <text x="16" y="98" class="copy">FATAL et FAILURE sur 30 min.</text>
+    <text x="16" y="121" class="small">Score : nombre de lignes concernées</text>
+  </g>
+  <g transform="translate(401 342)">
+    <rect class="box" width="300" height="135" rx="12"/>
+    <text x="16" y="25" class="tag">V1 · ENTRAÎNÉ</text>
+    <text x="16" y="51" class="heading">Forêt numérique</text>
+    <text x="16" y="77" class="copy">Neuf statistiques : volume,</text>
+    <text x="16" y="98" class="copy">gravité, composants et cadence.</text>
+    <text x="16" y="121" class="small">Score : indice de 0 à 1</text>
+  </g>
+  <g transform="translate(738 342)">
+    <rect class="box" width="300" height="135" rx="12"/>
+    <text x="16" y="25" class="tag">V1 · ENTRAÎNÉ</text>
+    <text x="16" y="51" class="heading">Forêt hybride</text>
+    <text x="16" y="77" class="copy">Mêmes statistiques, complétées</text>
+    <text x="16" y="98" class="copy">par un vecteur MiniLM moyen.</text>
+    <text x="16" y="121" class="small">MiniLM représente le texte en 384 dimensions.</text>
+  </g>
+  <g transform="translate(1075 342)">
+    <rect class="box" width="301" height="135" rx="12"/>
+    <text x="16" y="25" class="tag">V3 · ENTRAÎNÉ</text>
+    <text x="16" y="51" class="heading">Régression logistique</text>
+    <text x="16" y="77" class="copy">9 statistiques sur 30 min</text>
+    <text x="16" y="98" class="copy">+ 6 compteurs sur 5 min.</text>
+    <text x="16" y="121" class="small">Variante 30 min seule comparée hors ligne</text>
+  </g>
+  <text x="64" y="504" class="copy">
+    <tspan font-weight="700">Vérifications simulées :</tspan><tspan> règle de sévérité, avec une pause de 5 minutes entre émissions. </tspan>
+    <tspan font-weight="700">Statut :</tspan><tspan> prévision V3 (ou forêt hybride) et gravité récente.</tspan>
+  </text>
+  <text x="64" y="529" class="small">Chaque ligne affiche un score et un seuil. Le graphique V1 représente le rapport score ÷ seuil ; le seuil correspond à 1,0.</text>
+
+  <text x="64" y="607" class="section qwen-copy">02 / ANALYSE QWEN · MODE COMPLET</text>
+  <text x="64" y="631" class="small">Une analyse par tick avec de nouveaux logs, dans l’ordre des fenêtres. La file continue après la fin du rejeu.</text>
+  <text x="1376" y="607" text-anchor="end" class="code qwen-copy">LANGGRAPH + LANGCHAIN · OLLAMA LOCAL</text>
+  <path class="qwen-edge" d="M300 720H330"/>
+  <path class="qwen-edge" d="M569 720H599"/>
+  <path class="qwen-edge" d="M838 720H868"/>
+  <path class="qwen-edge" d="M1107 720H1137"/>
+  <path class="qwen-edge" d="M1258 790V812"/>
+
+  <g transform="translate(64 651)">
+    <rect class="deterministic" width="236" height="139" rx="12"/>
+    <text x="15" y="25" class="tag qwen-copy">PYTHON</text>
+    <text x="15" y="51" class="heading">Lire la fenêtre</text>
+    <text x="15" y="77" class="copy">Retenir les logs antérieurs</text>
+    <text x="15" y="99" class="copy">au tick, pour cet emplacement.</text>
+  </g>
+  <g transform="translate(333 651)">
+    <rect class="deterministic" width="236" height="139" rx="12"/>
+    <text x="15" y="25" class="tag qwen-copy">PYTHON</text>
+    <text x="15" y="51" class="heading">Filtrer et trier</text>
+    <text x="15" y="77" class="copy">Compter sur 30 min et 5 min.</text>
+    <text x="15" y="99" class="copy">Retenir jusqu’à 24 lignes,</text>
+    <text x="15" y="121" class="copy">puis les trier par date.</text>
+  </g>
+  <g transform="translate(602 651)">
+    <rect class="agent" width="236" height="139" rx="12"/>
+    <text x="15" y="25" class="tag qwen-copy">QWEN3.5:4B · APPEL 1</text>
+    <text x="15" y="51" class="heading">Classer les indices</text>
+    <text x="15" y="77" class="copy">Classer jusqu’à cinq lignes</text>
+    <text x="15" y="99" class="copy">par pertinence.</text>
+    <text x="15" y="121" class="copy">Identifiants : L01, L02…</text>
+  </g>
+  <g transform="translate(871 651)">
+    <rect class="agent" width="236" height="139" rx="12"/>
+    <text x="15" y="25" class="tag qwen-copy">QWEN3.5:4B · APPEL 2</text>
+    <text x="15" y="51" class="heading">Décider</text>
+    <text x="15" y="77" class="copy">Alerte, absence ou abstention.</text>
+    <text x="15" y="99" class="copy">Donner une justification</text>
+    <text x="15" y="121" class="copy">et jusqu’à trois citations.</text>
+  </g>
+  <g transform="translate(1140 651)">
+    <rect class="deterministic" width="236" height="139" rx="12"/>
+    <text x="15" y="25" class="tag qwen-copy">PYTHON</text>
+    <text x="15" y="51" class="heading">Valider la réponse</text>
+    <text x="15" y="77" class="copy">Vérifier format et citations.</text>
+    <text x="15" y="99" class="copy">Une alerte doit citer une</text>
+    <text x="15" y="121" class="copy">ligne classée.</text>
+  </g>
+
+  <rect x="64" y="815" width="1312" height="87" rx="12" fill="#fbf8ff" stroke="#c8b9d9"/>
+  <text x="84" y="843" class="heading">Panneau expérimental Qwen</text>
+  <text x="84" y="868" class="copy">Décision, citations, latence, motif de rejet et disponibilité après l’horizon.</text>
+  <text x="84" y="889" class="small">L’heure de publication permet de mesurer l’avance réelle sur l’horloge du rejeu.</text>
+  <text x="1356" y="843" text-anchor="end" class="code qwen-copy">logml/qwen_agents.py · logml_demo/qwen_worker.py</text>
+
+  <text x="64" y="961" class="small">Les logs futurs et références d’épisode sont exclus des données remises aux modèles.</text>
+  <text x="64" y="980" class="small">Les vérifications sont simulées ; elles n’agissent pas sur le système rejoué.</text>
+</svg>

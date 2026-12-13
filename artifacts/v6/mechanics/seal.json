@@ -1,0 +1,16 @@
+{
+  "digest": "9dceea2491818af317fc8b1acd0a526f5874f83b9b72174e5a74567a35dfb1cd",
+  "files": {
+    "report.json": "6df6f24baad29f5d709fbfd3ec4f3868e4fdbd1e39af5a6e66f0b8f701cfb172"
+  },
+  "inputs": {
+    "code": {
+      "prevention_agent": "24f1e51b14bc0f025c6bf73b42f73e9416056565c0c3531e897747bc088fa2be",
+      "prevention_loop": "7e89020149eb819996c5f35640c3f986d003c87273a83031f980ed606bc96146",
+      "prevention_policy": "611b134d9c7306b778efcf90d4738f9b67988cd5c10e6fa7221a2c4f64e2b945",
+      "prevention_sim": "8c6cb24b337b4ddf32e5cd338b5d9d29035b9a940cb31ca84be3db4a23ea5de0",
+      "v6_evidence": "2057b45145705a22c3c3b40cbef4d525390ad483dc4f3691288b69810888faa6"
+    },
+    "fixture": "f8b98cc97d933af169a7fe5c4a59ea999abb0341a829a3e7e732ea3f1d19321e"
+  }
+}

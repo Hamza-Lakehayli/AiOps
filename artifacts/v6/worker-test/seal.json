@@ -1,0 +1,14 @@
+{
+  "digest": "1e33a47878bdb6dad370dce8d33497e3d074303f4969b41adc2835e6f757ceca",
+  "files": {
+    "eligibility.json": "3120a85d774f5d846030c1071ccbb95bc5b3900e0fc42403624dbceba40310a1"
+  },
+  "inputs": {
+    "code": {
+      "prevention_validation": "a85a83092f84cd9c3add18c9b67f0860c26879a75b85187cd81331c2327656ce",
+      "v6_evidence": "2057b45145705a22c3c3b40cbef4d525390ad483dc4f3691288b69810888faa6",
+      "worker_evaluate": "80ae42a433cb3d9715dd02f48b3829672df2c4b45329bf277a5973a7eaf63345"
+    },
+    "fit": "0bc16023541a56ce78c68307c15e33f9199f00881ffd63890cd73010851777ed"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "candidate": "extended",
+  "diagnostic_challenger": "extended",
+  "thresholds": {
+    "base": 0.030088201212388185,
+    "extended": 0.028028607571692763,
+    "recent": 0.9253153582297252,
+    "rule": 2
+  }
+}

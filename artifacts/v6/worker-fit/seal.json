@@ -1,0 +1,33 @@
+{
+  "digest": "0bc16023541a56ce78c68307c15e33f9199f00881ffd63890cd73010851777ed",
+  "files": {
+    "models.pkl": "67005a32da553c5f3ed63e12e039cdfc887bac7ee2b443c5f2863e6bd1ffb169",
+    "report.json": "e4c26edbdb07d8a4a51fa96856b3a970236d417eaa918bfcfbfa24d737ad6e8a",
+    "tapes.json": "ee8d37ba1b95f5c5329d90f3ae53b7046869af4acf086b5a7791d2d8187c6c90"
+  },
+  "inputs": {
+    "budget": 1,
+    "code": {
+      "detection_audit": "b31e75924f05086dcd9ff3c4239971a19eb4fb41e4456800daf076b1cfb08b21",
+      "prevention_detector": "35752ea9f6eb13d8265a838d6599722342729679e8c2e358591f7f9ad3a9fc6b",
+      "prevention_selection": "291809103174a5d2123c869ede00639ba85b4338a8eb49e2e28507df4aac97ea",
+      "prevention_sim": "8c6cb24b337b4ddf32e5cd338b5d9d29035b9a940cb31ca84be3db4a23ea5de0",
+      "v6_evidence": "2057b45145705a22c3c3b40cbef4d525390ad483dc4f3691288b69810888faa6",
+      "worker_features": "a217908d6701babe08e80d5660bc3750039bfd85d0aecf4a7628883ca2948dea",
+      "worker_models": "226855c1649760a3da7b0c421bb3d89527f75ce174e7daadee7ae43c0adcefd8",
+      "worker_sim": "be10035b38705ebb4df5529c1c5351e1497f6bcdfd403065e808df51808d2f4a",
+      "worker_truth": "bfe2249787edbff6bf97dcccc6ddd24ebb9637c4e13ac06e5a0e4d5e2e39dd0c"
+    },
+    "cooldown": 300,
+    "quantiles": [
+      0.9,
+      0.95,
+      0.975,
+      0.99,
+      0.995,
+      0.999,
+      1.0
+    ],
+    "version": "fifo-v6.1"
+  }
+}

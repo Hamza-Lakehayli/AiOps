@@ -1,0 +1,37 @@
+classDiagram
+    accTitle: Classes principales du rejeu BGL
+    accDescr: RunService coordonne RunRecord et le scorer. LiveScorer étend RuleScorer. Le mode complet associe au rejeu un QwenWorker qui utilise LocalQwen.
+    direction LR
+
+    class RunService {
+        start()
+        stop()
+        get_run()
+    }
+    class RunRecord {
+        run_id
+        mode
+        state
+        cursor_epoch
+    }
+    class RuleScorer {
+        push_log()
+        score_tick()
+    }
+    class LiveScorer {
+        score_tick()
+    }
+    class QwenWorker {
+        push()
+        tick()
+        close()
+    }
+    class LocalQwen {
+        graph
+    }
+
+    RunService "1" o-- "0..1" RunRecord
+    RunService ..> RuleScorer
+    RuleScorer <|-- LiveScorer
+    RunRecord "1" o-- "0..1" QwenWorker : complet
+    QwenWorker ..> LocalQwen

@@ -1,0 +1,7 @@
+FROM python:3.11-slim-bookworm
+RUN apt-get update && apt-get install -y --no-install-recommends openjdk-17-jre-headless \
+    && rm -rf /var/lib/apt/lists/*
+COPY --from=apache/spark:3.5.6 /opt/spark /opt/spark
+ENV SPARK_HOME=/opt/spark
+ENV PYTHONPATH=/opt/spark/python/lib/pyspark.zip:/opt/spark/python/lib/py4j-0.10.9.7-src.zip
+RUN python -m pip install --no-cache-dir pytest==8.4.2 boto3==1.40.1

@@ -1,0 +1,365 @@
+{
+  "digest": "b60b99a7df23bc4493629117ab8f3b630f8b3d7e5b638e0e1de4c543b985c79c",
+  "files": {
+    "report.json": "bbff74412734185360af4c8d15c77ea976e07e18b43fb081297f67504cbd2837"
+  },
+  "inputs": {
+    "code": {
+      "qwen_agents": "a7d09836fc212900a9d6a4eb42bb37f6ac3332e755bfd38e2882dbe021d5f91d",
+      "qwen_benchmark": "1851573d007af2cbffb5ba5e4d6af89a07ab16c6f42375d6729f71cac7b0c6a5",
+      "qwen_inputs": "8f6352103d01d8eb8c36065a5d1db6f1b24e24c7ef06ee789117fb3c10140cfa",
+      "qwen_role_audit": "4aef0fb4140213917eabab9578c615833ebb0fe52a7cfc2e2e578e98133491f5",
+      "v6_evidence": "2057b45145705a22c3c3b40cbef4d525390ad483dc4f3691288b69810888faa6"
+    },
+    "hardware": "Intel64 Family 6 Model 142 Stepping 10, GenuineIntel",
+    "keys": [
+      [
+        [
+          "R41-M1-N4-I:J18-U01",
+          1132584300
+        ],
+        "1bc120634ea4a66ccd9843ee9e25525ebae6086f9d32372de9b5defdf2477e17",
+        {
+          "eligible": true,
+          "onset": 1132584623,
+          "panel": "case_control",
+          "rule": false
+        }
+      ],
+      [
+        [
+          "R57-M1-N0-I:J18-U11",
+          1132613700
+        ],
+        "32fc1608db087fc87720ce3207fb37939b2eea2da75698383765f995abcc8fdf",
+        {
+          "eligible": true,
+          "onset": 1132614056,
+          "panel": "case_control",
+          "rule": false
+        }
+      ],
+      [
+        [
+          "R11-M1-N3-C:J03-U01",
+          1131068040
+        ],
+        "6c83185abb7992a1d495590466eaf3f143a042b41e18bd5d6ba4a0bb1debffbb",
+        {
+          "eligible": true,
+          "onset": null,
+          "panel": "complete",
+          "rule": false
+        }
+      ],
+      [
+        [
+          "R44-M0-N4-I:J18-U11",
+          1132600500
+        ],
+        "3c74ef3cc60b3b4de819d77e1ba4251ccc8eae4e4f0dbc7b489bb1d004ef02f7",
+        {
+          "eligible": true,
+          "onset": null,
+          "panel": "case_control",
+          "rule": false
+        }
+      ],
+      [
+        [
+          "R63-M0-NA-C:J15-U11",
+          1131057300
+        ],
+        "94574c88296a6ea7e043cd92d5e6457ab3413a16634533d3d51e0702ace428dc",
+        {
+          "eligible": true,
+          "onset": null,
+          "panel": "complete",
+          "rule": false
+        }
+      ],
+      [
+        [
+          "R30-M0-N0-I:J18-U11",
+          1132613760
+        ],
+        "b4a36bd2bd17d5c9cdcc88effdad92516e55fa92e2d6df062302b4264097deb4",
+        {
+          "eligible": true,
+          "onset": 1132614052,
+          "panel": "case_control",
+          "rule": false
+        }
+      ],
+      [
+        [
+          "R06-M0-N8-C:J06-U01",
+          1131064440
+        ],
+        "79f253b4536b206dba5e11af9a2f0948819c4c739a34a61cecd4e738b686bfde",
+        {
+          "eligible": true,
+          "onset": null,
+          "panel": "complete",
+          "rule": false
+        }
+      ],
+      [
+        [
+          "R30-M0-N0-I:J18-U01",
+          1132317480
+        ],
+        "762043641b2a9311927d57a91850be20ece4f5d52fdafc6ca75fb7f6d2da7429",
+        {
+          "eligible": true,
+          "onset": null,
+          "panel": "case_control",
+          "rule": false
+        }
+      ],
+      [
+        [
+          "R26-M1-NF-C:J11-U01",
+          1131065100
+        ],
+        "002f41e9946fa9083f3e794517736a02d7d250ed3ba9284fbbc25d801fc54914",
+        {
+          "eligible": true,
+          "onset": null,
+          "panel": "complete",
+          "rule": false
+        }
+      ],
+      [
+        [
+          "R44-M1-N3-C:J16-U01",
+          1131064200
+        ],
+        "07beb8732ae91a69a26e374cb3d7a5e21b9c2c6305505fbcfd83a9075aaa9529",
+        {
+          "eligible": true,
+          "onset": null,
+          "panel": "complete",
+          "rule": false
+        }
+      ],
+      [
+        [
+          "R12-M1-NC-I:J18-U01",
+          1132613700
+        ],
+        "3da720e373894a93d44357370d011f82a93b537c4cd5bfe8740825b39af0a447",
+        {
+          "eligible": true,
+          "onset": 1132614047,
+          "panel": "case_control",
+          "rule": false
+        }
+      ],
+      [
+        [
+          "R44-M1-N3-C:J16-U01",
+          1131064080
+        ],
+        "0f0e7bf71d835cba0023749ca960a3bf3e8a743ac87a0603842c1123687552a5",
+        {
+          "eligible": true,
+          "onset": null,
+          "panel": "complete",
+          "rule": false
+        }
+      ],
+      [
+        [
+          "R71-M1-NA-C:J16-U01",
+          1132234500
+        ],
+        "0f805f9f05916633572fc54a1fa39789111da5ed552ed169e581f1981870d1f2",
+        {
+          "eligible": true,
+          "onset": null,
+          "panel": "case_control",
+          "rule": false
+        }
+      ],
+      [
+        [
+          "R41-M0-NE-C:J15-U11",
+          1131063660
+        ],
+        "3d319e7111b5cfe77e763fc493acc0fccd86b6901d6ae562fed87dadbc93430a",
+        {
+          "eligible": true,
+          "onset": null,
+          "panel": "complete",
+          "rule": false
+        }
+      ],
+      [
+        [
+          "R06-M0-N8-C:J06-U01",
+          1131064500
+        ],
+        "a9ffe3debca01464e9477162339e6dd7780e2a231cfa99a0385308a364afed7a",
+        {
+          "eligible": true,
+          "onset": null,
+          "panel": "complete",
+          "rule": false
+        }
+      ],
+      [
+        [
+          "R55-M1-NC-I:J18-U01",
+          1132613400
+        ],
+        "a54fcefdc88d3d42d8857b3eaa0a3e7d181643262960e4d5d69e7e918300aba4",
+        {
+          "eligible": true,
+          "onset": 1132613973,
+          "panel": "case_control",
+          "rule": false
+        }
+      ],
+      [
+        [
+          "R26-M1-NF-C:J11-U01",
+          1131067200
+        ],
+        "e8e9ec47c47f1025818883e89621f1a9642993b9ac53d9f1e7e4d2eb54913219",
+        {
+          "eligible": true,
+          "onset": null,
+          "panel": "complete",
+          "rule": false
+        }
+      ],
+      [
+        [
+          "R57-M0-NE-C:J02-U01",
+          1132111800
+        ],
+        "9e2b2a06c5d7abd5e7edd85ab7f3bcab3ee5534115188f519b36a1c9c3d64783",
+        {
+          "eligible": true,
+          "onset": null,
+          "panel": "case_control",
+          "rule": true
+        }
+      ],
+      [
+        [
+          "R11-M1-N3-C:J03-U01",
+          1131068100
+        ],
+        "2b9bb6f11d22dbdd70f7ae806bec192b34d8154fd1cc1ac6a7396cc5e3f9e1fe",
+        {
+          "eligible": true,
+          "onset": null,
+          "panel": "complete",
+          "rule": false
+        }
+      ],
+      [
+        [
+          "R33-M0-N8-I:J18-U01",
+          1132318800
+        ],
+        "b443b98953aabaef8151d1716f539283d31776b54569db0b4268d4b3070a73c6",
+        {
+          "eligible": true,
+          "onset": null,
+          "panel": "case_control",
+          "rule": false
+        }
+      ],
+      [
+        [
+          "R41-M0-NE-C:J15-U11",
+          1131063900
+        ],
+        "12d34d0b7dff2ebd1ba195f14d265a88e68a4a38ff7fa045e8039b51e8bf26e8",
+        {
+          "eligible": true,
+          "onset": null,
+          "panel": "complete",
+          "rule": false
+        }
+      ],
+      [
+        [
+          "R44-M0-N4-I:J18-U11",
+          1132613400
+        ],
+        "c1b8b54fb6010d997fe98d871d9d0ce924927fa09d32f6ec76c15a3b4506ce32",
+        {
+          "eligible": true,
+          "onset": 1132613980,
+          "panel": "case_control",
+          "rule": false
+        }
+      ],
+      [
+        [
+          "R27-M1-N3-C:J16-U11",
+          1131065100
+        ],
+        "83b84eb3f0f51b85266390bbc4cca55947b2c43da22245fd4d9f210f5c33caff",
+        {
+          "eligible": true,
+          "onset": null,
+          "panel": "complete",
+          "rule": false
+        }
+      ],
+      [
+        [
+          "R63-M0-NA-C:J15-U11",
+          1131057600
+        ],
+        "c3a0139cbf9c66d90781348c37487e82d8f43ecbcb01386db9a93ee05ad229a3",
+        {
+          "eligible": true,
+          "onset": null,
+          "panel": "complete",
+          "rule": false
+        }
+      ]
+    ],
+    "os": "Windows-10-10.0.19045-SP0",
+    "runtime": {
+      "adapter": "structured",
+      "details": {
+        "context_length": 262144,
+        "embedding_length": 2560,
+        "families": [
+          "qwen35"
+        ],
+        "family": "qwen35",
+        "format": "gguf",
+        "parameter_size": "4.2B",
+        "parent_model": "model.gguf",
+        "quantization_level": "Q4_K_M",
+        "runner": "llamacpp"
+      },
+      "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "graph_version": 1,
+      "model": "qwen3.5:4b",
+      "ollama": "0.40.3",
+      "packages": {
+        "langchain-core": "1.8.5",
+        "langchain-ollama": "1.2.0",
+        "langgraph": "1.2.24"
+      },
+      "prompt_hash": "48ba5329685029fe9e617ccc4a52f22a77e8190eefb55a5b9578b4a3ba45061d",
+      "settings": {
+        "keep_alive": "5m",
+        "num_ctx": 4096,
+        "num_predict": 256,
+        "reasoning": false,
+        "seed": 42,
+        "temperature": 0
+      }
+    }
+  }
+}

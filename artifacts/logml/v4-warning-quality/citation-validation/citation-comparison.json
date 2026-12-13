@@ -1,0 +1,140 @@
+{
+  "split": "validation",
+  "keys": [
+    [
+      "R27-M1-N3-C:J16-U11",
+      1131067500
+    ],
+    [
+      "R27-M1-N3-C:J16-U11",
+      1131067260
+    ],
+    [
+      "R63-M0-NA-C:J15-U11",
+      1131057240
+    ],
+    [
+      "R04-M0-N8-I:J18-U01",
+      1132588500
+    ]
+  ],
+  "variants": {
+    "baseline": {
+      "runtime": {
+        "model": "qwen3.5:4b",
+        "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "details": {
+          "parent_model": "model.gguf",
+          "format": "gguf",
+          "family": "qwen35",
+          "families": [
+            "qwen35"
+          ],
+          "parameter_size": "4.2B",
+          "quantization_level": "Q4_K_M",
+          "context_length": 262144,
+          "embedding_length": 2560,
+          "runner": "llamacpp"
+        },
+        "ollama": "0.40.3",
+        "settings": {
+          "temperature": 0,
+          "seed": 42,
+          "reasoning": false,
+          "num_ctx": 4096,
+          "num_predict": 256,
+          "keep_alive": "5m"
+        },
+        "graph_version": 1,
+        "prompt_hash": "48ba5329685029fe9e617ccc4a52f22a77e8190eefb55a5b9578b4a3ba45061d",
+        "packages": {
+          "langgraph": "1.2.24",
+          "langchain-core": "1.8.5",
+          "langchain-ollama": "1.2.0"
+        },
+        "adapter": "structured"
+      },
+      "provenance": "fe2ea7ffd7fe2a457be7de169f77da32435a3cb77753c1e3a3c38f67c6c627ae",
+      "completion": {
+        "planned": 4,
+        "attempted": 4,
+        "status_counts": {
+          "valid": 1,
+          "invalid": 3,
+          "timeout": 0,
+          "unavailable": 0
+        },
+        "abstentions": 0,
+        "attempted_p50_p95": [
+          94.84545,
+          130.032005
+        ],
+        "valid_p50_p95": [
+          65.7069,
+          65.7069
+        ]
+      },
+      "rejections": {
+        "decision:unknown_id": 3
+      }
+    },
+    "candidate": {
+      "runtime": {
+        "model": "qwen3.5:4b",
+        "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "details": {
+          "parent_model": "model.gguf",
+          "format": "gguf",
+          "family": "qwen35",
+          "families": [
+            "qwen35"
+          ],
+          "parameter_size": "4.2B",
+          "quantization_level": "Q4_K_M",
+          "context_length": 262144,
+          "embedding_length": 2560,
+          "runner": "llamacpp"
+        },
+        "ollama": "0.40.3",
+        "settings": {
+          "temperature": 0,
+          "seed": 42,
+          "reasoning": false,
+          "num_ctx": 4096,
+          "num_predict": 256,
+          "keep_alive": "5m"
+        },
+        "graph_version": 1,
+        "prompt_hash": "48ba5329685029fe9e617ccc4a52f22a77e8190eefb55a5b9578b4a3ba45061d",
+        "packages": {
+          "langgraph": "1.2.24",
+          "langchain-core": "1.8.5",
+          "langchain-ollama": "1.2.0"
+        },
+        "adapter": "structured",
+        "citation_revision": "allowed-ids-v1"
+      },
+      "provenance": "cb60bad79d1eb818b3e433cd4ff6b65dad79ee4582f7b74af4ec7bb5c6b9a837",
+      "completion": {
+        "planned": 4,
+        "attempted": 4,
+        "status_counts": {
+          "valid": 4,
+          "invalid": 0,
+          "timeout": 0,
+          "unavailable": 0
+        },
+        "abstentions": 0,
+        "attempted_p50_p95": [
+          71.80545000000001,
+          89.29584
+        ],
+        "valid_p50_p95": [
+          71.80545000000001,
+          89.29584
+        ]
+      },
+      "rejections": {}
+    }
+  }
+}

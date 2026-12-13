@@ -1,0 +1,12 @@
+flowchart TB
+    D["Détecteur : mesures passées"] --> A["Agent : proposition motivée"]
+    A --> C["Contrôleur : alerte autorisée et fraîche ?"]
+    C -->|Non : décision V6| N["Observation seule"]
+    C -->|Oui : test imposé| R["Réserve limitée à 300 s"]
+    T["Charge commune"] --> P["File témoin"]
+    T --> W["File avec agent"]
+    N --> W
+    R --> W
+    W -.->|Mesures suivantes| D
+    P --> O["Observateur indépendant : blocages, délais et coût"]
+    W --> O

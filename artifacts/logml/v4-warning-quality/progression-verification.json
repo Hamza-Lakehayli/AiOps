@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "scenario_id": "bgl-test-progression",
+  "source": "Loghub BGL held-out test",
+  "selection": "progression-clip",
+  "location": "R62-M0-NC-I:J18-U11",
+  "test_start_epoch": 1132680000,
+  "test_end_epoch_exclusive": 1136390406,
+  "warmup_start_epoch": 1132789260,
+  "visible_start_epoch": 1132791060,
+  "visible_end_epoch_exclusive": 1132792260,
+  "comparison_epoch": 1132791180,
+  "warmup_start_utc": "2005-11-23T23:41:00+00:00",
+  "visible_start_utc": "2005-11-24T00:11:00+00:00",
+  "visible_end_utc": "2005-11-24T00:31:00+00:00",
+  "comparison_utc": "2005-11-24T00:13:00+00:00",
+  "window_seconds": 1800,
+  "step_seconds": 60,
+  "horizon_seconds": 600,
+  "speed_multiplier": 5,
+  "log_interval_seconds": 0,
+  "logs_total": 5
+}

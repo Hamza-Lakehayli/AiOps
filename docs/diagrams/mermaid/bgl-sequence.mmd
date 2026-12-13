@@ -1,0 +1,29 @@
+sequenceDiagram
+    accTitle: Séquence du rejeu BGL en mode complet
+    accDescr: FastAPI lance un rejeu Kafka. Le consommateur calcule les scores à partir des messages reçus et Qwen traite la file même après la fin du rejeu.
+    actor UI as Navigateur
+    participant API as FastAPI
+    participant P as Producteur
+    participant K as Kafka
+    participant C as Consommateur
+    participant Q as File Qwen
+
+    UI->>API: Lancer le rejeu complet
+    API->>P: Démarrer
+    API-->>UI: Identifiant du rejeu
+    loop Rejeu des logs et des ticks
+        P->>K: Publier en ordre
+        K->>C: Livrer
+        C->>C: Calculer les scores
+        opt Tick après réception de nouveaux logs
+            C->>Q: Enfiler la fenêtre
+        end
+        UI->>API: Consulter l’état
+        API-->>UI: Compteurs et décisions
+    end
+    P->>K: Publier la fin du rejeu
+    K->>C: Fin du rejeu
+    Note over C,Q: Qwen traite les fenêtres restantes.
+    UI->>API: Consulter la progression de la file
+    API->>Q: Lire l’état et les résultats
+    API-->>UI: Résultats tardifs

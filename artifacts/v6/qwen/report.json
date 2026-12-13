@@ -1,0 +1,1603 @@
+{
+  "paired": 24,
+  "records": {
+    "constrained": [
+      {
+        "input_hash": "1bc120634ea4a66ccd9843ee9e25525ebae6086f9d32372de9b5defdf2477e17",
+        "location": "R41-M1-N4-I:J18-U01",
+        "provenance": "db40604050169552fa59ae26beb4339732321114515f806b51e438a405c74f2e",
+        "result": {
+          "citations": 1,
+          "decision": "warn",
+          "roles": {
+            "decision": 19.9228,
+            "rank": 8.9552
+          },
+          "seconds": 28.8841,
+          "status": "valid"
+        },
+        "tick": 1132584300
+      },
+      {
+        "input_hash": "32fc1608db087fc87720ce3207fb37939b2eea2da75698383765f995abcc8fdf",
+        "location": "R57-M1-N0-I:J18-U11",
+        "provenance": "db40604050169552fa59ae26beb4339732321114515f806b51e438a405c74f2e",
+        "result": {
+          "citations": 1,
+          "decision": "warn",
+          "roles": {
+            "decision": 25.2557,
+            "rank": 19.4992
+          },
+          "seconds": 44.7614,
+          "status": "valid"
+        },
+        "tick": 1132613700
+      },
+      {
+        "input_hash": "6c83185abb7992a1d495590466eaf3f143a042b41e18bd5d6ba4a0bb1debffbb",
+        "location": "R11-M1-N3-C:J03-U01",
+        "provenance": "db40604050169552fa59ae26beb4339732321114515f806b51e438a405c74f2e",
+        "result": {
+          "citations": 2,
+          "decision": "warn",
+          "roles": {
+            "decision": 17.7654,
+            "rank": 11.9005
+          },
+          "seconds": 29.6713,
+          "status": "valid"
+        },
+        "tick": 1131068040
+      },
+      {
+        "input_hash": "3c74ef3cc60b3b4de819d77e1ba4251ccc8eae4e4f0dbc7b489bb1d004ef02f7",
+        "location": "R44-M0-N4-I:J18-U11",
+        "provenance": "db40604050169552fa59ae26beb4339732321114515f806b51e438a405c74f2e",
+        "result": {
+          "citations": 1,
+          "decision": "warn",
+          "roles": {
+            "decision": 13.0402,
+            "rank": 9.1316
+          },
+          "seconds": 22.1766,
+          "status": "valid"
+        },
+        "tick": 1132600500
+      },
+      {
+        "input_hash": "94574c88296a6ea7e043cd92d5e6457ab3413a16634533d3d51e0702ace428dc",
+        "location": "R63-M0-NA-C:J15-U11",
+        "provenance": "db40604050169552fa59ae26beb4339732321114515f806b51e438a405c74f2e",
+        "result": {
+          "citations": 3,
+          "decision": "warn",
+          "roles": {
+            "decision": 49.4639,
+            "rank": 51.968
+          },
+          "seconds": 101.4366,
+          "status": "valid"
+        },
+        "tick": 1131057300
+      },
+      {
+        "input_hash": "b4a36bd2bd17d5c9cdcc88effdad92516e55fa92e2d6df062302b4264097deb4",
+        "location": "R30-M0-N0-I:J18-U11",
+        "provenance": "db40604050169552fa59ae26beb4339732321114515f806b51e438a405c74f2e",
+        "result": {
+          "citations": 1,
+          "decision": "no_warning",
+          "roles": {
+            "decision": 15.5013,
+            "rank": 10.5219
+          },
+          "seconds": 26.0281,
+          "status": "valid"
+        },
+        "tick": 1132613760
+      },
+      {
+        "input_hash": "79f253b4536b206dba5e11af9a2f0948819c4c739a34a61cecd4e738b686bfde",
+        "location": "R06-M0-N8-C:J06-U01",
+        "provenance": "db40604050169552fa59ae26beb4339732321114515f806b51e438a405c74f2e",
+        "result": {
+          "citations": 1,
+          "decision": "no_warning",
+          "roles": {
+            "decision": 10.1895,
+            "rank": 7.3036
+          },
+          "seconds": 17.498,
+          "status": "valid"
+        },
+        "tick": 1131064440
+      },
+      {
+        "input_hash": "762043641b2a9311927d57a91850be20ece4f5d52fdafc6ca75fb7f6d2da7429",
+        "location": "R30-M0-N0-I:J18-U01",
+        "provenance": "db40604050169552fa59ae26beb4339732321114515f806b51e438a405c74f2e",
+        "result": {
+          "citations": 1,
+          "decision": "no_warning",
+          "roles": {
+            "decision": 30.6389,
+            "rank": 18.4081
+          },
+          "seconds": 49.0518,
+          "status": "valid"
+        },
+        "tick": 1132317480
+      },
+      {
+        "input_hash": "002f41e9946fa9083f3e794517736a02d7d250ed3ba9284fbbc25d801fc54914",
+        "location": "R26-M1-NF-C:J11-U01",
+        "provenance": "db40604050169552fa59ae26beb4339732321114515f806b51e438a405c74f2e",
+        "result": {
+          "citations": 1,
+          "decision": "no_warning",
+          "roles": {
+            "decision": 10.2825,
+            "rank": 7.6623
+          },
+          "seconds": 17.9493,
+          "status": "valid"
+        },
+        "tick": 1131065100
+      },
+      {
+        "input_hash": "07beb8732ae91a69a26e374cb3d7a5e21b9c2c6305505fbcfd83a9075aaa9529",
+        "location": "R44-M1-N3-C:J16-U01",
+        "provenance": "db40604050169552fa59ae26beb4339732321114515f806b51e438a405c74f2e",
+        "result": {
+          "citations": 1,
+          "decision": "no_warning",
+          "roles": {
+            "decision": 14.1117,
+            "rank": 8.8463
+          },
+          "seconds": 22.9639,
+          "status": "valid"
+        },
+        "tick": 1131064200
+      },
+      {
+        "input_hash": "3da720e373894a93d44357370d011f82a93b537c4cd5bfe8740825b39af0a447",
+        "location": "R12-M1-NC-I:J18-U01",
+        "provenance": "db40604050169552fa59ae26beb4339732321114515f806b51e438a405c74f2e",
+        "result": {
+          "citations": 1,
+          "decision": "warn",
+          "roles": {
+            "decision": 25.9543,
+            "rank": 19.0993
+          },
+          "seconds": 45.0588,
+          "status": "valid"
+        },
+        "tick": 1132613700
+      },
+      {
+        "input_hash": "0f0e7bf71d835cba0023749ca960a3bf3e8a743ac87a0603842c1123687552a5",
+        "location": "R44-M1-N3-C:J16-U01",
+        "provenance": "db40604050169552fa59ae26beb4339732321114515f806b51e438a405c74f2e",
+        "result": {
+          "citations": 1,
+          "decision": "no_warning",
+          "roles": {
+            "decision": 13.855,
+            "rank": 7.7691
+          },
+          "seconds": 21.6291,
+          "status": "valid"
+        },
+        "tick": 1131064080
+      },
+      {
+        "input_hash": "0f805f9f05916633572fc54a1fa39789111da5ed552ed169e581f1981870d1f2",
+        "location": "R71-M1-NA-C:J16-U01",
+        "provenance": "db40604050169552fa59ae26beb4339732321114515f806b51e438a405c74f2e",
+        "result": {
+          "citations": 2,
+          "decision": "no_warning",
+          "roles": {
+            "decision": 11.5566,
+            "rank": 10.1719
+          },
+          "seconds": 21.7341,
+          "status": "valid"
+        },
+        "tick": 1132234500
+      },
+      {
+        "input_hash": "3d319e7111b5cfe77e763fc493acc0fccd86b6901d6ae562fed87dadbc93430a",
+        "location": "R41-M0-NE-C:J15-U11",
+        "provenance": "db40604050169552fa59ae26beb4339732321114515f806b51e438a405c74f2e",
+        "result": {
+          "citations": 0,
+          "decision": "no_warning",
+          "roles": {
+            "decision": 18.0654,
+            "rank": 10.9787
+          },
+          "seconds": 29.0504,
+          "status": "valid"
+        },
+        "tick": 1131063660
+      },
+      {
+        "input_hash": "a9ffe3debca01464e9477162339e6dd7780e2a231cfa99a0385308a364afed7a",
+        "location": "R06-M0-N8-C:J06-U01",
+        "provenance": "db40604050169552fa59ae26beb4339732321114515f806b51e438a405c74f2e",
+        "result": {
+          "citations": 1,
+          "decision": "no_warning",
+          "roles": {
+            "decision": 11.4444,
+            "rank": 9.1158
+          },
+          "seconds": 20.5647,
+          "status": "valid"
+        },
+        "tick": 1131064500
+      },
+      {
+        "input_hash": "a54fcefdc88d3d42d8857b3eaa0a3e7d181643262960e4d5d69e7e918300aba4",
+        "location": "R55-M1-NC-I:J18-U01",
+        "provenance": "db40604050169552fa59ae26beb4339732321114515f806b51e438a405c74f2e",
+        "result": {
+          "citations": 1,
+          "decision": "warn",
+          "roles": {
+            "decision": 14.1267,
+            "rank": 8.8995
+          },
+          "seconds": 23.0301,
+          "status": "valid"
+        },
+        "tick": 1132613400
+      },
+      {
+        "input_hash": "e8e9ec47c47f1025818883e89621f1a9642993b9ac53d9f1e7e4d2eb54913219",
+        "location": "R26-M1-NF-C:J11-U01",
+        "provenance": "db40604050169552fa59ae26beb4339732321114515f806b51e438a405c74f2e",
+        "result": {
+          "citations": 2,
+          "decision": "warn",
+          "roles": {
+            "decision": 30.5998,
+            "rank": 21.8744
+          },
+          "seconds": 52.4791,
+          "status": "valid"
+        },
+        "tick": 1131067200
+      },
+      {
+        "input_hash": "9e2b2a06c5d7abd5e7edd85ab7f3bcab3ee5534115188f519b36a1c9c3d64783",
+        "location": "R57-M0-NE-C:J02-U01",
+        "provenance": "db40604050169552fa59ae26beb4339732321114515f806b51e438a405c74f2e",
+        "result": {
+          "citations": 2,
+          "decision": "warn",
+          "roles": {
+            "decision": 13.5239,
+            "rank": 12.5494
+          },
+          "seconds": 26.0784,
+          "status": "valid"
+        },
+        "tick": 1132111800
+      },
+      {
+        "input_hash": "2b9bb6f11d22dbdd70f7ae806bec192b34d8154fd1cc1ac6a7396cc5e3f9e1fe",
+        "location": "R11-M1-N3-C:J03-U01",
+        "provenance": "db40604050169552fa59ae26beb4339732321114515f806b51e438a405c74f2e",
+        "result": {
+          "citations": 2,
+          "decision": "no_warning",
+          "roles": {
+            "decision": 19.7192,
+            "rank": 14.0261
+          },
+          "seconds": 33.7506,
+          "status": "valid"
+        },
+        "tick": 1131068100
+      },
+      {
+        "input_hash": "b443b98953aabaef8151d1716f539283d31776b54569db0b4268d4b3070a73c6",
+        "location": "R33-M0-N8-I:J18-U01",
+        "provenance": "db40604050169552fa59ae26beb4339732321114515f806b51e438a405c74f2e",
+        "result": {
+          "citations": 1,
+          "decision": "warn",
+          "roles": {
+            "decision": 23.7481,
+            "rank": 19.2969
+          },
+          "seconds": 43.0504,
+          "status": "valid"
+        },
+        "tick": 1132318800
+      },
+      {
+        "input_hash": "12d34d0b7dff2ebd1ba195f14d265a88e68a4a38ff7fa045e8039b51e8bf26e8",
+        "location": "R41-M0-NE-C:J15-U11",
+        "provenance": "db40604050169552fa59ae26beb4339732321114515f806b51e438a405c74f2e",
+        "result": {
+          "citations": 1,
+          "decision": "warn",
+          "roles": {
+            "decision": 13.5592,
+            "rank": 7.5219
+          },
+          "seconds": 21.0867,
+          "status": "valid"
+        },
+        "tick": 1131063900
+      },
+      {
+        "input_hash": "c1b8b54fb6010d997fe98d871d9d0ce924927fa09d32f6ec76c15a3b4506ce32",
+        "location": "R44-M0-N4-I:J18-U11",
+        "provenance": "db40604050169552fa59ae26beb4339732321114515f806b51e438a405c74f2e",
+        "result": {
+          "citations": 1,
+          "decision": "warn",
+          "roles": {
+            "decision": 12.175,
+            "rank": 7.7826
+          },
+          "seconds": 19.9632,
+          "status": "valid"
+        },
+        "tick": 1132613400
+      },
+      {
+        "input_hash": "83b84eb3f0f51b85266390bbc4cca55947b2c43da22245fd4d9f210f5c33caff",
+        "location": "R27-M1-N3-C:J16-U11",
+        "provenance": "db40604050169552fa59ae26beb4339732321114515f806b51e438a405c74f2e",
+        "result": {
+          "citations": 1,
+          "decision": "no_warning",
+          "roles": {
+            "decision": 21.8328,
+            "rank": 16.5119
+          },
+          "seconds": 38.3495,
+          "status": "valid"
+        },
+        "tick": 1131065100
+      },
+      {
+        "input_hash": "c3a0139cbf9c66d90781348c37487e82d8f43ecbcb01386db9a93ee05ad229a3",
+        "location": "R63-M0-NA-C:J15-U11",
+        "provenance": "db40604050169552fa59ae26beb4339732321114515f806b51e438a405c74f2e",
+        "result": {
+          "citations": 3,
+          "decision": "warn",
+          "roles": {
+            "decision": 16.3674,
+            "rank": 39.7385
+          },
+          "seconds": 56.1101,
+          "status": "valid"
+        },
+        "tick": 1131057600
+      }
+    ],
+    "default": [
+      {
+        "input_hash": "1bc120634ea4a66ccd9843ee9e25525ebae6086f9d32372de9b5defdf2477e17",
+        "location": "R41-M1-N4-I:J18-U01",
+        "provenance": "ea5e8455650e60485881017852b82223d22c06e665eedc2e141042e860497b3b",
+        "result": {
+          "citations": 0,
+          "error": "InvalidOutput",
+          "rejection": "unknown_id",
+          "roles": {
+            "decision": 27.7535,
+            "rank": 21.8299
+          },
+          "seconds": 49.5928,
+          "stage": "decision",
+          "status": "invalid"
+        },
+        "tick": 1132584300
+      },
+      {
+        "input_hash": "32fc1608db087fc87720ce3207fb37939b2eea2da75698383765f995abcc8fdf",
+        "location": "R57-M1-N0-I:J18-U11",
+        "provenance": "ea5e8455650e60485881017852b82223d22c06e665eedc2e141042e860497b3b",
+        "result": {
+          "citations": 0,
+          "error": "InvalidOutput",
+          "rejection": "unknown_id",
+          "roles": {
+            "decision": 18.0203,
+            "rank": 8.5949
+          },
+          "seconds": 26.6234,
+          "stage": "decision",
+          "status": "invalid"
+        },
+        "tick": 1132613700
+      },
+      {
+        "input_hash": "6c83185abb7992a1d495590466eaf3f143a042b41e18bd5d6ba4a0bb1debffbb",
+        "location": "R11-M1-N3-C:J03-U01",
+        "provenance": "ea5e8455650e60485881017852b82223d22c06e665eedc2e141042e860497b3b",
+        "result": {
+          "citations": 2,
+          "decision": "warn",
+          "roles": {
+            "decision": 30.9732,
+            "rank": 21.9068
+          },
+          "seconds": 52.8857,
+          "status": "valid"
+        },
+        "tick": 1131068040
+      },
+      {
+        "input_hash": "3c74ef3cc60b3b4de819d77e1ba4251ccc8eae4e4f0dbc7b489bb1d004ef02f7",
+        "location": "R44-M0-N4-I:J18-U11",
+        "provenance": "ea5e8455650e60485881017852b82223d22c06e665eedc2e141042e860497b3b",
+        "result": {
+          "citations": 0,
+          "error": "InvalidOutput",
+          "rejection": "unknown_id",
+          "roles": {
+            "decision": 31.6527,
+            "rank": 19.4689
+          },
+          "seconds": 51.1264,
+          "stage": "decision",
+          "status": "invalid"
+        },
+        "tick": 1132600500
+      },
+      {
+        "input_hash": "94574c88296a6ea7e043cd92d5e6457ab3413a16634533d3d51e0702ace428dc",
+        "location": "R63-M0-NA-C:J15-U11",
+        "provenance": "ea5e8455650e60485881017852b82223d22c06e665eedc2e141042e860497b3b",
+        "result": {
+          "citations": 3,
+          "decision": "warn",
+          "roles": {
+            "decision": 18.6744,
+            "rank": 29.4777
+          },
+          "seconds": 48.1573,
+          "status": "valid"
+        },
+        "tick": 1131057300
+      },
+      {
+        "input_hash": "b4a36bd2bd17d5c9cdcc88effdad92516e55fa92e2d6df062302b4264097deb4",
+        "location": "R30-M0-N0-I:J18-U11",
+        "provenance": "ea5e8455650e60485881017852b82223d22c06e665eedc2e141042e860497b3b",
+        "result": {
+          "citations": 1,
+          "decision": "no_warning",
+          "roles": {
+            "decision": 28.6192,
+            "rank": 21.4275
+          },
+          "seconds": 50.0514,
+          "status": "valid"
+        },
+        "tick": 1132613760
+      },
+      {
+        "input_hash": "79f253b4536b206dba5e11af9a2f0948819c4c739a34a61cecd4e738b686bfde",
+        "location": "R06-M0-N8-C:J06-U01",
+        "provenance": "ea5e8455650e60485881017852b82223d22c06e665eedc2e141042e860497b3b",
+        "result": {
+          "citations": 1,
+          "decision": "no_warning",
+          "roles": {
+            "decision": 21.0771,
+            "rank": 16.4334
+          },
+          "seconds": 37.5148,
+          "status": "valid"
+        },
+        "tick": 1131064440
+      },
+      {
+        "input_hash": "762043641b2a9311927d57a91850be20ece4f5d52fdafc6ca75fb7f6d2da7429",
+        "location": "R30-M0-N0-I:J18-U01",
+        "provenance": "ea5e8455650e60485881017852b82223d22c06e665eedc2e141042e860497b3b",
+        "result": {
+          "citations": 0,
+          "error": "InvalidOutput",
+          "rejection": "unknown_id",
+          "roles": {
+            "decision": 16.9174,
+            "rank": 8.4108
+          },
+          "seconds": 25.3325,
+          "stage": "decision",
+          "status": "invalid"
+        },
+        "tick": 1132317480
+      },
+      {
+        "input_hash": "002f41e9946fa9083f3e794517736a02d7d250ed3ba9284fbbc25d801fc54914",
+        "location": "R26-M1-NF-C:J11-U01",
+        "provenance": "ea5e8455650e60485881017852b82223d22c06e665eedc2e141042e860497b3b",
+        "result": {
+          "citations": 1,
+          "decision": "no_warning",
+          "roles": {
+            "decision": 22.0669,
+            "rank": 17.1232
+          },
+          "seconds": 39.1953,
+          "status": "valid"
+        },
+        "tick": 1131065100
+      },
+      {
+        "input_hash": "07beb8732ae91a69a26e374cb3d7a5e21b9c2c6305505fbcfd83a9075aaa9529",
+        "location": "R44-M1-N3-C:J16-U01",
+        "provenance": "ea5e8455650e60485881017852b82223d22c06e665eedc2e141042e860497b3b",
+        "result": {
+          "citations": 1,
+          "decision": "no_warning",
+          "roles": {
+            "decision": 25.8591,
+            "rank": 18.0126
+          },
+          "seconds": 43.8771,
+          "status": "valid"
+        },
+        "tick": 1131064200
+      },
+      {
+        "input_hash": "3da720e373894a93d44357370d011f82a93b537c4cd5bfe8740825b39af0a447",
+        "location": "R12-M1-NC-I:J18-U01",
+        "provenance": "ea5e8455650e60485881017852b82223d22c06e665eedc2e141042e860497b3b",
+        "result": {
+          "citations": 0,
+          "error": "InvalidOutput",
+          "rejection": "unknown_id",
+          "roles": {
+            "decision": 18.4965,
+            "rank": 8.7804
+          },
+          "seconds": 27.2819,
+          "stage": "decision",
+          "status": "invalid"
+        },
+        "tick": 1132613700
+      },
+      {
+        "input_hash": "0f0e7bf71d835cba0023749ca960a3bf3e8a743ac87a0603842c1123687552a5",
+        "location": "R44-M1-N3-C:J16-U01",
+        "provenance": "ea5e8455650e60485881017852b82223d22c06e665eedc2e141042e860497b3b",
+        "result": {
+          "citations": 1,
+          "decision": "no_warning",
+          "roles": {
+            "decision": 24.0665,
+            "rank": 16.9495
+          },
+          "seconds": 41.0201,
+          "status": "valid"
+        },
+        "tick": 1131064080
+      },
+      {
+        "input_hash": "0f805f9f05916633572fc54a1fa39789111da5ed552ed169e581f1981870d1f2",
+        "location": "R71-M1-NA-C:J16-U01",
+        "provenance": "ea5e8455650e60485881017852b82223d22c06e665eedc2e141042e860497b3b",
+        "result": {
+          "citations": 0,
+          "error": "InvalidOutput",
+          "rejection": "unknown_id",
+          "roles": {
+            "decision": 30.2101,
+            "rank": 21.853
+          },
+          "seconds": 52.0672,
+          "stage": "decision",
+          "status": "invalid"
+        },
+        "tick": 1132234500
+      },
+      {
+        "input_hash": "3d319e7111b5cfe77e763fc493acc0fccd86b6901d6ae562fed87dadbc93430a",
+        "location": "R41-M0-NE-C:J15-U11",
+        "provenance": "ea5e8455650e60485881017852b82223d22c06e665eedc2e141042e860497b3b",
+        "result": {
+          "citations": 0,
+          "error": "InvalidOutput",
+          "rejection": "unknown_id",
+          "roles": {
+            "decision": 14.9946,
+            "rank": 2.4488
+          },
+          "seconds": 17.4478,
+          "stage": "decision",
+          "status": "invalid"
+        },
+        "tick": 1131063660
+      },
+      {
+        "input_hash": "a9ffe3debca01464e9477162339e6dd7780e2a231cfa99a0385308a364afed7a",
+        "location": "R06-M0-N8-C:J06-U01",
+        "provenance": "ea5e8455650e60485881017852b82223d22c06e665eedc2e141042e860497b3b",
+        "result": {
+          "citations": 1,
+          "decision": "no_warning",
+          "roles": {
+            "decision": 23.3614,
+            "rank": 18.0575
+          },
+          "seconds": 41.4237,
+          "status": "valid"
+        },
+        "tick": 1131064500
+      },
+      {
+        "input_hash": "a54fcefdc88d3d42d8857b3eaa0a3e7d181643262960e4d5d69e7e918300aba4",
+        "location": "R55-M1-NC-I:J18-U01",
+        "provenance": "ea5e8455650e60485881017852b82223d22c06e665eedc2e141042e860497b3b",
+        "result": {
+          "citations": 0,
+          "error": "InvalidOutput",
+          "rejection": "unknown_id",
+          "roles": {
+            "decision": 32.4923,
+            "rank": 19.5331
+          },
+          "seconds": 52.0287,
+          "stage": "decision",
+          "status": "invalid"
+        },
+        "tick": 1132613400
+      },
+      {
+        "input_hash": "e8e9ec47c47f1025818883e89621f1a9642993b9ac53d9f1e7e4d2eb54913219",
+        "location": "R26-M1-NF-C:J11-U01",
+        "provenance": "ea5e8455650e60485881017852b82223d22c06e665eedc2e141042e860497b3b",
+        "result": {
+          "citations": 0,
+          "error": "InvalidOutput",
+          "rejection": "unknown_id",
+          "roles": {
+            "decision": 18.769,
+            "rank": 11.7025
+          },
+          "seconds": 30.4763,
+          "stage": "decision",
+          "status": "invalid"
+        },
+        "tick": 1131067200
+      },
+      {
+        "input_hash": "9e2b2a06c5d7abd5e7edd85ab7f3bcab3ee5534115188f519b36a1c9c3d64783",
+        "location": "R57-M0-NE-C:J02-U01",
+        "provenance": "ea5e8455650e60485881017852b82223d22c06e665eedc2e141042e860497b3b",
+        "result": {
+          "citations": 0,
+          "error": "InvalidOutput",
+          "rejection": "unknown_id",
+          "roles": {
+            "decision": 42.5438,
+            "rank": 35.0092
+          },
+          "seconds": 77.5587,
+          "stage": "decision",
+          "status": "invalid"
+        },
+        "tick": 1132111800
+      },
+      {
+        "input_hash": "2b9bb6f11d22dbdd70f7ae806bec192b34d8154fd1cc1ac6a7396cc5e3f9e1fe",
+        "location": "R11-M1-N3-C:J03-U01",
+        "provenance": "ea5e8455650e60485881017852b82223d22c06e665eedc2e141042e860497b3b",
+        "result": {
+          "citations": 0,
+          "error": "InvalidOutput",
+          "rejection": "unknown_id",
+          "roles": {
+            "decision": 33.1251,
+            "rank": 24.319
+          },
+          "seconds": 57.4482,
+          "stage": "decision",
+          "status": "invalid"
+        },
+        "tick": 1131068100
+      },
+      {
+        "input_hash": "b443b98953aabaef8151d1716f539283d31776b54569db0b4268d4b3070a73c6",
+        "location": "R33-M0-N8-I:J18-U01",
+        "provenance": "ea5e8455650e60485881017852b82223d22c06e665eedc2e141042e860497b3b",
+        "result": {
+          "citations": 0,
+          "error": "InvalidOutput",
+          "rejection": "unknown_id",
+          "roles": {
+            "decision": 16.3046,
+            "rank": 9.2191
+          },
+          "seconds": 25.5279,
+          "stage": "decision",
+          "status": "invalid"
+        },
+        "tick": 1132318800
+      },
+      {
+        "input_hash": "12d34d0b7dff2ebd1ba195f14d265a88e68a4a38ff7fa045e8039b51e8bf26e8",
+        "location": "R41-M0-NE-C:J15-U11",
+        "provenance": "ea5e8455650e60485881017852b82223d22c06e665eedc2e141042e860497b3b",
+        "result": {
+          "citations": 1,
+          "decision": "warn",
+          "roles": {
+            "decision": 25.8393,
+            "rank": 17.6257
+          },
+          "seconds": 43.4695,
+          "status": "valid"
+        },
+        "tick": 1131063900
+      },
+      {
+        "input_hash": "c1b8b54fb6010d997fe98d871d9d0ce924927fa09d32f6ec76c15a3b4506ce32",
+        "location": "R44-M0-N4-I:J18-U11",
+        "provenance": "ea5e8455650e60485881017852b82223d22c06e665eedc2e141042e860497b3b",
+        "result": {
+          "citations": 0,
+          "error": "InvalidOutput",
+          "rejection": "unknown_id",
+          "roles": {
+            "decision": 31.6195,
+            "rank": 18.427
+          },
+          "seconds": 50.0514,
+          "stage": "decision",
+          "status": "invalid"
+        },
+        "tick": 1132613400
+      },
+      {
+        "input_hash": "83b84eb3f0f51b85266390bbc4cca55947b2c43da22245fd4d9f210f5c33caff",
+        "location": "R27-M1-N3-C:J16-U11",
+        "provenance": "ea5e8455650e60485881017852b82223d22c06e665eedc2e141042e860497b3b",
+        "result": {
+          "citations": 0,
+          "error": "InvalidOutput",
+          "rejection": "unknown_id",
+          "roles": {
+            "decision": 14.3329,
+            "rank": 7.6439
+          },
+          "seconds": 21.9816,
+          "stage": "decision",
+          "status": "invalid"
+        },
+        "tick": 1131065100
+      },
+      {
+        "input_hash": "c3a0139cbf9c66d90781348c37487e82d8f43ecbcb01386db9a93ee05ad229a3",
+        "location": "R63-M0-NA-C:J15-U11",
+        "provenance": "ea5e8455650e60485881017852b82223d22c06e665eedc2e141042e860497b3b",
+        "result": {
+          "citations": 3,
+          "decision": "warn",
+          "roles": {
+            "decision": 54.29,
+            "rank": 69.8311
+          },
+          "seconds": 124.126,
+          "status": "valid"
+        },
+        "tick": 1131057600
+      }
+    ],
+    "direct": [
+      {
+        "input_hash": "1bc120634ea4a66ccd9843ee9e25525ebae6086f9d32372de9b5defdf2477e17",
+        "location": "R41-M1-N4-I:J18-U01",
+        "provenance": "94c05baf98a6c2c280f10ac30e64c3791a8f36455b8dbe0f47428938ca173a2e",
+        "result": {
+          "citations": 1,
+          "decision": "warn",
+          "roles": {
+            "decision": 23.6524
+          },
+          "seconds": 23.6531,
+          "status": "valid"
+        },
+        "tick": 1132584300
+      },
+      {
+        "input_hash": "32fc1608db087fc87720ce3207fb37939b2eea2da75698383765f995abcc8fdf",
+        "location": "R57-M1-N0-I:J18-U11",
+        "provenance": "94c05baf98a6c2c280f10ac30e64c3791a8f36455b8dbe0f47428938ca173a2e",
+        "result": {
+          "citations": 1,
+          "decision": "warn",
+          "roles": {
+            "decision": 24.1412
+          },
+          "seconds": 24.1424,
+          "status": "valid"
+        },
+        "tick": 1132613700
+      },
+      {
+        "input_hash": "6c83185abb7992a1d495590466eaf3f143a042b41e18bd5d6ba4a0bb1debffbb",
+        "location": "R11-M1-N3-C:J03-U01",
+        "provenance": "94c05baf98a6c2c280f10ac30e64c3791a8f36455b8dbe0f47428938ca173a2e",
+        "result": {
+          "citations": 2,
+          "decision": "no_warning",
+          "roles": {
+            "decision": 29.5062
+          },
+          "seconds": 29.5072,
+          "status": "valid"
+        },
+        "tick": 1131068040
+      },
+      {
+        "input_hash": "3c74ef3cc60b3b4de819d77e1ba4251ccc8eae4e4f0dbc7b489bb1d004ef02f7",
+        "location": "R44-M0-N4-I:J18-U11",
+        "provenance": "94c05baf98a6c2c280f10ac30e64c3791a8f36455b8dbe0f47428938ca173a2e",
+        "result": {
+          "citations": 1,
+          "decision": "warn",
+          "roles": {
+            "decision": 25.1828
+          },
+          "seconds": 25.1836,
+          "status": "valid"
+        },
+        "tick": 1132600500
+      },
+      {
+        "input_hash": "94574c88296a6ea7e043cd92d5e6457ab3413a16634533d3d51e0702ace428dc",
+        "location": "R63-M0-NA-C:J15-U11",
+        "provenance": "94c05baf98a6c2c280f10ac30e64c3791a8f36455b8dbe0f47428938ca173a2e",
+        "result": {
+          "citations": 3,
+          "decision": "no_warning",
+          "roles": {
+            "decision": 44.303
+          },
+          "seconds": 44.3042,
+          "status": "valid"
+        },
+        "tick": 1131057300
+      },
+      {
+        "input_hash": "b4a36bd2bd17d5c9cdcc88effdad92516e55fa92e2d6df062302b4264097deb4",
+        "location": "R30-M0-N0-I:J18-U11",
+        "provenance": "94c05baf98a6c2c280f10ac30e64c3791a8f36455b8dbe0f47428938ca173a2e",
+        "result": {
+          "citations": 1,
+          "decision": "warn",
+          "roles": {
+            "decision": 20.5037
+          },
+          "seconds": 20.5045,
+          "status": "valid"
+        },
+        "tick": 1132613760
+      },
+      {
+        "input_hash": "79f253b4536b206dba5e11af9a2f0948819c4c739a34a61cecd4e738b686bfde",
+        "location": "R06-M0-N8-C:J06-U01",
+        "provenance": "94c05baf98a6c2c280f10ac30e64c3791a8f36455b8dbe0f47428938ca173a2e",
+        "result": {
+          "citations": 1,
+          "decision": "no_warning",
+          "roles": {
+            "decision": 17.9834
+          },
+          "seconds": 17.9845,
+          "status": "valid"
+        },
+        "tick": 1131064440
+      },
+      {
+        "input_hash": "762043641b2a9311927d57a91850be20ece4f5d52fdafc6ca75fb7f6d2da7429",
+        "location": "R30-M0-N0-I:J18-U01",
+        "provenance": "94c05baf98a6c2c280f10ac30e64c3791a8f36455b8dbe0f47428938ca173a2e",
+        "result": {
+          "citations": 1,
+          "decision": "warn",
+          "roles": {
+            "decision": 23.3855
+          },
+          "seconds": 23.3866,
+          "status": "valid"
+        },
+        "tick": 1132317480
+      },
+      {
+        "input_hash": "002f41e9946fa9083f3e794517736a02d7d250ed3ba9284fbbc25d801fc54914",
+        "location": "R26-M1-NF-C:J11-U01",
+        "provenance": "94c05baf98a6c2c280f10ac30e64c3791a8f36455b8dbe0f47428938ca173a2e",
+        "result": {
+          "citations": 1,
+          "decision": "no_warning",
+          "roles": {
+            "decision": 18.7147
+          },
+          "seconds": 18.7154,
+          "status": "valid"
+        },
+        "tick": 1131065100
+      },
+      {
+        "input_hash": "07beb8732ae91a69a26e374cb3d7a5e21b9c2c6305505fbcfd83a9075aaa9529",
+        "location": "R44-M1-N3-C:J16-U01",
+        "provenance": "94c05baf98a6c2c280f10ac30e64c3791a8f36455b8dbe0f47428938ca173a2e",
+        "result": {
+          "citations": 1,
+          "decision": "no_warning",
+          "roles": {
+            "decision": 17.8827
+          },
+          "seconds": 17.8837,
+          "status": "valid"
+        },
+        "tick": 1131064200
+      },
+      {
+        "input_hash": "3da720e373894a93d44357370d011f82a93b537c4cd5bfe8740825b39af0a447",
+        "location": "R12-M1-NC-I:J18-U01",
+        "provenance": "94c05baf98a6c2c280f10ac30e64c3791a8f36455b8dbe0f47428938ca173a2e",
+        "result": {
+          "citations": 1,
+          "decision": "warn",
+          "roles": {
+            "decision": 20.2571
+          },
+          "seconds": 20.2581,
+          "status": "valid"
+        },
+        "tick": 1132613700
+      },
+      {
+        "input_hash": "0f0e7bf71d835cba0023749ca960a3bf3e8a743ac87a0603842c1123687552a5",
+        "location": "R44-M1-N3-C:J16-U01",
+        "provenance": "94c05baf98a6c2c280f10ac30e64c3791a8f36455b8dbe0f47428938ca173a2e",
+        "result": {
+          "citations": 1,
+          "decision": "no_warning",
+          "roles": {
+            "decision": 18.0464
+          },
+          "seconds": 18.0474,
+          "status": "valid"
+        },
+        "tick": 1131064080
+      },
+      {
+        "input_hash": "0f805f9f05916633572fc54a1fa39789111da5ed552ed169e581f1981870d1f2",
+        "location": "R71-M1-NA-C:J16-U01",
+        "provenance": "94c05baf98a6c2c280f10ac30e64c3791a8f36455b8dbe0f47428938ca173a2e",
+        "result": {
+          "citations": 2,
+          "decision": "no_warning",
+          "roles": {
+            "decision": 25.1192
+          },
+          "seconds": 25.12,
+          "status": "valid"
+        },
+        "tick": 1132234500
+      },
+      {
+        "input_hash": "3d319e7111b5cfe77e763fc493acc0fccd86b6901d6ae562fed87dadbc93430a",
+        "location": "R41-M0-NE-C:J15-U11",
+        "provenance": "94c05baf98a6c2c280f10ac30e64c3791a8f36455b8dbe0f47428938ca173a2e",
+        "result": {
+          "citations": 1,
+          "decision": "no_warning",
+          "roles": {
+            "decision": 17.6659
+          },
+          "seconds": 17.6666,
+          "status": "valid"
+        },
+        "tick": 1131063660
+      },
+      {
+        "input_hash": "a9ffe3debca01464e9477162339e6dd7780e2a231cfa99a0385308a364afed7a",
+        "location": "R06-M0-N8-C:J06-U01",
+        "provenance": "94c05baf98a6c2c280f10ac30e64c3791a8f36455b8dbe0f47428938ca173a2e",
+        "result": {
+          "citations": 1,
+          "decision": "no_warning",
+          "roles": {
+            "decision": 19.1712
+          },
+          "seconds": 19.1719,
+          "status": "valid"
+        },
+        "tick": 1131064500
+      },
+      {
+        "input_hash": "a54fcefdc88d3d42d8857b3eaa0a3e7d181643262960e4d5d69e7e918300aba4",
+        "location": "R55-M1-NC-I:J18-U01",
+        "provenance": "94c05baf98a6c2c280f10ac30e64c3791a8f36455b8dbe0f47428938ca173a2e",
+        "result": {
+          "citations": 1,
+          "decision": "warn",
+          "roles": {
+            "decision": 26.6366
+          },
+          "seconds": 26.6377,
+          "status": "valid"
+        },
+        "tick": 1132613400
+      },
+      {
+        "input_hash": "e8e9ec47c47f1025818883e89621f1a9642993b9ac53d9f1e7e4d2eb54913219",
+        "location": "R26-M1-NF-C:J11-U01",
+        "provenance": "94c05baf98a6c2c280f10ac30e64c3791a8f36455b8dbe0f47428938ca173a2e",
+        "result": {
+          "citations": 2,
+          "decision": "no_warning",
+          "roles": {
+            "decision": 23.8449
+          },
+          "seconds": 23.8456,
+          "status": "valid"
+        },
+        "tick": 1131067200
+      },
+      {
+        "input_hash": "9e2b2a06c5d7abd5e7edd85ab7f3bcab3ee5534115188f519b36a1c9c3d64783",
+        "location": "R57-M0-NE-C:J02-U01",
+        "provenance": "94c05baf98a6c2c280f10ac30e64c3791a8f36455b8dbe0f47428938ca173a2e",
+        "result": {
+          "citations": 2,
+          "decision": "warn",
+          "roles": {
+            "decision": 27.3627
+          },
+          "seconds": 27.3634,
+          "status": "valid"
+        },
+        "tick": 1132111800
+      },
+      {
+        "input_hash": "2b9bb6f11d22dbdd70f7ae806bec192b34d8154fd1cc1ac6a7396cc5e3f9e1fe",
+        "location": "R11-M1-N3-C:J03-U01",
+        "provenance": "94c05baf98a6c2c280f10ac30e64c3791a8f36455b8dbe0f47428938ca173a2e",
+        "result": {
+          "citations": 2,
+          "decision": "no_warning",
+          "roles": {
+            "decision": 23.8157
+          },
+          "seconds": 23.8167,
+          "status": "valid"
+        },
+        "tick": 1131068100
+      },
+      {
+        "input_hash": "b443b98953aabaef8151d1716f539283d31776b54569db0b4268d4b3070a73c6",
+        "location": "R33-M0-N8-I:J18-U01",
+        "provenance": "94c05baf98a6c2c280f10ac30e64c3791a8f36455b8dbe0f47428938ca173a2e",
+        "result": {
+          "citations": 1,
+          "decision": "warn",
+          "roles": {
+            "decision": 22.1214
+          },
+          "seconds": 22.1226,
+          "status": "valid"
+        },
+        "tick": 1132318800
+      },
+      {
+        "input_hash": "12d34d0b7dff2ebd1ba195f14d265a88e68a4a38ff7fa045e8039b51e8bf26e8",
+        "location": "R41-M0-NE-C:J15-U11",
+        "provenance": "94c05baf98a6c2c280f10ac30e64c3791a8f36455b8dbe0f47428938ca173a2e",
+        "result": {
+          "citations": 1,
+          "decision": "no_warning",
+          "roles": {
+            "decision": 17.7403
+          },
+          "seconds": 17.7417,
+          "status": "valid"
+        },
+        "tick": 1131063900
+      },
+      {
+        "input_hash": "c1b8b54fb6010d997fe98d871d9d0ce924927fa09d32f6ec76c15a3b4506ce32",
+        "location": "R44-M0-N4-I:J18-U11",
+        "provenance": "94c05baf98a6c2c280f10ac30e64c3791a8f36455b8dbe0f47428938ca173a2e",
+        "result": {
+          "citations": 1,
+          "decision": "warn",
+          "roles": {
+            "decision": 23.0178
+          },
+          "seconds": 23.019,
+          "status": "valid"
+        },
+        "tick": 1132613400
+      },
+      {
+        "input_hash": "83b84eb3f0f51b85266390bbc4cca55947b2c43da22245fd4d9f210f5c33caff",
+        "location": "R27-M1-N3-C:J16-U11",
+        "provenance": "94c05baf98a6c2c280f10ac30e64c3791a8f36455b8dbe0f47428938ca173a2e",
+        "result": {
+          "citations": 1,
+          "decision": "no_warning",
+          "roles": {
+            "decision": 17.6051
+          },
+          "seconds": 17.6057,
+          "status": "valid"
+        },
+        "tick": 1131065100
+      },
+      {
+        "input_hash": "c3a0139cbf9c66d90781348c37487e82d8f43ecbcb01386db9a93ee05ad229a3",
+        "location": "R63-M0-NA-C:J15-U11",
+        "provenance": "94c05baf98a6c2c280f10ac30e64c3791a8f36455b8dbe0f47428938ca173a2e",
+        "result": {
+          "citations": 3,
+          "decision": "no_warning",
+          "roles": {
+            "decision": 48.0184
+          },
+          "seconds": 48.0196,
+          "status": "valid"
+        },
+        "tick": 1131057600
+      }
+    ]
+  },
+  "results": {
+    "constrained": {
+      "all": {
+        "counts": {
+          "abstain": 0,
+          "attempted": 24,
+          "control_warnings": 8,
+          "controls": 18,
+          "eligible": 24,
+          "invalid": 0,
+          "misses": 1,
+          "planned": 24,
+          "positive_hits": 5,
+          "positives": 6,
+          "rule_disagreement": 12,
+          "skipped": 0,
+          "timely_hits": 5,
+          "timeout": 0,
+          "unavailable": 0,
+          "valid": 24
+        },
+        "p50_p95_s": {
+          "decision": [
+            15.93435,
+            30.633035
+          ],
+          "rank": [
+            10.7503,
+            37.05888499999996
+          ],
+          "total": [
+            27.48125,
+            55.56545
+          ]
+        },
+        "rejections": {},
+        "timely_recall": 0.8333333333333334
+      },
+      "case_control": {
+        "counts": {
+          "abstain": 0,
+          "attempted": 11,
+          "control_warnings": 3,
+          "controls": 5,
+          "eligible": 11,
+          "invalid": 0,
+          "misses": 1,
+          "planned": 11,
+          "positive_hits": 5,
+          "positives": 6,
+          "rule_disagreement": 7,
+          "skipped": 0,
+          "timely_hits": 5,
+          "timeout": 0,
+          "unavailable": 0,
+          "valid": 11
+        },
+        "p50_p95_s": {
+          "decision": [
+            15.5013,
+            28.296599999999998
+          ],
+          "rank": [
+            10.5219,
+            19.398049999999998
+          ],
+          "total": [
+            26.0784,
+            47.0553
+          ]
+        },
+        "rejections": {},
+        "timely_recall": 0.8333333333333334
+      },
+      "complete": {
+        "counts": {
+          "abstain": 0,
+          "attempted": 13,
+          "control_warnings": 5,
+          "controls": 13,
+          "eligible": 13,
+          "invalid": 0,
+          "misses": 0,
+          "planned": 13,
+          "rule_disagreement": 5,
+          "skipped": 0,
+          "timely_hits": 0,
+          "timeout": 0,
+          "unavailable": 0,
+          "valid": 13
+        },
+        "p50_p95_s": {
+          "decision": [
+            16.3674,
+            38.14543999999997
+          ],
+          "rank": [
+            10.9787,
+            44.630299999999984
+          ],
+          "total": [
+            29.0504,
+            74.24069999999993
+          ]
+        },
+        "rejections": {},
+        "timely_recall": null
+      },
+      "complete_days": 5,
+      "control_warnings_per_intact_day": 0.6,
+      "nominate_only": false,
+      "paired": {
+        "counts": {
+          "abstain": 0,
+          "attempted": 24,
+          "control_warnings": 8,
+          "controls": 18,
+          "eligible": 24,
+          "invalid": 0,
+          "misses": 1,
+          "planned": 24,
+          "positive_hits": 5,
+          "positives": 6,
+          "rule_disagreement": 12,
+          "skipped": 0,
+          "timely_hits": 5,
+          "timeout": 0,
+          "unavailable": 0,
+          "valid": 24
+        },
+        "p50_p95_s": {
+          "decision": [
+            15.93435,
+            30.633035
+          ],
+          "rank": [
+            10.7503,
+            37.05888499999996
+          ],
+          "total": [
+            27.48125,
+            55.56545
+          ]
+        },
+        "rejections": {},
+        "timely_recall": 0.8333333333333334
+      }
+    },
+    "default": {
+      "all": {
+        "counts": {
+          "abstain": 0,
+          "attempted": 24,
+          "control_warnings": 4,
+          "controls": 18,
+          "eligible": 24,
+          "invalid": 14,
+          "misses": 6,
+          "planned": 24,
+          "positive_hits": 0,
+          "positives": 6,
+          "rule_disagreement": 4,
+          "skipped": 0,
+          "timely_hits": 0,
+          "timeout": 0,
+          "unavailable": 0,
+          "valid": 10
+        },
+        "p50_p95_s": {
+          "decision": [
+            24.9529,
+            41.13099499999998
+          ],
+          "rank": [
+            18.03505,
+            34.17947499999999
+          ],
+          "total": [
+            43.6733,
+            74.54212499999996
+          ]
+        },
+        "rejections": {
+          "decision:unknown_id": 14
+        },
+        "timely_recall": 0.0
+      },
+      "case_control": {
+        "counts": {
+          "abstain": 0,
+          "attempted": 11,
+          "control_warnings": 0,
+          "controls": 5,
+          "eligible": 11,
+          "invalid": 10,
+          "misses": 6,
+          "planned": 11,
+          "positive_hits": 0,
+          "positives": 6,
+          "rule_disagreement": 0,
+          "skipped": 0,
+          "timely_hits": 0,
+          "timeout": 0,
+          "unavailable": 0,
+          "valid": 1
+        },
+        "p50_p95_s": {
+          "decision": [
+            28.6192,
+            37.51805
+          ],
+          "rank": [
+            19.4689,
+            28.4311
+          ],
+          "total": [
+            50.0514,
+            64.81295
+          ]
+        },
+        "rejections": {
+          "decision:unknown_id": 10
+        },
+        "timely_recall": 0.0
+      },
+      "complete": {
+        "counts": {
+          "abstain": 0,
+          "attempted": 13,
+          "control_warnings": 4,
+          "controls": 13,
+          "eligible": 13,
+          "invalid": 4,
+          "misses": 0,
+          "planned": 13,
+          "rule_disagreement": 4,
+          "skipped": 0,
+          "timely_hits": 0,
+          "timeout": 0,
+          "unavailable": 0,
+          "valid": 9
+        },
+        "p50_p95_s": {
+          "decision": [
+            23.3614,
+            41.59105999999997
+          ],
+          "rank": [
+            17.6257,
+            45.61905999999995
+          ],
+          "total": [
+            41.4237,
+            84.1193199999999
+          ]
+        },
+        "rejections": {
+          "decision:unknown_id": 4
+        },
+        "timely_recall": null
+      },
+      "complete_days": 5,
+      "control_warnings_per_intact_day": 0.4,
+      "nominate_only": false,
+      "paired": {
+        "counts": {
+          "abstain": 0,
+          "attempted": 24,
+          "control_warnings": 4,
+          "controls": 18,
+          "eligible": 24,
+          "invalid": 14,
+          "misses": 6,
+          "planned": 24,
+          "positive_hits": 0,
+          "positives": 6,
+          "rule_disagreement": 4,
+          "skipped": 0,
+          "timely_hits": 0,
+          "timeout": 0,
+          "unavailable": 0,
+          "valid": 10
+        },
+        "p50_p95_s": {
+          "decision": [
+            24.9529,
+            41.13099499999998
+          ],
+          "rank": [
+            18.03505,
+            34.17947499999999
+          ],
+          "total": [
+            43.6733,
+            74.54212499999996
+          ]
+        },
+        "rejections": {
+          "decision:unknown_id": 14
+        },
+        "timely_recall": 0.0
+      }
+    },
+    "direct": {
+      "all": {
+        "counts": {
+          "abstain": 0,
+          "attempted": 24,
+          "control_warnings": 4,
+          "controls": 18,
+          "eligible": 24,
+          "invalid": 0,
+          "misses": 0,
+          "planned": 24,
+          "positive_hits": 6,
+          "positives": 6,
+          "rule_disagreement": 9,
+          "skipped": 0,
+          "timely_hits": 6,
+          "timeout": 0,
+          "unavailable": 0,
+          "valid": 24
+        },
+        "p50_p95_s": {
+          "decision": [
+            23.20165,
+            42.083479999999966
+          ],
+          "total": [
+            23.2028,
+            42.08464999999997
+          ]
+        },
+        "rejections": {},
+        "timely_recall": 1.0
+      },
+      "case_control": {
+        "counts": {
+          "abstain": 0,
+          "attempted": 11,
+          "control_warnings": 4,
+          "controls": 5,
+          "eligible": 11,
+          "invalid": 0,
+          "misses": 0,
+          "planned": 11,
+          "positive_hits": 6,
+          "positives": 6,
+          "rule_disagreement": 9,
+          "skipped": 0,
+          "timely_hits": 6,
+          "timeout": 0,
+          "unavailable": 0,
+          "valid": 11
+        },
+        "p50_p95_s": {
+          "decision": [
+            23.6524,
+            26.999650000000003
+          ],
+          "total": [
+            23.6531,
+            27.000549999999997
+          ]
+        },
+        "rejections": {},
+        "timely_recall": 1.0
+      },
+      "complete": {
+        "counts": {
+          "abstain": 0,
+          "attempted": 13,
+          "control_warnings": 0,
+          "controls": 13,
+          "eligible": 13,
+          "invalid": 0,
+          "misses": 0,
+          "planned": 13,
+          "rule_disagreement": 0,
+          "skipped": 0,
+          "timely_hits": 0,
+          "timeout": 0,
+          "unavailable": 0,
+          "valid": 13
+        },
+        "p50_p95_s": {
+          "decision": [
+            18.7147,
+            45.789159999999995
+          ],
+          "total": [
+            18.7154,
+            45.79035999999999
+          ]
+        },
+        "rejections": {},
+        "timely_recall": null
+      },
+      "complete_days": 5,
+      "control_warnings_per_intact_day": 0.0,
+      "nominate_only": true,
+      "paired": {
+        "counts": {
+          "abstain": 0,
+          "attempted": 24,
+          "control_warnings": 4,
+          "controls": 18,
+          "eligible": 24,
+          "invalid": 0,
+          "misses": 0,
+          "planned": 24,
+          "positive_hits": 6,
+          "positives": 6,
+          "rule_disagreement": 9,
+          "skipped": 0,
+          "timely_hits": 6,
+          "timeout": 0,
+          "unavailable": 0,
+          "valid": 24
+        },
+        "p50_p95_s": {
+          "decision": [
+            23.20165,
+            42.083479999999966
+          ],
+          "total": [
+            23.2028,
+            42.08464999999997
+          ]
+        },
+        "rejections": {},
+        "timely_recall": 1.0
+      }
+    }
+  },
+  "validation_only": true
+}

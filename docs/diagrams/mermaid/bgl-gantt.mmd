@@ -1,0 +1,17 @@
+gantt
+    accTitle: Planning prévisionnel du socle BGL
+    accDescr: Huit semaines relatives consacrées à la préparation du corpus, au rejeu Kafka, à l’émetteur et à la validation Spark.
+    %% Dates techniques d’ancrage : seul le numéro de semaine relative est affiché.
+    dateFormat YYYY-MM-DD
+    axisFormat S%W
+    tickInterval 1week
+    weekday monday
+    todayMarker off
+    section Données
+    Corpus BGL et modèles :bgl, 2004-01-05, 14d
+    section Démonstration
+    Rejeu Kafka et Qwen :replay, after bgl, 14d
+    Scénarios synthétiques :emitter, after replay, 14d
+    section Analytique
+    Spark, Delta et parité :lake, 2004-02-02, 21d
+    Reprise et charge :load, after lake, 7d

@@ -1,0 +1,32 @@
+# AiOps — PFA V6
+
+Academic baseline for log monitoring, early warning and a separate, local FIFO prevention experiment. The `PFA` branch preserves this version; `main` is the development line.
+
+## Run the prevention lab
+
+Use Python 3.13 and a Windows CMD terminal at the repository root:
+
+```cmd
+py -3.13 -m venv .venv
+call .venv\Scripts\activate.bat
+python -m pip install -r requirements.txt
+set LOGML_DEMO_QWEN=0
+set LOGML_DEMO_DELTA_EXPORT=artifacts/logml/lakehouse/bgl-verification
+python -m uvicorn logml_demo.api:app --host 127.0.0.1 --port 8765
+```
+
+Open [the prevention laboratory](http://127.0.0.1:8765/#prevention). No broker or language model is needed for this lab. Choose **Blocage observé** and **Simuler la paire**. After playback, inspect minute 28. The diagnostic threshold was crossed but interventions stayed disabled. The two **Test** options are recorded, scripted mechanics checks.
+
+![Paired queue comparison](artifacts/v6/lab-refusal.png)
+
+## Replay BGL
+
+Start Docker Desktop and run `docker compose -p bgl-demo -f infra/compose.kafka-demo.yml up -d --wait kafka`. In the [dashboard](http://127.0.0.1:8765/), choose **Export Delta — BGL**, then **Surveiller BGL**. This checkout includes the verified 35-event export, frozen models and selected evaluation reports. The full SQLite research database, prediction CSV, raw data, large intermediate arrays and V5 corpus are local research inputs, not part of Git. SQLite replay and full research checks require the original data. See [the setup guide](docs/demo-kafka.md) for the full distribution and [BGL preparation](docs/logml-pilot.md) for training. Use the single root `requirements.txt` in place of older split requirements files mentioned in historical documents.
+
+## Results and limitations
+
+- The severity rule remains the BGL reference. The direct Qwen variant warrants independent evaluation.
+- The worker detector exceeded its alert budget on shifted workloads. All five strategies remained in observation mode over 480 paired workloads. **Preventive benefit was not established.**
+- [Evidence index](artifacts/v6/index.md) · [Paired study](docs/prevention-results.md) · [French report (PDF)](Rapport%20PFA%20-%20V6.pdf) · [Editable report](Rapport%20PFA%20-%20V6.docx)
+
+Run `python -m pytest -q tests/logml tests/logml_demo tests/lakehouse -rs` for the regression suite. Tests requiring full research inputs or external services are identified separately.

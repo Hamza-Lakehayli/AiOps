@@ -1,0 +1,643 @@
+{
+  "diagnostic": {
+    "method": "logistic",
+    "persistence": 1,
+    "threshold": 0.5920154164747589
+  },
+  "efficacy_test": false,
+  "examples": {
+    "adverse": "both",
+    "benign": "neither",
+    "positive": null
+  },
+  "groups": {
+    "primary": {
+      "arms": {
+        "feedback": {
+          "activations": 0,
+          "arrived": 185625,
+          "completed": 185514,
+          "completed_p50_p95": [
+            3.0,
+            381.0
+          ],
+          "cost_per_net_avoided_s": null,
+          "duty": 0.0,
+          "early_avoided": {
+            "interval_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "episodes": 205,
+          "failures": 0,
+          "later_stalls": 0,
+          "net_avoided": {
+            "interval_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "net_per_100": 0.0,
+          "pairs": {
+            "both": 179,
+            "early": 0,
+            "induced": 0,
+            "mitigated": 0,
+            "neither": 181
+          },
+          "passes": false,
+          "pending": 111,
+          "prevented_pairs": 0,
+          "queue_area": 9379577,
+          "remaining_work": 9408,
+          "requests": 0,
+          "reserve_s": 0,
+          "restricted_p50_p95": [
+            3.0,
+            381.0
+          ],
+          "runs": 360,
+          "stalled_runs": 179,
+          "stalled_s": 41167,
+          "throughput_per_hour": 343.5444444444444,
+          "unnecessary": 0,
+          "worst_s": 778
+        },
+        "fixed": {
+          "activations": 0,
+          "arrived": 185625,
+          "completed": 185514,
+          "completed_p50_p95": [
+            3.0,
+            381.0
+          ],
+          "cost_per_net_avoided_s": null,
+          "duty": 0.0,
+          "early_avoided": {
+            "interval_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "episodes": 205,
+          "failures": 0,
+          "later_stalls": 0,
+          "net_avoided": {
+            "interval_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "net_per_100": 0.0,
+          "pairs": {
+            "both": 179,
+            "early": 0,
+            "induced": 0,
+            "mitigated": 0,
+            "neither": 181
+          },
+          "passes": false,
+          "pending": 111,
+          "prevented_pairs": 0,
+          "queue_area": 9379577,
+          "remaining_work": 9408,
+          "requests": 0,
+          "reserve_s": 0,
+          "restricted_p50_p95": [
+            3.0,
+            381.0
+          ],
+          "runs": 360,
+          "stalled_runs": 179,
+          "stalled_s": 41167,
+          "throughput_per_hour": 343.5444444444444,
+          "unnecessary": 0,
+          "worst_s": 778
+        },
+        "passive": {
+          "activations": 0,
+          "arrived": 185625,
+          "completed": 185514,
+          "completed_p50_p95": [
+            3.0,
+            381.0
+          ],
+          "cost_per_net_avoided_s": null,
+          "duty": 0.0,
+          "early_avoided": {
+            "interval_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "episodes": 205,
+          "failures": 0,
+          "later_stalls": 0,
+          "net_avoided": {
+            "interval_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "net_per_100": 0.0,
+          "pairs": {
+            "both": 179,
+            "early": 0,
+            "induced": 0,
+            "mitigated": 0,
+            "neither": 181
+          },
+          "passes": false,
+          "pending": 111,
+          "prevented_pairs": 0,
+          "queue_area": 9379577,
+          "remaining_work": 9408,
+          "requests": 0,
+          "reserve_s": 0,
+          "restricted_p50_p95": [
+            3.0,
+            381.0
+          ],
+          "runs": 360,
+          "stalled_runs": 179,
+          "stalled_s": 41167,
+          "throughput_per_hour": 343.5444444444444,
+          "unnecessary": 0,
+          "worst_s": 778
+        },
+        "reactive": {
+          "activations": 0,
+          "arrived": 185625,
+          "completed": 185514,
+          "completed_p50_p95": [
+            3.0,
+            381.0
+          ],
+          "cost_per_net_avoided_s": null,
+          "duty": 0.0,
+          "early_avoided": {
+            "interval_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "episodes": 205,
+          "failures": 0,
+          "later_stalls": 0,
+          "net_avoided": {
+            "interval_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "net_per_100": 0.0,
+          "pairs": {
+            "both": 179,
+            "early": 0,
+            "induced": 0,
+            "mitigated": 0,
+            "neither": 181
+          },
+          "passes": false,
+          "pending": 111,
+          "prevented_pairs": 0,
+          "queue_area": 9379577,
+          "remaining_work": 9408,
+          "requests": 0,
+          "reserve_s": 0,
+          "restricted_p50_p95": [
+            3.0,
+            381.0
+          ],
+          "runs": 360,
+          "stalled_runs": 179,
+          "stalled_s": 41167,
+          "throughput_per_hour": 343.5444444444444,
+          "unnecessary": 0,
+          "worst_s": 778
+        },
+        "shadow": {
+          "activations": 0,
+          "arrived": 185625,
+          "completed": 185514,
+          "completed_p50_p95": [
+            3.0,
+            381.0
+          ],
+          "cost_per_net_avoided_s": null,
+          "duty": 0.0,
+          "early_avoided": {
+            "interval_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "episodes": 205,
+          "failures": 0,
+          "later_stalls": 0,
+          "net_avoided": {
+            "interval_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "net_per_100": 0.0,
+          "pairs": {
+            "both": 179,
+            "early": 0,
+            "induced": 0,
+            "mitigated": 0,
+            "neither": 181
+          },
+          "passes": false,
+          "pending": 111,
+          "prevented_pairs": 0,
+          "queue_area": 9379577,
+          "remaining_work": 9408,
+          "requests": 0,
+          "reserve_s": 0,
+          "restricted_p50_p95": [
+            3.0,
+            381.0
+          ],
+          "runs": 360,
+          "stalled_runs": 179,
+          "stalled_s": 41167,
+          "throughput_per_hour": 343.5444444444444,
+          "unnecessary": 0,
+          "worst_s": 778
+        }
+      },
+      "comparisons": {
+        "fixed": {
+          "cheaper": false,
+          "early_net": {
+            "interval_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "lost_early": 0,
+          "net": {
+            "interval_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "wins": false
+        },
+        "reactive": {
+          "cheaper": false,
+          "early_net": {
+            "interval_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "lost_early": 0,
+          "net": {
+            "interval_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "wins": false
+        }
+      },
+      "runs": 360
+    },
+    "shift": {
+      "arms": {
+        "feedback": {
+          "activations": 0,
+          "arrived": 65812,
+          "completed": 65782,
+          "completed_p50_p95": [
+            3.0,
+            419.0
+          ],
+          "cost_per_net_avoided_s": null,
+          "duty": 0.0,
+          "early_avoided": {
+            "interval_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "episodes": 71,
+          "failures": 0,
+          "later_stalls": 0,
+          "net_avoided": {
+            "interval_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "net_per_100": 0.0,
+          "pairs": {
+            "both": 60,
+            "early": 0,
+            "induced": 0,
+            "mitigated": 0,
+            "neither": 60
+          },
+          "passes": false,
+          "pending": 30,
+          "prevented_pairs": 0,
+          "queue_area": 3863739,
+          "remaining_work": 2128,
+          "requests": 0,
+          "reserve_s": 0,
+          "restricted_p50_p95": [
+            3.0,
+            419.0
+          ],
+          "runs": 120,
+          "stalled_runs": 60,
+          "stalled_s": 14051,
+          "throughput_per_hour": 365.4555555555556,
+          "unnecessary": 0,
+          "worst_s": 786
+        },
+        "fixed": {
+          "activations": 0,
+          "arrived": 65812,
+          "completed": 65782,
+          "completed_p50_p95": [
+            3.0,
+            419.0
+          ],
+          "cost_per_net_avoided_s": null,
+          "duty": 0.0,
+          "early_avoided": {
+            "interval_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "episodes": 71,
+          "failures": 0,
+          "later_stalls": 0,
+          "net_avoided": {
+            "interval_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "net_per_100": 0.0,
+          "pairs": {
+            "both": 60,
+            "early": 0,
+            "induced": 0,
+            "mitigated": 0,
+            "neither": 60
+          },
+          "passes": false,
+          "pending": 30,
+          "prevented_pairs": 0,
+          "queue_area": 3863739,
+          "remaining_work": 2128,
+          "requests": 0,
+          "reserve_s": 0,
+          "restricted_p50_p95": [
+            3.0,
+            419.0
+          ],
+          "runs": 120,
+          "stalled_runs": 60,
+          "stalled_s": 14051,
+          "throughput_per_hour": 365.4555555555556,
+          "unnecessary": 0,
+          "worst_s": 786
+        },
+        "passive": {
+          "activations": 0,
+          "arrived": 65812,
+          "completed": 65782,
+          "completed_p50_p95": [
+            3.0,
+            419.0
+          ],
+          "cost_per_net_avoided_s": null,
+          "duty": 0.0,
+          "early_avoided": {
+            "interval_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "episodes": 71,
+          "failures": 0,
+          "later_stalls": 0,
+          "net_avoided": {
+            "interval_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "net_per_100": 0.0,
+          "pairs": {
+            "both": 60,
+            "early": 0,
+            "induced": 0,
+            "mitigated": 0,
+            "neither": 60
+          },
+          "passes": false,
+          "pending": 30,
+          "prevented_pairs": 0,
+          "queue_area": 3863739,
+          "remaining_work": 2128,
+          "requests": 0,
+          "reserve_s": 0,
+          "restricted_p50_p95": [
+            3.0,
+            419.0
+          ],
+          "runs": 120,
+          "stalled_runs": 60,
+          "stalled_s": 14051,
+          "throughput_per_hour": 365.4555555555556,
+          "unnecessary": 0,
+          "worst_s": 786
+        },
+        "reactive": {
+          "activations": 0,
+          "arrived": 65812,
+          "completed": 65782,
+          "completed_p50_p95": [
+            3.0,
+            419.0
+          ],
+          "cost_per_net_avoided_s": null,
+          "duty": 0.0,
+          "early_avoided": {
+            "interval_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "episodes": 71,
+          "failures": 0,
+          "later_stalls": 0,
+          "net_avoided": {
+            "interval_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "net_per_100": 0.0,
+          "pairs": {
+            "both": 60,
+            "early": 0,
+            "induced": 0,
+            "mitigated": 0,
+            "neither": 60
+          },
+          "passes": false,
+          "pending": 30,
+          "prevented_pairs": 0,
+          "queue_area": 3863739,
+          "remaining_work": 2128,
+          "requests": 0,
+          "reserve_s": 0,
+          "restricted_p50_p95": [
+            3.0,
+            419.0
+          ],
+          "runs": 120,
+          "stalled_runs": 60,
+          "stalled_s": 14051,
+          "throughput_per_hour": 365.4555555555556,
+          "unnecessary": 0,
+          "worst_s": 786
+        },
+        "shadow": {
+          "activations": 0,
+          "arrived": 65812,
+          "completed": 65782,
+          "completed_p50_p95": [
+            3.0,
+            419.0
+          ],
+          "cost_per_net_avoided_s": null,
+          "duty": 0.0,
+          "early_avoided": {
+            "interval_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "episodes": 71,
+          "failures": 0,
+          "later_stalls": 0,
+          "net_avoided": {
+            "interval_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "net_per_100": 0.0,
+          "pairs": {
+            "both": 60,
+            "early": 0,
+            "induced": 0,
+            "mitigated": 0,
+            "neither": 60
+          },
+          "passes": false,
+          "pending": 30,
+          "prevented_pairs": 0,
+          "queue_area": 3863739,
+          "remaining_work": 2128,
+          "requests": 0,
+          "reserve_s": 0,
+          "restricted_p50_p95": [
+            3.0,
+            419.0
+          ],
+          "runs": 120,
+          "stalled_runs": 60,
+          "stalled_s": 14051,
+          "throughput_per_hour": 365.4555555555556,
+          "unnecessary": 0,
+          "worst_s": 786
+        }
+      },
+      "comparisons": {
+        "fixed": {
+          "cheaper": false,
+          "early_net": {
+            "interval_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "lost_early": 0,
+          "net": {
+            "interval_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "wins": false
+        },
+        "reactive": {
+          "cheaper": false,
+          "early_net": {
+            "interval_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "lost_early": 0,
+          "net": {
+            "interval_95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "wins": false
+        }
+      },
+      "runs": 120
+    }
+  },
+  "policy": {
+    "method": "observe_only",
+    "persistence": 1,
+    "threshold": null
+  },
+  "protocol": "02ba42282331b9b48b091f5f7c3c504377f2de7db825d9252b3825193813515b",
+  "runs": 480,
+  "verdict": "not_eligible"
+}

@@ -1,0 +1,36 @@
+services:
+  minio:
+    build:
+      context: .
+      dockerfile: Dockerfile.minio
+    platform: linux/amd64
+    command: ["server", "/data", "--console-address", ":9001"]
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?Set MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?Set MINIO_ROOT_PASSWORD}
+    ports:
+      - "127.0.0.1:9001:9001"
+    volumes:
+      - lake-data:/data
+  spark:
+    build:
+      context: .
+      dockerfile: Dockerfile.spark
+    profiles: ["lakehouse"]
+    user: "0:0"
+    working_dir: /workspace
+    entrypoint: ["python3"]
+    environment:
+      PYSPARK_PYTHON: python3
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?Set MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?Set MINIO_ROOT_PASSWORD}
+      SPARK_DRIVER_MEMORY: 2g
+    volumes:
+      - ..:/workspace:ro
+      - ../artifacts/logml/lakehouse:/exchange
+      - lake-checkpoints:/checkpoints
+      - lake-ivy:/root/.ivy2
+volumes:
+  lake-data:
+  lake-checkpoints:
+  lake-ivy:

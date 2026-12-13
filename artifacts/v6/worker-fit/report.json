@@ -1,0 +1,2274 @@
+{
+  "alerts_allowed": false,
+  "development": {
+    "calibration": 180,
+    "policy": 216,
+    "train": 360
+  },
+  "models": {
+    "boosting": {
+      "early_stopping": false,
+      "learning_rate": 0.05,
+      "max_depth": 3,
+      "max_iter": 100,
+      "random_state": 42
+    },
+    "calibrated": true,
+    "calibration_method": "sigmoid",
+    "calibration_positive_runs": 90,
+    "calibration_ticks": 11158,
+    "features": [
+      "queue_depth",
+      "oldest_wait_s",
+      "arrivals_60",
+      "completions_60",
+      "retry_count_60",
+      "balance_60",
+      "depth_delta_60",
+      "age_delta_60",
+      "arrivals_300",
+      "completions_300",
+      "retry_count_300",
+      "balance_300",
+      "depth_delta_300",
+      "age_delta_300",
+      "arrivals_900",
+      "completions_900",
+      "retry_count_900",
+      "balance_900",
+      "depth_delta_900",
+      "age_delta_900",
+      "backlog_s",
+      "since_completion",
+      "completion_missing",
+      "zero_completion_intervals",
+      "retry_ratio",
+      "ratio_missing"
+    ],
+    "fill": [
+      0.0,
+      0.0,
+      5.0,
+      5.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      27.0,
+      27.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      82.0,
+      81.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      30.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "logistic": "L2 C=1 lbfgs",
+    "model_sha256": "67005a32da553c5f3ed63e12e039cdfc887bac7ee2b443c5f2863e6bd1ffb169",
+    "sklearn": "1.9.1",
+    "target": "next simulated FIFO stall, 120–600 s before onset",
+    "training_base_rate": 0.06444106327754408,
+    "training_ticks": 22346,
+    "version": "fifo-v6.1"
+  },
+  "policy": {
+    "diagnostic_only": {
+      "boosting": {
+        "metrics": {
+          "abstained_ticks": 3240,
+          "counts": {
+            "censored": 0,
+            "late": 0,
+            "ongoing": 0,
+            "repeated": 0,
+            "unmatched": 0
+          },
+          "emissions": 1,
+          "episodes": 130,
+          "hours": 324.0,
+          "median_lead_s": 376,
+          "non_useful": 0,
+          "non_useful_per_24h": 0.0,
+          "opportunity": 108,
+          "precision": 1.0,
+          "ready_tick": 130,
+          "recall": 0.007692307692307693,
+          "recall_opportunity": 0.009259259259259259,
+          "runs": 216,
+          "scored_hours": 270.0,
+          "useful": 1
+        },
+        "policy": {
+          "method": "boosting",
+          "persistence": 1,
+          "threshold": 0.46351038050069243
+        }
+      },
+      "boosting_extra": {
+        "metrics": {
+          "abstained_ticks": 3240,
+          "counts": {
+            "censored": 0,
+            "late": 0,
+            "ongoing": 0,
+            "repeated": 0,
+            "unmatched": 0
+          },
+          "emissions": 1,
+          "episodes": 130,
+          "hours": 324.0,
+          "median_lead_s": 376,
+          "non_useful": 0,
+          "non_useful_per_24h": 0.0,
+          "opportunity": 108,
+          "precision": 1.0,
+          "ready_tick": 130,
+          "recall": 0.007692307692307693,
+          "recall_opportunity": 0.009259259259259259,
+          "runs": 216,
+          "scored_hours": 270.0,
+          "useful": 1
+        },
+        "policy": {
+          "method": "boosting_extra",
+          "persistence": 1,
+          "threshold": 0.48951286090857676
+        }
+      },
+      "logistic": {
+        "metrics": {
+          "abstained_ticks": 3240,
+          "counts": {
+            "censored": 0,
+            "late": 0,
+            "ongoing": 0,
+            "repeated": 0,
+            "unmatched": 2
+          },
+          "emissions": 3,
+          "episodes": 130,
+          "hours": 324.0,
+          "median_lead_s": 216,
+          "non_useful": 2,
+          "non_useful_per_24h": 0.14814814814814814,
+          "opportunity": 108,
+          "precision": 0.3333333333333333,
+          "ready_tick": 130,
+          "recall": 0.007692307692307693,
+          "recall_opportunity": 0.009259259259259259,
+          "runs": 216,
+          "scored_hours": 270.0,
+          "useful": 1
+        },
+        "policy": {
+          "method": "logistic",
+          "persistence": 2,
+          "threshold": 0.20623438903466768
+        }
+      },
+      "logistic_extra": {
+        "metrics": {
+          "abstained_ticks": 3240,
+          "counts": {
+            "censored": 0,
+            "late": 1,
+            "ongoing": 0,
+            "repeated": 0,
+            "unmatched": 2
+          },
+          "emissions": 5,
+          "episodes": 130,
+          "hours": 324.0,
+          "median_lead_s": 191.5,
+          "non_useful": 3,
+          "non_useful_per_24h": 0.2222222222222222,
+          "opportunity": 108,
+          "precision": 0.4,
+          "ready_tick": 130,
+          "recall": 0.015384615384615385,
+          "recall_opportunity": 0.018518518518518517,
+          "runs": 216,
+          "scored_hours": 270.0,
+          "useful": 2
+        },
+        "policy": {
+          "method": "logistic_extra",
+          "persistence": 2,
+          "threshold": 0.23073413124797398
+        }
+      },
+      "rule": {
+        "metrics": {
+          "abstained_ticks": 3240,
+          "counts": {
+            "censored": 0,
+            "late": 22,
+            "ongoing": 89,
+            "repeated": 0,
+            "unmatched": 108
+          },
+          "emissions": 243,
+          "episodes": 130,
+          "hours": 324.0,
+          "median_lead_s": 166.5,
+          "non_useful": 219,
+          "non_useful_per_24h": 16.22222222222222,
+          "opportunity": 108,
+          "precision": 0.09876543209876543,
+          "ready_tick": 130,
+          "recall": 0.18461538461538463,
+          "recall_opportunity": 0.2222222222222222,
+          "runs": 216,
+          "scored_hours": 270.0,
+          "useful": 24
+        },
+        "policy": {
+          "method": "rule",
+          "persistence": 1,
+          "threshold": 120
+        }
+      }
+    },
+    "disabled": {
+      "rule": "no useful threshold within budget"
+    },
+    "never_alert": {
+      "abstained_ticks": 3240,
+      "counts": {
+        "censored": 0,
+        "late": 0,
+        "ongoing": 0,
+        "repeated": 0,
+        "unmatched": 0
+      },
+      "emissions": 0,
+      "episodes": 130,
+      "hours": 324.0,
+      "median_lead_s": null,
+      "non_useful": 0,
+      "non_useful_per_24h": 0.0,
+      "opportunity": 108,
+      "precision": null,
+      "ready_tick": 130,
+      "recall": 0.0,
+      "recall_opportunity": 0.0,
+      "runs": 216,
+      "scored_hours": 270.0,
+      "useful": 0
+    },
+    "qualified": {
+      "boosting": {
+        "metrics": {
+          "abstained_ticks": 3240,
+          "counts": {
+            "censored": 0,
+            "late": 4,
+            "ongoing": 0,
+            "repeated": 0,
+            "unmatched": 8
+          },
+          "emissions": 18,
+          "episodes": 130,
+          "hours": 324.0,
+          "median_lead_s": 271.5,
+          "non_useful": 12,
+          "non_useful_per_24h": 0.8888888888888888,
+          "opportunity": 108,
+          "precision": 0.3333333333333333,
+          "ready_tick": 130,
+          "recall": 0.046153846153846156,
+          "recall_opportunity": 0.05555555555555555,
+          "runs": 216,
+          "scored_hours": 270.0,
+          "useful": 6
+        },
+        "policy": {
+          "method": "boosting",
+          "persistence": 2,
+          "threshold": -0.2183350126681296
+        }
+      },
+      "boosting_extra": {
+        "metrics": {
+          "abstained_ticks": 3240,
+          "counts": {
+            "censored": 0,
+            "late": 2,
+            "ongoing": 0,
+            "repeated": 0,
+            "unmatched": 8
+          },
+          "emissions": 15,
+          "episodes": 130,
+          "hours": 324.0,
+          "median_lead_s": 327,
+          "non_useful": 10,
+          "non_useful_per_24h": 0.7407407407407407,
+          "opportunity": 108,
+          "precision": 0.3333333333333333,
+          "ready_tick": 130,
+          "recall": 0.038461538461538464,
+          "recall_opportunity": 0.046296296296296294,
+          "runs": 216,
+          "scored_hours": 270.0,
+          "useful": 5
+        },
+        "policy": {
+          "method": "boosting_extra",
+          "persistence": 1,
+          "threshold": 0.21709193339905886
+        }
+      },
+      "logistic": {
+        "metrics": {
+          "abstained_ticks": 3240,
+          "counts": {
+            "censored": 0,
+            "late": 3,
+            "ongoing": 0,
+            "repeated": 0,
+            "unmatched": 8
+          },
+          "emissions": 17,
+          "episodes": 130,
+          "hours": 324.0,
+          "median_lead_s": 276.0,
+          "non_useful": 11,
+          "non_useful_per_24h": 0.8148148148148148,
+          "opportunity": 108,
+          "precision": 0.35294117647058826,
+          "ready_tick": 130,
+          "recall": 0.046153846153846156,
+          "recall_opportunity": 0.05555555555555555,
+          "runs": 216,
+          "scored_hours": 270.0,
+          "useful": 6
+        },
+        "policy": {
+          "method": "logistic",
+          "persistence": 1,
+          "threshold": 0.5920154164747589
+        }
+      },
+      "logistic_extra": {
+        "metrics": {
+          "abstained_ticks": 3240,
+          "counts": {
+            "censored": 0,
+            "late": 3,
+            "ongoing": 1,
+            "repeated": 0,
+            "unmatched": 7
+          },
+          "emissions": 17,
+          "episodes": 130,
+          "hours": 324.0,
+          "median_lead_s": 237.0,
+          "non_useful": 11,
+          "non_useful_per_24h": 0.8148148148148148,
+          "opportunity": 108,
+          "precision": 0.35294117647058826,
+          "ready_tick": 130,
+          "recall": 0.046153846153846156,
+          "recall_opportunity": 0.05555555555555555,
+          "runs": 216,
+          "scored_hours": 270.0,
+          "useful": 6
+        },
+        "policy": {
+          "method": "logistic_extra",
+          "persistence": 1,
+          "threshold": 0.8041400364351381
+        }
+      }
+    },
+    "selected": {
+      "method": "logistic",
+      "persistence": 1,
+      "threshold": 0.5920154164747589
+    },
+    "trials": {
+      "boosting": [
+        {
+          "metrics": {
+            "abstained_ticks": 3240,
+            "counts": {
+              "censored": 27,
+              "late": 16,
+              "ongoing": 5,
+              "repeated": 19,
+              "unmatched": 286
+            },
+            "emissions": 445,
+            "episodes": 130,
+            "hours": 324.0,
+            "median_lead_s": 291.5,
+            "non_useful": 326,
+            "non_useful_per_24h": 24.14814814814815,
+            "opportunity": 108,
+            "precision": 0.22009569377990432,
+            "ready_tick": 130,
+            "recall": 0.7076923076923077,
+            "recall_opportunity": 0.8518518518518519,
+            "runs": 216,
+            "scored_hours": 270.0,
+            "useful": 92
+          },
+          "policy": {
+            "method": "boosting",
+            "persistence": 1,
+            "threshold": -2.3419333367189763
+          }
+        },
+        {
+          "metrics": {
+            "abstained_ticks": 3240,
+            "counts": {
+              "censored": 13,
+              "late": 29,
+              "ongoing": 11,
+              "repeated": 14,
+              "unmatched": 221
+            },
+            "emissions": 362,
+            "episodes": 130,
+            "hours": 324.0,
+            "median_lead_s": 248.0,
+            "non_useful": 275,
+            "non_useful_per_24h": 20.37037037037037,
+            "opportunity": 108,
+            "precision": 0.21203438395415472,
+            "ready_tick": 130,
+            "recall": 0.5692307692307692,
+            "recall_opportunity": 0.6851851851851852,
+            "runs": 216,
+            "scored_hours": 270.0,
+            "useful": 74
+          },
+          "policy": {
+            "method": "boosting",
+            "persistence": 2,
+            "threshold": -2.3419333367189763
+          }
+        },
+        {
+          "metrics": {
+            "abstained_ticks": 3240,
+            "counts": {
+              "censored": 0,
+              "late": 18,
+              "ongoing": 4,
+              "repeated": 7,
+              "unmatched": 137
+            },
+            "emissions": 256,
+            "episodes": 130,
+            "hours": 324.0,
+            "median_lead_s": 272.0,
+            "non_useful": 166,
+            "non_useful_per_24h": 12.296296296296296,
+            "opportunity": 108,
+            "precision": 0.3515625,
+            "ready_tick": 130,
+            "recall": 0.6923076923076923,
+            "recall_opportunity": 0.8333333333333334,
+            "runs": 216,
+            "scored_hours": 270.0,
+            "useful": 90
+          },
+          "policy": {
+            "method": "boosting",
+            "persistence": 1,
+            "threshold": -1.7933641162816534
+          }
+        },
+        {
+          "metrics": {
+            "abstained_ticks": 3240,
+            "counts": {
+              "censored": 0,
+              "late": 36,
+              "ongoing": 6,
+              "repeated": 4,
+              "unmatched": 73
+            },
+            "emissions": 185,
+            "episodes": 130,
+            "hours": 324.0,
+            "median_lead_s": 228.0,
+            "non_useful": 119,
+            "non_useful_per_24h": 8.814814814814815,
+            "opportunity": 108,
+            "precision": 0.3567567567567568,
+            "ready_tick": 130,
+            "recall": 0.5076923076923077,
+            "recall_opportunity": 0.6111111111111112,
+            "runs": 216,
+            "scored_hours": 270.0,
+            "useful": 66
+          },
+          "policy": {
+            "method": "boosting",
+            "persistence": 2,
+            "threshold": -1.7933641162816534
+          }
+        },
+        {
+          "metrics": {
+            "abstained_ticks": 3240,
+            "counts": {
+              "censored": 0,
+              "late": 24,
+              "ongoing": 0,
+              "repeated": 0,
+              "unmatched": 54
+            },
+            "emissions": 162,
+            "episodes": 130,
+            "hours": 324.0,
+            "median_lead_s": 258.0,
+            "non_useful": 78,
+            "non_useful_per_24h": 5.777777777777778,
+            "opportunity": 108,
+            "precision": 0.5185185185185185,
+            "ready_tick": 130,
+            "recall": 0.6461538461538462,
+            "recall_opportunity": 0.7777777777777778,
+            "runs": 216,
+            "scored_hours": 270.0,
+            "useful": 84
+          },
+          "policy": {
+            "method": "boosting",
+            "persistence": 1,
+            "threshold": -0.6840396033795302
+          }
+        },
+        {
+          "metrics": {
+            "abstained_ticks": 3240,
+            "counts": {
+              "censored": 0,
+              "late": 36,
+              "ongoing": 4,
+              "repeated": 0,
+              "unmatched": 53
+            },
+            "emissions": 156,
+            "episodes": 130,
+            "hours": 324.0,
+            "median_lead_s": 225,
+            "non_useful": 93,
+            "non_useful_per_24h": 6.888888888888889,
+            "opportunity": 108,
+            "precision": 0.40384615384615385,
+            "ready_tick": 130,
+            "recall": 0.4846153846153846,
+            "recall_opportunity": 0.5833333333333334,
+            "runs": 216,
+            "scored_hours": 270.0,
+            "useful": 63
+          },
+          "policy": {
+            "method": "boosting",
+            "persistence": 2,
+            "threshold": -0.6840396033795302
+          }
+        },
+        {
+          "metrics": {
+            "abstained_ticks": 3240,
+            "counts": {
+              "censored": 0,
+              "late": 14,
+              "ongoing": 0,
+              "repeated": 0,
+              "unmatched": 46
+            },
+            "emissions": 121,
+            "episodes": 130,
+            "hours": 324.0,
+            "median_lead_s": 255,
+            "non_useful": 60,
+            "non_useful_per_24h": 4.444444444444445,
+            "opportunity": 108,
+            "precision": 0.5041322314049587,
+            "ready_tick": 130,
+            "recall": 0.46923076923076923,
+            "recall_opportunity": 0.5648148148148148,
+            "runs": 216,
+            "scored_hours": 270.0,
+            "useful": 61
+          },
+          "policy": {
+            "method": "boosting",
+            "persistence": 1,
+            "threshold": -0.29253242428519455
+          }
+        },
+        {
+          "metrics": {
+            "abstained_ticks": 3240,
+            "counts": {
+              "censored": 0,
+              "late": 11,
+              "ongoing": 0,
+              "repeated": 0,
+              "unmatched": 11
+            },
+            "emissions": 38,
+            "episodes": 130,
+            "hours": 324.0,
+            "median_lead_s": 263.0,
+            "non_useful": 22,
+            "non_useful_per_24h": 1.6296296296296295,
+            "opportunity": 108,
+            "precision": 0.42105263157894735,
+            "ready_tick": 130,
+            "recall": 0.12307692307692308,
+            "recall_opportunity": 0.14814814814814814,
+            "runs": 216,
+            "scored_hours": 270.0,
+            "useful": 16
+          },
+          "policy": {
+            "method": "boosting",
+            "persistence": 2,
+            "threshold": -0.29253242428519455
+          }
+        },
+        {
+          "metrics": {
+            "abstained_ticks": 3240,
+            "counts": {
+              "censored": 0,
+              "late": 7,
+              "ongoing": 0,
+              "repeated": 0,
+              "unmatched": 30
+            },
+            "emissions": 76,
+            "episodes": 130,
+            "hours": 324.0,
+            "median_lead_s": 231,
+            "non_useful": 37,
+            "non_useful_per_24h": 2.740740740740741,
+            "opportunity": 108,
+            "precision": 0.5131578947368421,
+            "ready_tick": 130,
+            "recall": 0.3,
+            "recall_opportunity": 0.3611111111111111,
+            "runs": 216,
+            "scored_hours": 270.0,
+            "useful": 39
+          },
+          "policy": {
+            "method": "boosting",
+            "persistence": 1,
+            "threshold": -0.2183350126681296
+          }
+        },
+        {
+          "metrics": {
+            "abstained_ticks": 3240,
+            "counts": {
+              "censored": 0,
+              "late": 4,
+              "ongoing": 0,
+              "repeated": 0,
+              "unmatched": 8
+            },
+            "emissions": 18,
+            "episodes": 130,
+            "hours": 324.0,
+            "median_lead_s": 271.5,
+            "non_useful": 12,
+            "non_useful_per_24h": 0.8888888888888888,
+            "opportunity": 108,
+            "precision": 0.3333333333333333,
+            "ready_tick": 130,
+            "recall": 0.046153846153846156,
+            "recall_opportunity": 0.05555555555555555,
+            "runs": 216,
+            "scored_hours": 270.0,
+            "useful": 6
+          },
+          "policy": {
+            "method": "boosting",
+            "persistence": 2,
+            "threshold": -0.2183350126681296
+          }
+        },
+        {
+          "metrics": {
+            "abstained_ticks": 3240,
+            "counts": {
+              "censored": 0,
+              "late": 2,
+              "ongoing": 0,
+              "repeated": 0,
+              "unmatched": 7
+            },
+            "emissions": 14,
+            "episodes": 130,
+            "hours": 324.0,
+            "median_lead_s": 327,
+            "non_useful": 9,
+            "non_useful_per_24h": 0.6666666666666666,
+            "opportunity": 108,
+            "precision": 0.35714285714285715,
+            "ready_tick": 130,
+            "recall": 0.038461538461538464,
+            "recall_opportunity": 0.046296296296296294,
+            "runs": 216,
+            "scored_hours": 270.0,
+            "useful": 5
+          },
+          "policy": {
+            "method": "boosting",
+            "persistence": 1,
+            "threshold": 0.16589032318149458
+          }
+        },
+        {
+          "metrics": {
+            "abstained_ticks": 3240,
+            "counts": {
+              "censored": 0,
+              "late": 0,
+              "ongoing": 0,
+              "repeated": 0,
+              "unmatched": 3
+            },
+            "emissions": 3,
+            "episodes": 130,
+            "hours": 324.0,
+            "median_lead_s": null,
+            "non_useful": 3,
+            "non_useful_per_24h": 0.2222222222222222,
+            "opportunity": 108,
+            "precision": 0.0,
+            "ready_tick": 130,
+            "recall": 0.0,
+            "recall_opportunity": 0.0,
+            "runs": 216,
+            "scored_hours": 270.0,
+            "useful": 0
+          },
+          "policy": {
+            "method": "boosting",
+            "persistence": 2,
+            "threshold": 0.16589032318149458
+          }
+        },
+        {
+          "metrics": {
+            "abstained_ticks": 3240,
+            "counts": {
+              "censored": 0,
+              "late": 0,
+              "ongoing": 0,
+              "repeated": 0,
+              "unmatched": 0
+            },
+            "emissions": 1,
+            "episodes": 130,
+            "hours": 324.0,
+            "median_lead_s": 376,
+            "non_useful": 0,
+            "non_useful_per_24h": 0.0,
+            "opportunity": 108,
+            "precision": 1.0,
+            "ready_tick": 130,
+            "recall": 0.007692307692307693,
+            "recall_opportunity": 0.009259259259259259,
+            "runs": 216,
+            "scored_hours": 270.0,
+            "useful": 1
+          },
+          "policy": {
+            "method": "boosting",
+            "persistence": 1,
+            "threshold": 0.46351038050069243
+          }
+        },
+        {
+          "metrics": {
+            "abstained_ticks": 3240,
+            "counts": {
+              "censored": 0,
+              "late": 0,
+              "ongoing": 0,
+              "repeated": 0,
+              "unmatched": 0
+            },
+            "emissions": 0,
+            "episodes": 130,
+            "hours": 324.0,
+            "median_lead_s": null,
+            "non_useful": 0,
+            "non_useful_per_24h": 0.0,
+            "opportunity": 108,
+            "precision": null,
+            "ready_tick": 130,
+            "recall": 0.0,
+            "recall_opportunity": 0.0,
+            "runs": 216,
+            "scored_hours": 270.0,
+            "useful": 0
+          },
+          "policy": {
+            "method": "boosting",
+            "persistence": 2,
+            "threshold": 0.46351038050069243
+          }
+        }
+      ],
+      "boosting_extra": [
+        {
+          "metrics": {
+            "abstained_ticks": 3240,
+            "counts": {
+              "censored": 27,
+              "late": 17,
+              "ongoing": 5,
+              "repeated": 18,
+              "unmatched": 286
+            },
+            "emissions": 444,
+            "episodes": 130,
+            "hours": 324.0,
+            "median_lead_s": 291,
+            "non_useful": 326,
+            "non_useful_per_24h": 24.14814814814815,
+            "opportunity": 108,
+            "precision": 0.2182254196642686,
+            "ready_tick": 130,
+            "recall": 0.7,
+            "recall_opportunity": 0.8425925925925926,
+            "runs": 216,
+            "scored_hours": 270.0,
+            "useful": 91
+          },
+          "policy": {
+            "method": "boosting_extra",
+            "persistence": 1,
+            "threshold": -2.3398707752437713
+          }
+        },
+        {
+          "metrics": {
+            "abstained_ticks": 3240,
+            "counts": {
+              "censored": 14,
+              "late": 29,
+              "ongoing": 11,
+              "repeated": 15,
+              "unmatched": 217
+            },
+            "emissions": 360,
+            "episodes": 130,
+            "hours": 324.0,
+            "median_lead_s": 254.5,
+            "non_useful": 272,
+            "non_useful_per_24h": 20.14814814814815,
+            "opportunity": 108,
+            "precision": 0.2138728323699422,
+            "ready_tick": 130,
+            "recall": 0.5692307692307692,
+            "recall_opportunity": 0.6851851851851852,
+            "runs": 216,
+            "scored_hours": 270.0,
+            "useful": 74
+          },
+          "policy": {
+            "method": "boosting_extra",
+            "persistence": 2,
+            "threshold": -2.3398707752437713
+          }
+        },
+        {
+          "metrics": {
+            "abstained_ticks": 3240,
+            "counts": {
+              "censored": 0,
+              "late": 19,
+              "ongoing": 6,
+              "repeated": 7,
+              "unmatched": 143
+            },
+            "emissions": 264,
+            "episodes": 130,
+            "hours": 324.0,
+            "median_lead_s": 272,
+            "non_useful": 175,
+            "non_useful_per_24h": 12.962962962962964,
+            "opportunity": 108,
+            "precision": 0.3371212121212121,
+            "ready_tick": 130,
+            "recall": 0.6846153846153846,
+            "recall_opportunity": 0.8240740740740741,
+            "runs": 216,
+            "scored_hours": 270.0,
+            "useful": 89
+          },
+          "policy": {
+            "method": "boosting_extra",
+            "persistence": 1,
+            "threshold": -1.7950935836154802
+          }
+        },
+        {
+          "metrics": {
+            "abstained_ticks": 3240,
+            "counts": {
+              "censored": 0,
+              "late": 35,
+              "ongoing": 7,
+              "repeated": 4,
+              "unmatched": 79
+            },
+            "emissions": 192,
+            "episodes": 130,
+            "hours": 324.0,
+            "median_lead_s": 225,
+            "non_useful": 125,
+            "non_useful_per_24h": 9.25925925925926,
+            "opportunity": 108,
+            "precision": 0.3489583333333333,
+            "ready_tick": 130,
+            "recall": 0.5153846153846153,
+            "recall_opportunity": 0.6203703703703703,
+            "runs": 216,
+            "scored_hours": 270.0,
+            "useful": 67
+          },
+          "policy": {
+            "method": "boosting_extra",
+            "persistence": 2,
+            "threshold": -1.7950935836154802
+          }
+        },
+        {
+          "metrics": {
+            "abstained_ticks": 3240,
+            "counts": {
+              "censored": 0,
+              "late": 24,
+              "ongoing": 0,
+              "repeated": 0,
+              "unmatched": 54
+            },
+            "emissions": 162,
+            "episodes": 130,
+            "hours": 324.0,
+            "median_lead_s": 258.0,
+            "non_useful": 78,
+            "non_useful_per_24h": 5.777777777777778,
+            "opportunity": 108,
+            "precision": 0.5185185185185185,
+            "ready_tick": 130,
+            "recall": 0.6461538461538462,
+            "recall_opportunity": 0.7777777777777778,
+            "runs": 216,
+            "scored_hours": 270.0,
+            "useful": 84
+          },
+          "policy": {
+            "method": "boosting_extra",
+            "persistence": 1,
+            "threshold": -0.6838050920330684
+          }
+        },
+        {
+          "metrics": {
+            "abstained_ticks": 3240,
+            "counts": {
+              "censored": 0,
+              "late": 36,
+              "ongoing": 4,
+              "repeated": 0,
+              "unmatched": 52
+            },
+            "emissions": 155,
+            "episodes": 130,
+            "hours": 324.0,
+            "median_lead_s": 224,
+            "non_useful": 92,
+            "non_useful_per_24h": 6.814814814814815,
+            "opportunity": 108,
+            "precision": 0.4064516129032258,
+            "ready_tick": 130,
+            "recall": 0.4846153846153846,
+            "recall_opportunity": 0.5833333333333334,
+            "runs": 216,
+            "scored_hours": 270.0,
+            "useful": 63
+          },
+          "policy": {
+            "method": "boosting_extra",
+            "persistence": 2,
+            "threshold": -0.6838050920330684
+          }
+        },
+        {
+          "metrics": {
+            "abstained_ticks": 3240,
+            "counts": {
+              "censored": 0,
+              "late": 16,
+              "ongoing": 1,
+              "repeated": 0,
+              "unmatched": 42
+            },
+            "emissions": 130,
+            "episodes": 130,
+            "hours": 324.0,
+            "median_lead_s": 257,
+            "non_useful": 59,
+            "non_useful_per_24h": 4.37037037037037,
+            "opportunity": 108,
+            "precision": 0.5461538461538461,
+            "ready_tick": 130,
+            "recall": 0.5461538461538461,
+            "recall_opportunity": 0.6574074074074074,
+            "runs": 216,
+            "scored_hours": 270.0,
+            "useful": 71
+          },
+          "policy": {
+            "method": "boosting_extra",
+            "persistence": 1,
+            "threshold": -0.2938970975163196
+          }
+        },
+        {
+          "metrics": {
+            "abstained_ticks": 3240,
+            "counts": {
+              "censored": 0,
+              "late": 8,
+              "ongoing": 0,
+              "repeated": 0,
+              "unmatched": 15
+            },
+            "emissions": 32,
+            "episodes": 130,
+            "hours": 324.0,
+            "median_lead_s": 267,
+            "non_useful": 23,
+            "non_useful_per_24h": 1.7037037037037037,
+            "opportunity": 108,
+            "precision": 0.28125,
+            "ready_tick": 130,
+            "recall": 0.06923076923076923,
+            "recall_opportunity": 0.08333333333333333,
+            "runs": 216,
+            "scored_hours": 270.0,
+            "useful": 9
+          },
+          "policy": {
+            "method": "boosting_extra",
+            "persistence": 2,
+            "threshold": -0.2938970975163196
+          }
+        },
+        {
+          "metrics": {
+            "abstained_ticks": 3240,
+            "counts": {
+              "censored": 0,
+              "late": 7,
+              "ongoing": 0,
+              "repeated": 0,
+              "unmatched": 23
+            },
+            "emissions": 66,
+            "episodes": 130,
+            "hours": 324.0,
+            "median_lead_s": 240.0,
+            "non_useful": 30,
+            "non_useful_per_24h": 2.2222222222222223,
+            "opportunity": 108,
+            "precision": 0.5454545454545454,
+            "ready_tick": 130,
+            "recall": 0.27692307692307694,
+            "recall_opportunity": 0.3333333333333333,
+            "runs": 216,
+            "scored_hours": 270.0,
+            "useful": 36
+          },
+          "policy": {
+            "method": "boosting_extra",
+            "persistence": 1,
+            "threshold": -0.15297758713123108
+          }
+        },
+        {
+          "metrics": {
+            "abstained_ticks": 3240,
+            "counts": {
+              "censored": 0,
+              "late": 3,
+              "ongoing": 0,
+              "repeated": 0,
+              "unmatched": 9
+            },
+            "emissions": 16,
+            "episodes": 130,
+            "hours": 324.0,
+            "median_lead_s": 291.5,
+            "non_useful": 12,
+            "non_useful_per_24h": 0.8888888888888888,
+            "opportunity": 108,
+            "precision": 0.25,
+            "ready_tick": 130,
+            "recall": 0.03076923076923077,
+            "recall_opportunity": 0.037037037037037035,
+            "runs": 216,
+            "scored_hours": 270.0,
+            "useful": 4
+          },
+          "policy": {
+            "method": "boosting_extra",
+            "persistence": 2,
+            "threshold": -0.15297758713123108
+          }
+        },
+        {
+          "metrics": {
+            "abstained_ticks": 3240,
+            "counts": {
+              "censored": 0,
+              "late": 2,
+              "ongoing": 0,
+              "repeated": 0,
+              "unmatched": 8
+            },
+            "emissions": 15,
+            "episodes": 130,
+            "hours": 324.0,
+            "median_lead_s": 327,
+            "non_useful": 10,
+            "non_useful_per_24h": 0.7407407407407407,
+            "opportunity": 108,
+            "precision": 0.3333333333333333,
+            "ready_tick": 130,
+            "recall": 0.038461538461538464,
+            "recall_opportunity": 0.046296296296296294,
+            "runs": 216,
+            "scored_hours": 270.0,
+            "useful": 5
+          },
+          "policy": {
+            "method": "boosting_extra",
+            "persistence": 1,
+            "threshold": 0.21709193339905886
+          }
+        },
+        {
+          "metrics": {
+            "abstained_ticks": 3240,
+            "counts": {
+              "censored": 0,
+              "late": 0,
+              "ongoing": 0,
+              "repeated": 0,
+              "unmatched": 2
+            },
+            "emissions": 2,
+            "episodes": 130,
+            "hours": 324.0,
+            "median_lead_s": null,
+            "non_useful": 2,
+            "non_useful_per_24h": 0.14814814814814814,
+            "opportunity": 108,
+            "precision": 0.0,
+            "ready_tick": 130,
+            "recall": 0.0,
+            "recall_opportunity": 0.0,
+            "runs": 216,
+            "scored_hours": 270.0,
+            "useful": 0
+          },
+          "policy": {
+            "method": "boosting_extra",
+            "persistence": 2,
+            "threshold": 0.21709193339905886
+          }
+        },
+        {
+          "metrics": {
+            "abstained_ticks": 3240,
+            "counts": {
+              "censored": 0,
+              "late": 0,
+              "ongoing": 0,
+              "repeated": 0,
+              "unmatched": 0
+            },
+            "emissions": 1,
+            "episodes": 130,
+            "hours": 324.0,
+            "median_lead_s": 376,
+            "non_useful": 0,
+            "non_useful_per_24h": 0.0,
+            "opportunity": 108,
+            "precision": 1.0,
+            "ready_tick": 130,
+            "recall": 0.007692307692307693,
+            "recall_opportunity": 0.009259259259259259,
+            "runs": 216,
+            "scored_hours": 270.0,
+            "useful": 1
+          },
+          "policy": {
+            "method": "boosting_extra",
+            "persistence": 1,
+            "threshold": 0.48951286090857676
+          }
+        },
+        {
+          "metrics": {
+            "abstained_ticks": 3240,
+            "counts": {
+              "censored": 0,
+              "late": 0,
+              "ongoing": 0,
+              "repeated": 0,
+              "unmatched": 0
+            },
+            "emissions": 0,
+            "episodes": 130,
+            "hours": 324.0,
+            "median_lead_s": null,
+            "non_useful": 0,
+            "non_useful_per_24h": 0.0,
+            "opportunity": 108,
+            "precision": null,
+            "ready_tick": 130,
+            "recall": 0.0,
+            "recall_opportunity": 0.0,
+            "runs": 216,
+            "scored_hours": 270.0,
+            "useful": 0
+          },
+          "policy": {
+            "method": "boosting_extra",
+            "persistence": 2,
+            "threshold": 0.48951286090857676
+          }
+        }
+      ],
+      "logistic": [
+        {
+          "metrics": {
+            "abstained_ticks": 3240,
+            "counts": {
+              "censored": 38,
+              "late": 15,
+              "ongoing": 5,
+              "repeated": 21,
+              "unmatched": 332
+            },
+            "emissions": 504,
+            "episodes": 130,
+            "hours": 324.0,
+            "median_lead_s": 292,
+            "non_useful": 373,
+            "non_useful_per_24h": 27.62962962962963,
+            "opportunity": 108,
+            "precision": 0.19957081545064378,
+            "ready_tick": 130,
+            "recall": 0.7153846153846154,
+            "recall_opportunity": 0.8611111111111112,
+            "runs": 216,
+            "scored_hours": 270.0,
+            "useful": 93
+          },
+          "policy": {
+            "method": "logistic",
+            "persistence": 1,
+            "threshold": -2.2677635493900965
+          }
+        },
+        {
+          "metrics": {
+            "abstained_ticks": 3240,
+            "counts": {
+              "censored": 8,
+              "late": 29,
+              "ongoing": 12,
+              "repeated": 13,
+              "unmatched": 221
+            },
+            "emissions": 357,
+            "episodes": 130,
+            "hours": 324.0,
+            "median_lead_s": 243.0,
+            "non_useful": 275,
+            "non_useful_per_24h": 20.37037037037037,
+            "opportunity": 108,
+            "precision": 0.21203438395415472,
+            "ready_tick": 130,
+            "recall": 0.5692307692307692,
+            "recall_opportunity": 0.6851851851851852,
+            "runs": 216,
+            "scored_hours": 270.0,
+            "useful": 74
+          },
+          "policy": {
+            "method": "logistic",
+            "persistence": 2,
+            "threshold": -2.2677635493900965
+          }
+        },
+        {
+          "metrics": {
+            "abstained_ticks": 3240,
+            "counts": {
+              "censored": 0,
+              "late": 22,
+              "ongoing": 1,
+              "repeated": 9,
+              "unmatched": 128
+            },
+            "emissions": 246,
+            "episodes": 130,
+            "hours": 324.0,
+            "median_lead_s": 263.5,
+            "non_useful": 160,
+            "non_useful_per_24h": 11.851851851851851,
+            "opportunity": 108,
+            "precision": 0.34959349593495936,
+            "ready_tick": 130,
+            "recall": 0.6615384615384615,
+            "recall_opportunity": 0.7962962962962963,
+            "runs": 216,
+            "scored_hours": 270.0,
+            "useful": 86
+          },
+          "policy": {
+            "method": "logistic",
+            "persistence": 1,
+            "threshold": -1.8152127208254352
+          }
+        },
+        {
+          "metrics": {
+            "abstained_ticks": 3240,
+            "counts": {
+              "censored": 0,
+              "late": 38,
+              "ongoing": 8,
+              "repeated": 4,
+              "unmatched": 92
+            },
+            "emissions": 206,
+            "episodes": 130,
+            "hours": 324.0,
+            "median_lead_s": 230.5,
+            "non_useful": 142,
+            "non_useful_per_24h": 10.518518518518519,
+            "opportunity": 108,
+            "precision": 0.3106796116504854,
+            "ready_tick": 130,
+            "recall": 0.49230769230769234,
+            "recall_opportunity": 0.5925925925925926,
+            "runs": 216,
+            "scored_hours": 270.0,
+            "useful": 64
+          },
+          "policy": {
+            "method": "logistic",
+            "persistence": 2,
+            "threshold": -1.8152127208254352
+          }
+        },
+        {
+          "metrics": {
+            "abstained_ticks": 3240,
+            "counts": {
+              "censored": 0,
+              "late": 28,
+              "ongoing": 3,
+              "repeated": 0,
+              "unmatched": 54
+            },
+            "emissions": 162,
+            "episodes": 130,
+            "hours": 324.0,
+            "median_lead_s": 232,
+            "non_useful": 85,
+            "non_useful_per_24h": 6.296296296296297,
+            "opportunity": 108,
+            "precision": 0.47530864197530864,
+            "ready_tick": 130,
+            "recall": 0.5923076923076923,
+            "recall_opportunity": 0.7129629629629629,
+            "runs": 216,
+            "scored_hours": 270.0,
+            "useful": 77
+          },
+          "policy": {
+            "method": "logistic",
+            "persistence": 1,
+            "threshold": -0.9821721456267549
+          }
+        },
+        {
+          "metrics": {
+            "abstained_ticks": 3240,
+            "counts": {
+              "censored": 0,
+              "late": 40,
+              "ongoing": 11,
+              "repeated": 0,
+              "unmatched": 51
+            },
+            "emissions": 153,
+            "episodes": 130,
+            "hours": 324.0,
+            "median_lead_s": 224,
+            "non_useful": 102,
+            "non_useful_per_24h": 7.555555555555555,
+            "opportunity": 108,
+            "precision": 0.3333333333333333,
+            "ready_tick": 130,
+            "recall": 0.3923076923076923,
+            "recall_opportunity": 0.4722222222222222,
+            "runs": 216,
+            "scored_hours": 270.0,
+            "useful": 51
+          },
+          "policy": {
+            "method": "logistic",
+            "persistence": 2,
+            "threshold": -0.9821721456267549
+          }
+        },
+        {
+          "metrics": {
+            "abstained_ticks": 3240,
+            "counts": {
+              "censored": 0,
+              "late": 30,
+              "ongoing": 3,
+              "repeated": 0,
+              "unmatched": 46
+            },
+            "emissions": 136,
+            "episodes": 130,
+            "hours": 324.0,
+            "median_lead_s": 240,
+            "non_useful": 79,
+            "non_useful_per_24h": 5.851851851851852,
+            "opportunity": 108,
+            "precision": 0.41911764705882354,
+            "ready_tick": 130,
+            "recall": 0.43846153846153846,
+            "recall_opportunity": 0.5277777777777778,
+            "runs": 216,
+            "scored_hours": 270.0,
+            "useful": 57
+          },
+          "policy": {
+            "method": "logistic",
+            "persistence": 1,
+            "threshold": -0.10627144860277757
+          }
+        },
+        {
+          "metrics": {
+            "abstained_ticks": 3240,
+            "counts": {
+              "censored": 0,
+              "late": 5,
+              "ongoing": 0,
+              "repeated": 0,
+              "unmatched": 15
+            },
+            "emissions": 28,
+            "episodes": 130,
+            "hours": 324.0,
+            "median_lead_s": 237.0,
+            "non_useful": 20,
+            "non_useful_per_24h": 1.4814814814814814,
+            "opportunity": 108,
+            "precision": 0.2857142857142857,
+            "ready_tick": 130,
+            "recall": 0.06153846153846154,
+            "recall_opportunity": 0.07407407407407407,
+            "runs": 216,
+            "scored_hours": 270.0,
+            "useful": 8
+          },
+          "policy": {
+            "method": "logistic",
+            "persistence": 2,
+            "threshold": -0.10627144860277757
+          }
+        },
+        {
+          "metrics": {
+            "abstained_ticks": 3240,
+            "counts": {
+              "censored": 0,
+              "late": 20,
+              "ongoing": 1,
+              "repeated": 0,
+              "unmatched": 28
+            },
+            "emissions": 80,
+            "episodes": 130,
+            "hours": 324.0,
+            "median_lead_s": 240,
+            "non_useful": 49,
+            "non_useful_per_24h": 3.6296296296296298,
+            "opportunity": 108,
+            "precision": 0.3875,
+            "ready_tick": 130,
+            "recall": 0.23846153846153847,
+            "recall_opportunity": 0.28703703703703703,
+            "runs": 216,
+            "scored_hours": 270.0,
+            "useful": 31
+          },
+          "policy": {
+            "method": "logistic",
+            "persistence": 1,
+            "threshold": 0.20623438903466768
+          }
+        },
+        {
+          "metrics": {
+            "abstained_ticks": 3240,
+            "counts": {
+              "censored": 0,
+              "late": 0,
+              "ongoing": 0,
+              "repeated": 0,
+              "unmatched": 2
+            },
+            "emissions": 3,
+            "episodes": 130,
+            "hours": 324.0,
+            "median_lead_s": 216,
+            "non_useful": 2,
+            "non_useful_per_24h": 0.14814814814814814,
+            "opportunity": 108,
+            "precision": 0.3333333333333333,
+            "ready_tick": 130,
+            "recall": 0.007692307692307693,
+            "recall_opportunity": 0.009259259259259259,
+            "runs": 216,
+            "scored_hours": 270.0,
+            "useful": 1
+          },
+          "policy": {
+            "method": "logistic",
+            "persistence": 2,
+            "threshold": 0.20623438903466768
+          }
+        },
+        {
+          "metrics": {
+            "abstained_ticks": 3240,
+            "counts": {
+              "censored": 0,
+              "late": 3,
+              "ongoing": 0,
+              "repeated": 0,
+              "unmatched": 8
+            },
+            "emissions": 17,
+            "episodes": 130,
+            "hours": 324.0,
+            "median_lead_s": 276.0,
+            "non_useful": 11,
+            "non_useful_per_24h": 0.8148148148148148,
+            "opportunity": 108,
+            "precision": 0.35294117647058826,
+            "ready_tick": 130,
+            "recall": 0.046153846153846156,
+            "recall_opportunity": 0.05555555555555555,
+            "runs": 216,
+            "scored_hours": 270.0,
+            "useful": 6
+          },
+          "policy": {
+            "method": "logistic",
+            "persistence": 1,
+            "threshold": 0.5920154164747589
+          }
+        },
+        {
+          "metrics": {
+            "abstained_ticks": 3240,
+            "counts": {
+              "censored": 0,
+              "late": 0,
+              "ongoing": 0,
+              "repeated": 0,
+              "unmatched": 0
+            },
+            "emissions": 0,
+            "episodes": 130,
+            "hours": 324.0,
+            "median_lead_s": null,
+            "non_useful": 0,
+            "non_useful_per_24h": 0.0,
+            "opportunity": 108,
+            "precision": null,
+            "ready_tick": 130,
+            "recall": 0.0,
+            "recall_opportunity": 0.0,
+            "runs": 216,
+            "scored_hours": 270.0,
+            "useful": 0
+          },
+          "policy": {
+            "method": "logistic",
+            "persistence": 2,
+            "threshold": 0.5920154164747589
+          }
+        },
+        {
+          "metrics": {
+            "abstained_ticks": 3240,
+            "counts": {
+              "censored": 0,
+              "late": 1,
+              "ongoing": 0,
+              "repeated": 0,
+              "unmatched": 0
+            },
+            "emissions": 1,
+            "episodes": 130,
+            "hours": 324.0,
+            "median_lead_s": null,
+            "non_useful": 1,
+            "non_useful_per_24h": 0.07407407407407407,
+            "opportunity": 108,
+            "precision": 0.0,
+            "ready_tick": 130,
+            "recall": 0.0,
+            "recall_opportunity": 0.0,
+            "runs": 216,
+            "scored_hours": 270.0,
+            "useful": 0
+          },
+          "policy": {
+            "method": "logistic",
+            "persistence": 1,
+            "threshold": 1.1919663489974432
+          }
+        },
+        {
+          "metrics": {
+            "abstained_ticks": 3240,
+            "counts": {
+              "censored": 0,
+              "late": 0,
+              "ongoing": 0,
+              "repeated": 0,
+              "unmatched": 0
+            },
+            "emissions": 0,
+            "episodes": 130,
+            "hours": 324.0,
+            "median_lead_s": null,
+            "non_useful": 0,
+            "non_useful_per_24h": 0.0,
+            "opportunity": 108,
+            "precision": null,
+            "ready_tick": 130,
+            "recall": 0.0,
+            "recall_opportunity": 0.0,
+            "runs": 216,
+            "scored_hours": 270.0,
+            "useful": 0
+          },
+          "policy": {
+            "method": "logistic",
+            "persistence": 2,
+            "threshold": 1.1919663489974432
+          }
+        }
+      ],
+      "logistic_extra": [
+        {
+          "metrics": {
+            "abstained_ticks": 3240,
+            "counts": {
+              "censored": 48,
+              "late": 14,
+              "ongoing": 22,
+              "repeated": 23,
+              "unmatched": 345
+            },
+            "emissions": 546,
+            "episodes": 130,
+            "hours": 324.0,
+            "median_lead_s": 298.0,
+            "non_useful": 404,
+            "non_useful_per_24h": 29.925925925925927,
+            "opportunity": 108,
+            "precision": 0.18875502008032127,
+            "ready_tick": 130,
+            "recall": 0.7230769230769231,
+            "recall_opportunity": 0.8703703703703703,
+            "runs": 216,
+            "scored_hours": 270.0,
+            "useful": 94
+          },
+          "policy": {
+            "method": "logistic_extra",
+            "persistence": 1,
+            "threshold": -2.2513033120861516
+          }
+        },
+        {
+          "metrics": {
+            "abstained_ticks": 3240,
+            "counts": {
+              "censored": 7,
+              "late": 29,
+              "ongoing": 12,
+              "repeated": 13,
+              "unmatched": 211
+            },
+            "emissions": 346,
+            "episodes": 130,
+            "hours": 324.0,
+            "median_lead_s": 243.0,
+            "non_useful": 265,
+            "non_useful_per_24h": 19.62962962962963,
+            "opportunity": 108,
+            "precision": 0.2182890855457227,
+            "ready_tick": 130,
+            "recall": 0.5692307692307692,
+            "recall_opportunity": 0.6851851851851852,
+            "runs": 216,
+            "scored_hours": 270.0,
+            "useful": 74
+          },
+          "policy": {
+            "method": "logistic_extra",
+            "persistence": 2,
+            "threshold": -2.2513033120861516
+          }
+        },
+        {
+          "metrics": {
+            "abstained_ticks": 3240,
+            "counts": {
+              "censored": 0,
+              "late": 21,
+              "ongoing": 10,
+              "repeated": 5,
+              "unmatched": 125
+            },
+            "emissions": 248,
+            "episodes": 130,
+            "hours": 324.0,
+            "median_lead_s": 263,
+            "non_useful": 161,
+            "non_useful_per_24h": 11.925925925925926,
+            "opportunity": 108,
+            "precision": 0.35080645161290325,
+            "ready_tick": 130,
+            "recall": 0.6692307692307692,
+            "recall_opportunity": 0.8055555555555556,
+            "runs": 216,
+            "scored_hours": 270.0,
+            "useful": 87
+          },
+          "policy": {
+            "method": "logistic_extra",
+            "persistence": 1,
+            "threshold": -1.7557890274052659
+          }
+        },
+        {
+          "metrics": {
+            "abstained_ticks": 3240,
+            "counts": {
+              "censored": 0,
+              "late": 39,
+              "ongoing": 7,
+              "repeated": 3,
+              "unmatched": 84
+            },
+            "emissions": 197,
+            "episodes": 130,
+            "hours": 324.0,
+            "median_lead_s": 230.5,
+            "non_useful": 133,
+            "non_useful_per_24h": 9.851851851851851,
+            "opportunity": 108,
+            "precision": 0.3248730964467005,
+            "ready_tick": 130,
+            "recall": 0.49230769230769234,
+            "recall_opportunity": 0.5925925925925926,
+            "runs": 216,
+            "scored_hours": 270.0,
+            "useful": 64
+          },
+          "policy": {
+            "method": "logistic_extra",
+            "persistence": 2,
+            "threshold": -1.7557890274052659
+          }
+        },
+        {
+          "metrics": {
+            "abstained_ticks": 3240,
+            "counts": {
+              "censored": 0,
+              "late": 29,
+              "ongoing": 2,
+              "repeated": 0,
+              "unmatched": 54
+            },
+            "emissions": 161,
+            "episodes": 130,
+            "hours": 324.0,
+            "median_lead_s": 242.5,
+            "non_useful": 85,
+            "non_useful_per_24h": 6.296296296296297,
+            "opportunity": 108,
+            "precision": 0.4720496894409938,
+            "ready_tick": 130,
+            "recall": 0.5846153846153846,
+            "recall_opportunity": 0.7037037037037037,
+            "runs": 216,
+            "scored_hours": 270.0,
+            "useful": 76
+          },
+          "policy": {
+            "method": "logistic_extra",
+            "persistence": 1,
+            "threshold": -0.9224029243753356
+          }
+        },
+        {
+          "metrics": {
+            "abstained_ticks": 3240,
+            "counts": {
+              "censored": 0,
+              "late": 37,
+              "ongoing": 9,
+              "repeated": 0,
+              "unmatched": 52
+            },
+            "emissions": 150,
+            "episodes": 130,
+            "hours": 324.0,
+            "median_lead_s": 213.0,
+            "non_useful": 98,
+            "non_useful_per_24h": 7.2592592592592595,
+            "opportunity": 108,
+            "precision": 0.3466666666666667,
+            "ready_tick": 130,
+            "recall": 0.4,
+            "recall_opportunity": 0.48148148148148145,
+            "runs": 216,
+            "scored_hours": 270.0,
+            "useful": 52
+          },
+          "policy": {
+            "method": "logistic_extra",
+            "persistence": 2,
+            "threshold": -0.9224029243753356
+          }
+        },
+        {
+          "metrics": {
+            "abstained_ticks": 3240,
+            "counts": {
+              "censored": 0,
+              "late": 26,
+              "ongoing": 1,
+              "repeated": 0,
+              "unmatched": 46
+            },
+            "emissions": 129,
+            "episodes": 130,
+            "hours": 324.0,
+            "median_lead_s": 240.0,
+            "non_useful": 73,
+            "non_useful_per_24h": 5.407407407407407,
+            "opportunity": 108,
+            "precision": 0.43410852713178294,
+            "ready_tick": 130,
+            "recall": 0.4307692307692308,
+            "recall_opportunity": 0.5185185185185185,
+            "runs": 216,
+            "scored_hours": 270.0,
+            "useful": 56
+          },
+          "policy": {
+            "method": "logistic_extra",
+            "persistence": 1,
+            "threshold": -0.06679172402086375
+          }
+        },
+        {
+          "metrics": {
+            "abstained_ticks": 3240,
+            "counts": {
+              "censored": 0,
+              "late": 7,
+              "ongoing": 1,
+              "repeated": 0,
+              "unmatched": 13
+            },
+            "emissions": 33,
+            "episodes": 130,
+            "hours": 324.0,
+            "median_lead_s": 226.5,
+            "non_useful": 21,
+            "non_useful_per_24h": 1.5555555555555556,
+            "opportunity": 108,
+            "precision": 0.36363636363636365,
+            "ready_tick": 130,
+            "recall": 0.09230769230769231,
+            "recall_opportunity": 0.1111111111111111,
+            "runs": 216,
+            "scored_hours": 270.0,
+            "useful": 12
+          },
+          "policy": {
+            "method": "logistic_extra",
+            "persistence": 2,
+            "threshold": -0.06679172402086375
+          }
+        },
+        {
+          "metrics": {
+            "abstained_ticks": 3240,
+            "counts": {
+              "censored": 0,
+              "late": 16,
+              "ongoing": 1,
+              "repeated": 0,
+              "unmatched": 28
+            },
+            "emissions": 78,
+            "episodes": 130,
+            "hours": 324.0,
+            "median_lead_s": 263,
+            "non_useful": 45,
+            "non_useful_per_24h": 3.3333333333333335,
+            "opportunity": 108,
+            "precision": 0.4230769230769231,
+            "ready_tick": 130,
+            "recall": 0.25384615384615383,
+            "recall_opportunity": 0.3055555555555556,
+            "runs": 216,
+            "scored_hours": 270.0,
+            "useful": 33
+          },
+          "policy": {
+            "method": "logistic_extra",
+            "persistence": 1,
+            "threshold": 0.23073413124797398
+          }
+        },
+        {
+          "metrics": {
+            "abstained_ticks": 3240,
+            "counts": {
+              "censored": 0,
+              "late": 1,
+              "ongoing": 0,
+              "repeated": 0,
+              "unmatched": 2
+            },
+            "emissions": 5,
+            "episodes": 130,
+            "hours": 324.0,
+            "median_lead_s": 191.5,
+            "non_useful": 3,
+            "non_useful_per_24h": 0.2222222222222222,
+            "opportunity": 108,
+            "precision": 0.4,
+            "ready_tick": 130,
+            "recall": 0.015384615384615385,
+            "recall_opportunity": 0.018518518518518517,
+            "runs": 216,
+            "scored_hours": 270.0,
+            "useful": 2
+          },
+          "policy": {
+            "method": "logistic_extra",
+            "persistence": 2,
+            "threshold": 0.23073413124797398
+          }
+        },
+        {
+          "metrics": {
+            "abstained_ticks": 3240,
+            "counts": {
+              "censored": 0,
+              "late": 3,
+              "ongoing": 1,
+              "repeated": 0,
+              "unmatched": 7
+            },
+            "emissions": 17,
+            "episodes": 130,
+            "hours": 324.0,
+            "median_lead_s": 237.0,
+            "non_useful": 11,
+            "non_useful_per_24h": 0.8148148148148148,
+            "opportunity": 108,
+            "precision": 0.35294117647058826,
+            "ready_tick": 130,
+            "recall": 0.046153846153846156,
+            "recall_opportunity": 0.05555555555555555,
+            "runs": 216,
+            "scored_hours": 270.0,
+            "useful": 6
+          },
+          "policy": {
+            "method": "logistic_extra",
+            "persistence": 1,
+            "threshold": 0.8041400364351381
+          }
+        },
+        {
+          "metrics": {
+            "abstained_ticks": 3240,
+            "counts": {
+              "censored": 0,
+              "late": 0,
+              "ongoing": 0,
+              "repeated": 0,
+              "unmatched": 0
+            },
+            "emissions": 0,
+            "episodes": 130,
+            "hours": 324.0,
+            "median_lead_s": null,
+            "non_useful": 0,
+            "non_useful_per_24h": 0.0,
+            "opportunity": 108,
+            "precision": null,
+            "ready_tick": 130,
+            "recall": 0.0,
+            "recall_opportunity": 0.0,
+            "runs": 216,
+            "scored_hours": 270.0,
+            "useful": 0
+          },
+          "policy": {
+            "method": "logistic_extra",
+            "persistence": 2,
+            "threshold": 0.8041400364351381
+          }
+        },
+        {
+          "metrics": {
+            "abstained_ticks": 3240,
+            "counts": {
+              "censored": 0,
+              "late": 0,
+              "ongoing": 0,
+              "repeated": 0,
+              "unmatched": 1
+            },
+            "emissions": 1,
+            "episodes": 130,
+            "hours": 324.0,
+            "median_lead_s": null,
+            "non_useful": 1,
+            "non_useful_per_24h": 0.07407407407407407,
+            "opportunity": 108,
+            "precision": 0.0,
+            "ready_tick": 130,
+            "recall": 0.0,
+            "recall_opportunity": 0.0,
+            "runs": 216,
+            "scored_hours": 270.0,
+            "useful": 0
+          },
+          "policy": {
+            "method": "logistic_extra",
+            "persistence": 1,
+            "threshold": 1.3542606055420272
+          }
+        },
+        {
+          "metrics": {
+            "abstained_ticks": 3240,
+            "counts": {
+              "censored": 0,
+              "late": 0,
+              "ongoing": 0,
+              "repeated": 0,
+              "unmatched": 0
+            },
+            "emissions": 0,
+            "episodes": 130,
+            "hours": 324.0,
+            "median_lead_s": null,
+            "non_useful": 0,
+            "non_useful_per_24h": 0.0,
+            "opportunity": 108,
+            "precision": null,
+            "ready_tick": 130,
+            "recall": 0.0,
+            "recall_opportunity": 0.0,
+            "runs": 216,
+            "scored_hours": 270.0,
+            "useful": 0
+          },
+          "policy": {
+            "method": "logistic_extra",
+            "persistence": 2,
+            "threshold": 1.3542606055420272
+          }
+        }
+      ],
+      "rule": [
+        {
+          "metrics": {
+            "abstained_ticks": 3240,
+            "counts": {
+              "censored": 0,
+              "late": 34,
+              "ongoing": 78,
+              "repeated": 5,
+              "unmatched": 147
+            },
+            "emissions": 318,
+            "episodes": 130,
+            "hours": 324.0,
+            "median_lead_s": 205.5,
+            "non_useful": 264,
+            "non_useful_per_24h": 19.555555555555557,
+            "opportunity": 108,
+            "precision": 0.16981132075471697,
+            "ready_tick": 130,
+            "recall": 0.4153846153846154,
+            "recall_opportunity": 0.5,
+            "runs": 216,
+            "scored_hours": 270.0,
+            "useful": 54
+          },
+          "policy": {
+            "method": "rule",
+            "persistence": 1,
+            "threshold": 30
+          }
+        },
+        {
+          "metrics": {
+            "abstained_ticks": 3240,
+            "counts": {
+              "censored": 0,
+              "late": 30,
+              "ongoing": 81,
+              "repeated": 4,
+              "unmatched": 125
+            },
+            "emissions": 289,
+            "episodes": 130,
+            "hours": 324.0,
+            "median_lead_s": 203,
+            "non_useful": 240,
+            "non_useful_per_24h": 17.77777777777778,
+            "opportunity": 108,
+            "precision": 0.1695501730103806,
+            "ready_tick": 130,
+            "recall": 0.3769230769230769,
+            "recall_opportunity": 0.4537037037037037,
+            "runs": 216,
+            "scored_hours": 270.0,
+            "useful": 49
+          },
+          "policy": {
+            "method": "rule",
+            "persistence": 1,
+            "threshold": 60
+          }
+        },
+        {
+          "metrics": {
+            "abstained_ticks": 3240,
+            "counts": {
+              "censored": 0,
+              "late": 24,
+              "ongoing": 87,
+              "repeated": 1,
+              "unmatched": 116
+            },
+            "emissions": 262,
+            "episodes": 130,
+            "hours": 324.0,
+            "median_lead_s": 176.0,
+            "non_useful": 228,
+            "non_useful_per_24h": 16.88888888888889,
+            "opportunity": 108,
+            "precision": 0.1297709923664122,
+            "ready_tick": 130,
+            "recall": 0.26153846153846155,
+            "recall_opportunity": 0.3148148148148148,
+            "runs": 216,
+            "scored_hours": 270.0,
+            "useful": 34
+          },
+          "policy": {
+            "method": "rule",
+            "persistence": 1,
+            "threshold": 90
+          }
+        },
+        {
+          "metrics": {
+            "abstained_ticks": 3240,
+            "counts": {
+              "censored": 0,
+              "late": 22,
+              "ongoing": 89,
+              "repeated": 0,
+              "unmatched": 108
+            },
+            "emissions": 243,
+            "episodes": 130,
+            "hours": 324.0,
+            "median_lead_s": 166.5,
+            "non_useful": 219,
+            "non_useful_per_24h": 16.22222222222222,
+            "opportunity": 108,
+            "precision": 0.09876543209876543,
+            "ready_tick": 130,
+            "recall": 0.18461538461538463,
+            "recall_opportunity": 0.2222222222222222,
+            "runs": 216,
+            "scored_hours": 270.0,
+            "useful": 24
+          },
+          "policy": {
+            "method": "rule",
+            "persistence": 1,
+            "threshold": 120
+          }
+        }
+      ]
+    }
+  },
+  "policy_hash": "b9a5888c2f7c4d93b3ab0fd6cff94d17056ddf4e73ecff19662b9d1e981d6b6e"
+}

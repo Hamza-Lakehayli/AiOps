@@ -1,0 +1,22 @@
+{
+  "digest": "67d257b71419de96c78c25f39fdf3be13d7294b032d2260d5447cf69310fc2d4",
+  "files": {
+    "audit.json": "8d5c7baff3e6b8948670391ce6621e75b63828fb3469d568103531ec4c040eac"
+  },
+  "inputs": {
+    "baseline": {
+      "demo/scenario.json": "a18c283b18f4f0692cf1ae53458ca928a1df701502acc5f1f77041e59e26069d",
+      "logml/early-warning/manifest.json": "389d6a291c15888b89ab2d0112754507eb4bfc0b2ea77d7d1d211ca6b5da09b3",
+      "logml/early-warning/results.json": "acb42b5f9f2b1f473241df1f962b90944646ca88369d6d7d5da4f181e6cd8d83",
+      "logml/frozen_model_manifest.json": "9b1947ba4d85a48328d78f97ae15b7a07610509ad44fbbbb9a6de0119160b0ea",
+      "logml/report.json": "956ae7c6c55f34bd70d92bf9fcfa36cbb31114e7570b5b71288d929c7ade5985",
+      "logml/v4-warning-quality/qwen-comparison.json": "14adb78f3c0a4a5b77077b673637f13bfdcc59e1e399775741a2ccce1bab97c5",
+      "logml/v4-warning-quality/qwen-panels.json": "a90a5197f8ed376e0828a762c8c43b4ec64c19ede44dd3ba06c5c3869717ff22",
+      "worker-v5/seal.json": "bdae5844c511b0f8b2b5d027de446d94d6c681de91c63e185d8f1a2880a938f1"
+    },
+    "code": {
+      "detection_audit": "b31e75924f05086dcd9ff3c4239971a19eb4fb41e4456800daf076b1cfb08b21",
+      "v6_evidence": "2057b45145705a22c3c3b40cbef4d525390ad483dc4f3691288b69810888faa6"
+    }
+  }
+}

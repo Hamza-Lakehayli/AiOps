@@ -1,0 +1,10 @@
+{
+  "run_id": "5d3473830ffb42388bd05ab1b177d3b2",
+  "topic": "bgl-demo-v1-5d3473830ffb42388bd05ab1b177d3b2",
+  "published_seconds": 26.397443399997428,
+  "completed": true,
+  "stopped": false,
+  "acked_messages": 10396,
+  "acked_logs": 35,
+  "last_seq": 10395
+}

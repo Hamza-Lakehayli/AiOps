@@ -1,0 +1,22 @@
+# BGL models, MiniLM, and the offline worker benchmark
+sentence-transformers==6.2.0
+torch==2.15.0
+numpy==2.4.4
+scikit-learn==1.9.1
+
+# Kafka dashboard and replay
+fastapi==0.141.1
+uvicorn==0.52.1
+confluent-kafka==2.12.2
+
+# Qwen agents (Ollama runs separately)
+langchain-core==1.8.5
+langchain-ollama==1.2.0
+langgraph==1.2.24
+
+# Experiment tracking and tests
+mlflow==3.18.0
+pytest==9.1.1
+
+# Spark/MinIO use their Compose definitions and Docker images.
+# To run MiniLM on GPU, install the compatible PyTorch build before this file.

@@ -1,0 +1,20 @@
+flowchart LR
+    accTitle: Architecture de la plateforme BGL
+    accDescr: Les logs arrivent par Kafka et alimentent le scoring. Un observateur présente les références par une voie séparée. Une branche optionnelle alimente Spark.
+
+    sources["Sources<br/>SQLite BGL<br/>Émetteur synthétique<br/>Export Silver"]
+    sources --> producer["Producteur<br/>Logs et ticks"]
+    producer --> kafka["Kafka<br/>Topic par rejeu"]
+    kafka --> consumer["Consommateur<br/>Scores en direct"]
+    kafka -.-> lake["Spark / Delta<br/>En option"]
+    models[("Modèles et seuils gelés")] --> consumer
+    consumer --> api["Restitution<br/>FastAPI et tableau de bord"]
+    references[("Références BGL ou simulées")] --> observer
+    observer["Observateur<br/>Suit l’horloge du rejeu"] --> api
+
+    classDef operational fill:#eaf0f7,stroke:#627e9c
+    classDef reference fill:#fbf3e4,stroke:#a2753d
+    classDef optional fill:#f4f0f8,stroke:#8c76a3
+    class kafka,consumer,api operational
+    class references,observer reference
+    class lake optional

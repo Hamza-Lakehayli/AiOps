@@ -1,0 +1,22 @@
+{
+  "selected": "cooldown_15m",
+  "threshold": 2.0,
+  "policies": {
+    "baseline": [
+      300,
+      false
+    ],
+    "cooldown_10m": [
+      600,
+      false
+    ],
+    "cooldown_15m": [
+      900,
+      false
+    ],
+    "new_evidence": [
+      300,
+      true
+    ]
+  }
+}

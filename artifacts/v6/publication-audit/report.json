@@ -1,0 +1,106 @@
+{
+  "by_variant": {
+    "qwen": {
+      "counts": {
+        "advance": 0,
+        "imminent": 0,
+        "incomplete": 0,
+        "late": 3,
+        "pending": 0,
+        "unmatched": 5
+      },
+      "detected": 3,
+      "missed": 6,
+      "unresolved": 0
+    }
+  },
+  "counts": {
+    "advance": 0,
+    "imminent": 0,
+    "incomplete": 0,
+    "late": 3,
+    "pending": 0,
+    "unmatched": 5
+  },
+  "detected": 3,
+  "episodes": {
+    "advance": 0,
+    "imminent": 0,
+    "late": 3
+  },
+  "observed": 9,
+  "recent": [
+    {
+      "forecast_end": 1133410380,
+      "lead_seconds": null,
+      "onset": null,
+      "published": 1133410800,
+      "tag": "unmatched",
+      "tick": 1133409780,
+      "variant": "qwen"
+    },
+    {
+      "forecast_end": 1133410080,
+      "lead_seconds": null,
+      "onset": null,
+      "published": 1133410800,
+      "tag": "unmatched",
+      "tick": 1133409480,
+      "variant": "qwen"
+    },
+    {
+      "forecast_end": 1132969800,
+      "lead_seconds": null,
+      "onset": null,
+      "published": 1133410800,
+      "tag": "unmatched",
+      "tick": 1132969200,
+      "variant": "qwen"
+    },
+    {
+      "forecast_end": 1132950840,
+      "lead_seconds": null,
+      "onset": null,
+      "published": 1133410800,
+      "tag": "unmatched",
+      "tick": 1132950240,
+      "variant": "qwen"
+    },
+    {
+      "forecast_end": 1132941840,
+      "lead_seconds": -470059,
+      "onset": 1132940741,
+      "published": 1133410800,
+      "tag": "late",
+      "tick": 1132941240,
+      "variant": "qwen"
+    },
+    {
+      "forecast_end": 1132871340,
+      "lead_seconds": null,
+      "onset": null,
+      "published": 1133410800,
+      "tag": "unmatched",
+      "tick": 1132870740,
+      "variant": "qwen"
+    },
+    {
+      "forecast_end": 1132800120,
+      "lead_seconds": -611287,
+      "onset": 1132799513,
+      "published": 1133410800,
+      "tag": "late",
+      "tick": 1132799520,
+      "variant": "qwen"
+    },
+    {
+      "forecast_end": 1132791780,
+      "lead_seconds": -69390,
+      "onset": 1132791510,
+      "published": 1132860900,
+      "tag": "late",
+      "tick": 1132791180,
+      "variant": "qwen"
+    }
+  ]
+}

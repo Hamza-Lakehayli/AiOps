@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="410" viewBox="0 0 1200 410" role="img" aria-labelledby="title">
+  <title id="title">Gantt prévisionnel en semaines relatives</title>
+  <style>text{font:20px "Segoe UI",sans-serif;fill:#1c354d}.title{font-size:27px;font-weight:bold}.note{font-size:17px}.grid{stroke:#d1dce7;stroke-width:1}.planned{fill:#244e73}</style>
+  <rect width="1200" height="410" rx="12" fill="#f5f8fb"/>
+  <text x="35" y="40" class="title">Planning de référence — semaines relatives</text>
+  <text x="35" y="68" class="note">Positionnement indicatif du socle BGL ; les durées réelles ne sont pas documentées.</text>
+  <path d="M420 117H1140 M420 165H1140 M420 213H1140 M420 261H1140 M420 309H1140 M420 357H1140 M420 109V357 M510 109V357 M600 109V357 M690 109V357 M780 109V357 M870 109V357 M960 109V357 M1050 109V357 M1140 109V357" class="grid"/>
+  <g text-anchor="middle"><text x="465" y="105">S1</text><text x="555" y="105">S2</text><text x="645" y="105">S3</text><text x="735" y="105">S4</text><text x="825" y="105">S5</text><text x="915" y="105">S6</text><text x="1005" y="105">S7</text><text x="1095" y="105">S8</text></g>
+  <text x="35" y="148">Données BGL et comparaison classique</text>
+  <text x="35" y="196">Rejeu Kafka, interface et essai Qwen</text>
+  <text x="35" y="244">Émetteur de logs et scénarios</text>
+  <text x="35" y="292">Chaîne Spark/Delta et parité</text>
+  <text x="35" y="340">Reprise, charge et démonstration</text>
+  <rect x="425" y="126" width="170" height="30" rx="4" class="planned"/>
+  <rect x="605" y="174" width="170" height="30" rx="4" class="planned"/>
+  <rect x="785" y="222" width="170" height="30" rx="4" class="planned"/>
+  <rect x="785" y="270" width="260" height="30" rx="4" class="planned"/>
+  <rect x="1055" y="318" width="80" height="30" rx="4" class="planned"/>
+  <rect x="35" y="373" width="24" height="16" class="planned"/><text x="69" y="388" class="note">Période prévisionnelle</text>
+</svg>

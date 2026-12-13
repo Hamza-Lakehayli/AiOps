@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1040" viewBox="0 0 1440 1040" role="img" aria-labelledby="title desc">
+  <title id="title">Architecture de la plateforme de surveillance BGL</title>
+  <desc id="desc">Le producteur rejoue BGL, un scénario synthétique ou un export Silver dans Kafka. Le consommateur Python calcule les scores et FastAPI restitue les résultats. Les références suivent une voie séparée. Spark écrit les tables Delta sur MinIO ; MLflow importe les rapports des évaluations hors ligne.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10Z" fill="#2d6768"/>
+    </marker>
+    <marker id="reference-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#91601d"/>
+    </marker>
+    <style>
+      text { font-family: "Segoe UI", Arial, sans-serif; fill: #142c39; }
+      .title { font-size: 42px; font-weight: 750; letter-spacing: -1px; }
+      .subtitle { font-size: 18px; fill: #435c65; }
+      .section, .tag, .code { font-family: Consolas, "Liberation Mono", monospace; }
+      .section { font-size: 14px; font-weight: 700; letter-spacing: 1.6px; fill: #1a6161; }
+      .tag, .code, .edge-label { font-size: 13px; fill: #435c65; }
+      .heading { font-size: 20px; font-weight: 700; }
+      .copy { font-size: 16px; fill: #314a57; }
+      .small { font-size: 14px; fill: #435c65; }
+      .box { fill: #fbfdfb; stroke: #acc9c6; stroke-width: 1.5; }
+      .ref-box { fill: #fff8e9; stroke: #dbc098; stroke-width: 1.5; }
+      .edge, .ref-edge { fill: none; stroke-width: 2; stroke-linejoin: round; }
+      .edge { stroke: #2d6768; marker-end: url(#arrow); }
+      .ref-edge { stroke: #91601d; stroke-dasharray: 6 5; marker-end: url(#reference-arrow); }
+    </style>
+  </defs>
+
+  <rect width="1440" height="1040" fill="#f3f8f5"/>
+  <rect x="48" y="36" width="7" height="86" rx="3" fill="#24837d"/>
+  <text x="72" y="51" class="section">SURVEILLANCE DES LOGS BGL / 01</text>
+  <text x="72" y="91" class="title">Architecture de la plateforme</text>
+  <text x="72" y="120" class="subtitle">Évaluation hors ligne, rejeu via Kafka et références isolées du scoring</text>
+  <text x="1380" y="53" class="tag" text-anchor="end">PROTOTYPE VÉRIFIÉ LOCALEMENT</text>
+
+  <rect x="32" y="145" width="1376" height="190" rx="16" fill="#e5efeb"/>
+  <text x="64" y="175" class="section">01 / ENTRAÎNEMENT ET ÉVALUATION HORS LIGNE</text>
+  <path class="edge" d="M338 253H407"/>
+  <path class="edge" d="M684 253H753"/>
+  <path class="edge" d="M1030 253H1099"/>
+
+  <g transform="translate(64 194)">
+    <rect class="box" width="274" height="122" rx="12"/>
+    <text x="16" y="29" class="heading">Archive Loghub BGL</text>
+    <text x="16" y="57" class="copy">Journaux système historiques</text>
+    <text x="16" y="79" class="copy">Extraction des annotations</text>
+    <text x="16" y="104" class="code">BGL.zip → logml/bgl.py</text>
+  </g>
+  <g transform="translate(410 194)">
+    <rect class="box" width="274" height="122" rx="12"/>
+    <text x="16" y="29" class="heading">Base SQLite</text>
+    <text x="16" y="57" class="copy">Date, niveau, message</text>
+    <text x="16" y="79" class="copy">Annotations à part</text>
+    <text x="16" y="104" class="code">bgl.sqlite</text>
+  </g>
+  <g transform="translate(756 194)">
+    <rect class="box" width="274" height="122" rx="12"/>
+    <text x="16" y="29" class="heading">Entraîner et évaluer</text>
+    <text x="16" y="57" class="copy">Partitions chronologiques</text>
+    <text x="16" y="79" class="copy">Seuils choisis sur validation</text>
+    <text x="16" y="104" class="code">logml/</text>
+  </g>
+  <g transform="translate(1102 194)">
+    <rect class="box" width="274" height="122" rx="12"/>
+    <text x="16" y="29" class="heading">Artefacts gelés</text>
+    <text x="16" y="57" class="copy">Modèles, seuils et rapports</text>
+    <text x="16" y="79" class="copy">Rapports importés dans MLflow</text>
+    <text x="16" y="104" class="code">artifacts/logml/</text>
+  </g>
+
+  <rect x="32" y="387" width="1376" height="465" rx="16" fill="#e5efeb"/>
+  <path class="ref-edge" d="M470 316V341H45V730H61"/>
+  <path class="edge" d="M497 316V361H53V461H200V478"/>
+  <path class="edge" d="M1239 316V361H893V478"/>
+  <text x="255" y="355" class="edge-label">événements seuls</text>
+  <text x="973" y="355" class="edge-label">modèles et seuils gelés</text>
+  <text x="64" y="418" class="section">02 / REJEU EN DIRECT</text>
+  <path d="M902 440C902 429 884 429 884 440" fill="none" stroke="#e5efeb" stroke-width="7"/>
+  <path class="edge" d="M1174 481V440H902C902 429 884 429 884 440H237V478"/>
+  <rect x="506" y="426" width="320" height="24" rx="12" fill="#e5efeb"/>
+  <text x="666" y="443" class="edge-label" text-anchor="middle">Démarrage ou arrêt du rejeu</text>
+  <path class="edge" d="M338 545H407"/>
+  <path class="edge" d="M684 545H753"/>
+  <path class="edge" d="M1030 545H1099"/>
+  <path class="ref-edge" d="M819 610V644H549V671"/>
+  <text x="575" y="637" class="edge-label">horloge du rejeu</text>
+  <path class="ref-edge" d="M338 730H407"/>
+  <path class="edge" d="M684 730H753"/>
+  <path class="edge" d="M1030 730H1063V573H1099"/>
+  <path class="edge" marker-start="url(#arrow)" d="M1260 614V670"/>
+  <text x="1275" y="647" class="edge-label">HTTP / JSON</text>
+
+  <g transform="translate(64 481)">
+    <rect class="box" width="274" height="129" rx="12"/>
+    <text x="16" y="29" class="heading">Producteur de rejeu</text>
+    <text x="16" y="57" class="copy">BGL, synthétique ou export Silver</text>
+    <text x="16" y="79" class="copy">Logs, ticks minute et fin du run</text>
+    <text x="16" y="111" class="code">scenario.py · replay.py</text>
+  </g>
+  <g transform="translate(410 481)">
+    <rect class="box" width="274" height="129" rx="12"/>
+    <text x="16" y="29" class="heading">Apache Kafka</text>
+    <text x="16" y="57" class="copy">Broker Docker Compose</text>
+    <text x="16" y="79" class="copy">Topic dédié par run</text>
+    <text x="16" y="111" class="code">127.0.0.1:29092</text>
+  </g>
+  <g transform="translate(756 481)">
+    <rect class="box" width="274" height="129" rx="12"/>
+    <text x="16" y="29" class="heading">Consommateur et scoring</text>
+    <text x="16" y="57" class="copy">Recalcule compteurs et scores</text>
+    <text x="16" y="79" class="copy">Mode complet : file Qwen</text>
+    <text x="16" y="111" class="code">scoring.py · qwen_worker.py</text>
+  </g>
+  <g transform="translate(1102 481)">
+    <rect width="274" height="129" rx="12" fill="#153c44"/>
+    <text x="16" y="29" class="heading" style="fill:#fff">Service de rejeu et FastAPI</text>
+    <text x="16" y="57" class="copy" style="fill:#e1f3ee">Un run actif ; historique borné</text>
+    <text x="16" y="79" class="copy" style="fill:#e1f3ee">État du run et rapport V1</text>
+    <text x="16" y="111" class="code" style="fill:#cce5df">service.py · api.py</text>
+  </g>
+  <g transform="translate(64 674)">
+    <rect class="ref-box" width="274" height="113" rx="12"/>
+    <text x="16" y="29" class="heading">Épisodes de référence</text>
+    <text x="16" y="56" class="copy">Annotations BGL ou simulation</text>
+    <text x="16" y="86" class="code">Hors du flux de scoring</text>
+  </g>
+  <g transform="translate(410 674)">
+    <rect class="ref-box" width="274" height="113" rx="12"/>
+    <text x="16" y="29" class="heading">Observateur</text>
+    <text x="16" y="56" class="copy">Révèle les épisodes à leur début</text>
+    <text x="16" y="82" class="small">Suit l’horloge du rejeu</text>
+  </g>
+  <g transform="translate(756 674)">
+    <rect class="box" width="274" height="113" rx="12"/>
+    <text x="16" y="29" class="heading">Bilan temporel</text>
+    <text x="16" y="56" class="copy">Rapporte les épisodes observés</text>
+    <text x="16" y="82" class="small">Mesure l’avance des avertissements</text>
+  </g>
+  <g transform="translate(1102 674)">
+    <rect class="box" width="274" height="113" rx="12"/>
+    <text x="16" y="26" class="heading">Tableau de bord</text>
+    <text x="16" y="50" class="copy">Sources, état et logs récents</text>
+    <text x="16" y="73" class="small">Tester les modèles</text>
+    <text x="16" y="94" class="small">Tester les modèles + agents Qwen</text>
+  </g>
+  <path class="edge" d="M65 824h30"/>
+  <text x="108" y="829" class="small">Données ou contrôle</text>
+  <path class="ref-edge" d="M250 824h30"/>
+  <text x="293" y="829" class="small">Références et horloge</text>
+  <text x="1376" y="829" class="small" text-anchor="end">Les scores sont recalculés à partir des logs consommés.</text>
+  <rect x="32" y="870" width="1376" height="130" rx="16" fill="#e5efeb"/>
+  <text x="64" y="899" class="section">03 / ANALYTIQUE OPTIONNELLE · DELTA LAKE SUR MINIO</text>
+  <text x="64" y="934" class="heading">Kafka → Bronze Spark → Silver et quarantaine → Gold</text>
+  <text x="64" y="965" class="copy">Bronze reprend via checkpoint. Silver et Gold traitent un run terminé. Un export Silver vérifié peut alimenter le producteur.</text>
+  <text x="64" y="1024" class="small">Périmètre : épisodes d’alerte BGL et scénarios contrôlés ; mesure limitée aux vérifications locales documentées.</text>
+</svg>

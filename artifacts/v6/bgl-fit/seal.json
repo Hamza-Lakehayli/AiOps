@@ -1,0 +1,61 @@
+{
+  "digest": "3c325df658cb6ceb444e5bc1a8789e0c454c701372515d7487e7484863e86da1",
+  "files": {
+    "base.pkl": "30b10172424f234d7511a6a095e70e36c6dc12329063abd3e0b6d0317ad60834",
+    "extended.pkl": "2f5da987d1ba58e5ef740102f00270a8f41eb8c9113dfda2b233a4b6ebc1970c",
+    "policy.json": "8aff91d5b926edd181f92e5006a01dcf2a9b50a9630ce997ee6ab612a1fdbdc8",
+    "report.json": "4db9fbffc831f03769a1078d3b7b20cec06cf49ce720e8921039d54acf99c483"
+  },
+  "inputs": {
+    "code": {
+      "bgl_challenger": "f46967ebf5af06775bd77ee3663f60cc66acb82accb027bc60ea7c8f7ac67553",
+      "bgl_signal": "f5a28bcf06b937171671ef58d71f3341a7700f1761dbcddf217e8ba1755d62a2",
+      "early_warning": "6a7dc9d86d54da4e1537c8a160bd78d3d7b8d7e6160226df941b21a7d963ee24",
+      "early_warning_data": "12dfb097e166ef1cf22d67d615c2495cddd280a50d632d6fe31626ad00cff6aa",
+      "early_warning_metrics": "f7e06f5720be6309daa3ba290e7ce0fa08d94bf19090e457870217f0b889f106",
+      "embeddings": "ed47173fff56311db8142aff92cdb0365400bfab6ae58922479875bf72ac69d1",
+      "v6_evidence": "2057b45145705a22c3c3b40cbef4d525390ad483dc4f3691288b69810888faa6",
+      "windows": "33bc09578f59fc43fd525fb130686989e27e806d6452b3254edc1b34d34e75c3"
+    },
+    "features": [
+      "n_logs",
+      "n_warning",
+      "n_severe",
+      "n_error",
+      "n_fatal",
+      "n_failure",
+      "n_components",
+      "message_missing_fraction",
+      "seconds_since_last_log",
+      "n_logs_5m",
+      "n_warning_5m",
+      "n_severe_5m",
+      "n_error_5m",
+      "n_fatal_5m",
+      "n_failure_5m",
+      "severity_60s",
+      "severity_5_to_10m",
+      "severity_age_s",
+      "no_severity",
+      "distinct_text_30m"
+    ],
+    "files": {
+      "bgl.sqlite": "7ff036116e90e0e9103aa968c8e66266b3b8ff3f7a8b5e6a91ae8aaf7b730911",
+      "decisions.train.jsonl": "5e7e8dc5d8f871c618758b1069641b6012184a97ba620db2cef230dcae1213d5",
+      "decisions.validation.jsonl": "70822fb516cb7d82e374086fbf952ae6226a9eedbe2b51deaa6546a770076ccc",
+      "early-warning/manifest.json": "389d6a291c15888b89ab2d0112754507eb4bfc0b2ea77d7d1d211ca6b5da09b3",
+      "episodes.train.jsonl": "059926a6014d068508627b4abdaea65b6ce0fbc7d6ec8752e99ab01ba8d8121b",
+      "episodes.validation.jsonl": "b118e59e6414517a5262ed15a53f62b4c0c3ae148e129deae7072ce19ad1133f",
+      "splits.json": "ec3a99f45bcef7d65ef70214c94f15f7414f238f4b479e338256246a98096c46"
+    },
+    "numpy": "2.4.4",
+    "params": {
+      "early_stopping": false,
+      "learning_rate": 0.05,
+      "max_depth": 3,
+      "max_iter": 100,
+      "random_state": 42
+    },
+    "sklearn": "1.9.1"
+  }
+}

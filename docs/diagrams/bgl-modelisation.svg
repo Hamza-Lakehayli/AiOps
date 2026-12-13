@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="650" viewBox="0 0 1200 650" role="img" aria-labelledby="title">
+  <title id="title">Cas d’utilisation, séquence et vue statique du prototype BGL</title>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#256361"/></marker>
+    <style>
+      text{font:21px "Segoe UI",sans-serif;fill:#16333b}
+      .head{font-size:25px;font-weight:bold}
+      .note{font-size:17px;fill:#38535b}
+      .box{fill:#fff;stroke:#9bbab8;stroke-width:2}
+      .line{fill:none;stroke:#256361;stroke-width:2;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1200" height="650" fill="#eef5f3"/>
+  <text x="34" y="42" class="head">A. Cas d’utilisation</text>
+  <rect x="34" y="60" width="240" height="105" rx="10" class="box"/>
+  <text x="55" y="93">Opérateur</text><text x="55" y="120">Ingénieur</text><text x="55" y="147">Évaluateur</text>
+  <path d="M275 87H400M275 114H400M275 141H400" class="line"/>
+  <rect x="405" y="60" width="760" height="105" rx="10" class="box"/>
+  <text x="425" y="93">Choisir un mode · lancer / arrêter · consulter le tableau de bord</text>
+  <text x="425" y="120">Préparer le scénario de rejeu</text>
+  <text x="425" y="147">Reproduire la comparaison sur les épisodes annotés</text>
+  <text x="34" y="216" class="head">B. Séquence du mode complet</text>
+  <rect x="34" y="238" width="1132" height="116" rx="10" class="box"/>
+  <text x="55" y="269">Navigateur → FastAPI : lancer le rejeu en mode complet</text>
+  <text x="55" y="301">Producteur → Kafka → consommateur : logs et ticks → scoring + file Qwen</text>
+  <text x="55" y="333">Navigateur ↔ FastAPI : état et résultats ; Qwen poursuit sa file après Kafka</text>
+  <text x="34" y="405" class="head">C. Vue statique du prototype</text>
+  <rect x="34" y="430" width="224" height="73" rx="9" class="box"/><text x="54" y="459">RunService</text><text x="54" y="483" class="note">Coordonne le rejeu</text>
+  <path d="M259 466H303" class="line"/>
+  <rect x="307" y="430" width="229" height="73" rx="9" class="box"/><text x="327" y="459">RunRecord</text><text x="327" y="483" class="note">État, logs, résultats</text>
+  <path d="M537 466H591" class="line"/>
+  <rect x="595" y="430" width="244" height="73" rx="9" class="box"/><text x="615" y="459">QwenWorker</text><text x="615" y="483" class="note">Optionnel · file ordonnée</text>
+  <path d="M840 466H895" class="line"/>
+  <rect x="899" y="430" width="267" height="73" rx="9" class="box"/><text x="919" y="459">LocalQwen</text><text x="919" y="483" class="note">Classe et décide</text>
+  <path d="M148 504V534" class="line"/>
+  <rect x="34" y="538" width="275" height="73" rx="9" class="box"/><text x="54" y="567">RuleScorer / LiveScorer</text><text x="54" y="591" class="note">Règle seule / comparaison</text>
+  <text x="340" y="579" class="note">Les annotations de référence servent à l’observation et à l’évaluation.</text>
+</svg>
