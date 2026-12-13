@@ -115,6 +115,12 @@ Le rapprochement après drainage a révélé 2 699 signaux d’acceptation pour 
 
 Le test de concurrence `tests/v7/test_sampling.py` reproduit ce cas. Le correctif enregistre chaque transition métier dans une table propre à l’émetteur, dans la même transaction que l’état de commande. L’échantillonneur avance par numéro de transition visible, indépendamment de l’heure de la commande. L’observateur garde un journal séparé : le rapport `business_signals` vérifie chaque paire (identifiant de commande, étape), au lieu de déduire la complétude de l’égalité de deux totaux.
 
+### Portée des comparaisons appariées
+
+Sur `pilot01`, les deux séries de 640 charges ont produit chacune 192 charges témoins avec un retard confirmé. Les cinq bras de prévention ont traité les mêmes entrées, soit 6 400 exécutions. Le second essai de récupération a utilisé 1 280 autres charges avec deux bras, soit 2 560 exécutions. Les conditions de qualification n’étant pas remplies, aucune réserve n’a démarré. Le résultat `not_eligible` confirme le respect du refus. Aucune réduction de délai ni aucun bénéfice préventif ne peuvent en être déduits.
+
+Dans un exercice distinct sur le broker V7, une interruption de 60 secondes a accumulé 6 660 événements en attente. Le rattrapage de cette file a pris 3,30 s après reconnexion. Les 500 positions relues lors du redémarrage n’ont pas dupliqué les projections. L’exercice a réconcilié 6 677 événements, 60 commandes et 120 reçus, puis restauré quatre magasins avec de nouvelles clés en mode observation. Le test interrompt le relais du laboratoire, pas le conteneur de la démonstration académique.
+
 ## Décision avant toute intégration d’entreprise
 
 Le responsable du service doit documenter l’objectif client, les seuils de charge, la classification des données et leur durée de conservation, l’astreinte, les destinataires des notifications, le coût de la réserve et les conditions d’arrêt. Exiger une authentification d’entreprise distincte par personne, des flux chiffrés, des droits minimaux, des journaux conservés indépendamment et des exercices de restauration et de bascule en préproduction. Le démarrage se fait en lecture seule pendant au moins 30 jours, prolongés si trop peu d’incidents indépendants sont observés. Une intervention réelle exige une décision distincte, une procédure de retour arrière et un déploiement limité. Le pilote local ne fournit aucune autorisation de ce type.
