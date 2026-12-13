@@ -1,6 +1,7 @@
 """Scope-bound incident queries. Only allowlisted aggregates reach the browser."""
 
 from html import escape
+import os
 import json
 from pathlib import Path
 import time
@@ -92,14 +93,35 @@ def register(app,principal):
     def services(request: Request):
         actor = principal(request,"read")
         items = []
+        recent = []
+        marks = ",".join("?" for _ in actor.services)
         with store.connect(path) as db:
             for service in sorted(actor.services):
-                last = db.execute("SELECT MAX(o.received) FROM outbox o JOIN projection p ON o.seq=p.seq "
-                                  "WHERE o.scope=? AND o.service=?",(actor.scope,service)).fetchone()[0]
-                items.append(dict(service=service,last_received=last))
+                last = db.execute("SELECT o.received FROM outbox o JOIN projection p ON o.seq=p.seq "
+                                  "WHERE o.scope=? AND o.service=? ORDER BY o.received DESC LIMIT 1",
+                                  (actor.scope,service)).fetchone()
+                items.append(dict(service=service,last_received=last[0] if last else None))
             latest = db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='runtime_state'").fetchone()
             snapshot = db.execute("SELECT snapshot FROM runtime_state WHERE scope=?",(actor.scope,)).fetchone() if latest else None
-        return dict(scope=actor.scope,role=actor.role,identity=actor.name,services=items,mode="observe",
+            if snapshot and "fulfilment" in actor.services:
+                for row in db.execute("SELECT tick,snapshot FROM decisions WHERE scope=? AND tick>=? ORDER BY tick",
+                                      (actor.scope,time.time()-600)):
+                    item = json.loads(row["snapshot"])
+                    recent.append(dict(tick=row["tick"],depth=item["depth"],age=item["age"]))
+            signals = db.execute(f"""SELECT o.service,o.received,o.payload FROM outbox o
+                  JOIN projection p ON p.seq=o.seq WHERE o.scope=? AND o.service IN ({marks})
+                  AND o.received>=? AND json_extract(o.payload,'$.kind') IN ('span','change')
+                  ORDER BY o.received DESC LIMIT 16""",(actor.scope,*actor.services,time.time()-60))
+            traces = []
+            for row in signals:
+                event = json.loads(row["payload"])
+                data = event["data"]
+                traces.append(dict(service=row["service"],at=event["at"],operation=event["operation"],
+                                   **{k:data[k] for k in ("trace_id","result","duration_ms","version") if k in data}))
+            disabled = db.execute("SELECT disabled FROM controls").fetchone()[0]
+        return dict(scope=actor.scope,role=actor.role,identity=actor.name,services=items,
+                    mode="observe" if disabled else app.state.profile.requested_mode,disabled=bool(disabled),
+                    context="fixture" if os.getenv("OPS7_FIXTURE")=="1" else "live_lab",recent=recent,traces=traces,
                     snapshot=json.loads(snapshot[0]) if snapshot and "fulfilment" in actor.services else None)
 
     @app.get("/v1/incidents")
@@ -124,7 +146,13 @@ def register(app,principal):
     def audit(request: Request,after: int=0):
         actor = principal(request,"read")
         with store.connect(path) as db:
-            return timeline(db,actor,after)
+            result = timeline(db,actor,after)
+            actions = []
+            if "fulfilment" in actor.services:
+                for record in db.execute("SELECT payload FROM control_log ORDER BY seq DESC LIMIT 100"):
+                    action = json.loads(record["payload"])
+                    actions.append({k:action[k] for k in ("at","actor","event","reason")})
+            return dict(result,actions=actions)
 
     @app.post("/v1/incidents/{uid}/transition")
     def change(request: Request,uid: str,body: Transition):

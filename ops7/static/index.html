@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AiOps · Console d’exploitation</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/console.css">
+  <script defer src="/static/console.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Passer au contenu</a>
+  <header>
+    <div class="wrapper bar">
+      <div class="brand">
+        <svg viewBox="0 0 42 32" aria-hidden="true"><path d="M2 17h9l5-13 8 24 5-15 4 4h7"/></svg>
+        AiOps
+      </div>
+      <span class="bar-title">Exploitation</span>
+      <span class="context" id="context">Accès local</span>
+      <button id="logout" hidden>Déconnexion</button>
+    </div>
+  </header>
+  <main id="main" class="wrapper">
+    <section id="access" class="panel">
+      <p class="kicker">Espace opérateur</p>
+      <h1>Console d’exploitation</h1>
+      <p>Suivez les commandes de la boutique, les signaux de dégradation et les décisions de l’agent.</p>
+      <form id="login">
+        <label for="credential">Clé d’accès locale</label>
+        <input id="credential" type="password" required autocomplete="off" spellcheck="false" maxlength="160">
+        <button class="primary">Ouvrir la console</button>
+      </form>
+      <p class="hint">La clé reste en mémoire jusqu’à la déconnexion ou au rechargement de la page.</p>
+    </section>
+    <div id="problem" role="alert" hidden><span></span> <button id="retry">Réessayer</button></div>
+    <div id="workspace" hidden>
+      <div class="topline">
+        <div><p class="kicker" id="scope"></p><h1>État des opérations</h1></div>
+        <div class="right"><strong id="connection" role="status"></strong><p id="clock" class="hint"></p></div>
+      </div>
+      <nav aria-label="Console">
+        <button data-view="overview" aria-current="page">Vue d’ensemble</button>
+        <button data-view="cases">Incidents <span id="count"></span></button>
+        <button data-view="journal">Journal</button>
+        <button class="danger" id="disable" hidden>Arrêt d’urgence</button>
+      </nav>
+      <section id="overview">
+        <div class="headline"><h2>Parcours de commande</h2><span class="pill" id="mode"></span></div>
+        <div id="objectives" class="panel"></div>
+        <div class="grid">
+          <section class="panel">
+            <div class="headline"><h2>File de traitement</h2><span class="hint">10 dernières minutes</span></div>
+            <div class="value" id="queue"></div>
+            <svg id="chart" role="img" aria-label="Historique de la file" viewBox="0 0 620 124" preserveAspectRatio="none"></svg>
+            <p id="range" class="hint"></p>
+            <div class="note" id="forecast"></div>
+          </section>
+          <section class="panel"><h2>Services et collecte</h2><ul id="services"></ul><p class="hint" id="delivery"></p></section>
+        </div>
+        <section class="panel"><h2>Traces récentes et changements</h2>
+          <div class="scroll" tabindex="0" role="region" aria-label="Traces des services">
+            <table><thead><tr><th>Heure UTC</th><th>Service</th><th>Opération</th><th>Trace / version</th><th>Durée</th><th>Résultat</th></tr></thead>
+              <tbody id="traces"></tbody>
+            </table>
+          </div>
+          <p class="hint" id="trace-empty">Aucune trace récente.</p>
+        </section>
+      </section>
+      <section id="cases" hidden>
+        <div class="headline">
+          <h2>Boîte de réception</h2>
+          <label>État <select id="filter"><option value="all">Tous</option><option value="active">En cours</option><option value="resolved">Résolus</option></select></label>
+        </div>
+        <div class="grid cases">
+          <section class="panel"><h3>Priorité et attribution</h3><div id="inbox"></div></section>
+          <section class="panel">
+            <h2 id="case-title">Sélectionnez un incident</h2>
+            <p class="hint" id="case-meta"></p>
+            <div id="detail" hidden>
+              <button id="transition" class="primary" hidden></button>
+              <h3>Investigation</h3><p id="cause"></p><ul id="evidence"></ul>
+              <h3>Décision et contrôle</h3><div class="note" id="proposal"></div>
+              <p id="risk" class="hint"></p><div id="controls" class="buttons"></div>
+              <ul id="actions"></ul>
+              <h3>Chronologie UTC</h3><ol id="history"></ol>
+            </div>
+          </section>
+        </div>
+      </section>
+      <section id="journal" hidden>
+        <div class="headline"><h2>Journal d’exploitation</h2><button id="more">Page suivante</button></div>
+        <div class="panel"><ol id="audit"></ol></div>
+      </section>
+      <footer id="advisor"></footer>
+    </div>
+  </main>
+</body>
+</html>
