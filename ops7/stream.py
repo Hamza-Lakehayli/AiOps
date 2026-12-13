@@ -113,13 +113,16 @@ def consume(path, consumer):
 def run(profile, stop):
     path = profile.home/"platform.sqlite"
     store.initialize(path)
+    # Fresh evidence runs never share offsets or pending traffic with an earlier profile.
+    suffix = "" if profile.home.name=="state" else "."+profile.registry()["credentials"]["source-orders"][:16]
+    topic, group = TOPIC+suffix, GROUP+suffix
     while not stop.is_set():
         consumer = None
         try:
-            producer, consumer = clients(profile.bootstrap, TOPIC, GROUP)
+            producer, consumer = clients(profile.bootstrap, topic, group)
             updated = 0
             while not stop.is_set():
-                relay(path, producer)
+                relay(path, producer,topic)
                 consume(path, consumer)
                 if time.monotonic()-updated >= 1:
                     with store.connect(path, write=True) as db:

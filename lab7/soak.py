@@ -12,6 +12,7 @@ from uuid import uuid4
 
 import numpy as np
 import psutil
+import httpx
 
 from ops7 import profile,store
 from ops7.rules import FAMILIES
@@ -47,10 +48,15 @@ def traffic(api,key,second):
     while len(batch)<100:
         batch.extend(other_client.render(second+len(batch)))
     events = batch[:100]
-    result = other_client.send(api,key,events)
-    if result.status_code!=202:
-        return 0
-    return result.json()["accepted"]
+    for _ in range(2):
+        try:
+            result = other_client.send(api,key,events)
+            if result.status_code==202:
+                receipt = result.json()
+                return receipt["accepted"]+receipt["duplicate"]
+        except httpx.HTTPError:
+            continue
+    return 0
 
 
 def service_report(cfg, original, start, finish):
@@ -112,14 +118,20 @@ def exercise(cfg):
                 if cancelled():
                     raise InterruptedError("Cancelled load")
                 lags.append(monotonic()-origin-second)
+                if lags[-1]>5:
+                    raise RuntimeError("Host scheduling gap; refusing to replay overdue real-time offers")
                 offer = client.Offer(start+second,f"{prefix}-{second}")
                 orders.append(pool.submit(client.drive,web,session,journal,offer))
                 if second>=LOAD_START:
                     bursts.append(pool.submit(traffic,api,source,second))
                 if second%30==0:
                     memory.append(sum(p.memory_info().rss for p in [proc,*proc.children(recursive=True)]))
-                    health = api.get("/health/ready",headers=client.bearer(cfg.credential("viewer"))).json()
-                    outage_samples += int(health["degraded"])
+                    try:
+                        health = api.get("/health/ready",headers=client.bearer(cfg.credential("viewer")))
+                        health.raise_for_status()
+                        outage_samples += int(health.json()["degraded"])
+                    except httpx.HTTPError:
+                        outage_samples += 1
         success = [f.result()[1] for f in orders if f.result()[0]==201]
         events = sum(f.result() for f in bursts)
         sleep(max(0,origin+DURATION+10-monotonic()))
