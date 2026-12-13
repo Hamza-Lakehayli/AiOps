@@ -2,6 +2,69 @@
 
 [Feuille de route](ROADMAP.md) · [Protocole fixé avant le test](plans/v751-alert-quality.md) · [Étude précédente](v75-results.md)
 
+**Décision : `hold` — observation seule.** La voie de secours réduit fortement les notifications prématurées de commande et la nouvelle politique réduit les rappels de retard. Les escalades restent trop fréquentes en trafic alterné et sur les profils inédits. La prévision gelée de V7.5 manque le seul retard rencontré en temps réel. Le [bilan complet](evidence/v751-quality01.json) conserve les résultats favorables et défavorables, les intervalles et les motifs de refus.
+
+## Résultats appariés : interruptions de l’opérateur
+
+Les chiffres V7.5 sont **recalculés sur les mêmes charges**. Ils ne sont pas repris de l’étude précédente. Chaque ligne concerne 1 600 charges. Une notification supplémentaire pendant le même épisode consomme du budget, même si le moteur a effectivement mesuré une aggravation.
+
+| Trafic et collecte | Répétitions de retard V7.5 → V7.5.1 | Retards détectés V7.5.1 | Précision V7.5.1 | Non utiles / jour V7.5 → V7.5.1 | P95 après confirmation V7.5 → V7.5.1 |
+|---|---:|---:|---:|---:|---:|
+| Régulier | 66 → 15 | 480/480 | 96,97 % | 0,98 → 0,22 | 6 → 1 s |
+| Alterné | 314 → 123 | 480/480 | 79,60 % | 4,67 → 1,83 | 6 → 1 s |
+| Inédit | 341 → 198 | 480/480 | 70,80 % | 4,98 → 2,89 | 6 → 1 s |
+| Régulier dégradé | 58 → 9 | 457/480 | 93,46 % | 1,28 → 0,58 | 64,25 → 61 s |
+| Alterné dégradé | 290 → 68 | 448/480 | 81,01 % | 5,72 → 1,93 | 66 → 61 s |
+| Inédit dégradé | 242 → 93 | 460/480 | 79,72 % | 4,53 → 2,09 | 832,5 → 826,25 s |
+
+La formule fondée sur le rang FIFO gagne un pas de cinq secondes sans perte de rappel quand la collecte est intacte. En trafic alterné, la baisse des répétitions est de 60,8 %, sans atteindre l’objectif de moins d’une notification non utile par jour. Sur les profils inédits, les 198 répétitions se décomposent en 109 hausses non linéaires de demande, 86 doubles ralentissements et 3 ralentissements par paliers.
+
+**Compromis sous télémétrie dégradée :** les notifications utiles de retard baissent de 468 à 457, de 469 à 448 et de 475 à 460. L’écart en trafic alterné dégradé est de −4,38 points de rappel (IC 95 % apparié : −6,26 à −2,71). Dans ce régime, 35 notifications arrivent avant la confirmation indépendante, 68 se répètent et deux restent sans correspondance. Le P95 de 826,25 s dans le dernier régime est particulièrement préoccupant : détecter finalement un épisode ne garantit pas une intervention utile. Les durées du tableau sont virtuelles et concernent les notifications appariées uniquement.
+
+### Erreurs et latence à la passerelle
+
+Sans perte, les deux moteurs détectent tous les épisodes de la passerelle, sans émission supplémentaire. Avec pertes, le filtre de corroboration donne les résultats suivants :
+
+| Collecte dégradée | Erreurs utiles V7.5 → V7.5.1 | Latences utiles V7.5 → V7.5.1 | Non utiles / jour de passerelle V7.5 → V7.5.1 |
+|---|---:|---:|---:|
+| Régulier | 211 → 320 sur 320 | 305 → 320 sur 320 | 2,24 → 0 |
+| Alterné | 303 → 320 sur 320 | 296 → 320 sur 320 | 1,24 → 0 |
+| Inédit | 449 → 539 sur 640 | 303 → 320 sur 320 | 2,13 → 0 |
+
+Le rappel des erreurs sur le trafic régulier dégradé passe de 65,94 % à 100 % (gain apparié : +34,06 points, IC 95 % : +29,06 à +39,38). Les 109 publications prématurées de V7.5 disparaissent. Mais la médiane de notification passe de 16 à 21 s et le P95 de 236 à 261 s dans cette cellule. Sur les profils inédits dégradés, 101 épisodes d’erreur ne donnent aucune notification utile. La précision de 100 % sur les notifications émises ne résout pas ce problème.
+
+## Généralisation du modèle de prévision gelé
+
+| Trafic et collecte | Utiles / épisodes | Rappel global | Précision | Occasions exploitables | Avance médiane |
+|---|---:|---:|---:|---:|---:|
+| Régulier | 479/480 | 99,79 % | 100 % | 480 | 459 s |
+| Alterné | 441/480 | 91,88 % | 96,08 % | 480 | 489 s |
+| Inédit | 284/480 | 59,17 % | 95,95 % | 480 | 379 s |
+| Régulier dégradé | 327/480 | 68,13 % | 98,79 % | 392 | 449 s |
+| Alterné dégradé | 312/480 | 65,00 % | 94,83 % | 388 | 464 s |
+| Inédit dégradé | 179/480 | 37,29 % | 94,21 % | 387 | 374 s |
+
+Sur les profils inédits sans perte, le modèle anticipe 155/160 hausses de demande non linéaires, 129/160 ralentissements par paliers et **0/160 doubles ralentissements**. Une analyse après le test a rapproché le premier début de retard de l’instant du premier ralentissement programmé. L’écart vaut 208 à 273 s, médiane 246 s. Dans les 160 cas, l’action perturbatrice survient donc **après** la dernière occasion de respecter une avance de 300 s. Une fenêtre de mesures existe, mais elle ne contient pas encore l’effet de cette perturbation. Ce calendrier privé a servi uniquement à l’explication après évaluation. Aucun cas n’est retiré du dénominateur.
+
+## Que nous apprennent les retraits de variables ?
+
+Le tableau exprime la **variation du rappel en points par rapport au modèle complet** sur le même test. Un signe négatif signifie que le retrait a fait perdre des anticipations. Les variantes ne remplacent pas le modèle et ne sont jamais triées pour sélectionner un nouveau seuil. La précision, la charge et les intervalles par variante figurent dans `offline.results.<régime>.forecasts` du [rapport JSON](evidence/v751-quality01.json).
+
+| Retrait | Régulier | Alterné | Inédit | Régulier dégradé | Alterné dégradé | Inédit dégradé |
+|---|---:|---:|---:|---:|---:|---:|
+| Vitesse, accélération et variations de file | +0,21 | −7,50 | −0,42 | +0,42 | −6,46 | −1,04 |
+| Marge avant échéance et temps d’écoulement | +0,21 | −5,63 | +0,83 | +0,42 | −3,13 | +0,83 |
+| Tendances de demande et de service | +0,21 | +1,25 | +4,38 | −0,21 | −3,33 | +3,13 |
+| Écart robuste à la médiane | +0,21 | −1,25 | +1,46 | +0,21 | −0,83 | +1,04 |
+| Deux taux de couverture comme entrées du modèle | 0 | 0 | 0 | 0 | 0 | 0 |
+| Agrégats des fenêtres de 60, 300 et 900 s | +0,21 | −16,88 | −31,46 | +0,42 | −7,71 | −17,92 |
+| Copies dégradées d’apprentissage | +0,21 | +1,46 | −1,88 | +0,83 | −5,00 | −0,42 |
+| Charges alternées d’apprentissage | +0,21 | −51,46 | −13,75 | +0,83 | −33,33 | −5,00 |
+
+Les agrégats temporels apportent le gain le plus net sur les nouvelles formes de perturbation : les retirer fait perdre 151 anticipations sur 480 (IC 95 % : −35,21 à −27,71 points) et la précision descend de 95,95 % à 68,21 %. Retirer les charges alternées de l’apprentissage fait chuter la précision en trafic alterné de 96,08 % à 34,64 % ; cet essai réduit aussi le nombre de graines de 240 à 120. Le retrait des copies dégradées coûte 24 anticipations en trafic alterné dégradé, mais son effet est plus faible ailleurs. Le retrait de certaines tendances améliore les profils inédits : leur avantage n’est pas universel.
+
+Les deux colonnes de couverture n’ont pas changé les comptes de notifications. Les règles de fraîcheur et d’abstention demeuraient en vigueur dans toutes les variantes. Le contrôle par marge brute équivalente reproduit chaque heure de publication de la probabilité calibrée sur les 9 600 observations ; il s’agit d’une vérification de seuil, pas d’une comparaison de qualité des probabilités.
+
 ## Ce que voit l’opérateur
 
 `python -m ops751.shadow inspect --samples 12` observe la projection locale en lecture seule pendant douze décisions à cinq secondes d’intervalle. Une ligne JSON représente un instant ; les temps `tick` et `published` sont des secondes UTC. L’état `authority: false` est permanent. `page: true` indique qu’une notification **aurait été envoyée**. La commande ne contacte ni l’astreinte, ni le contrôleur. Aucune clé de production n’est nécessaire.
@@ -35,6 +98,14 @@ La confirmation exige une dégradation continue de 30 ou 60 s. Les millisecondes
 Le modèle fournit 21 scores. Après le préchauffage, deux instants permettent encore une avance utile, à environ 405 et 345 s avant le début du retard. Les scores sont respectivement de 0,465 et 0,295. Le premier franchissement (0,953) arrive seulement 165 s avant le début, puis le score redescend à 0,152. La règle de persistance ne produit donc aucun avertissement. Le rappel observé pour cette occasion est 0/1 et la précision est indéfinie. Diminuer le seuil sur ce seul exemple invaliderait le test.
 
 La relecture de la projection conservée a reproduit les 21 scores à l’identique. Aux deux instants utiles, une seule tâche attendait, et les débits d’arrivée et de traitement étaient presque égaux. Au premier franchissement, 34 tâches attendaient ; une minute plus tard, la file avait atteint 120 et le score avait pourtant baissé. À ce dernier instant, la profondeur et la latence P95 sortaient des bandes d’apprentissage. Au total, 16 des 21 fenêtres calculées avaient au moins une mesure hors bande. Cela motive une vérification de la généralisation aux changements de régime ; cela ne prouve pas que ces deux variables ont causé l’échec.
+
+## Décision de livraison
+
+Le rappel de détection vise 90 % en collecte normale et 80 % en collecte dégradée, avec une précision de 90 % et moins d’une notification non utile par jour admissible. La prévision doit atteindre 85 % de rappel et 90 % de précision dans chaque régime. Les objectifs de précision et de coût restent manqués sur les retards alternés et inédits ; la prévision manque son objectif de rappel sur quatre des six cellules. Les trois épisodes de l’essai chronométré ne constituent pas les 50 charges positives indépendantes et 30 jours d’exposition nécessaires par famille. Le système reste consultatif.
+
+**Prochaine expérience :** conserver les notifications initiales, mais comparer les escalades actuelles à des mises à jour non interruptives lorsque la gravité n’a pas franchi un nouveau seuil métier. Mesurer le nombre de retards nouvellement détectés après une préalerte et les notifications très tardives sous perte. Pour un choc brutal, évaluer séparément un signal de mitigation à court terme, sans modifier la cible prédictive de 300–600 s. Ajouter une validation prospective sur des charges qui combinent les changements de demande et de capacité observés pendant le test réel.
+
+La double lecture du bilan virtuel a donné le même sceau `bc71d62ce4cc7a5ca4cf21a829f020b5290455f7102a5c223512abc123988e8f`. Le contrôle des 9 600 couples charge/collecte et des 432 observations réelles a produit le sceau de livraison `6f18ad700c0f031841b72b376693f3e40690d92d6fb1a552406b1d080cf46200`. SHA-256 du [rapport agrégé](evidence/v751-quality01.json) : `4cc263766559b0da4557ad61fa7e0716c0265a974eda265a3f0a7b56bcc4501f`.
 
 ## Protocole de validation
 
