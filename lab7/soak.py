@@ -3,6 +3,7 @@
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import json
+import multiprocessing
 import os
 import platform
 import sqlite3
@@ -112,16 +113,17 @@ def service_report(cfg, original, start, finish):
 def exercise(cfg):
     journal = cfg.home/"observer.sqlite"
     client.initialize(journal)
-    origin = monotonic()+40
+    # Windows process startup and first imports are not part of the load clock.
+    shared_start = multiprocessing.get_context("spawn").Value("d",float("inf"))
     prefix = uuid4().hex
     memory = []
     outage_samples = 0
-    with stack.running(cfg,soak_origin=origin) as cancelled, client.gateway_client() as web, \
+    with stack.running(cfg,soak_origin=shared_start) as cancelled, client.gateway_client() as web, \
             stack.http(8770) as api, stack.http(8781) as merchant:
         session = client.login(web,cfg.credential("customer"))
         source = cfg.credential("source-reports")
-        if monotonic()>origin:
-            raise TimeoutError("Stack missed the predefined start")
+        origin = monotonic()+2
+        shared_start.value = origin
         start = time()+origin-monotonic()
         proc = psutil.Process()
         orders,bursts,lags = [],[],[]

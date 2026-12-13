@@ -35,7 +35,7 @@ def _disturb(app, name, origin):
     @app.middleware("http")
     async def simulate(request, call_next):
         nonlocal count
-        minute = (time.monotonic()-origin)/60
+        minute = (time.monotonic()-origin.value)/60
         if name == "gateway" and request.url.path == "/checkout" and 16 <= minute < 19:
             count += 1
             if count % 8 == 0:
@@ -88,7 +88,7 @@ def serve(name, cfg, stop, origin):
         exporter.start()
         try:
             def service_time():
-                return 2 if origin is not None and 32 <= (time.monotonic()-origin)/60 < 35 else .5
+                return 2 if origin is not None and 32 <= (time.monotonic()-origin.value)/60 < 35 else .5
             worker.primary(path, stop, service_time)
         finally:
             exporter.close()
@@ -150,12 +150,17 @@ def ensure_alive(children):
 
 
 def wait_ready(cfg, children, name):
-    deadline = time.monotonic()+35
+    deadline = time.monotonic()+90
     with http(PORTS.get(name,8770)) as service:
         while time.monotonic()<deadline:
             ensure_alive(children)
             try:
-                if name == "stream":
+                if name == "runtime":
+                    result = service.get("/v1/services",headers=client.bearer(cfg.credential("viewer")))
+                    snap = result.json().get("snapshot")
+                    if snap and 0<=time.time()-snap["tick"]<10:
+                        return
+                elif name == "stream":
                     result = service.get("/health/ready", headers=client.bearer(cfg.credential("viewer")))
                     if result.json()["components"].get("stream") == "ready":
                         return
@@ -195,7 +200,7 @@ def running(cfg, *, soak_origin=None):
                 process = ctx.Process(target=serve, args=(name,cfg,stop,soak_origin), name="ops7-"+name, daemon=True)
                 process.start()
                 children.append(process)
-                if name in PORTS or name == "stream":
+                if name in PORTS or name in ("stream","runtime"):
                     wait_ready(cfg, children, name)
 
             def cancelled():

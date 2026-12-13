@@ -81,20 +81,20 @@ Hors ligne, `maintenance.purge(source.home, time.time())` applique les durées d
 
 ## Reproduire une étude
 
-Les commandes suivantes sont destinées au dépôt de recherche complet, avec le broker V7 démarré et le superviseur arrêté. Une exécution dans un répertoire déjà scellé vérifie les empreintes et réutilise le résultat. Un écart demande un nouveau dossier de recherche propre. Ne pas effacer une étude pour faire disparaître un échec.
+Les commandes suivantes sont destinées au dépôt de recherche complet, avec le broker V7 démarré et le superviseur arrêté. Une exécution dans un répertoire déjà scellé vérifie les empreintes et réutilise le résultat. Un écart demande un nouveau dossier de recherche propre. Ne pas effacer une étude pour faire disparaître un échec. `pilot01` correspond à la version historique `c653e11`. `pilot02` emploie les mêmes charges, paramètres et partitions de validation, avec un correctif de collecte et une nouvelle mesure en temps réel.
 
 ```cmd
-python -m lab7.workloads freeze --study pilot01
-python -m lab7.selection freeze --study pilot01
-python -m lab7.evaluate run --study pilot01
-python -m lab7.soak run --study pilot01
-python -m lab7.trials freeze --study pilot01
-python -m lab7.release evaluate --study pilot01
-python -m lab7.drill run --study pilot01
-python -m lab7.handoff verify --study pilot01
+python -m lab7.workloads freeze --study pilot02
+python -m lab7.selection freeze --study pilot02
+python -m lab7.evaluate run --study pilot02
+python -m lab7.soak run --study pilot02
+python -m lab7.trials freeze --study pilot02
+python -m lab7.release evaluate --study pilot02
+python -m lab7.drill run --study pilot02
+python -m lab7.handoff verify --study pilot02
 ```
 
-Le test chronométré prend 45 minutes plus le démarrage et le drainage. Une suspension de l’hôte invalide le rythme prévu. Les mesures de l’horloge virtuelle sont indépendantes des latences réelles du pilote. La vérification complète nécessite aussi les fichiers de recherche V5/V6, hors archive légère. Le résultat de la commande de livraison se trouve dans `artifacts/v7/studies/pilot01/handoff/`. Ne jamais charger des objets sérialisés reçus d’une source non vérifiée.
+Le test chronométré prend 45 minutes plus le démarrage et le drainage. Une suspension de l’hôte invalide le rythme prévu. Les mesures de l’horloge virtuelle sont indépendantes des latences réelles du pilote. La vérification complète nécessite aussi les fichiers de recherche V5/V6, hors archive légère. Le résultat de la commande de livraison se trouve dans `artifacts/v7/studies/pilot02/handoff/`. Ne jamais charger des objets sérialisés reçus d’une source non vérifiée.
 
 ### Résultat prédictif de `pilot01`
 
@@ -112,6 +112,8 @@ Les deux rappels manquent le minimum de 50 %. Les règles de détection n’atte
 La première tentative a été invalidée par une interruption de l’horloge de traitement de 1 980 s. Après isolation du flux et ajout du contrôle de cadence, les 2 700 commandes proposées ont toutes été traitées. Les 209 749 événements admis pendant la mesure ont rejoint la projection. Un épisode d’échec et un épisode de latence de commande ont été signalés respectivement 0,38 et 0,82 seconde après confirmation. Deux événements ne suffisent pas à caractériser la distribution en exploitation. Le retard maximal observé de la plus ancienne tâche avoisinait 90 s : aucun dépassement du délai de 120 s n’a été confirmé. Le délai de notification de cette famille reste inconnu.
 
 Le rapprochement après drainage a révélé 2 699 signaux d’acceptation pour 2 700 reçus d’acceptation, malgré 2 700 signaux de fin de traitement. L’intégrité après admission ne mesure pas les omissions en amont. Une écriture commencée avant l’échantillonnage mais validée après celui-ci peut être omise par un curseur temporel. Cette limite fait partie du résultat initial ; elle ne doit pas être effacée par un nouvel essai.
+
+Le test de concurrence `tests/v7/test_sampling.py` reproduit ce cas. Le correctif enregistre chaque transition métier dans une table propre à l’émetteur, dans la même transaction que l’état de commande. L’échantillonneur avance par numéro de transition visible, indépendamment de l’heure de la commande. L’observateur garde un journal séparé : le rapport `business_signals` vérifie chaque paire (identifiant de commande, étape), au lieu de déduire la complétude de l’égalité de deux totaux.
 
 ## Décision avant toute intégration d’entreprise
 

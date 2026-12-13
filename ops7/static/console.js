@@ -104,7 +104,7 @@ function renderChart(rows, snap) {
 function renderHealth(info, health) {
   const s = info.snapshot;
   const stale = !s || clock()-s.tick > 10;
-  text("connection", stale ? "Mesures indisponibles ou périmées" : health.degraded ? "Collecte dégradée" : "Collecte active");
+  text("connection", !s ? "Initialisation des mesures" : stale ? "Mesures périmées" : health.degraded ? "Collecte dégradée" : "Collecte active");
   text("clock",`Dernier calcul : ${stamp(s?.tick)} UTC`);
   text("context",info.context === "fixture" ? "Données de test" : "Laboratoire en direct");
   text("scope",`${info.scope} · ${label(info.role)}`);
@@ -118,7 +118,9 @@ function renderHealth(info, health) {
     const value = d?.value == null ? "—" : num(d.value*(unit === "%" ? 100 : 1));
     const metric = node("div",value,"value");
     metric.append(node("small",` ${unit} / seuil ${limit}`));
-    const status = stale ? "Périmé" : d?.value == null ? "Données insuffisantes" : label(d.state);
+    const service = family === "fulfilment_delay" ? "fulfilment" : "gateway";
+    const status = !s ? "Initialisation" : stale ? "Périmé" : d?.value == null ?
+      s.quality[service] === "cold_start" ? "Préchauffage" : "Données insuffisantes" : label(d.state);
     article.append(node("h3",label(family)),metric,node("p",`${status} · ${num(d?.count)} observations / ${width}`,
       d?.state === "confirmed" ? "hint critical" : "hint"));
     return article;
