@@ -7,7 +7,7 @@ import time
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse
 
-from . import store, incidents, console
+from . import store, incidents, console, control
 from .contracts import Batch, MAX_BYTES
 from .identity import authorize, identify
 from .profile import load_profile
@@ -33,10 +33,12 @@ def create_app(*, profile=None, capacity=100000):
     profile = profile or load_profile()
     path = profile.home/"platform.sqlite"
     incidents.initialize(path)
-    app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
+    app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None,lifespan=control.lifespan)
     app.state.registry = profile.registry()
     app.state.path = path
+    app.state.profile = profile
     console.register(app, principal)
+    control.register(app,principal)
 
     @app.exception_handler(store.Refusal)
     async def refused(_request, exc):
