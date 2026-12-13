@@ -32,6 +32,7 @@ const names = {
   "on-call": "Astreinte", detector: "Détecteur", predictor: "Prédicteur", controller: "Contrôleur",
   verifier: "Vérificateur", standby: "Réserve", reject: "Refus", stop: "Arrêt",
   two_empty: "File vide", restart: "Redémarrage", lost_contact: "Liaison interrompue",
+  safety_stop: "Arrêt de sécurité", post_check: "Contrôle indépendant",
 };
 const label = key => names[key] ?? key ?? "—";
 const format = new Intl.NumberFormat("fr-FR", {maximumFractionDigits: 2});

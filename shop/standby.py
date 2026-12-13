@@ -85,3 +85,19 @@ class Standby:
                     stop.wait(.5 if self.permit else 1)
         finally:
             self.release()
+
+
+if __name__=="__main__":
+    import argparse
+    from threading import Event
+    from ops7.profile import check,load_profile
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("command",choices=["run"])
+    parser.parse_args()
+    cfg = load_profile()
+    check(cfg)
+    if cfg.requested_mode=="observe" or not (cfg.home/"orders.sqlite").is_file():
+        raise SystemExit("Standby unavailable: observation mode or missing order service")
+    with httpx.Client(base_url="http://127.0.0.1:8770",timeout=2,trust_env=False) as api:
+        Standby(cfg.home/"orders.sqlite",api,cfg.credential("standby")).run(Event())

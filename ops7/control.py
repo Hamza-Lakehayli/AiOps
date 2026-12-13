@@ -221,7 +221,7 @@ def register(app,principal):
                 if not db.execute("SELECT 1 FROM actions WHERE state='scheduled' AND due<=?",(now,)).fetchone():
                     return {"grant":None}
                 signed = read_summary(cfg.home/"witness.json",cfg.credential("receipt-signing"),now)
-                if not signed or not signed["available"]:
+                if post_check(signed,signed,0)!="monitoring":
                     return {"grant":None}
                 row = leases.claim(db,gate_for(cfg),snapshot(db),now,cfg.requested_mode)
                 db.execute("INSERT INTO verification VALUES(?,?,?,0,?,?)",
@@ -245,12 +245,16 @@ def register(app,principal):
                     empty = empty+1 if signed["pending"]==0 else 0
                     db.execute("UPDATE verification SET empty=?,last_sample=?,outcome=? WHERE permit=?",
                                (empty,signed["at"],outcome,row["permit"]))
+                    if outcome!="monitoring":
+                        audit.append(db,now,"verifier","post_check",reason=outcome)
                 if (outcome in ("inconclusive","worse","no_improvement") or empty>=2
                         or now-app.state.last_contact>=10 or now<row["started"]
                         or not 0<=now-current.get("tick",0)<=10 or not policy.healthy(current)
                         or any(not current.get("heartbeats",{}).get(s)
                                or not 0<now-current["heartbeats"][s]<=10 for s in policy.SHOP)):
-                    leases.revoke(db,row["id"],"verifier",now,"two_empty" if empty>=2 else outcome)
+                    reason = "two_empty" if empty>=2 else outcome if outcome in (
+                        "worse","inconclusive","no_improvement") else "safety_stop"
+                    leases.revoke(db,row["id"],"verifier",now,reason)
                     return {"grant":None}
             app.state.last_contact=now
             return {"grant":dict(permit=row["permit"],epoch=row["epoch"],expires=row["expires"],session=body.session)}
