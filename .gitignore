@@ -22,3 +22,5 @@ artifacts/v6/*-rebuild*/
 artifacts/v6/local/
 artifacts/v7/
 docs/plans/v7-incident-platform.progress.md
+artifacts/v75/
+docs/plans/v75-reliability.progress.md
