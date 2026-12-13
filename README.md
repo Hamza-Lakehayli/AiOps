@@ -2,6 +2,8 @@
 
 **[Product roadmap: V7 → V10](docs/ROADMAP.md)** · Detection reliability, evidence-backed investigation, adaptive prevention and a staged company pilot.
 
+**[V7.5.1 alert quality](docs/v751-results.md)** · [Locked protocol](docs/plans/v751-alert-quality.md). The read-only router separates advisories, first confirmations, visibility loss and sustained deterioration. After preparing the V7.5 model as described in the guide, use `python -m ops751.shadow inspect --samples 12` against the local shop. The command does not page operators or authorize actions.
+
 **[V7.5 reliability study](docs/v75-results.md)** · [Execution plan](docs/plans/v75-reliability.md) · [Aggregate data](docs/evidence/v75-reliability01.json). Forecasting improved on matched simulated workloads, but incident notifications exceeded the operator budget. Decision: **hold**. V7.5 runs separately in read-only shadow mode; it does not replace the live V7 model or issue control permits.
 
 `main` is the development branch for the [V7 product specification](SPEC-v7.md) and [implementation plan](docs/plans/v7-incident-platform.md). It starts from the verified [academic V6 snapshot](https://github.com/Hamza-Lakehayli/AiOps/tree/PFA). V7 targets a separate reference shop and a reusable telemetry platform; its acceptance criteria are engineering targets, not production results.
