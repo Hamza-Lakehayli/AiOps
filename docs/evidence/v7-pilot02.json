@@ -1,0 +1,71 @@
+{
+  "academic_seals": {
+    "advisor": "4ea0cbe3f8fdad377c6ff27b2188db96c2119a6e64519c94935442047ec9471b",
+    "audit": "67d257b71419de96c78c25f39fdf3be13d7294b032d2260d5447cf69310fc2d4",
+    "bgl-fit": "3c325df658cb6ceb444e5bc1a8789e0c454c701372515d7487e7484863e86da1",
+    "bgl-profile": "c9b78fa0f20ed7f211ce3a32a3c1567bdcd4cb3ccd90295f8cae9f8bbba0c79d",
+    "bgl-test": "003d5887e3c9ec71ac058a795717b43fea6b7dc60f8ce547bba22e8529a931a0",
+    "mechanics": "9dceea2491818af317fc8b1acd0a526f5874f83b9b72174e5a74567a35dfb1cd",
+    "prevention": "254352015d20770ae2a3973ea621afa4a553669303fd87fa37444973dd6970c0",
+    "prevention-protocol": "80e1d37a6ab6214f290f4cfcd4e885293d2eab5943f965dabd9fd4e744e4b770",
+    "publication-audit": "e48d2f4c8805c3deb4e8576b7615e6d44870d21b528dc843ae58dee59519a8bd",
+    "qwen": "b60b99a7df23bc4493629117ab8f3b630f8b3d7e5b638e0e1de4c543b985c79c",
+    "rehearsal": "968ce10fda5d841567aeee2109da4880dce9ae693b240c732449819a65ef962e",
+    "worker-fit": "0bc16023541a56ce78c68307c15e33f9199f00881ffd63890cd73010851777ed",
+    "worker-test": "1e33a47878bdb6dad370dce8d33497e3d074303f4969b41adc2835e6f757ceca"
+  },
+  "archive": "f55c0fede3ae4d262d5a36e6df5c8ddb13cb5202db648d3b189f88035691b0d6",
+  "detection": {
+    "checkout_errors": false,
+    "checkout_latency": false,
+    "fulfilment_delay": false
+  },
+  "evidence": {
+    "drill": "cd0168e08f9abd6817455b54e40fa4b0275b3bfd7dae596af880d86458fc46fc",
+    "effects": "42b809d5dc6fea39fe51546c2533c45cce11956ce2d762e74a536f66f3aa0f8f",
+    "fit": "9b84ae61cc729ba7bc92082333601712c472f8464c093572b3fe1bdb3852279e",
+    "protocol": "d7ef61f9d69485d5fd7ade662d43dae10354f92ecbcb502030fb84dcc32a2690",
+    "soak": "621020dd4e2705927bf49427c27ad50246006d042611316a223b12b92d0c1ead",
+    "trial-protocol": "4895f5bc0ebd765d33b842da6023e235b4d8511656594ec4f99f7c24b67f9072",
+    "validation": "b535bda8b6ec883eeaf173fecde0012c037ec718caadc5a91ea03a8ec62d1254"
+  },
+  "external_pilot": "requires_owner_review",
+  "files": 96,
+  "forecast": {
+    "method": "never",
+    "persistence": 1,
+    "threshold": null
+  },
+  "live_coverage": 1.0,
+  "live_integrity": true,
+  "prevention": "not_eligible",
+  "recovery": {
+    "mitigation": {
+      "main": {
+        "late": 0,
+        "matched": 192,
+        "passive_mean": 600.0,
+        "reduction": null,
+        "reduction_95": null,
+        "runs": 640,
+        "supported": false,
+        "target_met": false,
+        "treated_mean": 600.0
+      },
+      "shift": {
+        "late": 0,
+        "matched": 192,
+        "passive_mean": 600.0,
+        "reduction": null,
+        "reduction_95": null,
+        "runs": 640,
+        "supported": false,
+        "target_met": false,
+        "treated_mean": 600.0
+      }
+    },
+    "outage_s": 4.7938779999967664,
+    "restored": "observe"
+  },
+  "software": "verified"
+}

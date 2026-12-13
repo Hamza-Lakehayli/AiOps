@@ -1,6 +1,7 @@
 # V7.5 — Reliable detection and early warning under telemetry loss
 
-Type: FEATURE · [Product roadmap](../ROADMAP.md) · [V7 service contract](../../SPEC-v7.md)  
+Type: FEATURE · [Product roadmap](../ROADMAP.md) · [V7 service contract](../../SPEC-v7.md)
+
 Executor: `run-plan` immediately after committing this plan, per user request. Work on `main`, one commit per task; local progress `docs/plans/v75-reliability.progress.md` excluded from Git. `PFA` stays at `071a43e`. Code baseline `90b72dc`. No changes to sealed V7 dependencies or V7 promotion decisions.
 
 ## Goal and scope
