@@ -1,5 +1,7 @@
 # AiOps — incident detection and controlled prevention
 
+**[Product roadmap: V7 → V10](docs/ROADMAP.md)** · Detection reliability, evidence-backed investigation, adaptive prevention and a staged company pilot.
+
 `main` is the development branch for the [V7 product specification](SPEC-v7.md) and [implementation plan](docs/plans/v7-incident-platform.md). It starts from the verified [academic V6 snapshot](https://github.com/Hamza-Lakehayli/AiOps/tree/PFA). V7 targets a separate reference shop and a reusable telemetry platform; its acceptance criteria are engineering targets, not production results.
 
 ## V7 — Run the shop and operations console
