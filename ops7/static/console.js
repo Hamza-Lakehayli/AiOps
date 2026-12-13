@@ -132,6 +132,10 @@ function renderHealth(info, health) {
     return item;
   }));
   text("delivery",`${health.pending} en attente · retard ${num(health.oldest_s)} s · ${health.rejected} rejets`);
+  const change = info.last_change;
+  text("last-change", change ?
+    `Dernier changement : ${label(change.service)} ${change.version} · ${change.at.slice(0,19).replace("T"," ")} UTC` :
+    "Aucun changement enregistré.");
   $("traces").replaceChildren(...info.traces.map(t => {
     const tr = node("tr","");
     const cells = [t.at.slice(11,19),label(t.service),t.operation,t.trace_id?.slice(0,12) ?? t.version,
@@ -283,7 +287,7 @@ async function mutate(path,fields,revision) {
   if (error) showError(error);
 }
 
-$("login").onsubmit = event => {
+  $("login").onsubmit = event => {
   event.preventDefault();
   key = $("credential").value.trim();
   $("credential").value = "";

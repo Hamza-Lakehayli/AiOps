@@ -22,7 +22,8 @@ def test_no_control_bypass_emergency_and_idempotent_retry(tmp_path):
     with TestClient(app,base_url="http://localhost") as c:
         for name in ("viewer","admin","source-orders","standby"):
             assert c.post(url+"/request",headers=auth(name),json=body).status_code==403
-        assert c.post(url+"/request",headers=auth("operator"),json=body|{"duration":10}).status_code==422
+        invalid = c.post(url+"/request",headers=auth("operator"),json=body|{"duration":"secret-canary"})
+        assert invalid.status_code==422 and "secret-canary" not in invalid.text
         assert c.post(url+"/request",headers=auth("operator"),json=body).status_code==409
         assert c.get(url+"/proposal",headers=auth("viewer")).json()["denied"]=="not_qualified"
         for _ in range(2):

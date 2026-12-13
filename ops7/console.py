@@ -69,6 +69,9 @@ def timeline(db,actor,after,uid=None):
 
 def register(app,principal):
     path = app.state.path
+    with store.connect(path,write=True) as db:
+        db.execute("""CREATE INDEX IF NOT EXISTS deployment_time ON outbox(scope,received DESC,service)
+                      WHERE json_extract(CAST(payload AS TEXT),'$.kind')='change'""")
 
     @app.get("/")
     def home(request: Request):
@@ -117,11 +120,20 @@ def register(app,principal):
                 event = json.loads(row["payload"])
                 data = event["data"]
                 traces.append(dict(service=row["service"],at=event["at"],operation=event["operation"],
-                                   **{k:data[k] for k in ("trace_id","result","duration_ms","version") if k in data}))
+                                    **{k:data[k] for k in ("trace_id","result","duration_ms","version") if k in data}))
+            change = db.execute(f"""SELECT o.service,o.received,o.payload FROM outbox o
+                  JOIN projection p ON p.seq=o.seq WHERE o.scope=? AND o.service IN ({marks})
+                  AND json_extract(CAST(o.payload AS TEXT),'$.kind')='change'
+                  ORDER BY o.received DESC LIMIT 1""",(actor.scope,*actor.services)).fetchone()
             disabled = db.execute("SELECT disabled FROM controls").fetchone()[0]
+        deployment = None
+        if change:
+            event = json.loads(change["payload"])
+            deployment = dict(service=change["service"],at=event["at"],version=event["data"]["version"])
         return dict(scope=actor.scope,role=actor.role,identity=actor.name,services=items,
                     mode="observe" if disabled else app.state.profile.requested_mode,disabled=bool(disabled),
                     context="fixture" if os.getenv("OPS7_FIXTURE")=="1" else "live_lab",recent=recent,traces=traces,
+                    last_change=deployment,
                     snapshot=json.loads(snapshot[0]) if snapshot and "fulfilment" in actor.services else None)
 
     @app.get("/v1/incidents")

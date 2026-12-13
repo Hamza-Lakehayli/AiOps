@@ -5,6 +5,7 @@ import sqlite3
 import time
 
 from fastapi import FastAPI, HTTPException, Request
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
 from . import store, incidents, console, control
@@ -39,6 +40,10 @@ def create_app(*, profile=None, capacity=100000):
     app.state.profile = profile
     console.register(app, principal)
     control.register(app,principal)
+
+    @app.exception_handler(RequestValidationError)
+    async def invalid_request(_request, _exc):
+        return JSONResponse({"detail":"Invalid request"},status_code=422)
 
     @app.exception_handler(store.Refusal)
     async def refused(_request, exc):
