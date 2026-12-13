@@ -1,0 +1,112 @@
+# Exploitation du pilote V7
+
+**Décision initiale : observation seule.** L’interface locale montre les résultats des règles, les signaux expérimentaux et le journal d’intervention. La qualification, le choix d’un mode de fonctionnement et l’approbation d’une proposition sont trois décisions distinctes. Les sources externes ne peuvent pas exécuter d’action.
+
+## Démarrage dans un dossier neuf
+
+Utiliser un compte Windows standard, Python 3.13 64 bits et Docker Desktop avec les conteneurs Linux. Dans le terminal **Command Prompt** de VS Code à la racine du projet :
+
+```cmd
+py -3.13 -m venv .venv
+call .venv\Scripts\activate.bat
+python -m pip install -r requirements.txt
+python -m pip check
+set OPS7_MODE=observe
+set OPS7_ADVISOR=off
+python -m ops7.profile init
+python -m ops7.profile check
+docker compose -p ops7-lab -f infra/compose.ops7.yml up -d --wait kafka
+python -m ops7.stream verify
+python -m pytest -q tests/v7
+python -m lab7.stack smoke
+python -m lab7.stack up
+```
+
+`smoke` démarre et arrête son propre superviseur. `up` reste au premier plan. Ne pas les lancer simultanément. L’interface est sur <http://127.0.0.1:8770/>. Pour un second terminal, exécuter `call .venv\Scripts\activate.bat`. `python -m lab7.stack status` affiche la santé. `python -m lab7.stack down` arrête la pile applicative. Le broker V7 reste disponible jusqu’à `docker compose -p ops7-lab -f infra/compose.ops7.yml stop kafka`. La démonstration académique sur 8765 est indépendante.
+
+Dans l’archive de présentation V7, exécuter `python -m lab7.handoff check-extraction` après installation pour vérifier les fichiers par rapport à `SHA256.json`. Le dossier `reports/` contient des résultats enregistrés ; ce ne sont ni des autorisations ni les données de la session courante. Les modèles et les magasins de travail ne sont pas transférés. Une installation neuve démarre donc avec les règles et indique que la prévision n’est pas disponible. Le [guide de collecte](v7-observe.md) montre comment envoyer une commande et le [contrat public](v7-integration.md) montre comment vérifier le second client.
+
+## Accès à la console
+
+Chaque profil possède son propre répertoire de clés sous `%LOCALAPPDATA%\AiOps-V7`. Pour identifier son dossier **sans afficher de secret**, lancer `python -c "from ops7.profile import load_profile; print(load_profile().private)"`. Dans ce dossier privé, utiliser uniquement la clé du rôle attribué. Saisir celle-ci dans **Clé d’accès locale**. Le rechargement ou la déconnexion efface la session du navigateur. Ne pas placer la clé dans une URL ou dans une capture.
+
+| Identité | Usage |
+|---|---|
+| `viewer` | Lire l’ensemble des services, les incidents et les traces expurgées |
+| `owner` | Consulter la boutique ; les modifications du registre passent par revue de code |
+| `operator`, `operator2` | Prendre en charge, analyser, surveiller, proposer et arrêter sur la boutique |
+| `approver` | Approuver ou refuser une demande d’un autre opérateur, arrêter |
+| `admin` | Examiner, arrêter et désactiver les interventions, sans pouvoir approuver sa propre action |
+| `source-*`, `standby`, `observer` | Identités techniques distinctes, sans accès utilisateur à la console |
+
+Un même compte de laboratoire possède les fichiers de clés de tous les rôles. Il s’agit d’une séparation de droits au niveau de l’API, pas d’une isolation équivalente à des comptes d’entreprise indépendants.
+
+## Que faire en cas d’incident ?
+
+1. Examiner la date UTC du dernier calcul et l’état de la collecte. Un indicateur absent ne prouve pas un retour à la normale. Vérifier `/health/live`, puis `status`, l’âge du plus ancien événement et le fichier `coverage.json` du profil.
+2. Examiner le dénominateur : les règles de commande exigent 50 tentatives valides ou 50 réponses réussies sur 60 s. Le retard de traitement exige au moins 20 échéances sur cinq minutes. La file et la prévision ont besoin de 15 minutes d’historique. Les erreurs, la latence et les retards ne se confondent pas.
+3. Dans **Incidents**, ouvrir une ligne. Vérifier la chronologie, les mesures et les contre-indications. Suivre **Prendre en charge → Lancer l’analyse → Mettre sous surveillance**. Seules 120 secondes consécutives de mesures admissibles et saines permettent la clôture. Une erreur 409 impose de relire la révision avant une nouvelle décision.
+4. En cas d’échec du détecteur, garder l’observation. Une demande ne peut cibler qu’une prévision enregistrée sur la file de la boutique. Il faut un autre approbateur, une alerte fraîche, un contrôle des dépendances, le journal disponible et un témoin indépendant. La réserve ne déplace pas les tâches. Délai de mise en service : 30 s ; durée maximale : 300 s ; deux démarrages au plus par heure glissante, espacés de 600 s.
+5. En cas de doute, utiliser **Arrêter la réserve** ou, avec le rôle d’administration, **Arrêt d’urgence**. Le blocage persiste après redémarrage. Une rupture de contrôle interdit de nouvelles prises de tâches. Vérifier la fin des travaux en cours et les reçus avant de reprendre. Ne pas modifier les tables pour forcer une qualification. Les tests de réserve active sont des simulations isolées.
+
+Le conseiller facultatif exige un serveur Ollama local et `qwen3.5:4b`. Pour une session expérimentale, définir `set OPS7_ADVISOR=on` avant `up`. Les demandes sont bornées à huit en attente, avec une échéance de 30 s depuis l’envoi en file. Les codes de cause et d’indice sont contrôlés. Les suggestions n’ont pas de droits sur l’exécution.
+
+La réserve est un processus distinct. Dans une étude ultérieure qualifiée et autorisée, le témoin `python -m lab7.witness` lirait les reçus signés et les tentatives du client local ; `python -m shop.standby run` consulterait les permis de cette même installation. Ces deux processus sont facultatifs et ne sont pas lancés par `up`. En observation, le consommateur de réserve refuse de démarrer. Un témoin absent ou périmé ne peut pas justifier un nouveau permis.
+
+## Persistance, incident de collecte et restauration
+
+Les quatre bases SQLite locales sont `platform.sqlite`, `orders.sqlite`, `payments.sqlite` et `observer.sqlite`. Les accusés HTTP 202 indiquent une admission durable. Si le relais devient indisponible, laisser la boutique traiter ses commandes ; contrôler le remplissage et les compteurs `*.drops`. Après retour du broker, réconcilier les identifiants acceptés et projetés, les reçus client et les doublons. Une correction de la connexion ne justifie pas de rejouer des alertes périmées.
+
+Pour une sauvegarde cohérente, fermer le superviseur et le témoin, puis sauvegarder les quatre magasins dans un **nouveau** répertoire local. Voici une procédure Python interactive, depuis le dossier de recherche. Elle garde les anciennes données intactes et ne reprend pas les permis :
+
+```python
+from ops7 import maintenance, profile
+from pathlib import Path
+import os, time
+
+source = profile.load_profile()
+target = source.home.parent / ("snapshot-" + str(time.time_ns()))
+checksum = maintenance.backup(source.home, target)
+os.environ["OPS7_HOME"] = str(source.home.parent / ("restore-" + str(time.time_ns())))
+os.environ["OPS7_MODE"] = "observe"
+fresh = profile.load_profile()
+profile.init(fresh)
+counts = maintenance.restore(target, fresh, checksum)
+print(fresh.home, counts)
+```
+
+Si le profil source est le dossier par défaut `artifacts/v7/state`, choisir pour la restauration un sous-dossier neuf de `artifacts/v7/` distinct de `studies`. Conserver l’empreinte de la sauvegarde séparément. Dans un nouveau CMD, fixer `OPS7_HOME` au chemin restauré puis lancer `python -m ops7.profile check` et `python -m lab7.stack up`. Vérifier les écritures en attente, la rotation des clés et le blocage des autorisations avant toute reprise.
+
+Hors ligne, `maintenance.purge(source.home, time.time())` applique les durées de conservation : sept jours pour les signaux bruts projetés, 30 jours pour les décisions et 90 jours pour les dossiers résolus. L’historique d’action est conservé si la chaîne contient encore un élément récent ou non clôturé ; une chaîne entièrement expirée est remplacée par un point de contrôle. Les preuves d’études scellées et les livraisons non résolues restent distinctes.
+
+## Reproduire une étude
+
+Les commandes suivantes sont destinées au dépôt de recherche complet, avec le broker V7 démarré et le superviseur arrêté. Une exécution dans un répertoire déjà scellé vérifie les empreintes et réutilise le résultat. Un écart demande un nouveau dossier de recherche propre. Ne pas effacer une étude pour faire disparaître un échec.
+
+```cmd
+python -m lab7.workloads freeze --study pilot01
+python -m lab7.selection freeze --study pilot01
+python -m lab7.evaluate run --study pilot01
+python -m lab7.soak run --study pilot01
+python -m lab7.trials freeze --study pilot01
+python -m lab7.release evaluate --study pilot01
+python -m lab7.drill run --study pilot01
+python -m lab7.handoff verify --study pilot01
+```
+
+Le test chronométré prend 45 minutes plus le démarrage et le drainage. Une suspension de l’hôte invalide le rythme prévu. Les mesures de l’horloge virtuelle sont indépendantes des latences réelles du pilote. La vérification complète nécessite aussi les fichiers de recherche V5/V6, hors archive légère. Le résultat de la commande de livraison se trouve dans `artifacts/v7/studies/pilot01/handoff/`. Ne jamais charger des objets sérialisés reçus d’une source non vérifiée.
+
+### Résultat prédictif de `pilot01`
+
+L’étude sélectionne ses seuils sur 520 charges distinctes avant les 1 280 charges de test. La seule méthode retenue en sélection est le boosting, avec deux décisions consécutives au-dessus de la marge brute 0,9830213919157434. Les chiffres suivants se rapportent à la **réplique à horloge virtuelle**, pas à un système de production.
+
+| Test | Épisodes de retard | Anticipés à 5–10 min | Rappel global | Précision des avertissements |
+|---|---:|---:|---:|---:|
+| Principal | 192 | 81 | 42,19 % | 98,78 % |
+| Trafic alterné | 192 | 64 | 33,33 % | 100 % |
+
+Les deux rappels manquent le minimum de 50 %. Les règles de détection n’atteignent pas les 30 jours d’observation **admissible** requis par famille. Les périodes à faible volume et le drainage des files réduisent l’exposition. Sur le trafic alterné, la règle de retard génère en outre 6,75 notifications non utiles par jour admissible. Avec la dégradation simultanée de télémétrie, aucune fenêtre ne remplit le minimum de couverture ; le rappel est nul et la précision indéfinie. Ne pas interpréter le silence du système comme une réussite. La prévision conserve une valeur diagnostique uniquement. Voir `validation/detection.json` et `validation/forecast.json`.
+
+## Décision avant toute intégration d’entreprise
+
+Le responsable du service doit documenter l’objectif client, les seuils de charge, la classification des données et leur durée de conservation, l’astreinte, les destinataires des notifications, le coût de la réserve et les conditions d’arrêt. Exiger une authentification d’entreprise distincte par personne, des flux chiffrés, des droits minimaux, des journaux conservés indépendamment et des exercices de restauration et de bascule en préproduction. Le démarrage se fait en lecture seule pendant au moins 30 jours, prolongés si trop peu d’incidents indépendants sont observés. Une intervention réelle exige une décision distincte, une procédure de retour arrière et un déploiement limité. Le pilote local ne fournit aucune autorisation de ce type.

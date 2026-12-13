@@ -2,9 +2,9 @@
 
 `main` is the development branch for the [V7 product specification](SPEC-v7.md) and [implementation plan](docs/plans/v7-incident-platform.md). It starts from the verified [academic V6 snapshot](https://github.com/Hamza-Lakehayli/AiOps/tree/PFA). V7 targets a separate reference shop and a reusable telemetry platform; its acceptance criteria are engineering targets, not production results.
 
-## V7.1 — Run the reference shop and telemetry pipeline
+## V7 — Run the shop and operations console
 
-See the [V7.1 setup and operating guide](docs/v7-observe.md). With Python 3.13, Docker Desktop and an activated virtual environment:
+See the [operations guide](docs/v7-operations.md), [application integration contract](docs/v7-integration.md) and [checkout example](docs/v7-observe.md). With Python 3.13, Docker Desktop and an activated virtual environment:
 
 ```cmd
 python -m pip install -r requirements.txt
@@ -12,9 +12,12 @@ python -m ops7.profile init
 docker compose -p ops7-lab -f infra/compose.ops7.yml up -d --wait kafka
 python -m ops7.stream verify
 python -m lab7.stack smoke
+python -m lab7.stack up
 ```
 
 The smoke test runs the gateway, order service, simulated payments, worker, independent report renderer, telemetry API and Kafka relay. It checks 100 unique accepted orders, ten idempotent retries and one intentional decline. Use `python -m lab7.stack up` for continuous observation, `python -m lab7.stack status` to inspect the local services and `python -m lab7.stack down` to stop them.
+
+Open [the local console](http://127.0.0.1:8770/). Run `python -c "from ops7.profile import load_profile; print(load_profile().private)"` to locate the private credential directory, then use the key in `viewer` for read-only access. Local credentials and mutable databases are not in Git. Fresh installations can monitor without a trained model. Offline pilot results did **not** qualify automated intervention.
 
 ## Academic baseline
 
