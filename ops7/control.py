@@ -2,6 +2,7 @@
 
 from contextlib import asynccontextmanager
 import json
+import os
 import sqlite3
 from threading import Event,Thread
 import time
@@ -41,7 +42,7 @@ def snapshot(db):
 
 def gate_for(cfg):
     from lab7.workloads import study_path
-    root = study_path("pilot01")
+    root = study_path(os.getenv("OPS7_STUDY","pilot02"))
     if not (root/"soak/seal.json").exists():
         return policy.Qualification("",("missing_evidence",))
     return policy.qualification(root,cfg.private)

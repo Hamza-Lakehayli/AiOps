@@ -137,7 +137,7 @@ def verify_extraction(folder):
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command",choices=["verify","check-extraction"])
-    parser.add_argument("--study",default="pilot01")
+    parser.add_argument("--study",default="pilot02")
     args=parser.parse_args()
     if args.command=="check-extraction":
         print(json.dumps(verify_extraction(ROOT)))

@@ -29,7 +29,7 @@ def inputs(root):
     return dict(validation=evidence.verify(root/"validation",validation_inputs(root)),
                 code=evidence.code("lab7.soak","lab7.stack","lab7.client","lab7.other_client","ops7.runtime",
                                    "ops7.stream","ops7.store","ops7.investigate","shop.telemetry","shop.orders",
-                                   "shop.gateway","shop.payments","shop.worker"),
+                                    "shop.gateway","shop.payments","shop.worker","shop.sampling","shop.common"),
                 seconds=DURATION, warmup=LOAD_START, checkout_per_second=1, events_per_second=100,
                 disturbances={"checkout_errors":[960,1140],"payment_latency":[1440,1620],"slow_worker":[1920,2100]})
 
@@ -71,7 +71,19 @@ def service_report(cfg, original, start, finish):
         lags = [r[0] for r in db.execute("SELECT available-received FROM projection p JOIN outbox o ON p.seq=o.seq "
                                          "WHERE o.received BETWEEN ? AND ?",(start+LOAD_START,finish))]
         signals = [json.loads(r[0]) for r in db.execute("SELECT snapshot FROM decisions WHERE tick BETWEEN ? AND ?",
-                                                      (start+LOAD_START,finish))]
+                                                       (start+LOAD_START,finish))]
+        observed = db.execute("""SELECT json_extract(CAST(o.payload AS TEXT),'$.data.transaction_ref'),
+                                 json_extract(CAST(o.payload AS TEXT),'$.data.stage')
+                                 FROM outbox o JOIN projection p ON p.seq=o.seq
+                                 WHERE o.service='fulfilment' AND o.received>=?
+                                 AND json_extract(CAST(o.payload AS TEXT),'$.kind')='business'""",(start,)).fetchall()
+    with closing(sqlite3.connect(cfg.home/"observer.sqlite")) as observer:
+        expected = observer.execute("SELECT order_id,stage FROM receipts WHERE stage IN ('accepted','completed')").fetchall()
+    from collections import Counter
+    actual = Counter(tuple(row) for row in observed)
+    reference = Counter(expected)
+    reconciliation = dict(missing=(reference-actual).total(),unexpected=(actual-reference).total(),
+                          matched=(actual & reference).total(),expected=len(expected))
     results = {}
     for family in FAMILIES:
         spans = [r for r in witness["episodes"] if r["family"]==family]
@@ -84,6 +96,7 @@ def service_report(cfg, original, start, finish):
     coverage = sum(all(v=="ready" for v in r["quality"].values()) for r in signals)/((DURATION-LOAD_START)//5)
     report = stack.projection(path,start,finish)
     report.update(episodes=witness["episodes"],families=results,orders=len(jobs),complete=sum(c is not None for _,c in jobs),
+                  business_signals=reconciliation,
                   warnings=[r["forecast"]["published"] for r in signals if r["forecast"]
                             and r["forecast"]["tick"]==r["tick"] and r["forecast"]["warning"]],
                   attempts=len(calls),timeouts=sum(code==504 for _,code,_ in calls),
@@ -144,15 +157,16 @@ def exercise(cfg):
                       peak_tree_rss=max(memory),disk_bytes=sum(f.stat().st_size for f in cfg.home.glob("*") if f.is_file()),
                       offered_lag_p95_s=float(np.percentile(lags,95)),degraded_samples_30s=outage_samples,
                       report_events=events,report_rate=events/(DURATION-LOAD_START),reconciled=consistent)
-        report["integrity"] = (consistent and report["accepted_events"]==report["projected"]
+        checks = report["business_signals"]
+        report["integrity"] = (consistent and checks["missing"]==checks["unexpected"]==0
+                               and report["accepted_events"]==report["projected"]
                                and events==(DURATION-LOAD_START)*100 and report["orders"]==report["complete"])
         report["authority"] = False
         return report
 
 
 def run(root):
-    if root.name!="pilot01":
-        raise ValueError("Runtime study must match the installed pilot01 profile")
+    os.environ["OPS7_STUDY"]=root.name
     return evidence.publish(root/"soak",inputs(root),lambda _:exercise(isolated("soak")))
 
 

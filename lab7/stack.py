@@ -5,6 +5,7 @@ import asyncio
 from contextlib import closing, contextmanager, ExitStack
 import json
 import multiprocessing
+import os
 import socket
 import sqlite3
 import threading
@@ -75,7 +76,7 @@ def serve(name, cfg, stop, origin):
     if name == "runtime":
         from ops7.runtime import run_ticks
         from .workloads import study_path
-        run_ticks(cfg,stop,study_path("pilot01"))
+        run_ticks(cfg,stop,study_path(os.getenv("OPS7_STUDY","pilot02")))
         return
     if name == "stream":
         from ops7.stream import run
