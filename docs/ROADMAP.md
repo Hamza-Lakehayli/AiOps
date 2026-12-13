@@ -6,7 +6,7 @@
 
 **Current decision — V7.5.4: hold, shadow only.** In the [paired study](v754-results.md), non-useful short warnings fell from 307 to 56 across 4,800 observations, with five additional misses under impaired shocks. All four regimes met the initial short-warning targets. The best staged recovery gain was 24.45% against a 30% target; the predictive policy had one extra episode. Impaired gateway recall and live support remain insufficient. Automatic intervention stays disabled.
 
-**Next gate — V8.0: evidence collection for investigation.** Assemble a time-bounded, service-scoped incident record with source references, gaps and contradictory observations. Test missing telemetry and benign lookalikes against independent cause labels. Keep investigation read-only. Carry the gateway coverage gaps, transient pressure and post-release recurrence findings into future validation.
+**V8.0 — evidence collection for investigation.** [Implementation plan](plans/v8-investigation.md). Assemble a time-bounded, service-scoped incident record with source references, gaps and contradictory observations. Keep investigation read-only. Carry the gateway coverage gaps, transient pressure and post-release recurrence findings into future validation.
 
 ## Release sequence
 
