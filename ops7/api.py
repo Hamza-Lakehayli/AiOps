@@ -7,7 +7,7 @@ import time
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse
 
-from . import store
+from . import store, incidents, console
 from .contracts import Batch, MAX_BYTES
 from .identity import authorize, identify
 from .profile import load_profile
@@ -32,10 +32,15 @@ def principal(request, action):
 def create_app(*, profile=None, capacity=100000):
     profile = profile or load_profile()
     path = profile.home/"platform.sqlite"
-    store.initialize(path)
+    incidents.initialize(path)
     app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
     app.state.registry = profile.registry()
     app.state.path = path
+    console.register(app, principal)
+
+    @app.exception_handler(store.Refusal)
+    async def refused(_request, exc):
+        return JSONResponse({"detail":exc.reason},status_code=exc.status)
 
     @app.exception_handler(sqlite3.Error)
     async def unavailable(_request, _exc):
