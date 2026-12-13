@@ -2,7 +2,7 @@
 
 **[Product roadmap: V7 → V10](docs/ROADMAP.md)** · Detection reliability, evidence-backed investigation, adaptive prevention and a staged company pilot.
 
-**[V7.5.4 confidence and stable recovery](docs/v754-results.md)** · [Locked plan](docs/plans/v754-confidence.md). The shadow monitor distinguishes a watch from a near or imminent warning. After preparing the models and starting the shop, use `python -m ops754.shadow inspect --study stable01 --samples 12`. Reserve policies run only in the offline replica.
+**[V7.5.4 confidence and stable recovery](docs/v754-results.md)** · [Locked plan](docs/plans/v754-confidence.md) · [Verified evidence](docs/evidence/v754-stable01.json). Initial short warnings reached 96.77–97.35% precision and 98.96–100% recall across four simulated conditions. Staged recovery saved up to 24.45% of restricted recovery time, below the 30% target. **Shadow only.** After preparing the models and starting the shop, use `python -m ops754.shadow inspect --study stable01 --samples 12`.
 
 **[V7.5.3 resilient monitoring](docs/v753-results.md)** · [Locked study](docs/plans/v753-resilience.md) · [Verified evidence](docs/evidence/v753-resilient01.json). During a three-minute telemetry blackout in the lab, the local queue probe warned 94.99 seconds before a fulfilment delay. Short-warning precision stayed below 90% in the simulations and adaptive recovery led to recurrences. **Shadow only.** After preparing the study and starting the shop, use `python -m ops753.shadow inspect --study resilient01 --samples 12`.
 

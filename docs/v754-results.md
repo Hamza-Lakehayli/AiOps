@@ -2,6 +2,69 @@
 
 [Protocole fixé avant les essais](plans/v754-confidence.md) · [Feuille de route](ROADMAP.md) · [Référence V7.5.3](v753-results.md)
 
+**Décision finale : `hold` — observation seule.** Les premières prévisions courtes atteignent les trois objectifs de précision, de rappel et de coût dans les quatre régimes simulés. La stratégie de rétablissement prédictive reste sous l’objectif, avec une rechute supplémentaire. La détection des incidents de la passerelle échoue sous les chocs dégradés. Le seul essai chronométré ne permet pas de qualifier un P95. [Bilan agrégé vérifié](evidence/v754-stable01.json).
+
+## Prévisions : moins d’interruptions, parfois moins de temps pour agir
+
+Chaque ligne compare les deux versions sur les mêmes 1 200 charges, avec 480 épisodes de retard. Les lignes dégradées réutilisent les mêmes résultats client. Elles ne constituent pas des charges indépendantes supplémentaires. Le tableau porte sur le **premier avertissement court** et exclut les mises à jour d’urgence.
+
+| Régime | Précision V7.5.3 → V7.5.4 | Épisodes anticipés V7.5.4 | Non utiles V7.5.3 → V7.5.4 | Non utiles / jour V7.5.4 | Avance médiane V7.5.3 → V7.5.4 |
+|---|---:|---:|---:|---:|---:|
+| Progressif | 86,02 → 96,77 % | 480 / 480 (100 %) | 78 → 16 | 0,37 | 114 → 114 s |
+| Progressif dégradé | 86,41 → 97,35 % | 477 / 480 (99,38 %) | 75 → 13 | 0,32 | 114 → 114 s |
+| Brusque | 85,71 → 97,17 % | 480 / 480 (100 %) | 80 → 14 | 0,34 | 139 → 124 s |
+| Brusque dégradé | 86,64 → 97,34 % | 475 / 480 (98,96 %) | 74 → 13 | 0,33 | 134 → 109 s |
+
+Sur les 4 800 observations, le total descriptif passe de 307 à 56 avertissements non utiles (−81,76 %). Parmi les 56, 55 correspondent à des pointes passagères et un est hors de la bande annoncée. Les bornes inférieures des intervalles à 95 % de précision sont de 95,43 %, 95,96 %, 95,81 % et 95,98 %. L’exposition admissible varie de 39,55 à 43,12 jours par régime.
+
+**Contrepartie :** cinq retards supplémentaires sont manqués sur les chocs dégradés (trois ralentissements CPU et deux liés à la mémoire). En suivant l’ordre du tableau, les avertissements laissant plus de 30 s de préparation passent de 480 à 460, de 459 à 437, de 480 à 432 et de 461 à 408. La baisse du bruit ne permet donc pas de conclure que davantage d’actions seraient terminées à temps.
+
+| Régime | Longue utile / 480 | Proche utile / 480 | Imminente utile / 480 |
+|---|---:|---:|---:|
+| Progressif | 276 | 460 | 480 |
+| Progressif dégradé | 267 | 433 | 459 |
+| Brusque | 0 | 421 | 480 |
+| Brusque dégradé | 0 | 389 | 454 |
+
+Les bandes se recoupent au niveau des épisodes : ne pas additionner les colonnes. Les résultats courts ne valident pas le modèle à 5–10 minutes, silencieux face aux chocs.
+
+### Détection après confirmation
+
+Les deux versions détectent les 480 retards de chaque régime. La règle complémentaire de la passerelle ne change aucun crédit. Les erreurs et la latence sont toutes détectées en progressif, progressif dégradé et brusque intact. En brusque dégradé, **506/720 erreurs (70,28 %) et 519/720 épisodes de latence (72,08 %)** sont détectés, sous l’objectif de 85 %. Aucune notification d’incident non utile n’a été comptée dans les deux services. Les interruptions prédictives restent comptabilisées séparément.
+
+## Rétablissement simulé : la stratégie par paliers fait mieux
+
+Les 480 épisodes de chaque régime sont appariés. Le temps moyen passif atteint la limite de 600 s ; le gain porte sur cette moyenne restreinte. Les valeurs entre parenthèses indiquent les épisodes supplémentaires par rapport à la trajectoire passive. La référence V7.5.3 est recalculée sur les nouvelles charges.
+
+| Régime | Gain V7.5.3 | Gain prédictif | Gain par paliers | Coût prédictif / paliers (s-consommateur) |
+|---|---:|---:|---:|---:|
+| Progressif | 19,75 % (51) | 22,72 % (0) | **24,45 % (0)** | 261 720 / 278 520 |
+| Progressif dégradé | 17,93 % (43) | 20,17 % (0) | **21,74 % (0)** | 265 950 / 279 300 |
+| Brusque | 6,64 % (134) | 21,59 % (1) | **23,20 % (0)** | 287 700 / 288 000 |
+| Brusque dégradé | 5,50 % (121) | 17,73 % (0) | **19,04 % (0)** | 284 760 / 287 940 |
+
+Le meilleur gain prédictif est de 22,72 % (IC 95 % : 22,02 à 23,32 %). Le bras prédictif réduit la durée moyenne et le nombre total de tâches tardives par rapport à `extended` dans chaque régime. Mais à plafond égal, `staged` fait systématiquement mieux en moyenne et ne produit aucun épisode supplémentaire, pour une consommation légèrement supérieure. Le bras prédictif ne rétablit aucune paire plus vite que `staged` et il est plus lent sur 201, 169, 200 et 157 paires respectivement. Les sept bras terminent toutes les commandes.
+
+Le seul épisode supplémentaire du bras prédictif concerne une cascade brusque. La file comptait 461 tâches avec 2,68 arrivées/s pour 0,87 fin/s. Le plan de 420 + 180 s a expiré avec 758 commandes tardives contre 381 pour 480 + 120 s. **La répartition du même budget compte** : en brusque intact, deux consommateurs pendant 300 s (`aggressive`) donnent le même temps moyen restreint que `staged` (460,80 s), mais 354 épisodes supplémentaires contre zéro, pour une dépense identique de 288 000 s-consommateur.
+
+La politique prédictive était désignée avant l’essai. Le résultat du bras par paliers justifie de le garder comme référence pour une future validation indépendante, pas de le substituer après coup. Aucun bras n’atteint 30 %. La prochaine étape est V8.0 : documenter les observations, les contradictions et les lacunes pour l’investigation, sans donner d’autorité d’action à cette couche.
+
+Sceau de l’évaluation vérifié à la réutilisation : `8e70baf332506971e5bcc077a9e8271738c6643b0804ad4b00ad3f0a69a1b668`. Sceau final : `da1ce47abbc343c50bae556f6da2fb714ce079fb1507034acdae64caf001f78e`. SHA-256 du [rapport publié](evidence/v754-stable01.json) : `e9f72f060dcbc2d7a7de421c125298c909b9bb3f15e9293ded775be72197d688`.
+
+## Boutique en temps réel — `stable01`
+
+**La pointe passagère n’a déclenché aucune interruption.** V7.5.4 est passée en surveillance à la seconde 925, puis à l’état normal à 1 005 s. Lors du ralentissement durable, les deux versions ont annoncé le retard **74,99 s avant son début**, puis actualisé l’urgence 39,99 s avant le début. Les deux émissions ont eu lieu pendant la coupure du flux principal ; la sonde locale a fourni les 36 observations attendues. Le premier avertissement et la mise à jour correspondent à un seul épisode. Le modèle long n’a rien émis.
+
+À la seconde 1 225, le délai FIFO estimé était de 111,38 s et la médiane empirique de 99,99 s. La fréquence de résorption lissée valait 3,70 % sur une tranche de 25 charges d’apprentissage. Le retard a commencé à 1 300 s et le témoin l’a confirmé à 1 360 s. Les deux versions ont produit les mêmes avertissements utiles dans cet essai ; il ne démontre donc pas à lui seul un gain de précision.
+
+| Incident | Notifications utiles / émises V7.5.4 | Délai de publication après confirmation indépendante |
+|---|---:|---:|
+| Erreurs de commande | 1 / 1 | 0,024 s |
+| Latence de commande | 1 / 1 | 0,019 s |
+| Retard de traitement | 1 / 1 | 0,035 s |
+
+Les 384 instants de décision, 2 411 tentatives, 2 386 commandes acceptées et terminées et 4 772 signaux métier ont été rapprochés. Aucun signal manquant ou inattendu, aucun démarrage de réserve. La clôture de toutes les tâches ne suffit pas à démontrer le rétablissement de l’indicateur de retard avant la fin du suivi. L’essai n’a qu’un incident par famille. Sceau : `5036c3ade25380ff66bc2263c7f73b3220f7ea0e5622d9fde8f44ac3e88d206f`.
+
 ## Utilisation en observation
 
 Préparer les modèles avec les commandes en fin de page. Démarrer la [boutique locale](v7-operations.md), ouvrir un deuxième terminal CMD avec le même profil et lancer :
