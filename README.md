@@ -2,6 +2,8 @@
 
 **[Product roadmap: V7 → V10](docs/ROADMAP.md)** · Detection reliability, evidence-backed investigation, adaptive prevention and a staged company pilot.
 
+**[V8.0 incident investigation](docs/v8-investigation.md)** · [Plan](docs/plans/v8-investigation.md). Run `python -m ops8.investigate` against a V7 shop profile with a recorded incident. Add `--advisor auto` for a cited diagnostic check using local Ollama first and NVIDIA Nemotron 3 Ultra only on timeout. `python -m ops8.nvidia check` checks the `NVIDIA_API_KEY` environment variable without revealing it.
+
 **[V7.5.4 confidence and stable recovery](docs/v754-results.md)** · [Locked plan](docs/plans/v754-confidence.md) · [Verified evidence](docs/evidence/v754-stable01.json). Initial short warnings reached 96.77–97.35% precision and 98.96–100% recall across four simulated conditions. Staged recovery saved up to 24.45% of restricted recovery time, below the 30% target. **Shadow only.** After preparing the models and starting the shop, use `python -m ops754.shadow inspect --study stable01 --samples 12`.
 
 **[V7.5.3 resilient monitoring](docs/v753-results.md)** · [Locked study](docs/plans/v753-resilience.md) · [Verified evidence](docs/evidence/v753-resilient01.json). During a three-minute telemetry blackout in the lab, the local queue probe warned 94.99 seconds before a fulfilment delay. Short-warning precision stayed below 90% in the simulations and adaptive recovery led to recurrences. **Shadow only.** After preparing the study and starting the shop, use `python -m ops753.shadow inspect --study resilient01 --samples 12`.

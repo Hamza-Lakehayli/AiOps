@@ -6,7 +6,7 @@
 
 **Current decision — V7.5.4: hold, shadow only.** In the [paired study](v754-results.md), non-useful short warnings fell from 307 to 56 across 4,800 observations, with five additional misses under impaired shocks. All four regimes met the initial short-warning targets. The best staged recovery gain was 24.45% against a 30% target; the predictive policy had one extra episode. Impaired gateway recall and live support remain insufficient. Automatic intervention stays disabled.
 
-**V8.0 — evidence collection for investigation.** [Implementation plan](plans/v8-investigation.md). Assemble a time-bounded, service-scoped incident record with source references, gaps and contradictory observations. Keep investigation read-only. Carry the gateway coverage gaps, transient pressure and post-release recurrence findings into future validation.
+**V8.0 — investigation foundation available.** [Plan](plans/v8-investigation.md) · [Operator guide and fallback check](v8-investigation.md). The local CLI reconstructs the original checkout incident with evidence references, gaps and contradictions. Optional assistance tries Ollama first, then NVIDIA only on timeout. Three archived incidents verified citation selection; independent diagnosis accuracy is still unmeasured. Next: V8.1 scoped knowledge and retrieval.
 
 ## Release sequence
 
