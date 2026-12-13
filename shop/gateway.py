@@ -5,12 +5,14 @@ import hmac
 import secrets
 import time
 
+import httpx
 from fastapi import HTTPException, Request
+from fastapi.responses import JSONResponse
 
-from .common import CATALOG, application, require
+from .common import CATALOG, Purchase, application, headers, require
 
 
-def create_app(*, customer_digest, session_key):
+def create_app(*, customer_digest, session_key, orders=None, gateway_key=None):
     app = application()
 
     def sign(payload):
@@ -36,5 +38,25 @@ def create_app(*, customer_digest, session_key):
     def products(request: Request):
         customer(request)
         return [{"sku": sku, "cents": cents} for sku, cents in CATALOG.items()]
+
+    def call_orders(request, method, path, **kwargs):
+        customer(request)
+        if orders is None or not gateway_key:
+            raise HTTPException(503, "Orders unavailable")
+        try:
+            response = orders.request(method, path, headers=headers(gateway_key), **kwargs)
+        except httpx.HTTPError as exc:
+            raise HTTPException(503, "Orders unavailable") from exc
+        return JSONResponse(response.json(), status_code=response.status_code)
+
+    @app.post("/checkout")
+    def checkout(request: Request, purchase: Purchase):
+        return call_orders(request, "POST", "/orders", json=purchase.model_dump())
+
+    @app.get("/orders/{order_id}")
+    def status(request: Request, order_id: str):
+        if len(order_id) != 32 or any(c not in "0123456789abcdef" for c in order_id):
+            raise HTTPException(404, "Unknown order")
+        return call_orders(request, "GET", f"/orders/{order_id}")
 
     return app
