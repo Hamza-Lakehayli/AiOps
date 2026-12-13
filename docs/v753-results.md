@@ -2,7 +2,22 @@
 
 [Protocole fixé avant les essais](plans/v753-resilience.md) · [Feuille de route](ROADMAP.md) · [Étude précédente](v752-results.md)
 
-**Décision hors ligne : `hold`.** La sonde locale rétablit la couverture des prévisions courtes sur ces charges, mais les pointes passagères restent difficiles à distinguer des retards durables. Les erreurs et la latence de la passerelle restent vulnérables aux coupures. La réponse adaptative entraîne des rechutes dans la réplique. Aucune action automatique n’est autorisée.
+**Décision finale : `hold` — observation seule.** La sonde locale a permis d’anticiper le retard pendant une coupure de trois minutes. Les prévisions courtes restent trop fréquentes sur les pointes passagères, les indicateurs de la passerelle restent vulnérables aux pertes et la réponse adaptative entraîne des rechutes dans la réplique. Aucune action automatique n’est autorisée. [Bilan agrégé vérifié](evidence/v753-resilient01.json).
+
+## Boutique en temps réel : que change la sonde locale ?
+
+Les deux moniteurs ont observé les mêmes tentatives dans chaque essai. Le délai de notification part de la **confirmation par le témoin indépendant**, 60 s après le début du retard. L’avance d’un avertissement part de sa publication et se termine au **début** du retard.
+
+| Essai de 32 min | Avance courte V7.5.2 → V7.5.3 | Délai de notification du retard V7.5.2 → V7.5.3 | Commandes terminées | Signaux rapprochés |
+|---|---:|---:|---:|---:|
+| Charge variable (`wave`) | 99,98 s → 99,98 s | 5,051 s → 0,033 s | 2 267 / 2 267 | 4 534 / 4 534 |
+| Coupure de 180 s (`blackout`) | aucune → **94,99 s** | 445,023 s → **0,050 s** | 2 395 / 2 395 | 4 790 / 4 790 |
+
+Pendant la coupure, la sonde locale a fourni les 36 mesures de file attendues. V7.5.3 a publié son avertissement vers la seconde 1 230, puis une mise à jour environ 40 s avant le début du retard à 1 325 s. Le témoin l’a confirmé à 1 385 s. V7.5.2 a finalement publié à 1 830 s. La coupure affectait l’entrée des moniteurs ; la base opérationnelle, les services et le client restaient accessibles. Ce résultat ne couvre pas la perte de l’hôte ou de la base.
+
+Les deux politiques ont détecté les six incidents confirmés, avec une seule notification par incident. Pour V7.5.3, les quatre délais après confirmation sur la passerelle se situent entre 9 et 54 ms. Le modèle long a averti trop tard dans `wave` (164,93 s d’avance) et n’a pas averti dans `blackout`. Le concurrent empirique est resté silencieux dans `wave` et a anticipé le retard de `blackout` de 90,00 s. Les deux mises à jour d’urgence du calcul FIFO ne constituent pas des succès supplémentaires.
+
+Les 768 instants de décision ont été rapprochés des chronologies. Le client a enregistré 4 714 tentatives pour 4 662 commandes terminées ; les 9 324 signaux correspondent aux reçus signés, sans manque ni ajout. La sonde a effectué 520 puis 545 lectures intermédiaires supplémentaires. Aucune réserve n’a démarré. Dans les deux essais, la fin des commandes ne suffit pas à constater un rétablissement complet selon la règle de service. **Deux épisodes par famille ne permettent pas de qualifier un P95 en entreprise.**
 
 ## Résultats sur les nouvelles charges
 
@@ -47,7 +62,7 @@ Le meilleur gain est de **18,45 %** (IC 95 % : 17,54 à 19,32 %), sous l’objec
 
 Le compteur `induced` du bras adaptatif compare le **nombre** d’épisodes au passif, ce qui inclut une rechute après une amélioration temporaire. Les bras historiques comptent seulement l’apparition d’un incident sur une charge initialement sans incident. Ces compteurs ne sont donc pas directement comparables. Avant tout essai d’action, il faudra contrôler la stabilité après libération et évaluer le coût à capacité égale.
 
-Le rapprochement des 4 800 observations et la réutilisation de l’évaluation ont confirmé le sceau `5760bc3d1c5bf666f5113993527f37f8145bc1f5814c671f6f582523d13d4cb0`.
+Le rapprochement des 4 800 observations et la réutilisation de l’évaluation ont confirmé le sceau `5760bc3d1c5bf666f5113993527f37f8145bc1f5814c671f6f582523d13d4cb0`. Le sceau final des essais et du bilan est `c38e0a15f538cf8724f7b4284292607fe3aa6987096afa0c71490ece61202fd5`. SHA-256 du [rapport publié](evidence/v753-resilient01.json) : `b02d4423bc486df6cb5b35d44996ee1368d2ec1a4b88a4c1cc6d06b754361778`.
 
 ## Lire le moniteur
 

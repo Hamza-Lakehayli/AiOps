@@ -2,7 +2,7 @@
 
 **[Product roadmap: V7 → V10](docs/ROADMAP.md)** · Detection reliability, evidence-backed investigation, adaptive prevention and a staged company pilot.
 
-**[V7.5.3 resilient monitoring](docs/v753-results.md)** · [Locked study](docs/plans/v753-resilience.md). The read-only monitor checks local queue progress when telemetry is interrupted. After preparing the study and starting the shop, use `python -m ops753.shadow inspect --study resilient01 --samples 12`. Capacity adjustments are evaluated only in the offline replica.
+**[V7.5.3 resilient monitoring](docs/v753-results.md)** · [Locked study](docs/plans/v753-resilience.md) · [Verified evidence](docs/evidence/v753-resilient01.json). During a three-minute telemetry blackout in the lab, the local queue probe warned 94.99 seconds before a fulfilment delay. Short-warning precision stayed below 90% in the simulations and adaptive recovery led to recurrences. **Shadow only.** After preparing the study and starting the shop, use `python -m ops753.shadow inspect --study resilient01 --samples 12`.
 
 **[V7.5.2 adaptive alerts](docs/v752-results.md)** · [Locked plan](docs/plans/v752-adaptive-alerting.md) · [Verified evidence](docs/evidence/v752-adaptive01.json). The live shop trial produced a short warning 99.96 seconds before its fulfilment delay. With impaired data, short-warning recall fell to 58.54–62.50% on the two simulated regimes. **Shadow only.** Run `python -m ops752.shadow inspect --samples 12` after preparing the V7.5 model and starting the shop. The one- and three-minute signals are scored separately from the unchanged 5–10 minute forecast.
 
