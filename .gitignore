@@ -20,3 +20,5 @@ artifacts/worker-v5/
 artifacts/v6/*-checkpoints/
 artifacts/v6/*-rebuild*/
 artifacts/v6/local/
+artifacts/v7/
+docs/plans/v7-incident-platform.progress.md
