@@ -1,6 +1,8 @@
-# AiOps — PFA V6
+# AiOps — incident detection and controlled prevention
 
-Academic baseline for log monitoring, early warning and a separate, local FIFO prevention experiment. The `PFA` branch preserves this version; `main` is the development line.
+`main` is the development branch for the [V7 product specification](SPEC-v7.md) and [implementation plan](docs/plans/v7-incident-platform.md). It starts from the verified [academic V6 snapshot](https://github.com/Hamza-Lakehayli/AiOps/tree/PFA). V7 targets a separate reference shop and a reusable telemetry platform; its acceptance criteria are engineering targets, not production results.
+
+The following instructions run the V6 baseline for log monitoring, early warning and the isolated FIFO experiment.
 
 ## Run the prevention lab
 
