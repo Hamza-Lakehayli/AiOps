@@ -2,6 +2,8 @@
 
 [Plan](plans/v8-investigation.md) · [Feuille de route](ROADMAP.md) · [Démarrage de la boutique](v7-operations.md)
 
+Depuis [V8.1](v81-knowledge.md), NVIDIA est le fournisseur par défaut. Les commandes suivantes reproduisent explicitement les modes V8.0 sans bibliothèque.
+
 Le dossier d’enquête lit la première décision confirmée du profil V7 actif. Il utilise les tables locales en lecture seule et ne modifie ni l’incident, ni les notifications, ni les autorisations de réserve. Les avertissements expérimentaux V7.5.x ne créent pas d’incidents dans ces tables.
 
 ## Ouvrir un dossier sous Windows CMD
@@ -10,12 +12,12 @@ Ouvrir un terminal à la racine du projet avec le même `OPS7_HOME` que la bouti
 
 ```cmd
 call .venv\Scripts\activate.bat
-python -m ops8.investigate
-python -m ops8.investigate --advisor local
-python -m ops8.investigate --advisor auto
+python -m ops8.investigate --knowledge off --advisor off
+python -m ops8.investigate --knowledge off --advisor local
+python -m ops8.investigate --knowledge off --advisor auto
 ```
 
-Sans identifiant, la commande choisit le dernier incident ouvert, y compris s’il a été résolu depuis. Pour choisir un autre dossier, ajouter `--incident ID` en remplaçant `ID` par l’identifiant local de l’incident. Sans `--advisor`, l’enquête reste entièrement déterministe, sans requête d’inférence.
+Sans identifiant, la commande choisit le dernier incident ouvert, y compris s’il a été résolu depuis. Pour choisir un autre dossier, ajouter `--incident ID` en remplaçant `ID` par l’identifiant local de l’incident. Avec `--advisor off`, l’enquête reste entièrement déterministe, sans requête d’inférence.
 
 Le champ `cutoff` correspond à l’instant de la décision initiale, même en cas de rappel ou de clôture ultérieure. Seule la projection du parcours `pilot/lab` → `checkout` est admise. Les événements futurs, historiques ou disponibles après cet instant sont exclus. L’enquête s’arrête si la fenêtre de quinze minutes dépasse 50 000 événements admissibles à la lecture.
 

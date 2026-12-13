@@ -2,7 +2,9 @@
 
 **[Product roadmap: V7 → V10](docs/ROADMAP.md)** · Detection reliability, evidence-backed investigation, adaptive prevention and a staged company pilot.
 
-**[V8.0 incident investigation](docs/v8-investigation.md)** · [Plan](docs/plans/v8-investigation.md). Run `python -m ops8.investigate` against a V7 shop profile with a recorded incident. Add `--advisor auto` for a cited diagnostic check using local Ollama first and NVIDIA Nemotron 3 Ultra only on timeout. `python -m ops8.nvidia check` checks the `NVIDIA_API_KEY` environment variable without revealing it.
+**[V8.1 knowledge retrieval and incident memory](docs/v81-knowledge.md)** · [Plan](docs/plans/v81-knowledge.md) · [Evidence](docs/evidence/v81-knowledge01.json). Run `python -m lab81.evaluate demo` for an isolated example. NVIDIA Nemotron 3 Ultra is the default advisor; use `--advisor local` for Ollama or `--advisor off` for retrieval alone. Check `NVIDIA_API_KEY` without displaying it using `python -m ops8.nvidia check`.
+
+**[V8.0 incident investigation](docs/v8-investigation.md)** · [Plan](docs/plans/v8-investigation.md). Run `python -m ops8.investigate` against a V7 shop profile with a recorded incident. V8.1 adds reviewed procedures and similar resolved cases. Use `--knowledge current` for retrospective review with newly approved guides.
 
 **[V7.5.4 confidence and stable recovery](docs/v754-results.md)** · [Locked plan](docs/plans/v754-confidence.md) · [Verified evidence](docs/evidence/v754-stable01.json). Initial short warnings reached 96.77–97.35% precision and 98.96–100% recall across four simulated conditions. Staged recovery saved up to 24.45% of restricted recovery time, below the 30% target. **Shadow only.** After preparing the models and starting the shop, use `python -m ops754.shadow inspect --study stable01 --samples 12`.
 

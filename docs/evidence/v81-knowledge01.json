@@ -1,0 +1,79 @@
+{
+  "archive": {
+    "authority": false,
+    "cases": [
+      {
+        "capture": "excluded",
+        "family": "fulfilment_delay",
+        "finding": "queue_pressure",
+        "guide": "fifo-flow",
+        "runbooks": 2,
+        "seconds": 2.095,
+        "state": "open",
+        "status": "validated"
+      },
+      {
+        "capture": "review_path_verified",
+        "family": "checkout_latency",
+        "finding": "payment_latency",
+        "guide": "pay-tail",
+        "runbooks": 2,
+        "seconds": 1.809,
+        "state": "resolved",
+        "status": "validated"
+      },
+      {
+        "capture": "review_path_verified",
+        "family": "checkout_errors",
+        "finding": "gateway_only_errors",
+        "guide": "edge-errors",
+        "runbooks": 1,
+        "seconds": 1.459,
+        "state": "resolved",
+        "status": "validated"
+      }
+    ],
+    "provider": "nvidia",
+    "source": "retrospective_shop"
+  },
+  "authority": false,
+  "code": {
+    "lab7.evidence": "8ccfbd0a08897abf1da1dd2e3d6bdf4de3e044799a744d4ef4194605adfff038",
+    "lab81.archive": "7b2f5673feafe28b41df7535c70c08b65f8db638cc96fcb37e3cc58e8b8e7cef",
+    "lab81.evaluate": "ba13f793fff39ddcd4472a00138b190aa0f2419e412f108ef68d40541b89be17",
+    "logml.embeddings": "ed47173fff56311db8142aff92cdb0365400bfab6ae58922479875bf72ac69d1",
+    "ops8.advisor": "8b487ec4f49f1fb5c94af60c16faaa870bc614fa373bbe1b6cb72266233cc718",
+    "ops8.investigate": "2cc8de211f60010d7e833ba78a7d2704224407acbdd2836ca744023273562dc5",
+    "ops8.nvidia": "63bc828ed072a6641fd253fc241aa72237278cfcbd8ed11b8471a7df26b61224",
+    "ops81.catalog": "be6d18bc01ff8576fdbf1687347ab85ef166ab96915d22b68a59c3d5051dcb1b",
+    "ops81.memory": "4e97a16cfdf234ace1ab3b4587fd3ed3c8733545698df5af061e887d5ec0972d",
+    "ops81.retrieve": "46866999886991120329de4bee80b1a33f0638d6ddc69837b6b60c5956652ad8"
+  },
+  "hybrid": {
+    "draft_excluded": 5,
+    "hybrid": 5,
+    "memory": {
+      "queries": 4,
+      "reciprocal_rank": 1.0,
+      "top1": 4
+    },
+    "negative_controls": 40,
+    "queries": 5,
+    "top1": 5,
+    "withdrawal_excluded": 5
+  },
+  "lexical": {
+    "draft_excluded": 5,
+    "lexical": 5,
+    "memory": {
+      "queries": 4,
+      "reciprocal_rank": 1.0,
+      "top1": 4
+    },
+    "negative_controls": 40,
+    "queries": 5,
+    "top1": 5,
+    "withdrawal_excluded": 5
+  },
+  "source": "stable01 V7 shop archive; temporary library; synthetic retrieval fixtures"
+}

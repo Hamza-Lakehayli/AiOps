@@ -12,11 +12,42 @@ from ops7.identity import SHOP
 from ops7.incidents import SERVICES
 from ops7.profile import load_profile
 from ops7.windows import build, gauge, percentile, series
+from ops81.catalog import CONTEXT
 
 SCOPE = "pilot/lab"
 JOURNEY = "checkout"
 OPERATIONS = {"gateway":"checkout", "orders":"submit", "payments":"authorize", "fulfilment":"process"}
 MAX_ROWS = 50000
+
+
+def versions(db, finding, tick):
+    """Deployment state can predate the 15-minute symptom window."""
+    if finding not in CONTEXT:
+        return {}
+    result = {}
+    for service in CONTEXT[finding][1]:
+        latest = None
+        rows = db.execute("""SELECT o.payload,o.received,p.available FROM outbox o
+            JOIN projection p ON p.seq=o.seq WHERE o.scope=? AND o.service=? AND o.received<=?
+            AND p.history_only=0 AND p.available<=? AND json_extract(o.payload,'$.kind')='change'
+            ORDER BY o.received DESC,o.seq DESC""", (SCOPE, service, tick, tick))
+        for raw, received, available in rows:
+            if latest and received < latest[0]-5:
+                break
+            event = json.loads(raw)
+            at = datetime.fromisoformat(event["at"]).timestamp()
+            if (event["service"] != service or event["operation"] != OPERATIONS[service]
+                    or event["data"]["resource"] != "deployment" or at >= tick
+                    or not -5 <= received-at <= 30 or not received <= available <= at+30):
+                continue
+            if latest is None or at > latest[0]:
+                latest = at, event["data"]["version"]
+            elif at == latest[0] and event["data"]["version"] != latest[1]:
+                return {}
+        if latest is None:
+            return {}
+        result[service] = latest[1]
+    return result
 
 
 def collect(db, tick):
@@ -155,19 +186,27 @@ def investigate(path, uid=None):
                 or decision["state"] != "confirmed" or not 0 <= decision["tick"] <= published):
             raise ValueError("Invalid incident snapshot")
         windows, events = collect(db, decision["tick"])
-    return assemble(key, decision, windows, events)
+        result = assemble(key, decision, windows, events)
+        result["versions"] = versions(db, result["finding"], decision["tick"])
+    return result
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--incident", help="Local incident ID (default: latest checkout incident)")
-    parser.add_argument("--advisor", choices=("off", "local", "auto"), default="off",
-                        help="auto: try Ollama first, use NVIDIA only on timeout")
+    parser.add_argument("--advisor", choices=("off", "nvidia", "local", "auto"), default="nvidia",
+                        help="NVIDIA by default; local: Ollama; auto: Ollama then NVIDIA on timeout")
+    parser.add_argument("--knowledge", choices=("initial", "current", "off"), default="initial")
+    parser.add_argument("--retrieval", choices=("lexical", "hybrid"), default="lexical")
     args = parser.parse_args()
+    home = load_profile().home
     try:
-        case = investigate(load_profile().home/"platform.sqlite", args.incident)
+        case = investigate(home/"platform.sqlite", args.incident)
     except (sqlite3.Error, ValueError, KeyError, TypeError):
         parser.exit(1, "Investigation unavailable. Check the local profile and incident ID.\n")
+    if args.knowledge != "off":
+        from ops81.retrieve import retrieve
+        case["knowledge"] = retrieve(home, case, args.knowledge, args.retrieval)
     if args.advisor != "off":
         from .advisor import advise
         case["advisor"] = advise(case, args.advisor)
