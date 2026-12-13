@@ -2,6 +2,8 @@
 
 **[Product roadmap: V7 → V10](docs/ROADMAP.md)** · Detection reliability, evidence-backed investigation, adaptive prevention and a staged company pilot.
 
+**[V7.5.2 adaptive alerts](docs/v752-results.md)** · [Locked plan](docs/plans/v752-adaptive-alerting.md). Run `python -m ops752.shadow inspect --samples 12` after preparing the V7.5 model and starting the shop. The read-only output distinguishes a new incident, a severity update and a new interruption. Short warning bands cover the next minute and the following two minutes, independently of the unchanged 5–10 minute forecast.
+
 **[V7.5.1 alert quality](docs/v751-results.md)** · [Locked protocol](docs/plans/v751-alert-quality.md) · [Aggregate evidence](docs/evidence/v751-quality01.json). On 1,600 alternating workloads, repeat delay notifications fell from 314 to 123. The 36-minute shop test detected all three confirmed incidents, but missed the one early warning opportunity. **Shadow only:** after preparing the V7.5 model, use `python -m ops751.shadow inspect --samples 12` against the local shop. The command does not page operators or authorize actions.
 
 **[V7.5 reliability study](docs/v75-results.md)** · [Execution plan](docs/plans/v75-reliability.md) · [Aggregate data](docs/evidence/v75-reliability01.json). Forecasting improved on matched simulated workloads, but incident notifications exceeded the operator budget. Decision: **hold**. V7.5 runs separately in read-only shadow mode; it does not replace the live V7 model or issue control permits.
