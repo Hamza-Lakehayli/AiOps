@@ -20,6 +20,22 @@ Pour les commandes observées partiellement, le moteur demande deux intervalles 
 
 La prévision reste celle de V7.5, gelée avant ce test : deux estimations successives ≥0,8, cinq minutes entre deux avertissements, avance utile de 300 à 600 s avant le prochain début. Le moteur V7.5.1 étudie la distribution des notifications **après confirmation** séparément des avertissements **avant incident**. Une hausse de précision des notifications n’implique pas une amélioration des prévisions.
 
+## Essai de la boutique en temps réel
+
+**Trois incidents détectés, une seule notification simulée par incident, aucune anticipation du retard.** Les 2 460 commandes proposées ont été acceptées puis terminées, pour 2 485 tentatives. Les 4 920 signaux d’acceptation et de fin ont été rapprochés des reçus signés sans écart. Le moteur a effectué 432 calculs, aucun périmé. La réserve n’a jamais été engagée.
+
+| Famille | Épisodes confirmés | Notifications utiles / émises | Délai depuis le début | Délai après confirmation |
+|---|---:|---:|---:|---:|
+| Erreurs de commande | 1 | 1/1 | 30,022 s | 22 ms |
+| Latence de commande | 1 | 1/1 | 30,022 s | 22 ms |
+| Retard de traitement | 1 | 1/1 | 60,035 s | 35 ms |
+
+La confirmation exige une dégradation continue de 30 ou 60 s. Les millisecondes mesurent la disponibilité de la décision consultative après cette confirmation, pas la durée depuis le début des problèmes ni la livraison à un opérateur externe. Le P95 échéance de calcul → décision sur les 432 instants est de 39 ms. Un épisode par famille ne permet pas de valider un P95 de détection en entreprise. En fin de drainage, le volume d’échéances devient insuffisant pour confirmer 120 s de retour à la normale. L’épisode de retard reste donc non résolu dans le bilan, bien que toutes les commandes soient terminées.
+
+Le modèle fournit 21 scores. Après le préchauffage, deux instants permettent encore une avance utile, à environ 405 et 345 s avant le début du retard. Les scores sont respectivement de 0,465 et 0,295. Le premier franchissement (0,953) arrive seulement 165 s avant le début, puis le score redescend à 0,152. La règle de persistance ne produit donc aucun avertissement. Le rappel observé pour cette occasion est 0/1 et la précision est indéfinie. Diminuer le seuil sur ce seul exemple invaliderait le test.
+
+La relecture de la projection conservée a reproduit les 21 scores à l’identique. Aux deux instants utiles, une seule tâche attendait, et les débits d’arrivée et de traitement étaient presque égaux. Au premier franchissement, 34 tâches attendaient ; une minute plus tard, la file avait atteint 120 et le score avait pourtant baissé. À ce dernier instant, la profondeur et la latence P95 sortaient des bandes d’apprentissage. Au total, 16 des 21 fenêtres calculées avaient au moins une mesure hors bande. Cela motive une vérification de la généralisation aux changements de régime ; cela ne prouve pas que ces deux variables ont causé l’échec.
+
 ## Protocole de validation
 
 - **Évaluation virtuelle.** Trois cohortes de 1 600 charges avec de nouvelles graines à partir de 2 100 000. Chaque charge est mesurée avec et sans altération de sa télémétrie. Les deux versions partagent le calendrier de travail, la vérité indépendante, les données visibles et le délai de publication modélisé de 1 s. La dégradation comprend pertes, duplications, retards de 45 s et coupure de trois minutes. Les 9 600 observations appariées ne représentent que 4 800 charges indépendantes.
