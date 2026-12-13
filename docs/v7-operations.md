@@ -115,6 +115,18 @@ Le rapprochement après drainage a révélé 2 699 signaux d’acceptation pour 
 
 Le test de concurrence `tests/v7/test_sampling.py` reproduit ce cas. Le correctif enregistre chaque transition métier dans une table propre à l’émetteur, dans la même transaction que l’état de commande. L’échantillonneur avance par numéro de transition visible, indépendamment de l’heure de la commande. L’observateur garde un journal séparé : le rapport `business_signals` vérifie chaque paire (identifiant de commande, étape), au lieu de déduire la complétude de l’égalité de deux totaux.
 
+### Vérification du correctif — `pilot02`
+
+La charge commence maintenant après le premier calcul du moteur : la durée variable du démarrage des processus Windows ne décale plus les perturbations. Les 45 minutes du second pilote ont donné 2 725 tentatives pour 2 700 commandes distinctes terminées. Dans la fenêtre de mesure, les 209 766 événements admis ont été projetés, dont 180 000 événements de la seconde application envoyés à 100/s pendant les 30 minutes de charge. Le relevé à la limite temporelle contenait 2 700 signaux d’acceptation et 2 699 de fin. Après drainage, le contrôle par identifiant retrouve **5 400/5 400** signaux attendus, sans omission ni événement supplémentaire.
+
+| Famille | Épisodes confirmés | Délai depuis le début | Délai depuis la confirmation |
+|---|---:|---:|---:|
+| Erreurs de commande | 1 | 30,33 s | 0,33 s |
+| Latence de commande | 1 | 31,25 s | 1,25 s |
+| Retard de traitement | 0 | Non mesuré | Non mesuré |
+
+Le P95 du délai admission → projection est de 0,413 s. Le P95 du délai entre l’échéance du calcul et sa publication est de 3,70 s. Ces durées sont descriptives : le poste exécutait aussi des calculs hors ligne. Un seul épisode par famille ne valide pas un objectif de performance en entreprise. Les résultats virtuels de détection et de prévision restent sous leurs critères de qualification. L’absence d’incident confirmé de traitement ne permet pas d’évaluer son délai d’alerte.
+
 ### Portée des comparaisons appariées
 
 Sur `pilot01`, les deux séries de 640 charges ont produit chacune 192 charges témoins avec un retard confirmé. Les cinq bras de prévention ont traité les mêmes entrées, soit 6 400 exécutions. Le second essai de récupération a utilisé 1 280 autres charges avec deux bras, soit 2 560 exécutions. Les conditions de qualification n’étant pas remplies, aucune réserve n’a démarré. Le résultat `not_eligible` confirme le respect du refus. Aucune réduction de délai ni aucun bénéfice préventif ne peuvent en être déduits.
