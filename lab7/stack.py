@@ -72,6 +72,11 @@ def build(name, cfg, resources, origin=None):
 
 
 def serve(name, cfg, stop, origin):
+    if name == "runtime":
+        from ops7.runtime import run_ticks
+        from .workloads import study_path
+        run_ticks(cfg,stop,study_path("pilot01"))
+        return
     if name == "stream":
         from ops7.stream import run
         run(cfg, stop)
@@ -182,7 +187,10 @@ def running(cfg, *, soak_origin=None):
         lock.execute("BEGIN EXCLUSIVE")
         try:
             marker.write_text(json.dumps(dict(run=run_id)),encoding="ascii")
-            for name in ("platform","stream","payments","orders","primary","gateway","reports"):
+            names = ["platform","stream","payments","orders","primary","gateway","runtime"]
+            if soak_origin is None:
+                names.append("reports")
+            for name in names:
                 process = ctx.Process(target=serve, args=(name,cfg,stop,soak_origin), name="ops7-"+name, daemon=True)
                 process.start()
                 children.append(process)
