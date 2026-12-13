@@ -51,8 +51,9 @@ class Exporter:
         self.stop = Event()
         self.threads = []
 
-    def emit(self, kind, **data):
-        event = dict(id=str(uuid4()), at=datetime.now(timezone.utc).isoformat().replace("+00:00","Z"),
+    def emit(self, kind, *, observed=None, **data):
+        instant = datetime.now(timezone.utc) if observed is None else datetime.fromtimestamp(observed, timezone.utc)
+        event = dict(id=str(uuid4()), at=instant.isoformat().replace("+00:00","Z"),
                      service=self.service, instance=self.instance, operation=self.operation, kind=kind, data=data)
         try:
             self.queue.put_nowait(event)
@@ -68,21 +69,24 @@ class Exporter:
         if self.service == "payments":
             self.metric("pool_usage", min(1, self.active/16), "ratio")
         if self.jobs:
-            now = time.time()
             with transaction(self.jobs, write=False) as db:
+                now = time.time()
                 depth, oldest = db.execute("SELECT COUNT(*),MIN(accepted_at) FROM orders WHERE status='accepted'").fetchone()
-                counts = dict(db.execute("SELECT stage,COUNT(*) FROM receipts WHERE at>? AND at<=? GROUP BY stage",
-                                         (self.previous,now)))
-                completed = db.execute("SELECT id,completed_at-accepted_at AS delay FROM orders "
+                accepted = db.execute("SELECT id,accepted_at FROM orders WHERE accepted_at>? AND accepted_at<=?",
+                                      (self.previous,now)).fetchall()
+                completed = db.execute("SELECT id,completed_at,completed_at-accepted_at AS delay FROM orders "
                                        "WHERE completed_at>? AND completed_at<=?", (self.previous,now)).fetchall()
             self.previous = now
             self.metric("queue_depth", depth, "jobs")
             self.metric("oldest_age", max(0,now-oldest) if depth else 0, "seconds")
-            self.metric("arrivals", counts.get("accepted",0), "jobs")
-            self.metric("completions", counts.get("completed",0), "jobs")
+            self.metric("arrivals", len(accepted), "jobs")
+            self.metric("completions", len(completed), "jobs")
             self.metric("slots", 1, "workers")
+            for row in accepted:
+                self.emit("business", observed=row["accepted_at"], stage="accepted", result="ok",
+                          transaction_ref=row["id"], elapsed_ms=0)
             for row in completed:
-                self.emit("business", stage="completed", result="ok", transaction_ref=row["id"],
+                self.emit("business", observed=row["completed_at"], stage="completed", result="ok", transaction_ref=row["id"],
                           elapsed_ms=max(0,row["delay"]*1000))
 
     def _sample_loop(self):
