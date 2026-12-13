@@ -1,0 +1,4319 @@
+{
+  "clock": "virtual",
+  "decision": {
+    "authority": false,
+    "live_latency": "not_measured",
+    "offline": "hold",
+    "reasons": [
+      "test_stress:checkout_errors:precision",
+      "test_stress:checkout_errors:burden",
+      "test_stress:fulfilment_delay:burden",
+      "shift:fulfilment_delay:precision",
+      "shift:fulfilment_delay:burden",
+      "shift_stress:fulfilment_delay:precision",
+      "shift_stress:fulfilment_delay:burden"
+    ]
+  },
+  "independent_workloads": 3200,
+  "paired_copies": 3200,
+  "policy": {
+    "method": "probability",
+    "persistence": 2,
+    "threshold": 0.8
+  },
+  "results": {
+    "shift": {
+      "anomalies": 6127,
+      "calibration": {
+        "ap": 0.9079121363856573,
+        "brier": 0.005724455860088601,
+        "constant": 0.025391893368671203,
+        "ece": 0.001313813347195188,
+        "n": 92076,
+        "positive": 2400
+      },
+      "detection": {
+        "checkout_errors": {
+          "gain_95": {
+            "bounds": [
+              0.0,
+              0.0
+            ],
+            "draws": 1000,
+            "excluded": 0
+          },
+          "profiles": {
+            "benign_spike": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "checkout_timeout": {
+              "episodes": 160,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 160,
+                "useful": 160
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 160,
+                "useful": 160
+              }
+            },
+            "combined_pressure": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "deployment_regression": {
+              "episodes": 160,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 160,
+                "useful": 160
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 160,
+                "useful": 160
+              }
+            },
+            "payment_latency": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "rising_demand": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "slow_worker": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "spontaneous_recovery": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "steady": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "telemetry_gap": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            }
+          },
+          "v7": {
+            "burden": 0.0,
+            "burden_95": {
+              "bounds": [
+                0.0,
+                0.0
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "counts": {
+              "useful": 320
+            },
+            "coverage": 0.43965902777777777,
+            "days": 36.638252314814814,
+            "emissions": 320,
+            "episodes": 320,
+            "failures": [],
+            "missed": 0,
+            "p50_p95_seconds": [
+              1.0,
+              1.0
+            ],
+            "pessimistic_burden": 0.0,
+            "positive_runs": 320,
+            "precision": 1.0,
+            "precision_95": {
+              "bounds": [
+                1.0,
+                1.0
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "recall": 1.0,
+            "recall_95": {
+              "bounds": [
+                1.0,
+                1.0
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "runs": 1600,
+            "useful": 320
+          },
+          "v75": {
+            "burden": 0.0,
+            "burden_95": {
+              "bounds": [
+                0.0,
+                0.0
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "counts": {
+              "useful": 320
+            },
+            "coverage": 0.43965902777777777,
+            "days": 36.638252314814814,
+            "emissions": 320,
+            "episodes": 320,
+            "failures": [],
+            "missed": 0,
+            "p50_p95_seconds": [
+              1.0,
+              1.0
+            ],
+            "pessimistic_burden": 0.0,
+            "positive_runs": 320,
+            "precision": 1.0,
+            "precision_95": {
+              "bounds": [
+                1.0,
+                1.0
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "recall": 1.0,
+            "recall_95": {
+              "bounds": [
+                1.0,
+                1.0
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "runs": 1600,
+            "useful": 320,
+            "visibility_hours": {
+              "full": 2000.0,
+              "partial": 0.0,
+              "unknown": 0.0
+            }
+          }
+        },
+        "checkout_latency": {
+          "gain_95": {
+            "bounds": [
+              0.0,
+              0.0
+            ],
+            "draws": 1000,
+            "excluded": 0
+          },
+          "profiles": {
+            "benign_spike": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "checkout_timeout": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "combined_pressure": {
+              "episodes": 160,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 160,
+                "useful": 160
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 160,
+                "useful": 160
+              }
+            },
+            "deployment_regression": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "payment_latency": {
+              "episodes": 160,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 160,
+                "useful": 160
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 160,
+                "useful": 160
+              }
+            },
+            "rising_demand": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "slow_worker": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "spontaneous_recovery": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "steady": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "telemetry_gap": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            }
+          },
+          "v7": {
+            "burden": 0.0,
+            "burden_95": {
+              "bounds": [
+                0.0,
+                0.0
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "counts": {
+              "useful": 320
+            },
+            "coverage": 0.4383430555555556,
+            "days": 36.528587962962966,
+            "emissions": 320,
+            "episodes": 320,
+            "failures": [],
+            "missed": 0,
+            "p50_p95_seconds": [
+              1.0,
+              1.0
+            ],
+            "pessimistic_burden": 0.0,
+            "positive_runs": 320,
+            "precision": 1.0,
+            "precision_95": {
+              "bounds": [
+                1.0,
+                1.0
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "recall": 1.0,
+            "recall_95": {
+              "bounds": [
+                1.0,
+                1.0
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "runs": 1600,
+            "useful": 320
+          },
+          "v75": {
+            "burden": 0.0,
+            "burden_95": {
+              "bounds": [
+                0.0,
+                0.0
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "counts": {
+              "useful": 320
+            },
+            "coverage": 0.4383430555555556,
+            "days": 36.528587962962966,
+            "emissions": 320,
+            "episodes": 320,
+            "failures": [],
+            "missed": 0,
+            "p50_p95_seconds": [
+              1.0,
+              1.0
+            ],
+            "pessimistic_burden": 0.0,
+            "positive_runs": 320,
+            "precision": 1.0,
+            "precision_95": {
+              "bounds": [
+                1.0,
+                1.0
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "recall": 1.0,
+            "recall_95": {
+              "bounds": [
+                1.0,
+                1.0
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "runs": 1600,
+            "useful": 320,
+            "visibility_hours": {
+              "full": 2000.0,
+              "partial": 0.0,
+              "unknown": 0.0
+            }
+          }
+        },
+        "fulfilment_delay": {
+          "gain_95": {
+            "bounds": [
+              0.0,
+              0.0
+            ],
+            "draws": 1000,
+            "excluded": 0
+          },
+          "profiles": {
+            "benign_spike": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "checkout_timeout": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "combined_pressure": {
+              "episodes": 160,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 263,
+                "useful": 160
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 262,
+                "useful": 160
+              }
+            },
+            "deployment_regression": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "payment_latency": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "rising_demand": {
+              "episodes": 160,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 260,
+                "useful": 160
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 259,
+                "useful": 160
+              }
+            },
+            "slow_worker": {
+              "episodes": 160,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 265,
+                "useful": 160
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 264,
+                "useful": 160
+              }
+            },
+            "spontaneous_recovery": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "steady": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "telemetry_gap": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            }
+          },
+          "v7": {
+            "burden": 4.650470268739974,
+            "burden_95": {
+              "bounds": [
+                4.34872337451274,
+                4.952264627405929
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "counts": {
+              "repeated": 308,
+              "useful": 480
+            },
+            "coverage": 0.7947583333333333,
+            "days": 66.2298611111111,
+            "emissions": 788,
+            "episodes": 480,
+            "failures": [
+              "precision",
+              "burden"
+            ],
+            "missed": 0,
+            "p50_p95_seconds": [
+              1.0,
+              1.0
+            ],
+            "pessimistic_burden": 4.650470268739974,
+            "positive_runs": 480,
+            "precision": 0.6091370558375635,
+            "precision_95": {
+              "bounds": [
+                0.594059405940594,
+                0.625
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "recall": 1.0,
+            "recall_95": {
+              "bounds": [
+                1.0,
+                1.0
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "runs": 1600,
+            "useful": 480
+          },
+          "v75": {
+            "burden": 4.537635408433679,
+            "burden_95": {
+              "bounds": [
+                4.240231208466993,
+                4.835223674625969
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "counts": {
+              "repeated": 305,
+              "useful": 480
+            },
+            "coverage": 0.8065875,
+            "days": 67.215625,
+            "emissions": 785,
+            "episodes": 480,
+            "failures": [
+              "precision",
+              "burden"
+            ],
+            "missed": 0,
+            "p50_p95_seconds": [
+              6.0,
+              6.0
+            ],
+            "pessimistic_burden": 4.537635408433679,
+            "positive_runs": 480,
+            "precision": 0.6114649681528662,
+            "precision_95": {
+              "bounds": [
+                0.5962732919254659,
+                0.6274509803921569
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "recall": 1.0,
+            "recall_95": {
+              "bounds": [
+                1.0,
+                1.0
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "runs": 1600,
+            "useful": 480,
+            "visibility_hours": {
+              "full": 1954.7694444444444,
+              "partial": 35.77777777777778,
+              "unknown": 9.452777777777778
+            }
+          }
+        }
+      },
+      "diagnostic": {
+        "burden": 6.7903403407610385,
+        "burden_95": {
+          "bounds": [
+            6.4397034347102435,
+            7.1661092662351775
+          ],
+          "draws": 1000,
+          "excluded": 0
+        },
+        "counts": {
+          "late": 1,
+          "ongoing": 145,
+          "repeated": 88,
+          "unmatched": 327,
+          "useful": 478
+        },
+        "coverage": 0.9914083333333332,
+        "days": 82.61736111111111,
+        "emissions": 1039,
+        "episodes": 480,
+        "failures": [
+          "precision",
+          "burden"
+        ],
+        "missed": 2,
+        "opportunities": 480,
+        "p50_p95_seconds": [
+          524.0,
+          589.0
+        ],
+        "pessimistic_burden": 6.7903403407610385,
+        "positive_runs": 480,
+        "precision": 0.4600577478344562,
+        "precision_95": {
+          "bounds": [
+            0.4462114125350795,
+            0.4733201581027668
+          ],
+          "draws": 1000,
+          "excluded": 0
+        },
+        "recall": 0.9958333333333333,
+        "recall_95": {
+          "bounds": [
+            0.9895833333333334,
+            1.0
+          ],
+          "draws": 1000,
+          "excluded": 0
+        },
+        "recall_observable": 0.9958333333333333,
+        "runs": 1600,
+        "useful": 478
+      },
+      "drift": {
+        "arrival_rate_300": 1929,
+        "completion_rate_300": 3584,
+        "depth": 6819,
+        "p95_ms_300": 1184,
+        "service_s_300": 9662
+      },
+      "forecast": {
+        "gain_95": {
+          "bounds": [
+            0.5625,
+            0.6083333333333333
+          ],
+          "draws": 1000,
+          "excluded": 0
+        },
+        "profiles": {
+          "benign_spike": {
+            "episodes": 0,
+            "runs": 160,
+            "v7": {
+              "censored": 0,
+              "emissions": 0,
+              "useful": 0
+            },
+            "v75": {
+              "censored": 0,
+              "emissions": 0,
+              "useful": 0
+            }
+          },
+          "checkout_timeout": {
+            "episodes": 0,
+            "runs": 160,
+            "v7": {
+              "censored": 0,
+              "emissions": 0,
+              "useful": 0
+            },
+            "v75": {
+              "censored": 0,
+              "emissions": 0,
+              "useful": 0
+            }
+          },
+          "combined_pressure": {
+            "episodes": 160,
+            "runs": 160,
+            "v7": {
+              "censored": 0,
+              "emissions": 6,
+              "useful": 3
+            },
+            "v75": {
+              "censored": 0,
+              "emissions": 158,
+              "useful": 157
+            }
+          },
+          "deployment_regression": {
+            "episodes": 0,
+            "runs": 160,
+            "v7": {
+              "censored": 0,
+              "emissions": 0,
+              "useful": 0
+            },
+            "v75": {
+              "censored": 0,
+              "emissions": 0,
+              "useful": 0
+            }
+          },
+          "payment_latency": {
+            "episodes": 0,
+            "runs": 160,
+            "v7": {
+              "censored": 0,
+              "emissions": 0,
+              "useful": 0
+            },
+            "v75": {
+              "censored": 0,
+              "emissions": 0,
+              "useful": 0
+            }
+          },
+          "rising_demand": {
+            "episodes": 160,
+            "runs": 160,
+            "v7": {
+              "censored": 0,
+              "emissions": 165,
+              "useful": 152
+            },
+            "v75": {
+              "censored": 0,
+              "emissions": 160,
+              "useful": 155
+            }
+          },
+          "slow_worker": {
+            "episodes": 160,
+            "runs": 160,
+            "v7": {
+              "censored": 0,
+              "emissions": 0,
+              "useful": 0
+            },
+            "v75": {
+              "censored": 0,
+              "emissions": 125,
+              "useful": 125
+            }
+          },
+          "spontaneous_recovery": {
+            "episodes": 0,
+            "runs": 160,
+            "v7": {
+              "censored": 0,
+              "emissions": 0,
+              "useful": 0
+            },
+            "v75": {
+              "censored": 0,
+              "emissions": 8,
+              "useful": 0
+            }
+          },
+          "steady": {
+            "episodes": 0,
+            "runs": 160,
+            "v7": {
+              "censored": 0,
+              "emissions": 0,
+              "useful": 0
+            },
+            "v75": {
+              "censored": 0,
+              "emissions": 0,
+              "useful": 0
+            }
+          },
+          "telemetry_gap": {
+            "episodes": 0,
+            "runs": 160,
+            "v7": {
+              "censored": 0,
+              "emissions": 0,
+              "useful": 0
+            },
+            "v75": {
+              "censored": 0,
+              "emissions": 0,
+              "useful": 0
+            }
+          }
+        },
+        "v7": {
+          "burden": 0.19643953345610804,
+          "burden_95": {
+            "bounds": [
+              0.11050006394679626,
+              0.2946544013382642
+            ],
+            "draws": 1000,
+            "excluded": 0
+          },
+          "counts": {
+            "ongoing": 8,
+            "unmatched": 8,
+            "useful": 155
+          },
+          "coverage": 0.9774,
+          "days": 81.45,
+          "emissions": 171,
+          "episodes": 480,
+          "failures": [
+            "recall"
+          ],
+          "missed": 325,
+          "opportunities": 480,
+          "p50_p95_seconds": [
+            509.0,
+            575.4999999999999
+          ],
+          "pessimistic_burden": 0.19643953345610804,
+          "positive_runs": 480,
+          "precision": 0.9064327485380117,
+          "precision_95": {
+            "bounds": [
+              0.8643875192604007,
+              0.9464285714285714
+            ],
+            "draws": 1000,
+            "excluded": 0
+          },
+          "recall": 0.3229166666666667,
+          "recall_95": {
+            "bounds": [
+              0.3104166666666667,
+              0.33541666666666664
+            ],
+            "draws": 1000,
+            "excluded": 0
+          },
+          "recall_observable": 0.3229166666666667,
+          "runs": 1600,
+          "useful": 155
+        },
+        "v75": {
+          "burden": 0.16945590868209365,
+          "burden_95": {
+            "bounds": [
+              0.09682456200588657,
+              0.2541902728510667
+            ],
+            "draws": 1000,
+            "excluded": 0
+          },
+          "counts": {
+            "unmatched": 14,
+            "useful": 437
+          },
+          "coverage": 0.9914083333333332,
+          "days": 82.61736111111111,
+          "emissions": 451,
+          "episodes": 480,
+          "failures": [],
+          "missed": 43,
+          "opportunities": 480,
+          "p50_p95_seconds": [
+            489.0,
+            554.0
+          ],
+          "pessimistic_burden": 0.16945590868209365,
+          "positive_runs": 480,
+          "precision": 0.9689578713968958,
+          "precision_95": {
+            "bounds": [
+              0.9534342202512934,
+              0.9824580556193978
+            ],
+            "draws": 1000,
+            "excluded": 0
+          },
+          "recall": 0.9104166666666667,
+          "recall_95": {
+            "bounds": [
+              0.8854166666666666,
+              0.9333333333333333
+            ],
+            "draws": 1000,
+            "excluded": 0
+          },
+          "recall_observable": 0.9104166666666667,
+          "runs": 1600,
+          "useful": 437
+        }
+      },
+      "loss": {
+        "delayed": 0,
+        "worker_gap": 6966
+      },
+      "runs": 1600,
+      "scored": 120569
+    },
+    "shift_stress": {
+      "anomalies": 5447,
+      "calibration": {
+        "ap": 0.8944600252313182,
+        "brier": 0.004875462247995331,
+        "constant": 0.020838274184290857,
+        "ece": 0.0014632199427979083,
+        "n": 78503,
+        "positive": 1671
+      },
+      "detection": {
+        "checkout_errors": {
+          "gain_95": {
+            "bounds": [
+              0.89375,
+              0.953125
+            ],
+            "draws": 1000,
+            "excluded": 0
+          },
+          "profiles": {
+            "benign_spike": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "checkout_timeout": {
+              "episodes": 160,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 160,
+                "useful": 151
+              }
+            },
+            "combined_pressure": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "deployment_regression": {
+              "episodes": 160,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 160,
+                "useful": 145
+              }
+            },
+            "payment_latency": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "rising_demand": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "slow_worker": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "spontaneous_recovery": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "steady": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "telemetry_gap": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            }
+          },
+          "v7": {
+            "burden": null,
+            "burden_95": {
+              "bounds": null,
+              "draws": 1000,
+              "excluded": 1000
+            },
+            "counts": {},
+            "coverage": 0.0,
+            "days": 0.0,
+            "emissions": 0,
+            "episodes": 320,
+            "failures": [
+              "exposure",
+              "precision",
+              "recall",
+              "burden"
+            ],
+            "missed": 320,
+            "p50_p95_seconds": null,
+            "pessimistic_burden": null,
+            "positive_runs": 320,
+            "precision": null,
+            "precision_95": {
+              "bounds": null,
+              "draws": 1000,
+              "excluded": 1000
+            },
+            "recall": 0.0,
+            "recall_95": {
+              "bounds": [
+                0.0,
+                0.0
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "runs": 1600,
+            "useful": 0
+          },
+          "v75": {
+            "burden": 0.7231777131806602,
+            "burden_95": {
+              "bounds": [
+                0.45290714322819864,
+                1.025364922064279
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "counts": {
+              "unmatched": 24,
+              "useful": 296
+            },
+            "coverage": 0.3982423611111111,
+            "days": 33.18686342592593,
+            "emissions": 320,
+            "episodes": 320,
+            "failures": [],
+            "missed": 24,
+            "p50_p95_seconds": [
+              21.0,
+              247.25
+            ],
+            "pessimistic_burden": 0.7231777131806602,
+            "positive_runs": 320,
+            "precision": 0.925,
+            "precision_95": {
+              "bounds": [
+                0.89375,
+                0.953125
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "recall": 0.925,
+            "recall_95": {
+              "bounds": [
+                0.89375,
+                0.953125
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "runs": 1600,
+            "useful": 296,
+            "visibility_hours": {
+              "full": 0.0,
+              "partial": 1844.4444444444443,
+              "unknown": 155.55555555555554
+            }
+          }
+        },
+        "checkout_latency": {
+          "gain_95": {
+            "bounds": [
+              0.89375,
+              0.953125
+            ],
+            "draws": 1000,
+            "excluded": 0
+          },
+          "profiles": {
+            "benign_spike": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "checkout_timeout": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "combined_pressure": {
+              "episodes": 160,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 160,
+                "useful": 148
+              }
+            },
+            "deployment_regression": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "payment_latency": {
+              "episodes": 160,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 160,
+                "useful": 148
+              }
+            },
+            "rising_demand": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "slow_worker": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "spontaneous_recovery": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "steady": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "telemetry_gap": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            }
+          },
+          "v7": {
+            "burden": null,
+            "burden_95": {
+              "bounds": null,
+              "draws": 1000,
+              "excluded": 1000
+            },
+            "counts": {},
+            "coverage": 0.0,
+            "days": 0.0,
+            "emissions": 0,
+            "episodes": 320,
+            "failures": [
+              "exposure",
+              "precision",
+              "recall",
+              "burden"
+            ],
+            "missed": 320,
+            "p50_p95_seconds": null,
+            "pessimistic_burden": null,
+            "positive_runs": 320,
+            "precision": null,
+            "precision_95": {
+              "bounds": null,
+              "draws": 1000,
+              "excluded": 1000
+            },
+            "recall": 0.0,
+            "recall_95": {
+              "bounds": [
+                0.0,
+                0.0
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "runs": 1600,
+            "useful": 0
+          },
+          "v75": {
+            "burden": 0.7251262396665314,
+            "burden_95": {
+              "bounds": [
+                0.4539453260100603,
+                1.0267105158215317
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "counts": {
+              "unmatched": 24,
+              "useful": 296
+            },
+            "coverage": 0.39717222222222226,
+            "days": 33.097685185185185,
+            "emissions": 320,
+            "episodes": 320,
+            "failures": [],
+            "missed": 24,
+            "p50_p95_seconds": [
+              21.0,
+              266.0
+            ],
+            "pessimistic_burden": 0.7251262396665314,
+            "positive_runs": 320,
+            "precision": 0.925,
+            "precision_95": {
+              "bounds": [
+                0.89375,
+                0.953125
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "recall": 0.925,
+            "recall_95": {
+              "bounds": [
+                0.89375,
+                0.953125
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "runs": 1600,
+            "useful": 296,
+            "visibility_hours": {
+              "full": 0.0,
+              "partial": 1844.4444444444443,
+              "unknown": 155.55555555555554
+            }
+          }
+        },
+        "fulfilment_delay": {
+          "gain_95": {
+            "bounds": [
+              0.9729166666666667,
+              0.99375
+            ],
+            "draws": 1000,
+            "excluded": 0
+          },
+          "profiles": {
+            "benign_spike": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "checkout_timeout": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "combined_pressure": {
+              "episodes": 160,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 254,
+                "useful": 156
+              }
+            },
+            "deployment_regression": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "payment_latency": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "rising_demand": {
+              "episodes": 160,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 255,
+                "useful": 160
+              }
+            },
+            "slow_worker": {
+              "episodes": 160,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 261,
+                "useful": 157
+              }
+            },
+            "spontaneous_recovery": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "steady": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "telemetry_gap": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            }
+          },
+          "v7": {
+            "burden": null,
+            "burden_95": {
+              "bounds": null,
+              "draws": 1000,
+              "excluded": 1000
+            },
+            "counts": {},
+            "coverage": 0.0,
+            "days": 0.0,
+            "emissions": 0,
+            "episodes": 480,
+            "failures": [
+              "exposure",
+              "precision",
+              "recall",
+              "burden"
+            ],
+            "missed": 480,
+            "p50_p95_seconds": null,
+            "pessimistic_burden": null,
+            "positive_runs": 480,
+            "precision": null,
+            "precision_95": {
+              "bounds": null,
+              "draws": 1000,
+              "excluded": 1000
+            },
+            "recall": 0.0,
+            "recall_95": {
+              "bounds": [
+                0.0,
+                0.0
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "runs": 1600,
+            "useful": 0
+          },
+          "v75": {
+            "burden": 5.449911648769879,
+            "burden_95": {
+              "bounds": [
+                5.063322048135813,
+                5.820244041312466
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "counts": {
+              "repeated": 281,
+              "unmatched": 16,
+              "useful": 473
+            },
+            "coverage": 0.6539555555555556,
+            "days": 54.49629629629629,
+            "emissions": 770,
+            "episodes": 480,
+            "failures": [
+              "precision",
+              "burden"
+            ],
+            "missed": 7,
+            "p50_p95_seconds": [
+              6.0,
+              66.0
+            ],
+            "pessimistic_burden": 5.449911648769879,
+            "positive_runs": 480,
+            "precision": 0.6142857142857143,
+            "precision_95": {
+              "bounds": [
+                0.5976887350479779,
+                0.6322182195025661
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "recall": 0.9854166666666667,
+            "recall_95": {
+              "bounds": [
+                0.9729166666666667,
+                0.99375
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "runs": 1600,
+            "useful": 473,
+            "visibility_hours": {
+              "full": 0.0,
+              "partial": 1827.598611111111,
+              "unknown": 172.4013888888889
+            }
+          }
+        }
+      },
+      "diagnostic": {
+        "burden": 5.444389558080329,
+        "burden_95": {
+          "bounds": [
+            5.077049292247852,
+            5.868245187792981
+          ],
+          "draws": 1000,
+          "excluded": 0
+        },
+        "counts": {
+          "late": 12,
+          "ongoing": 150,
+          "repeated": 32,
+          "unmatched": 204,
+          "useful": 380
+        },
+        "coverage": 0.8772333333333334,
+        "days": 73.10277777777777,
+        "emissions": 778,
+        "episodes": 480,
+        "failures": [
+          "precision",
+          "burden"
+        ],
+        "missed": 100,
+        "opportunities": 391,
+        "p50_p95_seconds": [
+          489.0,
+          589.0
+        ],
+        "pessimistic_burden": 5.444389558080329,
+        "positive_runs": 480,
+        "precision": 0.4884318766066838,
+        "precision_95": {
+          "bounds": [
+            0.4647332900796377,
+            0.5110367510225203
+          ],
+          "draws": 1000,
+          "excluded": 0
+        },
+        "recall": 0.7916666666666666,
+        "recall_95": {
+          "bounds": [
+            0.7541666666666667,
+            0.8270833333333333
+          ],
+          "draws": 1000,
+          "excluded": 0
+        },
+        "recall_observable": 0.9718670076726342,
+        "runs": 1600,
+        "useful": 380
+      },
+      "drift": {
+        "arrival_rate_300": 1928,
+        "completion_rate_300": 3618,
+        "depth": 6810,
+        "p95_ms_300": 1557,
+        "service_s_300": 9529
+      },
+      "forecast": {
+        "gain_95": {
+          "bounds": [
+            0.5958333333333333,
+            0.6770833333333334
+          ],
+          "draws": 1000,
+          "excluded": 0
+        },
+        "profiles": {
+          "benign_spike": {
+            "episodes": 0,
+            "runs": 160,
+            "v7": {
+              "censored": 0,
+              "emissions": 0,
+              "useful": 0
+            },
+            "v75": {
+              "censored": 0,
+              "emissions": 0,
+              "useful": 0
+            }
+          },
+          "checkout_timeout": {
+            "episodes": 0,
+            "runs": 160,
+            "v7": {
+              "censored": 0,
+              "emissions": 0,
+              "useful": 0
+            },
+            "v75": {
+              "censored": 0,
+              "emissions": 0,
+              "useful": 0
+            }
+          },
+          "combined_pressure": {
+            "episodes": 160,
+            "runs": 160,
+            "v7": {
+              "censored": 0,
+              "emissions": 0,
+              "useful": 0
+            },
+            "v75": {
+              "censored": 0,
+              "emissions": 95,
+              "useful": 94
+            }
+          },
+          "deployment_regression": {
+            "episodes": 0,
+            "runs": 160,
+            "v7": {
+              "censored": 0,
+              "emissions": 0,
+              "useful": 0
+            },
+            "v75": {
+              "censored": 0,
+              "emissions": 0,
+              "useful": 0
+            }
+          },
+          "payment_latency": {
+            "episodes": 0,
+            "runs": 160,
+            "v7": {
+              "censored": 0,
+              "emissions": 0,
+              "useful": 0
+            },
+            "v75": {
+              "censored": 0,
+              "emissions": 0,
+              "useful": 0
+            }
+          },
+          "rising_demand": {
+            "episodes": 160,
+            "runs": 160,
+            "v7": {
+              "censored": 0,
+              "emissions": 0,
+              "useful": 0
+            },
+            "v75": {
+              "censored": 0,
+              "emissions": 143,
+              "useful": 129
+            }
+          },
+          "slow_worker": {
+            "episodes": 160,
+            "runs": 160,
+            "v7": {
+              "censored": 0,
+              "emissions": 0,
+              "useful": 0
+            },
+            "v75": {
+              "censored": 0,
+              "emissions": 82,
+              "useful": 82
+            }
+          },
+          "spontaneous_recovery": {
+            "episodes": 0,
+            "runs": 160,
+            "v7": {
+              "censored": 0,
+              "emissions": 0,
+              "useful": 0
+            },
+            "v75": {
+              "censored": 0,
+              "emissions": 5,
+              "useful": 0
+            }
+          },
+          "steady": {
+            "episodes": 0,
+            "runs": 160,
+            "v7": {
+              "censored": 0,
+              "emissions": 0,
+              "useful": 0
+            },
+            "v75": {
+              "censored": 0,
+              "emissions": 0,
+              "useful": 0
+            }
+          },
+          "telemetry_gap": {
+            "episodes": 0,
+            "runs": 160,
+            "v7": {
+              "censored": 0,
+              "emissions": 0,
+              "useful": 0
+            },
+            "v75": {
+              "censored": 0,
+              "emissions": 0,
+              "useful": 0
+            }
+          }
+        },
+        "v7": {
+          "burden": null,
+          "burden_95": {
+            "bounds": null,
+            "draws": 1000,
+            "excluded": 1000
+          },
+          "counts": {},
+          "coverage": 0.0,
+          "days": 0.0,
+          "emissions": 0,
+          "episodes": 480,
+          "failures": [
+            "exposure",
+            "precision",
+            "burden"
+          ],
+          "missed": 480,
+          "opportunities": 0,
+          "p50_p95_seconds": null,
+          "pessimistic_burden": null,
+          "positive_runs": 480,
+          "precision": null,
+          "precision_95": {
+            "bounds": null,
+            "draws": 1000,
+            "excluded": 1000
+          },
+          "recall": 0.0,
+          "recall_95": {
+            "bounds": [
+              0.0,
+              0.0
+            ],
+            "draws": 1000,
+            "excluded": 0
+          },
+          "recall_observable": null,
+          "runs": 1600,
+          "useful": 0
+        },
+        "v75": {
+          "burden": 0.273587414978911,
+          "burden_95": {
+            "bounds": [
+              0.16408367033662463,
+              0.3831720746455606
+            ],
+            "draws": 1000,
+            "excluded": 0
+          },
+          "counts": {
+            "unmatched": 20,
+            "useful": 305
+          },
+          "coverage": 0.8772333333333334,
+          "days": 73.10277777777777,
+          "emissions": 325,
+          "episodes": 480,
+          "failures": [],
+          "missed": 175,
+          "opportunities": 391,
+          "p50_p95_seconds": [
+            484.0,
+            554.0
+          ],
+          "pessimistic_burden": 0.273587414978911,
+          "positive_runs": 480,
+          "precision": 0.9384615384615385,
+          "precision_95": {
+            "bounds": [
+              0.913570082058106,
+              0.9638167802790107
+            ],
+            "draws": 1000,
+            "excluded": 0
+          },
+          "recall": 0.6354166666666666,
+          "recall_95": {
+            "bounds": [
+              0.5958333333333333,
+              0.6770833333333334
+            ],
+            "draws": 1000,
+            "excluded": 0
+          },
+          "recall_observable": 0.7800511508951407,
+          "runs": 1600,
+          "useful": 305
+        }
+      },
+      "loss": {
+        "delayed": 214400,
+        "dropped": 225600,
+        "duplicates": 136000,
+        "worker_gap": 5289
+      },
+      "runs": 1600,
+      "scored": 106868
+    },
+    "test": {
+      "anomalies": 5392,
+      "calibration": {
+        "ap": 0.9499821513183895,
+        "brier": 0.0040432161302661725,
+        "constant": 0.024871195171113022,
+        "ece": 0.0017681454196179195,
+        "n": 94048,
+        "positive": 2400
+      },
+      "detection": {
+        "checkout_errors": {
+          "gain_95": {
+            "bounds": [
+              0.0,
+              0.0
+            ],
+            "draws": 1000,
+            "excluded": 0
+          },
+          "profiles": {
+            "benign_spike": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "checkout_timeout": {
+              "episodes": 160,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 160,
+                "useful": 160
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 160,
+                "useful": 160
+              }
+            },
+            "combined_pressure": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "deployment_regression": {
+              "episodes": 160,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 160,
+                "useful": 160
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 160,
+                "useful": 160
+              }
+            },
+            "payment_latency": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "rising_demand": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "slow_worker": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "spontaneous_recovery": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "steady": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "telemetry_gap": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            }
+          },
+          "v7": {
+            "burden": 0.0,
+            "burden_95": {
+              "bounds": [
+                0.0,
+                0.0
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "counts": {
+              "useful": 320
+            },
+            "coverage": 0.7350972222222222,
+            "days": 61.258101851851855,
+            "emissions": 320,
+            "episodes": 320,
+            "failures": [],
+            "missed": 0,
+            "p50_p95_seconds": [
+              1.0,
+              1.0
+            ],
+            "pessimistic_burden": 0.0,
+            "positive_runs": 320,
+            "precision": 1.0,
+            "precision_95": {
+              "bounds": [
+                1.0,
+                1.0
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "recall": 1.0,
+            "recall_95": {
+              "bounds": [
+                1.0,
+                1.0
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "runs": 1600,
+            "useful": 320
+          },
+          "v75": {
+            "burden": 0.0,
+            "burden_95": {
+              "bounds": [
+                0.0,
+                0.0
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "counts": {
+              "useful": 320
+            },
+            "coverage": 0.7350972222222222,
+            "days": 61.258101851851855,
+            "emissions": 320,
+            "episodes": 320,
+            "failures": [],
+            "missed": 0,
+            "p50_p95_seconds": [
+              1.0,
+              1.0
+            ],
+            "pessimistic_burden": 0.0,
+            "positive_runs": 320,
+            "precision": 1.0,
+            "precision_95": {
+              "bounds": [
+                1.0,
+                1.0
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "recall": 1.0,
+            "recall_95": {
+              "bounds": [
+                1.0,
+                1.0
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "runs": 1600,
+            "useful": 320,
+            "visibility_hours": {
+              "full": 2000.0,
+              "partial": 0.0,
+              "unknown": 0.0
+            }
+          }
+        },
+        "checkout_latency": {
+          "gain_95": {
+            "bounds": [
+              0.0,
+              0.0
+            ],
+            "draws": 1000,
+            "excluded": 0
+          },
+          "profiles": {
+            "benign_spike": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "checkout_timeout": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "combined_pressure": {
+              "episodes": 160,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 160,
+                "useful": 160
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 160,
+                "useful": 160
+              }
+            },
+            "deployment_regression": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "payment_latency": {
+              "episodes": 160,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 160,
+                "useful": 160
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 160,
+                "useful": 160
+              }
+            },
+            "rising_demand": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "slow_worker": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "spontaneous_recovery": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "steady": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "telemetry_gap": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            }
+          },
+          "v7": {
+            "burden": 0.0,
+            "burden_95": {
+              "bounds": [
+                0.0,
+                0.0
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "counts": {
+              "useful": 320
+            },
+            "coverage": 0.7350972222222222,
+            "days": 61.258101851851855,
+            "emissions": 320,
+            "episodes": 320,
+            "failures": [],
+            "missed": 0,
+            "p50_p95_seconds": [
+              1.0,
+              1.0
+            ],
+            "pessimistic_burden": 0.0,
+            "positive_runs": 320,
+            "precision": 1.0,
+            "precision_95": {
+              "bounds": [
+                1.0,
+                1.0
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "recall": 1.0,
+            "recall_95": {
+              "bounds": [
+                1.0,
+                1.0
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "runs": 1600,
+            "useful": 320
+          },
+          "v75": {
+            "burden": 0.0,
+            "burden_95": {
+              "bounds": [
+                0.0,
+                0.0
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "counts": {
+              "useful": 320
+            },
+            "coverage": 0.7350972222222222,
+            "days": 61.258101851851855,
+            "emissions": 320,
+            "episodes": 320,
+            "failures": [],
+            "missed": 0,
+            "p50_p95_seconds": [
+              1.0,
+              1.0
+            ],
+            "pessimistic_burden": 0.0,
+            "positive_runs": 320,
+            "precision": 1.0,
+            "precision_95": {
+              "bounds": [
+                1.0,
+                1.0
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "recall": 1.0,
+            "recall_95": {
+              "bounds": [
+                1.0,
+                1.0
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "runs": 1600,
+            "useful": 320,
+            "visibility_hours": {
+              "full": 2000.0,
+              "partial": 0.0,
+              "unknown": 0.0
+            }
+          }
+        },
+        "fulfilment_delay": {
+          "gain_95": {
+            "bounds": [
+              0.0,
+              0.0
+            ],
+            "draws": 1000,
+            "excluded": 0
+          },
+          "profiles": {
+            "benign_spike": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "checkout_timeout": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "combined_pressure": {
+              "episodes": 160,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 162,
+                "useful": 160
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 162,
+                "useful": 160
+              }
+            },
+            "deployment_regression": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "payment_latency": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "rising_demand": {
+              "episodes": 160,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 214,
+                "useful": 160
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 214,
+                "useful": 160
+              }
+            },
+            "slow_worker": {
+              "episodes": 160,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 161,
+                "useful": 160
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 160,
+                "useful": 160
+              }
+            },
+            "spontaneous_recovery": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "steady": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "telemetry_gap": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            }
+          },
+          "v7": {
+            "burden": 0.8549294980014669,
+            "burden_95": {
+              "bounds": [
+                0.6749417921317279,
+                1.0348834408643555
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "counts": {
+              "repeated": 57,
+              "useful": 480
+            },
+            "coverage": 0.8000659722222222,
+            "days": 66.67216435185185,
+            "emissions": 537,
+            "episodes": 480,
+            "failures": [],
+            "missed": 0,
+            "p50_p95_seconds": [
+              1.0,
+              1.0
+            ],
+            "pessimistic_burden": 0.8549294980014669,
+            "positive_runs": 480,
+            "precision": 0.8938547486033519,
+            "precision_95": {
+              "bounds": [
+                0.8743169398907104,
+                0.9142857142857143
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "recall": 1.0,
+            "recall_95": {
+              "bounds": [
+                1.0,
+                1.0
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "runs": 1600,
+            "useful": 480
+          },
+          "v75": {
+            "burden": 0.826847243287121,
+            "burden_95": {
+              "bounds": [
+                0.6496936840716704,
+                1.0039907058506863
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "counts": {
+              "repeated": 56,
+              "useful": 480
+            },
+            "coverage": 0.8127256944444444,
+            "days": 67.72714120370371,
+            "emissions": 536,
+            "episodes": 480,
+            "failures": [],
+            "missed": 0,
+            "p50_p95_seconds": [
+              6.0,
+              6.0
+            ],
+            "pessimistic_burden": 0.826847243287121,
+            "positive_runs": 480,
+            "precision": 0.8955223880597015,
+            "precision_95": {
+              "bounds": [
+                0.8759124087591241,
+                0.916030534351145
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "recall": 1.0,
+            "recall_95": {
+              "bounds": [
+                1.0,
+                1.0
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "runs": 1600,
+            "useful": 480,
+            "visibility_hours": {
+              "full": 1956.4305555555557,
+              "partial": 35.77777777777778,
+              "unknown": 7.791666666666667
+            }
+          }
+        }
+      },
+      "diagnostic": {
+        "burden": 5.502830362991954,
+        "burden_95": {
+          "bounds": [
+            5.248720227624896,
+            5.756963081832021
+          ],
+          "draws": 1000,
+          "excluded": 0
+        },
+        "counts": {
+          "ongoing": 131,
+          "repeated": 143,
+          "unmatched": 181,
+          "useful": 476
+        },
+        "coverage": 0.9922166666666667,
+        "days": 82.68472222222222,
+        "emissions": 931,
+        "episodes": 480,
+        "failures": [
+          "precision",
+          "burden"
+        ],
+        "missed": 4,
+        "opportunities": 480,
+        "p50_p95_seconds": [
+          544.0,
+          589.0
+        ],
+        "pessimistic_burden": 5.502830362991954,
+        "positive_runs": 480,
+        "precision": 0.5112781954887218,
+        "precision_95": {
+          "bounds": [
+            0.4994557834850311,
+            0.5230769230769231
+          ],
+          "draws": 1000,
+          "excluded": 0
+        },
+        "recall": 0.9916666666666667,
+        "recall_95": {
+          "bounds": [
+            0.9833333333333333,
+            0.9979166666666667
+          ],
+          "draws": 1000,
+          "excluded": 0
+        },
+        "recall_observable": 0.9916666666666667,
+        "runs": 1600,
+        "useful": 476
+      },
+      "drift": {
+        "arrival_rate_300": 1547,
+        "completion_rate_300": 2788,
+        "depth": 5069,
+        "p95_ms_300": 862,
+        "service_s_300": 7175
+      },
+      "forecast": {
+        "gain_95": {
+          "bounds": [
+            0.6270833333333333,
+            0.6541666666666667
+          ],
+          "draws": 1000,
+          "excluded": 0
+        },
+        "profiles": {
+          "benign_spike": {
+            "episodes": 0,
+            "runs": 160,
+            "v7": {
+              "censored": 0,
+              "emissions": 0,
+              "useful": 0
+            },
+            "v75": {
+              "censored": 0,
+              "emissions": 0,
+              "useful": 0
+            }
+          },
+          "checkout_timeout": {
+            "episodes": 0,
+            "runs": 160,
+            "v7": {
+              "censored": 0,
+              "emissions": 0,
+              "useful": 0
+            },
+            "v75": {
+              "censored": 0,
+              "emissions": 0,
+              "useful": 0
+            }
+          },
+          "combined_pressure": {
+            "episodes": 160,
+            "runs": 160,
+            "v7": {
+              "censored": 0,
+              "emissions": 12,
+              "useful": 12
+            },
+            "v75": {
+              "censored": 0,
+              "emissions": 160,
+              "useful": 160
+            }
+          },
+          "deployment_regression": {
+            "episodes": 0,
+            "runs": 160,
+            "v7": {
+              "censored": 0,
+              "emissions": 0,
+              "useful": 0
+            },
+            "v75": {
+              "censored": 0,
+              "emissions": 0,
+              "useful": 0
+            }
+          },
+          "payment_latency": {
+            "episodes": 0,
+            "runs": 160,
+            "v7": {
+              "censored": 0,
+              "emissions": 0,
+              "useful": 0
+            },
+            "v75": {
+              "censored": 0,
+              "emissions": 0,
+              "useful": 0
+            }
+          },
+          "rising_demand": {
+            "episodes": 160,
+            "runs": 160,
+            "v7": {
+              "censored": 0,
+              "emissions": 160,
+              "useful": 160
+            },
+            "v75": {
+              "censored": 0,
+              "emissions": 160,
+              "useful": 160
+            }
+          },
+          "slow_worker": {
+            "episodes": 160,
+            "runs": 160,
+            "v7": {
+              "censored": 0,
+              "emissions": 0,
+              "useful": 0
+            },
+            "v75": {
+              "censored": 0,
+              "emissions": 160,
+              "useful": 160
+            }
+          },
+          "spontaneous_recovery": {
+            "episodes": 0,
+            "runs": 160,
+            "v7": {
+              "censored": 0,
+              "emissions": 0,
+              "useful": 0
+            },
+            "v75": {
+              "censored": 0,
+              "emissions": 0,
+              "useful": 0
+            }
+          },
+          "steady": {
+            "episodes": 0,
+            "runs": 160,
+            "v7": {
+              "censored": 0,
+              "emissions": 0,
+              "useful": 0
+            },
+            "v75": {
+              "censored": 0,
+              "emissions": 0,
+              "useful": 0
+            }
+          },
+          "telemetry_gap": {
+            "episodes": 0,
+            "runs": 160,
+            "v7": {
+              "censored": 0,
+              "emissions": 0,
+              "useful": 0
+            },
+            "v75": {
+              "censored": 0,
+              "emissions": 0,
+              "useful": 0
+            }
+          }
+        },
+        "v7": {
+          "burden": 0.0,
+          "burden_95": {
+            "bounds": [
+              0.0,
+              0.0
+            ],
+            "draws": 1000,
+            "excluded": 0
+          },
+          "counts": {
+            "useful": 172
+          },
+          "coverage": 0.9781583333333332,
+          "days": 81.51319444444445,
+          "emissions": 172,
+          "episodes": 480,
+          "failures": [
+            "recall"
+          ],
+          "missed": 308,
+          "opportunities": 480,
+          "p50_p95_seconds": [
+            499.0,
+            559.0
+          ],
+          "pessimistic_burden": 0.0,
+          "positive_runs": 480,
+          "precision": 1.0,
+          "precision_95": {
+            "bounds": [
+              1.0,
+              1.0
+            ],
+            "draws": 1000,
+            "excluded": 0
+          },
+          "recall": 0.35833333333333334,
+          "recall_95": {
+            "bounds": [
+              0.3458333333333333,
+              0.3729166666666667
+            ],
+            "draws": 1000,
+            "excluded": 0
+          },
+          "recall_observable": 0.35833333333333334,
+          "runs": 1600,
+          "useful": 172
+        },
+        "v75": {
+          "burden": 0.0,
+          "burden_95": {
+            "bounds": [
+              0.0,
+              0.0
+            ],
+            "draws": 1000,
+            "excluded": 0
+          },
+          "counts": {
+            "useful": 480
+          },
+          "coverage": 0.9922166666666667,
+          "days": 82.68472222222222,
+          "emissions": 480,
+          "episodes": 480,
+          "failures": [],
+          "missed": 0,
+          "opportunities": 480,
+          "p50_p95_seconds": [
+            449.0,
+            544.0
+          ],
+          "pessimistic_burden": 0.0,
+          "positive_runs": 480,
+          "precision": 1.0,
+          "precision_95": {
+            "bounds": [
+              1.0,
+              1.0
+            ],
+            "draws": 1000,
+            "excluded": 0
+          },
+          "recall": 1.0,
+          "recall_95": {
+            "bounds": [
+              1.0,
+              1.0
+            ],
+            "draws": 1000,
+            "excluded": 0
+          },
+          "recall_observable": 1.0,
+          "runs": 1600,
+          "useful": 480
+        }
+      },
+      "loss": {
+        "delayed": 0,
+        "worker_gap": 5770
+      },
+      "runs": 1600,
+      "scored": 120666
+    },
+    "test_stress": {
+      "anomalies": 4825,
+      "calibration": {
+        "ap": 0.9140814527497966,
+        "brier": 0.0033534584357516007,
+        "constant": 0.01974518068878621,
+        "ece": 0.0010213299602375122,
+        "n": 80741,
+        "positive": 1626
+      },
+      "detection": {
+        "checkout_errors": {
+          "gain_95": {
+            "bounds": [
+              0.615625,
+              0.721875
+            ],
+            "draws": 1000,
+            "excluded": 0
+          },
+          "profiles": {
+            "benign_spike": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "checkout_timeout": {
+              "episodes": 160,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 160,
+                "useful": 103
+              }
+            },
+            "combined_pressure": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "deployment_regression": {
+              "episodes": 160,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 160,
+                "useful": 112
+              }
+            },
+            "payment_latency": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "rising_demand": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "slow_worker": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "spontaneous_recovery": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "steady": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "telemetry_gap": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            }
+          },
+          "v7": {
+            "burden": null,
+            "burden_95": {
+              "bounds": null,
+              "draws": 1000,
+              "excluded": 1000
+            },
+            "counts": {},
+            "coverage": 0.0,
+            "days": 0.0,
+            "emissions": 0,
+            "episodes": 320,
+            "failures": [
+              "exposure",
+              "precision",
+              "recall",
+              "burden"
+            ],
+            "missed": 320,
+            "p50_p95_seconds": null,
+            "pessimistic_burden": null,
+            "positive_runs": 320,
+            "precision": null,
+            "precision_95": {
+              "bounds": null,
+              "draws": 1000,
+              "excluded": 1000
+            },
+            "recall": 0.0,
+            "recall_95": {
+              "bounds": [
+                0.0,
+                0.0
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "runs": 1600,
+            "useful": 0
+          },
+          "v75": {
+            "burden": 1.8958375999431585,
+            "burden_95": {
+              "bounds": [
+                1.6069614096565783,
+                2.2208176209278174
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "counts": {
+              "unmatched": 105,
+              "useful": 215
+            },
+            "coverage": 0.6646138888888888,
+            "days": 55.38449074074074,
+            "emissions": 320,
+            "episodes": 320,
+            "failures": [
+              "precision",
+              "burden"
+            ],
+            "missed": 105,
+            "p50_p95_seconds": [
+              16.0,
+              231.0
+            ],
+            "pessimistic_burden": 1.8958375999431585,
+            "positive_runs": 320,
+            "precision": 0.671875,
+            "precision_95": {
+              "bounds": [
+                0.615625,
+                0.721875
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "recall": 0.671875,
+            "recall_95": {
+              "bounds": [
+                0.615625,
+                0.721875
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "runs": 1600,
+            "useful": 215,
+            "visibility_hours": {
+              "full": 0.0,
+              "partial": 1844.4444444444443,
+              "unknown": 155.55555555555554
+            }
+          }
+        },
+        "checkout_latency": {
+          "gain_95": {
+            "bounds": [
+              0.953125,
+              0.9875
+            ],
+            "draws": 1000,
+            "excluded": 0
+          },
+          "profiles": {
+            "benign_spike": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "checkout_timeout": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "combined_pressure": {
+              "episodes": 160,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 160,
+                "useful": 155
+              }
+            },
+            "deployment_regression": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "payment_latency": {
+              "episodes": 160,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 160,
+                "useful": 156
+              }
+            },
+            "rising_demand": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "slow_worker": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "spontaneous_recovery": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "steady": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "telemetry_gap": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            }
+          },
+          "v7": {
+            "burden": null,
+            "burden_95": {
+              "bounds": null,
+              "draws": 1000,
+              "excluded": 1000
+            },
+            "counts": {},
+            "coverage": 0.0,
+            "days": 0.0,
+            "emissions": 0,
+            "episodes": 320,
+            "failures": [
+              "exposure",
+              "precision",
+              "recall",
+              "burden"
+            ],
+            "missed": 320,
+            "p50_p95_seconds": null,
+            "pessimistic_burden": null,
+            "positive_runs": 320,
+            "precision": null,
+            "precision_95": {
+              "bounds": null,
+              "draws": 1000,
+              "excluded": 1000
+            },
+            "recall": 0.0,
+            "recall_95": {
+              "bounds": [
+                0.0,
+                0.0
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "runs": 1600,
+            "useful": 0
+          },
+          "v75": {
+            "burden": 0.1625003657094136,
+            "burden_95": {
+              "bounds": [
+                0.07222162446778836,
+                0.27083339809430995
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "counts": {
+              "unmatched": 9,
+              "useful": 311
+            },
+            "coverage": 0.6646138888888888,
+            "days": 55.38449074074074,
+            "emissions": 320,
+            "episodes": 320,
+            "failures": [],
+            "missed": 9,
+            "p50_p95_seconds": [
+              6.0,
+              218.5
+            ],
+            "pessimistic_burden": 0.1625003657094136,
+            "positive_runs": 320,
+            "precision": 0.971875,
+            "precision_95": {
+              "bounds": [
+                0.953125,
+                0.9875
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "recall": 0.971875,
+            "recall_95": {
+              "bounds": [
+                0.953125,
+                0.9875
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "runs": 1600,
+            "useful": 311,
+            "visibility_hours": {
+              "full": 0.0,
+              "partial": 1844.4444444444443,
+              "unknown": 155.55555555555554
+            }
+          }
+        },
+        "fulfilment_delay": {
+          "gain_95": {
+            "bounds": [
+              0.96875,
+              0.99171875
+            ],
+            "draws": 1000,
+            "excluded": 0
+          },
+          "profiles": {
+            "benign_spike": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "checkout_timeout": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "combined_pressure": {
+              "episodes": 160,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 161,
+                "useful": 155
+              }
+            },
+            "deployment_regression": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "payment_latency": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "rising_demand": {
+              "episodes": 160,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 210,
+                "useful": 160
+              }
+            },
+            "slow_worker": {
+              "episodes": 160,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 160,
+                "useful": 156
+              }
+            },
+            "spontaneous_recovery": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "steady": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            },
+            "telemetry_gap": {
+              "episodes": 0,
+              "runs": 160,
+              "v7": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              },
+              "v75": {
+                "censored": 0,
+                "emissions": 0,
+                "useful": 0
+              }
+            }
+          },
+          "v7": {
+            "burden": null,
+            "burden_95": {
+              "bounds": null,
+              "draws": 1000,
+              "excluded": 1000
+            },
+            "counts": {},
+            "coverage": 0.0,
+            "days": 0.0,
+            "emissions": 0,
+            "episodes": 480,
+            "failures": [
+              "exposure",
+              "precision",
+              "recall",
+              "burden"
+            ],
+            "missed": 480,
+            "p50_p95_seconds": null,
+            "pessimistic_burden": null,
+            "positive_runs": 480,
+            "precision": null,
+            "precision_95": {
+              "bounds": null,
+              "draws": 1000,
+              "excluded": 1000
+            },
+            "recall": 0.0,
+            "recall_95": {
+              "bounds": [
+                0.0,
+                0.0
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "runs": 1600,
+            "useful": 0
+          },
+          "v75": {
+            "burden": 1.078151419545238,
+            "burden_95": {
+              "bounds": [
+                0.8619793543566769,
+                1.3123258276704628
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "counts": {
+              "repeated": 51,
+              "unmatched": 9,
+              "useful": 471
+            },
+            "coverage": 0.6678097222222222,
+            "days": 55.650810185185186,
+            "emissions": 531,
+            "episodes": 480,
+            "failures": [
+              "burden"
+            ],
+            "missed": 9,
+            "p50_p95_seconds": [
+              6.0,
+              61.0
+            ],
+            "pessimistic_burden": 1.078151419545238,
+            "positive_runs": 480,
+            "precision": 0.8870056497175142,
+            "precision_95": {
+              "bounds": [
+                0.8653074291833491,
+                0.9085801030089455
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "recall": 0.98125,
+            "recall_95": {
+              "bounds": [
+                0.96875,
+                0.99171875
+              ],
+              "draws": 1000,
+              "excluded": 0
+            },
+            "runs": 1600,
+            "useful": 471,
+            "visibility_hours": {
+              "full": 0.0,
+              "partial": 1835.213888888889,
+              "unknown": 164.7861111111111
+            }
+          }
+        }
+      },
+      "diagnostic": {
+        "burden": 4.017363179845093,
+        "burden_95": {
+          "bounds": [
+            3.7144208080466017,
+            4.331078982093798
+          ],
+          "draws": 1000,
+          "excluded": 0
+        },
+        "counts": {
+          "late": 34,
+          "ongoing": 133,
+          "repeated": 31,
+          "unmatched": 97,
+          "useful": 368
+        },
+        "coverage": 0.8811749999999999,
+        "days": 73.43125,
+        "emissions": 663,
+        "episodes": 480,
+        "failures": [
+          "precision",
+          "burden"
+        ],
+        "missed": 112,
+        "opportunities": 401,
+        "p50_p95_seconds": [
+          519.0,
+          584.0
+        ],
+        "pessimistic_burden": 4.017363179845093,
+        "positive_runs": 480,
+        "precision": 0.555052790346908,
+        "precision_95": {
+          "bounds": [
+            0.5325551597461873,
+            0.5787249550276037
+          ],
+          "draws": 1000,
+          "excluded": 0
+        },
+        "recall": 0.7666666666666667,
+        "recall_95": {
+          "bounds": [
+            0.73125,
+            0.8041666666666667
+          ],
+          "draws": 1000,
+          "excluded": 0
+        },
+        "recall_observable": 0.9177057356608479,
+        "runs": 1600,
+        "useful": 368
+      },
+      "drift": {
+        "arrival_rate_300": 1548,
+        "completion_rate_300": 2791,
+        "depth": 5061,
+        "p95_ms_300": 972,
+        "service_s_300": 7166
+      },
+      "forecast": {
+        "gain_95": {
+          "bounds": [
+            0.6770833333333334,
+            0.7542187499999999
+          ],
+          "draws": 1000,
+          "excluded": 0
+        },
+        "profiles": {
+          "benign_spike": {
+            "episodes": 0,
+            "runs": 160,
+            "v7": {
+              "censored": 0,
+              "emissions": 0,
+              "useful": 0
+            },
+            "v75": {
+              "censored": 0,
+              "emissions": 0,
+              "useful": 0
+            }
+          },
+          "checkout_timeout": {
+            "episodes": 0,
+            "runs": 160,
+            "v7": {
+              "censored": 0,
+              "emissions": 0,
+              "useful": 0
+            },
+            "v75": {
+              "censored": 0,
+              "emissions": 0,
+              "useful": 0
+            }
+          },
+          "combined_pressure": {
+            "episodes": 160,
+            "runs": 160,
+            "v7": {
+              "censored": 0,
+              "emissions": 0,
+              "useful": 0
+            },
+            "v75": {
+              "censored": 0,
+              "emissions": 116,
+              "useful": 115
+            }
+          },
+          "deployment_regression": {
+            "episodes": 0,
+            "runs": 160,
+            "v7": {
+              "censored": 0,
+              "emissions": 0,
+              "useful": 0
+            },
+            "v75": {
+              "censored": 0,
+              "emissions": 0,
+              "useful": 0
+            }
+          },
+          "payment_latency": {
+            "episodes": 0,
+            "runs": 160,
+            "v7": {
+              "censored": 0,
+              "emissions": 0,
+              "useful": 0
+            },
+            "v75": {
+              "censored": 0,
+              "emissions": 0,
+              "useful": 0
+            }
+          },
+          "rising_demand": {
+            "episodes": 160,
+            "runs": 160,
+            "v7": {
+              "censored": 0,
+              "emissions": 0,
+              "useful": 0
+            },
+            "v75": {
+              "censored": 0,
+              "emissions": 128,
+              "useful": 126
+            }
+          },
+          "slow_worker": {
+            "episodes": 160,
+            "runs": 160,
+            "v7": {
+              "censored": 0,
+              "emissions": 0,
+              "useful": 0
+            },
+            "v75": {
+              "censored": 0,
+              "emissions": 104,
+              "useful": 103
+            }
+          },
+          "spontaneous_recovery": {
+            "episodes": 0,
+            "runs": 160,
+            "v7": {
+              "censored": 0,
+              "emissions": 0,
+              "useful": 0
+            },
+            "v75": {
+              "censored": 0,
+              "emissions": 0,
+              "useful": 0
+            }
+          },
+          "steady": {
+            "episodes": 0,
+            "runs": 160,
+            "v7": {
+              "censored": 0,
+              "emissions": 0,
+              "useful": 0
+            },
+            "v75": {
+              "censored": 0,
+              "emissions": 0,
+              "useful": 0
+            }
+          },
+          "telemetry_gap": {
+            "episodes": 0,
+            "runs": 160,
+            "v7": {
+              "censored": 0,
+              "emissions": 0,
+              "useful": 0
+            },
+            "v75": {
+              "censored": 0,
+              "emissions": 0,
+              "useful": 0
+            }
+          }
+        },
+        "v7": {
+          "burden": null,
+          "burden_95": {
+            "bounds": null,
+            "draws": 1000,
+            "excluded": 1000
+          },
+          "counts": {},
+          "coverage": 0.0,
+          "days": 0.0,
+          "emissions": 0,
+          "episodes": 480,
+          "failures": [
+            "exposure",
+            "precision",
+            "burden"
+          ],
+          "missed": 480,
+          "opportunities": 0,
+          "p50_p95_seconds": null,
+          "pessimistic_burden": null,
+          "positive_runs": 480,
+          "precision": null,
+          "precision_95": {
+            "bounds": null,
+            "draws": 1000,
+            "excluded": 1000
+          },
+          "recall": 0.0,
+          "recall_95": {
+            "bounds": [
+              0.0,
+              0.0
+            ],
+            "draws": 1000,
+            "excluded": 0
+          },
+          "recall_observable": null,
+          "runs": 1600,
+          "useful": 0
+        },
+        "v75": {
+          "burden": 0.05447272108264533,
+          "burden_95": {
+            "bounds": [
+              0.0,
+              0.10897847344146845
+            ],
+            "draws": 1000,
+            "excluded": 0
+          },
+          "counts": {
+            "late": 2,
+            "unmatched": 2,
+            "useful": 344
+          },
+          "coverage": 0.8811749999999999,
+          "days": 73.43125,
+          "emissions": 348,
+          "episodes": 480,
+          "failures": [],
+          "missed": 136,
+          "opportunities": 401,
+          "p50_p95_seconds": [
+            434.0,
+            568.2499999999998
+          ],
+          "pessimistic_burden": 0.05447272108264533,
+          "positive_runs": 480,
+          "precision": 0.9885057471264368,
+          "precision_95": {
+            "bounds": [
+              0.9767407860737114,
+              1.0
+            ],
+            "draws": 1000,
+            "excluded": 0
+          },
+          "recall": 0.7166666666666667,
+          "recall_95": {
+            "bounds": [
+              0.6770833333333334,
+              0.7542187499999999
+            ],
+            "draws": 1000,
+            "excluded": 0
+          },
+          "recall_observable": 0.85785536159601,
+          "runs": 1600,
+          "useful": 344
+        }
+      },
+      "loss": {
+        "delayed": 214400,
+        "dropped": 225600,
+        "duplicates": 136000,
+        "worker_gap": 3907
+      },
+      "runs": 1600,
+      "scored": 107341
+    }
+  }
+}

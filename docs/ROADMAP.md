@@ -4,6 +4,10 @@
 
 `main` is the product line. [`PFA`](https://github.com/Hamza-Lakehayli/AiOps/tree/PFA) preserves the academic V6 snapshot. Release names describe scope, not dates or permission to deploy. Each milestone ends with a written decision, even when a proposed capability fails its gate.
 
+**Current decision — V7.5: hold, shadow only.** The [matched study](v75-results.md) found 100% and 91.04% forecast recall on two simulated clean regimes, falling to 71.67% and 63.54% under impaired collection. Incident notifications still exceeded the operating budget. No live promotion or intervention is authorized.
+
+**Next gate — V7.5.1: alert quality and delay.** Separate early advisory signals from confirmed pages. Test escalation on worsening conditions against fixed reminders: 305 of 305 non-useful delay pages in the clean alternating regime were repeats. Preserve initial notifications, independent recovery and visibility alarms. Requalify with new traffic, previously unseen disturbance shapes and a timed read-only service trial before advancing to V8. Keep the archived V7.5 thresholds and assessment unchanged.
+
 ## Release sequence
 
 | Milestone | Operator outcome | Evidence required to advance |

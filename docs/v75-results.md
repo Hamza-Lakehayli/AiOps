@@ -2,6 +2,48 @@
 
 [Feuille de route](ROADMAP.md) · [Plan et critères fixés avant l’évaluation](plans/v75-reliability.md) · [Exploitation V7](v7-operations.md)
 
+**Décision `hold` : conserver V7.5 en observation.** La prévision des retards satisfait les critères hors ligne. La détection des incidents en cours échoue sur la précision et la charge de notification. Aucune politique automatique n’est activée. [Résultats agrégés vérifiables](evidence/v75-reliability01.json).
+
+## Test indépendant : prévision des retards
+
+Chaque régime comprend 1 600 charges virtuelles inédites, dont 480 avec retard confirmé. Chaque charge est également rejouée avec pertes, retards, doublons et coupure. Les 6 400 lignes appariées représentent donc **3 200 charges indépendantes**, pas 6 400. Les deux moteurs reçoivent la même demande et les mêmes perturbations. La référence est recalculée sur ces charges, pas reprise du test initial de V7.
+
+| Trafic et collecte | Utiles V7 / 480 | Utiles V7.5 / 480 | Rappel V7.5 | Précision V7.5 | Avance médiane | Non utiles / jour |
+|---|---:|---:|---:|---:|---:|---:|
+| Régulier | 172 | 480 | 100 % | 480/480 = 100 % | 449 s | 0 |
+| Alterné | 155 | 437 | 91,04 % | 437/451 = 96,90 % | 489 s | 0,17 |
+| Régulier, collecte dégradée | 0 | 344 | 71,67 % | 344/348 = 98,85 % | 434 s | 0,05 |
+| Alterné, collecte dégradée | 0 | 305 | 63,54 % | 305/325 = 93,85 % | 484 s | 0,27 |
+
+Sur les deux tests sans dégradation supplémentaire, les gains de rappel sont de **64,17** et **58,75 points** ; leurs intervalles à 95 % valent respectivement [62,71 ; 65,42] et [56,25 ; 60,83]. Les 1 000 rééchantillonnages appariés par charge, stratifiés par profil, n’ont exclu aucun tirage pour ces écarts. Les 100 % sur le trafic régulier concernent les scénarios simulés de cette étude. La même famille de simulateurs sert à l’apprentissage et au test ; des graines inédites ne démontrent pas une généralisation à des services réels.
+
+Avec pertes, V7 s’abstient partout : sa précision est indéfinie. V7.5 dispose de 401 puis 391 occasions exploitables sur 480 ; le rappel **conditionnel** atteint 85,79 % et 78,01 %. Le rappel global du tableau compte également les épisodes sans occasion. Le seuil de 65 % concerne les tests sans perturbation supplémentaire. Sur le trafic alterné dégradé, le modèle manque 175 épisodes au total, dont 89 sans occasion. Il anticipe 82/160 ralentissements isolés et 129/160 hausses progressives de demande. Ces différences justifient des tests sur d’autres formes de charge.
+
+Sur les fenêtres étiquetées et calculables, le score de Brier vaut 0,00404 contre 0,02487 pour la fréquence constante en trafic régulier et 0,00572 contre 0,02539 en trafic alterné. Sur ce dernier, 9 662 des 120 569 fenêtres calculées sortent de la bande d’apprentissage pour le temps de séjour médian sur cinq minutes. Ce compteur inclut les fenêtres qui se chevauchent ; il ne mesure pas un nombre d’incidents.
+
+## Détection des incidents en cours : pourquoi le déploiement est refusé
+
+Le rappel ci-dessous exige une première notification entre confirmation et rétablissement du témoin. Une répétition pendant le même épisode consomme du budget sans donner un second crédit. Chaque cellule indique **utiles / épisodes ; précision ; notifications non utiles par jour admissible**.
+
+| Régime | Erreurs de commande | Latence de commande | Retard de traitement |
+|---|---|---|---|
+| Régulier | 320/320 ; 100 % ; 0 | 320/320 ; 100 % ; 0 | 480/480 ; 89,55 % ; 0,83 |
+| Alterné | 320/320 ; 100 % ; 0 | 320/320 ; 100 % ; 0 | 480/480 ; **61,15 % ; 4,54** |
+| Régulier dégradé | 215/320 ; **67,19 % ; 1,90** | 311/320 ; 97,19 % ; 0,16 | 471/480 ; 88,70 % ; **1,08** |
+| Alterné dégradé | 296/320 ; 92,50 % ; 0,72 | 296/320 ; 92,50 % ; 0,73 | 473/480 ; **61,43 % ; 5,45** |
+
+**Premier problème : les rappels.** En trafic alterné sans perte, les 305 notifications de retard non utiles sont toutes des répétitions. Avec pertes, 281 des 297 notifications non utiles sont répétées et 16 sont sans correspondance. Le protocole simule l’absence d’acquittement opérateur ; ce n’est pas une mesure de fatigue réelle du personnel.
+
+**Deuxième problème : les signaux partiels.** Sur les erreurs en régime régulier dégradé, 105 des 320 notifications ne sont pas appariées à un épisode confirmé : 57 dans le profil de temporisation et 48 après régression. Il faut distinguer dans une nouvelle étude les signaux prématurés, les vrais faux positifs et les notifications postérieures au rétablissement. La simple absence de correspondance ne permet pas d’attribuer une cause.
+
+Les expositions de détection vont de 33,10 à 67,73 jours admissibles par cellule. Le P95 virtuel de confirmation → notification des retards est de 6 s sans dégradation, puis 61 et 66 s avec dégradation. La latence réelle de bout en bout de V7.5 reste à mesurer. La couverture restaurée n’implique donc pas une détection assez rapide.
+
+### Décision suivante
+
+Tester sur de **nouvelles charges**, avant toute promotion : une notification initiale par incident, puis un rappel conditionné à une aggravation mesurable ou à une échéance d’escalade ; séparer les préalertes sous visibilité partielle des notifications confirmées. Conserver un rôle de suivi pour chaque épisode ouvert, mesurer les incidents manqués et le coût sur le même dénominateur. Comparer la généralisation sur des perturbations non vues et vérifier la latence sur un service instrumenté en observation. Ne pas retirer rétroactivement les répétitions du présent score.
+
+Le même résultat a été relu après vérification du sceau `3b4e26ee56255427c80fd519a63b1871311bf16314f9e0bd66581ae4eaa2b6bd`. Un contrôle distinct a réconcilié les 6 400 couples charge/état de collecte, les dénominateurs, les émissions, les expositions et les bornes d’avance. SHA-256 du [rapport agrégé](evidence/v75-reliability01.json) : `a602b3559bc8c66f5ea2c8c7c1390d331f2df1defea1961286da2acd123a06b6`.
+
 ## Ce qui change pour l’opérateur
 
 La voie V7.5 est consultative. Elle lit les mesures déjà admises et projetées, sans écrire dans le magasin de la plateforme, émettre de page, modifier un incident ou demander une réserve. L’interface de commande V7 conserve sa propre politique. Une sortie du modèle V7.5 ne peut pas la remplacer.

@@ -2,7 +2,7 @@
 
 **[Product roadmap: V7 → V10](docs/ROADMAP.md)** · Detection reliability, evidence-backed investigation, adaptive prevention and a staged company pilot.
 
-**[V7.5 reliability study](docs/v75-results.md)** · [Execution plan](docs/plans/v75-reliability.md). The V7.5 challenger runs separately in read-only shadow mode. It does not replace the live V7 model or issue control permits.
+**[V7.5 reliability study](docs/v75-results.md)** · [Execution plan](docs/plans/v75-reliability.md) · [Aggregate data](docs/evidence/v75-reliability01.json). Forecasting improved on matched simulated workloads, but incident notifications exceeded the operator budget. Decision: **hold**. V7.5 runs separately in read-only shadow mode; it does not replace the live V7 model or issue control permits.
 
 `main` is the development branch for the [V7 product specification](SPEC-v7.md) and [implementation plan](docs/plans/v7-incident-platform.md). It starts from the verified [academic V6 snapshot](https://github.com/Hamza-Lakehayli/AiOps/tree/PFA). V7 targets a separate reference shop and a reusable telemetry platform; its acceptance criteria are engineering targets, not production results.
 
