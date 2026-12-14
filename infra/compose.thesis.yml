@@ -1,0 +1,49 @@
+networks:
+  default:
+    internal: true
+volumes:
+  orders:
+x-service: &service
+  image: ${TRIAL_IMAGE:?isolated image required}
+  mem_limit: 256m
+  memswap_limit: 256m
+  cpus: 1.0
+  restart: "no"
+  read_only: true
+  tmpfs: ["/tmp:size=8m,mode=1777"]
+  healthcheck:
+    test: ["CMD", "python", "-B", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/live',timeout=2)"]
+    interval: 3s
+    timeout: 3s
+    retries: 20
+services:
+  payments:
+    <<: *service
+    command: ["payments"]
+    environment: [ORDERS_DIGEST]
+  orders:
+    <<: *service
+    command: ["orders"]
+    volumes: ["orders:/store"]
+    environment: [GATEWAY_DIGEST, OBSERVER_DIGEST, SIGNING, ORDERS]
+    depends_on:
+      payments: {condition: service_healthy}
+  gateway:
+    <<: *service
+    command: ["gateway"]
+    environment: [CUSTOMER_DIGEST, SESSION, GATEWAY]
+    depends_on:
+      orders: {condition: service_healthy}
+  worker:
+    <<: *service
+    command: ["worker"]
+    volumes: ["orders:/store"]
+    tmpfs: ["/scratch:size=64m,mode=0700,uid=65534,gid=65534"]
+    healthcheck: {disable: true}
+    depends_on:
+      orders: {condition: service_healthy}
+  observer:
+    <<: *service
+    command: ["observer"]
+    environment: [CUSTOMER, OBSERVER]
+    healthcheck: {disable: true}
