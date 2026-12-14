@@ -26,6 +26,8 @@ from .emitter import SCENARIOS, DEFAULT_SCENARIO as DEFAULT_SYNTHETIC, build_sce
 from .lakehouse_source import load_export
 from .warning_timing import summarize
 from .continuous_scoring import ContinuousScorer
+from .continuous import manifest,segment
+from .checkpoint import Checkpoint
 
 
 ACTIVE_STATES = {"starting", "warming_up", "running", "draining"}
@@ -101,6 +103,9 @@ class RunRecord:
     worker: threading.Thread | None = None
     publisher_result: dict[str, Any] | None = None
     consumer_result: dict[str, Any] | None = None
+    progress: dict[str,Any] | None = None
+    elapsed: float = 0
+    segment_start: float | None = None
 
     @property
     def scored_variants(self):
@@ -150,6 +155,8 @@ class RunService:
         self._broker_cache: tuple[float, dict[str, Any] | None, str | None] = (0.0, None, None)
         self._model_state = "not_loaded"
         self._model_error: str | None = None
+        self.checkpoint = Checkpoint(self.artifacts)
+        self._inventory = None
 
     def _broker_status(self, *, force: bool = False) -> dict[str, Any]:
         now = time.monotonic()
@@ -232,12 +239,31 @@ class RunService:
             "qwen_full_allowed": self._qwen_allowed,
         }
 
+    def continuous_status(self):
+        try:
+            if self._inventory is None:
+                self._inventory = manifest(self.artifacts)
+            saved = self.checkpoint.load(self._inventory)
+            return dict(self._inventory,ready=True,progress=saved["summary"] if saved else None)
+        except (OSError,ValueError,KeyError,sqlite3.Error):
+            return dict(ready=False,error="Période BGL absente ou point de reprise incompatible.")
+
+    def rewind(self):
+        with self._lock:
+            if self._active and self._active.state in ACTIVE_STATES:
+                raise ServiceError(409,"Rejeu actif.")
+            self.checkpoint.reset()
+            if self._last and self._last.source=="bgl-continuous":
+                self._active = self._last = None
+            self._inventory = None
+            return dict(reset=True)
+
     def start(self, *, mode: str = "models", source: str = "bgl",
-              scenario_name: str | None = None) -> dict[str, Any]:
+              scenario_name: str | None = None,rate: int = 200) -> dict[str, Any]:
         with self._lock:
             if mode not in ("models", "full", "monitor"):
                 raise ServiceError(422, "Mode de rejeu inconnu.")
-            if source not in ("bgl", "synthetic", "delta") or (
+            if source not in ("bgl", "synthetic", "delta","bgl-continuous") or (
                 scenario_name is not None and (source != "synthetic" or scenario_name not in SCENARIOS)
             ):
                 raise ServiceError(422, "Source ou scénario inconnu.")
@@ -256,7 +282,21 @@ class RunService:
                 except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
                     raise ServiceError(503, f"Règle BGL indisponible: {_safe_error(exc)}") from exc
             logs = references = None
-            if source == "synthetic":
+            saved = None
+            if source=="bgl-continuous":
+                if mode!="monitor" or type(rate)!=int or rate not in (50,200,500):
+                    raise ServiceError(422,"Mode ou vitesse non pris en charge.")
+                try:
+                    self._inventory = manifest(self.artifacts)
+                    saved = self.checkpoint.load(self._inventory)
+                    previous = saved["cohort"] if saved else {}
+                    if previous.get("finished"):
+                        raise ServiceError(409,"Rejeu terminé. Recommencez explicitement.")
+                    scenario = segment(self.artifacts,self._inventory,rate,previous.get("last_tick"),previous.get("last_key"))
+                    scenario["resume"] = saved
+                except (ValueError,OSError,KeyError,sqlite3.Error) as exc:
+                    raise ServiceError(409,"Source ou point de reprise incompatible.") from exc
+            elif source == "synthetic":
                 scenario, logs, references = build_scenario(scenario_name or DEFAULT_SYNTHETIC)
             else:
                 try:
@@ -279,7 +319,7 @@ class RunService:
                 raise ServiceError(503, f"Kafka indisponible: {broker['error']}")
             run_id = uuid.uuid4().hex
             run = RunRecord(
-                run_id=run_id,
+                run_id=saved["uid"] if saved else run_id,
                 topic=topic_for_run(run_id),
                 scenario=scenario,
                 mode=mode,
@@ -287,6 +327,13 @@ class RunService:
                 input_logs=logs,
                 input_references=references,
             )
+            if saved:
+                run.elapsed = saved["elapsed"]
+                run.progress = saved["summary"]
+                run.logs_sent = run.logs_consumed = run.progress["logs"]
+                run.cursor_epoch = run.progress["watermark"]
+                run.decisions = run.progress["decisions"]
+                run.ticks_consumed = run.progress["ticks"]
             if mode == "full":
                 from .qwen_worker import QwenWorker
 
@@ -426,6 +473,9 @@ class RunService:
         if run.mode == "full":
             variants.append("qwen")
         return {
+            "continuous":run.progress,
+            "elapsed_seconds":run.elapsed+(time.monotonic()-run.segment_start if run.segment_start else 0),
+            "lag":max(0,run.logs_sent-run.logs_consumed),
             "run_id": run.run_id,
             "topic": run.topic,
             "state": run.state,
@@ -491,6 +541,9 @@ class RunService:
         return scenario.get("speed_multiplier", 60.0)
 
     def _run_worker(self, run: RunRecord) -> None:
+        if run.source=="bgl-continuous":
+            self._continuous_worker(run)
+            return
         consumer_thread: threading.Thread | None = None
         try:
             scenario = run.scenario
@@ -587,6 +640,58 @@ class RunService:
             with self._lock:
                 if self._active is run and run.state in TERMINAL_STATES:
                     self._active = run
+
+    def _continuous_worker(self,run):
+        scenario = run.scenario
+        segment_id = run.topic.rsplit("-",1)[-1]
+        errors,received = [],{}
+        run.segment_start = time.monotonic()
+        thread = None
+        try:
+            scorer = self._load_scorer(run)
+            self.checkpoint.restore(scenario.pop("resume"),scorer)
+            if self._topic_creator(self.bootstrap,segment_id,timeout=15)!=run.topic:
+                raise ValueError("Unexpected topic")
+            def commit():
+                self.checkpoint.save(scenario,run.run_id,scorer,run.elapsed+time.monotonic()-run.segment_start)
+                with self._lock:
+                    run.progress = scorer.summary()
+            def consume_one(envelope):
+                self._on_consumed(run,scorer,envelope)
+                if envelope["seq"]%4096==0:
+                    commit()
+                elif envelope["seq"]%100==0:
+                    with self._lock:
+                        run.progress = scorer.summary()
+            def consume():
+                try:
+                    received.update(self._consumer(self.bootstrap,run.topic,segment_id,scenario,
+                                    stop_event=run.stop_event,on_envelope=consume_one,timeout=120))
+                except Exception as exc:
+                    errors.append(exc)
+                    run.stop_event.set()
+            self._set_state(run,"running")
+            thread = threading.Thread(target=consume,daemon=True)
+            thread.start()
+            sent = self._publisher(self.bootstrap,run.topic,segment_id,scenario["expected"](),scenario,
+                                   stop_event=run.stop_event,on_ack=lambda e:self._on_ack(run,e),timeout=60)
+            thread.join(125)
+            if thread.is_alive() or errors:
+                raise RuntimeError("Consumer interrupted")
+            if not run.stop_event.is_set() and (not sent["completed"] or not received["completed"]
+                    or sent["acked_logs"]!=received["log_count"] or scorer.cohort.total!=scenario["logs_total"]):
+                raise ValueError("Incomplete BGL transport")
+            commit()
+            self._set_state(run,"completed" if scorer.cohort.finished else "stopped")
+        except Exception as exc:
+            run.stop_event.set()
+            if thread and thread.is_alive():
+                thread.join(5)
+            run.error = _safe_error(exc)
+            self._set_state(run,"failed")
+        finally:
+            run.elapsed += time.monotonic()-run.segment_start
+            run.segment_start = None
 
     def _on_ack(self, run: RunRecord, envelope: dict[str, Any]) -> None:
         if envelope.get("kind") != "log":
