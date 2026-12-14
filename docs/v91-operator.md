@@ -15,12 +15,28 @@ Omettre `--shop` sans profil V7 et `--advisor nvidia` pour les analyses automati
 
 1. Dans [Vue d’ensemble](http://127.0.0.1:8790/#home), les quatre compteurs ouvrent les applications, incidents, prévisions et décisions. **À votre attention** montre les priorités. Les mesures du poste et les processus se trouvent sous les applications. Le badge **En direct** décrit la collecte du poste ; chaque service possède son propre état.
 2. Dans [Activité des agents](http://127.0.0.1:8790/#activity), filtrer par application et étape. Les dates proviennent des dossiers enregistrés. Les spécialistes sont synthétisés au moment où le registre de preuves est produit. Les anciens dossiers ne reçoivent pas de dates estimées pour les étapes manquantes.
-3. Dans **Incidents**, **Preuves et questions** ouvre une page dédiée. Les mesures et le dialogue restent visibles ensemble sur grand écran. Les liens mènent aux logs, aux dossiers de la même trace ou au plan exact. Le dossier se met à jour sans remplacer le champ de saisie.
+3. Dans **Incidents**, déplier le nom du signal pour lire le diagnostic et le rétablissement sur la même ligne. **Preuves et questions** ouvre la page d’enquête détaillée. Les mesures et le dialogue restent visibles ensemble sur grand écran. Les liens mènent aux logs, aux dossiers de la même trace ou au plan exact.
 4. Dans [Prévention](http://127.0.0.1:8790/#prevention), le signal concordant doit dater d’au plus 10 s pour le poste, les sondes HTTP et les prévisions, ou 60 s pour les flux documentés. Un changement de signal, un premier relevé normal ou un redémarrage suspend l’approbation de l’incident jusqu’à une nouvelle observation concordante. Le serveur contrôle de nouveau la fraîcheur à la confirmation. Le refus reste disponible sur les plans en attente. Aucune décision sur 8790 ne déclenche de commande.
 
 ![Dossier synthétique du catalogue, preuves et dialogue en mode sombre](evidence/v91-investigation.png)
 
 ## Explorer sans perdre le contexte
+
+### V9.1.2 · Incidents et comparaison des modèles
+
+Dans [Incidents](http://127.0.0.1:8790/#incidents), les alertes en cours précèdent les dossiers résolus. Filtrer par application ou par état. Cliquer sur une ligne, ou activer le bouton du signal avec Entrée ou Espace. Plusieurs dossiers peuvent rester dépliés pendant l’actualisation. La chronologie distingue l’heure de la première mesure défavorable de l’heure de confirmation et de la clôture. La durée de l’alerte n’est pas une mesure de l’indisponibilité client.
+
+**Comment et pourquoi ?** présente la source, la règle, les mesures et la conclusion. **Solution proposée** distingue une proposition du contrôle diagnostique et d’une correction réellement appliquée. **Retour à la normale** suit les trois observations saines nécessaires pour les dossiers génériques. Si plusieurs mécanismes restent plausibles, aucune correction unique n’est proposée. Les anciens dossiers conservent leurs données d’origine : pas de calcul rétroactif à partir des relevés actuels.
+
+Dans **Prévisions**, choisir une source :
+
+- [Suivi en direct](http://127.0.0.1:8790/#predictions) : estimations linéaires par indicateur, limites et dernière observation. L’état indique aussi les séries incomplètes, périmées ou déjà au seuil. V8.5 compare la dernière minute exploitable à son régime de référence. Ces deux sorties ne sont pas des probabilités d’incident. Les nouveaux dossiers figent la projection disponible avant le premier signal pour la même application, le même service, le même champ et le même seuil, et la référence de la minute précédente si disponible.
+- [Comparer les modèles](http://127.0.0.1:8790/#predictions//models) : sélectionner une minute du rejeu synthétique de la boutique. Les trois séries montrent le risque calibré de début de retard dans 5 à 10 minutes. À la minute 47, les estimations sont de 97,0 % (régression logistique V7), 97,5 % (gradient boosting V7) et 98,8 % (gradient boosting V7.5). Le retard débute 7 min 15 s plus tard. Un seul exemple ne mesure pas la précision. Le tableau distingue les marges brutes, les probabilités, les indices Isolation Forest et MAD, le temps de vidage et l’âge de tête projeté. Un résultat absent n’est pas zéro. Les seuils sont ceux de comparaison des études, pas des autorisations d’action.
+- [Boutique V7](http://127.0.0.1:8790/#predictions//shop) : ouvrir le profil avec la clé de lecture dans **Boutique V7** puis consulter les scores. La comparaison à la minute exige les modèles locaux vérifiés et suffisamment de télémétrie récente. Le délai FIFO, l’estimation empirique et la résorption spontanée V7.5.4 ont des significations distinctes. Pour les dossiers de retard, seuls les scores publiés 300 à 600 secondes avant le début sont admissibles. Les décisions V7 viennent du journal de la boutique ; les comparaisons complémentaires sont limitées aux 90 dernières publications de la session. Aucun score de la boutique n’est appliqué au CPU du poste ou aux sondes HTTP.
+
+![Comparaison des modèles sur une charge synthétique](evidence/v912-comparison.png)
+
+Pour reproduire le [rejeu publié](../ops86/static/forecast-example.json) avec les dossiers scellés `pilot02` et `reliability01` disponibles, lancer `python -m lab91.compare --verify`. Le générateur utilise la première répétition de test `rising_demand`, les extracteurs temporels de chaque version et les modèles figés. La vérité indépendante est jointe après le calcul des 16 instantanés. Le navigateur lit uniquement le résultat synthétique publié. Les forêts du banc BGL restent spécifiques à leurs journaux et à leur cible.
 
 ### V9.1.1 · « Quel impact ? »
 

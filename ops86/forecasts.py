@@ -8,6 +8,7 @@ from uuid import uuid4
 
 from .agent import covered, projection
 from .operations import expire, proposal
+from .predictions import outlook
 
 LIMIT = 200
 
@@ -16,6 +17,7 @@ class Forecasts:
     def __init__(self, path, now):
         self.path = path
         self.active = {}
+        self.outlooks = []
         self.history = deque(maxlen=LIMIT)
         self.settling = {}
         with closing(sqlite3.connect(path)) as db, db:
@@ -41,6 +43,7 @@ class Forecasts:
                        "(SELECT id FROM forecasts WHERE ended IS NOT NULL ORDER BY ended DESC,rowid DESC LIMIT ?)",(LIMIT,))
 
     def remove(self, app):
+        self.outlooks = [r for r in self.outlooks if r["app"]!=app]
         self.active = {k:f for k,f in self.active.items() if f["app"] != app}
         self.settling = {k:f for k,f in self.settling.items() if f["app"] != app}
         self.history = deque((f for f in self.history if f["app"] != app),maxlen=LIMIT)
@@ -55,11 +58,13 @@ class Forecasts:
 
     def update(self, streams, now):
         changes = []
+        current = []
         for app,service,points,field,limit in streams:
             key = app,service,field,limit
             values = sorted((p["at"],p[field]) for p in points
                             if now-60 <= p["at"] <= now and p.get(field) is not None)
             risk = projection(values,field,limit,now)
+            current.append(outlook(app,service,field,limit,values,now,risk))
             # A single dip ends the projection, but only fresh, sustained
             # observations can later confirm that this metric settled.
             settling = self.settling.get(key)
@@ -100,6 +105,7 @@ class Forecasts:
                 continue
             else:
                 old.update(risk)
+            old["published"] = now
             if risk["band"] == "imminent":
                 old.setdefault("imminent_since",risk["at"])
                 if risk["at"]-old["imminent_since"] >= 10 and "proposal" not in old:
@@ -108,4 +114,5 @@ class Forecasts:
                 old.pop("imminent_since",None)
                 expire(old,now)
             changes.append(old)
+        self.outlooks = current
         self.save(changes)

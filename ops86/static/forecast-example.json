@@ -1,0 +1,1039 @@
+{
+  "authority": false,
+  "fit_v7": "9b84ae61cc729ba7bc92082333601712c472f8464c093572b3fe1bdb3852279e",
+  "fit_v75": "9e158a7e351a2e280649a8683b04894fa96b2bb1bd4ebd043aec1e5290e3128b",
+  "observations": [
+    {
+      "depth": 0,
+      "models": [
+        {
+          "model": "v7_logistic",
+          "persistence": 2,
+          "probability": 0.011480244375276108,
+          "threshold": -1.0828253494796887,
+          "unit": "margin",
+          "value": -4.431624645449964
+        },
+        {
+          "model": "v7_boosting",
+          "persistence": 2,
+          "probability": 0.00016212289416953155,
+          "threshold": 0.9830213919157434,
+          "unit": "margin",
+          "value": -7.197853304981337
+        },
+        {
+          "model": "v7_drain",
+          "persistence": 2,
+          "probability": null,
+          "threshold": 584.0,
+          "unit": "seconds",
+          "value": null
+        },
+        {
+          "model": "v7_isolation",
+          "persistence": null,
+          "probability": null,
+          "threshold": null,
+          "unit": "index",
+          "value": 0.3106907269123419
+        },
+        {
+          "model": "v7_mad",
+          "persistence": null,
+          "probability": null,
+          "threshold": null,
+          "unit": "index",
+          "value": 0.0
+        },
+        {
+          "model": "v75_boosting",
+          "persistence": 2,
+          "probability": 1.2338419266802657e-05,
+          "probability_threshold": true,
+          "threshold": 0.8,
+          "unit": "margin",
+          "value": -8.422633309051568
+        },
+        {
+          "model": "v75_trend",
+          "persistence": null,
+          "probability": null,
+          "probability_threshold": false,
+          "threshold": null,
+          "unit": "seconds",
+          "value": null
+        }
+      ],
+      "tick": 2340
+    },
+    {
+      "depth": 0,
+      "models": [
+        {
+          "model": "v7_logistic",
+          "persistence": 2,
+          "probability": 0.013699327795310263,
+          "threshold": -1.0828253494796887,
+          "unit": "margin",
+          "value": -4.253766219063242
+        },
+        {
+          "model": "v7_boosting",
+          "persistence": 2,
+          "probability": 0.00023869026695157977,
+          "threshold": 0.9830213919157434,
+          "unit": "margin",
+          "value": -6.884109755734523
+        },
+        {
+          "model": "v7_drain",
+          "persistence": 2,
+          "probability": null,
+          "threshold": 584.0,
+          "unit": "seconds",
+          "value": null
+        },
+        {
+          "model": "v7_isolation",
+          "persistence": null,
+          "probability": null,
+          "threshold": null,
+          "unit": "index",
+          "value": 0.34087097319081394
+        },
+        {
+          "model": "v7_mad",
+          "persistence": null,
+          "probability": null,
+          "threshold": null,
+          "unit": "index",
+          "value": 0.0
+        },
+        {
+          "model": "v75_boosting",
+          "persistence": 2,
+          "probability": 1.5535842236473103e-05,
+          "probability_threshold": true,
+          "threshold": 0.8,
+          "unit": "margin",
+          "value": -8.251689893581803
+        },
+        {
+          "model": "v75_trend",
+          "persistence": null,
+          "probability": null,
+          "probability_threshold": false,
+          "threshold": null,
+          "unit": "seconds",
+          "value": null
+        }
+      ],
+      "tick": 2400
+    },
+    {
+      "depth": 1,
+      "models": [
+        {
+          "model": "v7_logistic",
+          "persistence": 2,
+          "probability": 0.024633125982088017,
+          "threshold": -1.0828253494796887,
+          "unit": "margin",
+          "value": -3.6595750451180895
+        },
+        {
+          "model": "v7_boosting",
+          "persistence": 2,
+          "probability": 0.007471545249437558,
+          "threshold": 0.9830213919157434,
+          "unit": "margin",
+          "value": -4.085595020229166
+        },
+        {
+          "model": "v7_drain",
+          "persistence": 2,
+          "probability": null,
+          "threshold": 584.0,
+          "unit": "seconds",
+          "value": 0.9433962264150942
+        },
+        {
+          "model": "v7_isolation",
+          "persistence": null,
+          "probability": null,
+          "threshold": null,
+          "unit": "index",
+          "value": 0.434356363556186
+        },
+        {
+          "model": "v7_mad",
+          "persistence": null,
+          "probability": null,
+          "threshold": null,
+          "unit": "index",
+          "value": 0.06359199999997145
+        },
+        {
+          "model": "v75_boosting",
+          "persistence": 2,
+          "probability": 2.1930553848516913e-05,
+          "probability_threshold": true,
+          "threshold": 0.8,
+          "unit": "margin",
+          "value": -7.995953624109182
+        },
+        {
+          "model": "v75_trend",
+          "persistence": null,
+          "probability": null,
+          "probability_threshold": false,
+          "threshold": null,
+          "unit": "seconds",
+          "value": null
+        }
+      ],
+      "tick": 2460
+    },
+    {
+      "depth": 1,
+      "models": [
+        {
+          "model": "v7_logistic",
+          "persistence": 2,
+          "probability": 0.057437118759067256,
+          "threshold": -1.0828253494796887,
+          "unit": "margin",
+          "value": -2.7842187381436516
+        },
+        {
+          "model": "v7_boosting",
+          "persistence": 2,
+          "probability": 0.009627873926085453,
+          "threshold": 0.9830213919157434,
+          "unit": "margin",
+          "value": -3.878208839573292
+        },
+        {
+          "model": "v7_drain",
+          "persistence": 2,
+          "probability": null,
+          "threshold": 584.0,
+          "unit": "seconds",
+          "value": 0.8771929824561404
+        },
+        {
+          "model": "v7_isolation",
+          "persistence": null,
+          "probability": null,
+          "threshold": null,
+          "unit": "index",
+          "value": 0.5087808521270268
+        },
+        {
+          "model": "v7_mad",
+          "persistence": null,
+          "probability": null,
+          "threshold": null,
+          "unit": "index",
+          "value": 0.18751799999972718
+        },
+        {
+          "model": "v75_boosting",
+          "persistence": 2,
+          "probability": 2.1930553848516913e-05,
+          "probability_threshold": true,
+          "threshold": 0.8,
+          "unit": "margin",
+          "value": -7.995953624109182
+        },
+        {
+          "model": "v75_trend",
+          "persistence": null,
+          "probability": null,
+          "probability_threshold": false,
+          "threshold": null,
+          "unit": "seconds",
+          "value": null
+        }
+      ],
+      "tick": 2520
+    },
+    {
+      "depth": 1,
+      "models": [
+        {
+          "model": "v7_logistic",
+          "persistence": 2,
+          "probability": 0.17488673537107355,
+          "threshold": -1.0828253494796887,
+          "unit": "margin",
+          "value": -1.545406668497078
+        },
+        {
+          "model": "v7_boosting",
+          "persistence": 2,
+          "probability": 0.026842831872647112,
+          "threshold": 0.9830213919157434,
+          "unit": "margin",
+          "value": -3.0325024830334684
+        },
+        {
+          "model": "v7_drain",
+          "persistence": 2,
+          "probability": null,
+          "threshold": 584.0,
+          "unit": "seconds",
+          "value": 0.7978723404255319
+        },
+        {
+          "model": "v7_isolation",
+          "persistence": null,
+          "probability": null,
+          "threshold": null,
+          "unit": "index",
+          "value": 0.5478191979097411
+        },
+        {
+          "model": "v7_mad",
+          "persistence": null,
+          "probability": null,
+          "threshold": null,
+          "unit": "index",
+          "value": 0.3214509999997972
+        },
+        {
+          "model": "v75_boosting",
+          "persistence": 2,
+          "probability": 4.7836550328355004e-05,
+          "probability_threshold": true,
+          "threshold": 0.8,
+          "unit": "margin",
+          "value": -7.417375095166556
+        },
+        {
+          "model": "v75_trend",
+          "persistence": null,
+          "probability": null,
+          "probability_threshold": false,
+          "threshold": null,
+          "unit": "seconds",
+          "value": null
+        }
+      ],
+      "tick": 2580
+    },
+    {
+      "depth": 0,
+      "models": [
+        {
+          "model": "v7_logistic",
+          "persistence": 2,
+          "probability": 0.519124839847882,
+          "threshold": -1.0828253494796887,
+          "unit": "margin",
+          "value": 0.0724331829270648
+        },
+        {
+          "model": "v7_boosting",
+          "persistence": 2,
+          "probability": 0.0009420886715848936,
+          "threshold": 0.9830213919157434,
+          "unit": "margin",
+          "value": -5.770172871852529
+        },
+        {
+          "model": "v7_drain",
+          "persistence": 2,
+          "probability": null,
+          "threshold": 584.0,
+          "unit": "seconds",
+          "value": null
+        },
+        {
+          "model": "v7_isolation",
+          "persistence": null,
+          "probability": null,
+          "threshold": null,
+          "unit": "index",
+          "value": 0.6021709168662273
+        },
+        {
+          "model": "v7_mad",
+          "persistence": null,
+          "probability": null,
+          "threshold": null,
+          "unit": "index",
+          "value": 0.0
+        },
+        {
+          "model": "v75_boosting",
+          "persistence": 2,
+          "probability": 0.4011965267423805,
+          "probability_threshold": true,
+          "threshold": 0.8,
+          "unit": "margin",
+          "value": -0.33499142386322434
+        },
+        {
+          "model": "v75_trend",
+          "persistence": null,
+          "probability": null,
+          "probability_threshold": false,
+          "threshold": null,
+          "unit": "seconds",
+          "value": null
+        }
+      ],
+      "tick": 2640
+    },
+    {
+      "depth": 2,
+      "models": [
+        {
+          "model": "v7_logistic",
+          "persistence": 2,
+          "probability": 0.8519552974552346,
+          "threshold": -1.0828253494796887,
+          "unit": "margin",
+          "value": 1.7355551883437883
+        },
+        {
+          "model": "v7_boosting",
+          "persistence": 2,
+          "probability": 0.9758170667472418,
+          "threshold": 0.9830213919157434,
+          "unit": "margin",
+          "value": 2.877770681597248
+        },
+        {
+          "model": "v7_drain",
+          "persistence": 2,
+          "probability": null,
+          "threshold": 584.0,
+          "unit": "seconds",
+          "value": 1.2765957446808511
+        },
+        {
+          "model": "v7_isolation",
+          "persistence": null,
+          "probability": null,
+          "threshold": null,
+          "unit": "index",
+          "value": 0.6360763581310181
+        },
+        {
+          "model": "v7_mad",
+          "persistence": null,
+          "probability": null,
+          "threshold": null,
+          "unit": "index",
+          "value": 0.6456389999998464
+        },
+        {
+          "model": "v75_boosting",
+          "persistence": 2,
+          "probability": 0.9828665897566942,
+          "probability_threshold": true,
+          "threshold": 0.8,
+          "unit": "margin",
+          "value": 2.966092401239059
+        },
+        {
+          "model": "v75_trend",
+          "persistence": null,
+          "probability": null,
+          "probability_threshold": false,
+          "threshold": null,
+          "unit": "seconds",
+          "value": 3.427342802371678
+        }
+      ],
+      "tick": 2700
+    },
+    {
+      "depth": 6,
+      "models": [
+        {
+          "model": "v7_logistic",
+          "persistence": 2,
+          "probability": 0.9554878058490958,
+          "threshold": -1.0828253494796887,
+          "unit": "margin",
+          "value": 3.043843722885894
+        },
+        {
+          "model": "v7_boosting",
+          "persistence": 2,
+          "probability": 0.9758170667472418,
+          "threshold": 0.9830213919157434,
+          "unit": "margin",
+          "value": 2.877770681597248
+        },
+        {
+          "model": "v7_drain",
+          "persistence": 2,
+          "probability": null,
+          "threshold": 584.0,
+          "unit": "seconds",
+          "value": 3.488372093023256
+        },
+        {
+          "model": "v7_isolation",
+          "persistence": null,
+          "probability": null,
+          "threshold": null,
+          "unit": "index",
+          "value": 0.656096531287899
+        },
+        {
+          "model": "v7_mad",
+          "persistence": null,
+          "probability": null,
+          "threshold": null,
+          "unit": "index",
+          "value": 2.4877369999999246
+        },
+        {
+          "model": "v75_boosting",
+          "persistence": 2,
+          "probability": 0.9549063501587519,
+          "probability_threshold": true,
+          "threshold": 0.8,
+          "unit": "margin",
+          "value": 2.226806917489939
+        },
+        {
+          "model": "v75_trend",
+          "persistence": null,
+          "probability": null,
+          "probability_threshold": false,
+          "threshold": null,
+          "unit": "seconds",
+          "value": 18.517672909091022
+        }
+      ],
+      "tick": 2760
+    },
+    {
+      "depth": 20,
+      "models": [
+        {
+          "model": "v7_logistic",
+          "persistence": 2,
+          "probability": 0.9703831385347248,
+          "threshold": -1.0828253494796887,
+          "unit": "margin",
+          "value": 3.464113797573747
+        },
+        {
+          "model": "v7_boosting",
+          "persistence": 2,
+          "probability": 0.9747326203970287,
+          "threshold": 0.9830213919157434,
+          "unit": "margin",
+          "value": 2.841295396777837
+        },
+        {
+          "model": "v7_drain",
+          "persistence": 2,
+          "probability": null,
+          "threshold": 584.0,
+          "unit": "seconds",
+          "value": 10.869565217391305
+        },
+        {
+          "model": "v7_isolation",
+          "persistence": null,
+          "probability": null,
+          "threshold": null,
+          "unit": "index",
+          "value": 0.6881353924529676
+        },
+        {
+          "model": "v7_mad",
+          "persistence": null,
+          "probability": null,
+          "threshold": null,
+          "unit": "index",
+          "value": 8.439690000000155
+        },
+        {
+          "model": "v75_boosting",
+          "persistence": 2,
+          "probability": 0.9879793567880987,
+          "probability_threshold": true,
+          "threshold": 0.8,
+          "unit": "margin",
+          "value": 3.232849200339814
+        },
+        {
+          "model": "v75_trend",
+          "persistence": null,
+          "probability": null,
+          "probability_threshold": false,
+          "threshold": null,
+          "unit": "seconds",
+          "value": 43.00423893939427
+        }
+      ],
+      "tick": 2820
+    },
+    {
+      "depth": 44,
+      "models": [
+        {
+          "model": "v7_logistic",
+          "persistence": 2,
+          "probability": 0.9385561747416962,
+          "threshold": -1.0828253494796887,
+          "unit": "margin",
+          "value": 2.7057107956615507
+        },
+        {
+          "model": "v7_boosting",
+          "persistence": 2,
+          "probability": 0.9747326203970287,
+          "threshold": 0.9830213919157434,
+          "unit": "margin",
+          "value": 2.841295396777837
+        },
+        {
+          "model": "v7_drain",
+          "persistence": 2,
+          "probability": null,
+          "threshold": 584.0,
+          "unit": "seconds",
+          "value": 22.837370242214533
+        },
+        {
+          "model": "v7_isolation",
+          "persistence": null,
+          "probability": null,
+          "threshold": null,
+          "unit": "index",
+          "value": 0.7165741805839587
+        },
+        {
+          "model": "v7_mad",
+          "persistence": null,
+          "probability": null,
+          "threshold": null,
+          "unit": "index",
+          "value": 17.913947999999436
+        },
+        {
+          "model": "v75_boosting",
+          "persistence": 2,
+          "probability": 0.9814167743440332,
+          "probability_threshold": true,
+          "threshold": 0.8,
+          "unit": "margin",
+          "value": 2.90473932895027
+        },
+        {
+          "model": "v75_trend",
+          "persistence": null,
+          "probability": null,
+          "probability_threshold": false,
+          "threshold": null,
+          "unit": "seconds",
+          "value": 70.67109470532893
+        }
+      ],
+      "tick": 2880
+    },
+    {
+      "depth": 79,
+      "models": [
+        {
+          "model": "v7_logistic",
+          "persistence": 2,
+          "probability": 0.6526801513457484,
+          "threshold": -1.0828253494796887,
+          "unit": "margin",
+          "value": 0.6233056897032325
+        },
+        {
+          "model": "v7_boosting",
+          "persistence": 2,
+          "probability": 0.9754588235304275,
+          "threshold": 0.9830213919157434,
+          "unit": "margin",
+          "value": 2.8655478511604904
+        },
+        {
+          "model": "v7_drain",
+          "persistence": 2,
+          "probability": null,
+          "threshold": 584.0,
+          "unit": "seconds",
+          "value": 39.966273187183816
+        },
+        {
+          "model": "v7_isolation",
+          "persistence": null,
+          "probability": null,
+          "threshold": null,
+          "unit": "index",
+          "value": 0.7300732820958457
+        },
+        {
+          "model": "v7_mad",
+          "persistence": null,
+          "probability": null,
+          "threshold": null,
+          "unit": "index",
+          "value": 29.724023999999645
+        },
+        {
+          "model": "v75_boosting",
+          "persistence": 2,
+          "probability": 0.9814167743440332,
+          "probability_threshold": true,
+          "threshold": 0.8,
+          "unit": "margin",
+          "value": 2.90473932895027
+        },
+        {
+          "model": "v75_trend",
+          "persistence": null,
+          "probability": null,
+          "probability_threshold": false,
+          "threshold": null,
+          "unit": "seconds",
+          "value": 98.60112740469191
+        }
+      ],
+      "tick": 2940
+    },
+    {
+      "depth": 123,
+      "models": [
+        {
+          "model": "v7_logistic",
+          "persistence": 2,
+          "probability": 0.07553478751939642,
+          "threshold": -1.0828253494796887,
+          "unit": "margin",
+          "value": -2.4927448285623104
+        },
+        {
+          "model": "v7_boosting",
+          "persistence": 2,
+          "probability": 0.008545061171384835,
+          "threshold": 0.9830213919157434,
+          "unit": "margin",
+          "value": -3.9758473995472623
+        },
+        {
+          "model": "v7_drain",
+          "persistence": 2,
+          "probability": null,
+          "threshold": 584.0,
+          "unit": "seconds",
+          "value": 61.5
+        },
+        {
+          "model": "v7_isolation",
+          "persistence": null,
+          "probability": null,
+          "threshold": null,
+          "unit": "index",
+          "value": 0.7431928476618613
+        },
+        {
+          "model": "v7_mad",
+          "persistence": null,
+          "probability": null,
+          "threshold": null,
+          "unit": "index",
+          "value": 44.11960200000067
+        },
+        {
+          "model": "v75_boosting",
+          "persistence": 2,
+          "probability": 0.01061138232033582,
+          "probability_threshold": true,
+          "threshold": 0.8,
+          "unit": "margin",
+          "value": -3.4022157358756724
+        },
+        {
+          "model": "v75_trend",
+          "persistence": null,
+          "probability": null,
+          "probability_threshold": false,
+          "threshold": null,
+          "unit": "seconds",
+          "value": 127.05260804958674
+        }
+      ],
+      "tick": 3000
+    },
+    {
+      "depth": 178,
+      "models": [
+        {
+          "model": "v7_logistic",
+          "persistence": 2,
+          "probability": 0.0013008973577824062,
+          "threshold": -1.0828253494796887,
+          "unit": "margin",
+          "value": -6.60589743066012
+        },
+        {
+          "model": "v7_boosting",
+          "persistence": 2,
+          "probability": 0.00570140625459772,
+          "threshold": 0.9830213919157434,
+          "unit": "margin",
+          "value": -4.306309282855299
+        },
+        {
+          "model": "v7_drain",
+          "persistence": 2,
+          "probability": null,
+          "threshold": 584.0,
+          "unit": "seconds",
+          "value": 89.0
+        },
+        {
+          "model": "v7_isolation",
+          "persistence": null,
+          "probability": null,
+          "threshold": null,
+          "unit": "index",
+          "value": 0.7660289061177574
+        },
+        {
+          "model": "v7_mad",
+          "persistence": null,
+          "probability": null,
+          "threshold": null,
+          "unit": "index",
+          "value": 60.453430000000026
+        },
+        {
+          "model": "v75_boosting",
+          "persistence": 2,
+          "probability": 0.002930257750618661,
+          "probability_threshold": true,
+          "threshold": 0.8,
+          "unit": "margin",
+          "value": -4.362565679198148
+        },
+        {
+          "model": "v75_trend",
+          "persistence": null,
+          "probability": null,
+          "probability_threshold": false,
+          "threshold": null,
+          "unit": "seconds",
+          "value": 157.72467137662323
+        }
+      ],
+      "tick": 3060
+    },
+    {
+      "depth": 237,
+      "models": [
+        {
+          "model": "v7_logistic",
+          "persistence": 2,
+          "probability": 1.5551412416221932e-05,
+          "threshold": -1.0828253494796887,
+          "unit": "margin",
+          "value": -11.006426888876119
+        },
+        {
+          "model": "v7_boosting",
+          "persistence": 2,
+          "probability": 0.00570140625459772,
+          "threshold": 0.9830213919157434,
+          "unit": "margin",
+          "value": -4.306309282855299
+        },
+        {
+          "model": "v7_drain",
+          "persistence": 2,
+          "probability": null,
+          "threshold": 584.0,
+          "unit": "seconds",
+          "value": 118.5
+        },
+        {
+          "model": "v7_isolation",
+          "persistence": null,
+          "probability": null,
+          "threshold": null,
+          "unit": "index",
+          "value": 0.769144934674303
+        },
+        {
+          "model": "v7_mad",
+          "persistence": null,
+          "probability": null,
+          "threshold": null,
+          "unit": "index",
+          "value": 78.7270969999995
+        },
+        {
+          "model": "v75_boosting",
+          "persistence": 2,
+          "probability": 0.002930257750618661,
+          "probability_threshold": true,
+          "threshold": 0.8,
+          "unit": "margin",
+          "value": -4.362565679198148
+        },
+        {
+          "model": "v75_trend",
+          "persistence": null,
+          "probability": null,
+          "probability_threshold": false,
+          "threshold": null,
+          "unit": "seconds",
+          "value": 180.8173109999998
+        }
+      ],
+      "tick": 3120
+    },
+    {
+      "depth": 297,
+      "models": [
+        {
+          "model": "v7_logistic",
+          "persistence": 2,
+          "probability": 2.280502873346573e-07,
+          "threshold": -1.0828253494796887,
+          "unit": "margin",
+          "value": -15.202640808403126
+        },
+        {
+          "model": "v7_boosting",
+          "persistence": 2,
+          "probability": 0.00570140625459772,
+          "threshold": 0.9830213919157434,
+          "unit": "margin",
+          "value": -4.306309282855299
+        },
+        {
+          "model": "v7_drain",
+          "persistence": 2,
+          "probability": null,
+          "threshold": 584.0,
+          "unit": "seconds",
+          "value": 148.5
+        },
+        {
+          "model": "v7_isolation",
+          "persistence": null,
+          "probability": null,
+          "threshold": null,
+          "unit": "index",
+          "value": 0.7738427597710467
+        },
+        {
+          "model": "v7_mad",
+          "persistence": null,
+          "probability": null,
+          "threshold": null,
+          "unit": "index",
+          "value": 90.18501432898148
+        },
+        {
+          "model": "v75_boosting",
+          "persistence": 2,
+          "probability": 0.002930257750618661,
+          "probability_threshold": true,
+          "threshold": 0.8,
+          "unit": "margin",
+          "value": -4.362565679198148
+        },
+        {
+          "model": "v75_trend",
+          "persistence": null,
+          "probability": null,
+          "probability_threshold": false,
+          "threshold": null,
+          "unit": "seconds",
+          "value": 200.61764500000027
+        }
+      ],
+      "tick": 3180
+    },
+    {
+      "depth": 357,
+      "models": [
+        {
+          "model": "v7_logistic",
+          "persistence": 2,
+          "probability": 5.119531042593329e-09,
+          "threshold": -1.0828253494796887,
+          "unit": "margin",
+          "value": -18.975638958994338
+        },
+        {
+          "model": "v7_boosting",
+          "persistence": 2,
+          "probability": 0.00570140625459772,
+          "threshold": 0.9830213919157434,
+          "unit": "margin",
+          "value": -4.306309282855299
+        },
+        {
+          "model": "v7_drain",
+          "persistence": 2,
+          "probability": null,
+          "threshold": 584.0,
+          "unit": "seconds",
+          "value": 178.5
+        },
+        {
+          "model": "v7_isolation",
+          "persistence": null,
+          "probability": null,
+          "threshold": null,
+          "unit": "index",
+          "value": 0.7812075851836163
+        },
+        {
+          "model": "v7_mad",
+          "persistence": null,
+          "probability": null,
+          "threshold": null,
+          "unit": "index",
+          "value": 22.966910500231535
+        },
+        {
+          "model": "v75_boosting",
+          "persistence": 2,
+          "probability": 0.0020499188670022104,
+          "probability_threshold": true,
+          "threshold": 0.8,
+          "unit": "margin",
+          "value": -4.628268611122666
+        },
+        {
+          "model": "v75_trend",
+          "persistence": null,
+          "probability": null,
+          "probability_threshold": false,
+          "threshold": null,
+          "unit": "seconds",
+          "value": null
+        }
+      ],
+      "tick": 3240
+    }
+  ],
+  "outcome": {
+    "confirmed": 3315,
+    "family": "fulfilment_delay",
+    "onset": 3255,
+    "recovered": 4250
+  },
+  "synthetic": true,
+  "workload": "428d67a3f8f6d3eccfa1990c6d14695679bc889875c6bb0bbca1ff4bc12ee9d3"
+}

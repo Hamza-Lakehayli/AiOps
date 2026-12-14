@@ -7,6 +7,7 @@
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="/static/live.css">
   <script defer src="/static/operator.js"></script>
+  <script defer src="/static/signals.js"></script>
   <script defer src="/static/live.js"></script>
 </head>
 <body>
@@ -94,8 +95,16 @@
         </details>
         <section id="overviewLogs" class="panel"><div class="panelHead"><h2>Derniers événements</h2><a href="#logs">Explorer les logs <svg aria-hidden="true"><use href="#right"/></svg></a></div><div id="logPreview"></div></section>
       </section>
+      <div id="predictionSources" role="navigation" aria-label="Source des prévisions" hidden>
+        <a href="#predictions">Suivi en direct</a>
+        <a href="#predictions//models">Comparer les modèles</a>
+        <a href="#predictions//shop">Boutique V7</a>
+      </div>
       <div id="filters" hidden>
         <select id="appFilter" aria-label="Application"></select>
+        <select id="incidentStatus" aria-label="État de l’incident" hidden>
+          <option value="">Tous les états</option><option value="open">En cours</option><option value="resolved">Résolus</option>
+        </select>
         <input id="search" type="search" maxlength="100" placeholder="Message, trace ou service…" aria-label="Rechercher dans les logs">
         <select id="logTime" aria-label="Période des logs" hidden>
           <option value="0">Tous les logs récents</option><option value="60">1 minute</option><option value="300">5 minutes</option><option value="900">15 minutes</option>
@@ -114,7 +123,7 @@
       </div>
       <section id="view" hidden></section>
       <div id="loading" role="status">Lecture des mesures…</div>
-      <footer>AiOps · Observation locale <span>V9.1.1</span></footer>
+      <footer>AiOps · Observation locale <span>V9.1.2</span></footer>
     </main>
   </div>
   <dialog id="dialog" aria-labelledby="dialogTitle">

@@ -28,6 +28,7 @@ from .agent import Host, Inbox, endpoint, probe
 from .forecasts import Forecasts
 from .investigate import analysis, observations
 from .operations import expire, prioritize, triage
+from .predictions import baseline, first_signal, incident_summary
 
 BUILTIN = "aiops"
 DEFAULTS = {"cpu":90, "ram":90, "disk":95}
@@ -119,6 +120,7 @@ class Monitor:
         self.active = {}
         self.confirmations = {}
         self.streaks = {}
+        self.onsets = {}
         self.warnings = {}
         self.started = self.clock()
         self.db = home/"workspace.sqlite"
@@ -185,6 +187,12 @@ class Monitor:
         public = {k:v for k,v in item.items() if k not in ("evidence","diagnostic","inquiry","conversation","revision")}
         if item.get("proposal"):
             public["review"] = self.review_state(item,now)
+        if "evidence" in item:
+            public["detection"] = incident_summary(item)
+            app = self.apps.get(item["app"])
+            public["evidenceKind"] = "probe" if app and app.config["url"] else "event"
+            last, streak = self.streaks.get((item["app"],item["service"]),(0,0))
+            public["healthy_streak"] = 3 if item["resolved"] else max(0,-streak) if 0<=now-last<=60 else 0
         return public
 
     def decide(self, uid, decision):
@@ -257,6 +265,7 @@ class Monitor:
             self.logs = deque((r for r in self.logs if r["app"] != key), maxlen=1500)
             self.incidents = {i:c for i,c in self.incidents.items() if c["app"] != key}
             self.streaks = {k:v for k,v in self.streaks.items() if k[0] != key}
+            self.onsets = {k:v for k,v in self.onsets.items() if k[0] != key}
             self.forecasts.remove(key)
             self.warnings.pop(key,None)
         removed.close()
@@ -286,10 +295,17 @@ class Monitor:
         streak = 0 if bad is None else max(0,streak)+1 if bad else min(0,streak)-1
         self.streaks[key] = now, streak
         case = self.active.get(key)
+        at = measured_at if measured_at is not None else report.get("at",now)
+        if not case and streak==1:
+            self.onsets[key] = first_signal(self.apps.get(app),service,at,now,reason,report,
+                                             self.forecasts.active.values(),limit)
+        elif not bad:
+            self.onsets.pop(key,None)
         if not case and streak >= limit:
             case = dict(id=uuid4().hex, app=app, service=service, opened=now, resolved=None,
                         name=self.apps[app].config["name"] if app in self.apps else "Machine locale",
-                        reason=reason, evidence=report, trace=log.get("trace"), authority=False)
+                         reason=reason, evidence=report, trace=log.get("trace"), authority=False)
+            case["onset"] = self.onsets.pop(key,None)
             case["inquiry"] = coordinate(case,self.apps.get(app),span,self.host)
             case["evidence_at"] = self.clock()
             case["diagnostic"] = analysis(case)
@@ -309,6 +325,8 @@ class Monitor:
                 self.confirmations.pop(case["id"],None)
             if streak <= -3:
                 case["resolved"] = now
+                case["recovery"] = dict(at=at,observed=report.get("observed"),
+                                        fields=report.get("latest_fields",{}),consecutive=-streak)
                 expire(case,now)
                 case["investigation"]["summary"] = observations(case,"why")[0]
                 if case["investigation"]["status"]=="pending":
@@ -403,6 +421,7 @@ class Monitor:
                                 dict(observed=value, threshold=limit, at=point["at"]), line, 3)
                 elif value is not None:
                     self.streaks["host",field] = point["at"], 0
+                    self.onsets.pop(("host",field),None)
             return list(self.apps.values())
 
     def sample_app(self, app):
@@ -460,6 +479,10 @@ class Monitor:
             return dict(at=now, started=self.started, host=self.host.info, points=list(self.host.samples),
                          processes=self.host.processes, warnings=dict(self.warnings), advisor=self.advisor,
                          forecasts=[self.present(f,now) for f in self.forecasts.active.values()],
+                         outlooks=self.forecasts.outlooks,
+                         baselines=[dict(app=a.key,service=service,**summary)
+                                    for a in self.apps.values() for service in a.policy["required"]
+                                    if (summary:=baseline(a,service,now))],
                          forecast_history=list(self.forecasts.history),
                          reserve_estimates=[dict(v,app=a.key) for a in self.apps.values()
                             for v in a.planner.visible(now) if (a.key,v["service"]) not in self.active],

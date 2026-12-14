@@ -30,8 +30,8 @@ La collecte fonctionne tant que le processus Python tourne, même si le navigate
 | Suivi en direct | Courbes des mesures disponibles, fenêtre commune, marqueurs d’incident et heure du dernier signal |
 | Logs en direct | Événements paginés, filtrables par période, niveau, application, service, motif et alias de trace ; lien vers le dossier associé |
 | Topologie et connaissances | Composants interactifs, versions, liens déclarés, limites, codes, procédures et passages d’origine du contrat importé |
-| Incidents | Diagnostic automatique à la confirmation, pistes classées, contrôles proposés, preuves, questions et rétablissements |
-| Prévisions | Tendances à trois minutes puis historique des épisodes et motif de clôture |
+| Incidents | Une ligne dépliable par incident : premier signal, détection, preuves, prévisions disponibles, solution proposée et rétablissement |
+| Prévisions | Tendances en direct, historique, [comparaison synthétique des modèles](http://127.0.0.1:8790/#predictions//models) et scores de la boutique après authentification |
 | Prévention | Plans à approuver ou refuser, bénéfice attendu, risque, critère de vérification et décisions passées |
 | Activité des agents | Étapes enregistrées de la détection au rétablissement, filtrables par application et étape |
 | Laboratoire | Résultats expérimentaux et accès aux essais synthétiques isolés |

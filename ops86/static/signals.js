@@ -1,0 +1,264 @@
+"use strict";
+
+// Model values are scoped to their source. A raw margin, ETA and probability
+// are deliberately displayed in separate units.
+const scoreTitles={
+  v7_logistic:"Régression logistique · V7",v7_boosting:"Gradient boosting · V7",
+  v7_drain:"Temps de vidage · V7",v7_isolation:"Isolation Forest · V7",
+  v7_mad:"Écart médian robuste · V7",v75_boosting:"Gradient boosting · V7.5",
+  v75_trend:"Âge de tête projeté · V7.5"
+};
+const scoreNumber=new Intl.NumberFormat("fr-FR",{maximumFractionDigits:3});
+const precise=v=>v==null?"—":scoreNumber.format(v);
+const probability=v=>v==null?"—":v>0 && v<.001?"< 0,1 %":v<1 && v>.999?"> 99,9 %":pct(v);
+const forecastSeries=[["v7_logistic","cpu"],["v7_boosting","ram"],["v75_boosting","rx"]];
+const elapsedTime=seconds=>{
+  const t=Math.max(0,Math.round(seconds));
+  return [t>=3600?`${Math.floor(t/3600)} h`:"",t>=60?`${Math.floor(t/60)%60} min`:"",`${t%60} s`].filter(Boolean).join(" ");
+};
+function scoreTable(models) {
+  const items=models.map(m=>{
+    const unit={index:"indice",margin:"marge",seconds:"s"}[m.unit];
+    const score=m.value==null?"Indisponible":`${precise(m.value)} ${unit}`;
+    const threshold=m.threshold==null?"—":m.probability_threshold?pct(m.threshold):`${precise(m.threshold)} ${unit}`;
+    const value=m.probability_threshold?m.probability:m.value;
+    const result=value==null?badge("Sans estimation","neutral"):m.threshold==null?badge("Diagnostic","neutral"):
+      value>=m.threshold?badge("Seuil atteint","warn"):badge("Sous le seuil","neutral");
+    return [el("strong",scoreTitles[m.model] || m.model),score,probability(m.probability),threshold,result];
+  });
+  return group("",rows("Scores par modèle",["Modèle","Sortie brute","Probabilité calibrée","Seuil de comparaison","Lecture"],items),
+    group("pad",el("p","Cible : début d’un retard de traitement dans 5 à 10 minutes. Les marges et indices ne sont pas des probabilités. Les seuils sont indicatifs : un dépassement isolé ne vaut pas alerte.")));
+}
+
+function replayPanel(out) {
+  if(out.querySelector(".replayView")) return;
+  if(!state.replay) {
+    if(state.loadingReplay) return;
+    state.loadingReplay=true;
+    replace(out,empty("Chargement des scores du rejeu…"));
+    fetch("/static/forecast-example.json",{cache:"no-store"}).then(res=>{
+      if(!res.ok) throw new Error();
+      return res.json();
+    }).then(data=>{
+      if(data.synthetic!==true || !data.observations?.length) throw new Error();
+      state.replay=data;
+      if(state.page==="predictions" && state.target==="models") replayPanel(out);
+    }).catch(()=>{
+      if(state.page==="predictions" && state.target==="models") replace(out,empty("Comparaison indisponible.",btn("Réessayer",()=>replayPanel(out))));
+    }).finally(()=>{state.loadingReplay=false;});
+    return;
+  }
+  const {observations,outcome}=state.replay;
+  const selector=select(observations.map((r,i)=>[String(i),`Minute ${r.tick/60} · ${countText(r.depth,"tâche")}`]));
+  selector.value=String(state.replayIndex);
+  selector.setAttribute("aria-label","Minute du rejeu");
+  const body=group(""),subtitle=el("p"),step=el("div",null,"scorePlot");
+  const legend=group("legend forecastLegend",...forecastSeries.map(([k,color])=>el("span",scoreTitles[k],color)));
+  function centerMinute() {
+    const tick=step.children[state.replayIndex];
+    if(tick && step.scrollWidth>step.clientWidth)
+      step.scrollLeft+=tick.getBoundingClientRect().left-step.getBoundingClientRect().left-(step.clientWidth-tick.clientWidth)/2;
+  }
+  const choose=i=>{
+    state.replayIndex=i;
+    selector.value=String(i);
+    const sample=observations[i],delta=outcome.onset-sample.tick;
+    subtitle.textContent=`Début du retard observé ${elapsedTime(delta)} plus tard · ${delta>=300 && delta<=600?"dans":"hors de"} la fenêtre cible.`;
+    body.replaceChildren(scoreTable(sample.models));
+    [...step.children].forEach((b,n)=>b.setAttribute("aria-pressed",String(n===i)));
+    requestAnimationFrame(centerMinute);
+  };
+  observations.forEach((sample,i)=>{
+    const b=btn(null,()=>choose(i),"scoreTick");
+    b.title=`Minute ${sample.tick/60} · ${countText(sample.depth,"tâche")}`;
+    const bars=group("scoreBars");
+    for(const [model,color] of forecastSeries){
+      const value=sample.models.find(m=>m.model===model)?.probability;
+      const bar=svgEl("svg",{viewBox:"0 0 10 100","aria-hidden":"true",class:color,preserveAspectRatio:"none"});
+      if(value!=null) bar.append(svgEl("rect",{x:0,y:100-100*value,width:10,height:100*value,rx:2}));
+      bars.append(bar);
+      b.title+=`\n${scoreTitles[model]} : ${probability(value)}`;
+    }
+    b.setAttribute("aria-label",b.title);
+    b.append(bars,el("small",sample.tick/60));
+    step.append(b);
+  });
+  selector.onchange=()=>choose(Number(selector.value));
+  const top=group("pad",group("toolbar",badge("Rejeu synthétique","warn"),selector),
+    el("p","Même file, même minute pour tous les modèles. Résultats de laboratoire, sans lien avec vos incidents en direct."),
+    el("h3","Risque de retard à 5–10 minutes · de 0 à 100 %"),legend,step,subtitle);
+  const root=group("replayView",panel("Comparer les modèles · hausse de la demande",top,body));
+  root.append(panel("Origine des résultats",group("pad",
+    el("p","Modèles figés pilot02 et reliability01. Les probabilités sont calibrées sur les charges de la boutique. Chaque colonne du graphique représente une minute."),
+    el("p",`Confirmation du témoin : ${elapsedTime(outcome.confirmed)} · retour à la normale : ${elapsedTime(outcome.recovered)} après le début du rejeu.`),
+    el("p","Les forêts BGL utilisent d’autres journaux et une autre cible. Leur comparaison reste dans le tableau de bord BGL."))));
+  const bgl=el("a","Tester les modèles BGL · port 8765");
+  bgl.href="http://127.0.0.1:8765/";bgl.target="_blank";bgl.rel="noopener";
+  root.lastElementChild.lastElementChild.append(bgl);
+  choose(state.replayIndex);
+  replace(out,root);
+}
+
+function liveModels(d) {
+  const visible=x=>!state.selected || x.app===state.selected;
+  const current=(d.outlooks || []).filter(visible);
+  const states={waiting:"En attente",stale:"Mesure périmée",reached:"Seuil déjà atteint",insufficient:"Série incomplète",
+    no_crossing:"Aucune projection",imminent:"Imminent",near:"Proche"};
+  const box=group("pad",el("p","La projection linéaire estime un délai jusqu’au seuil sur 3 minutes. Elle exige 6 points sur au moins 10 s, sans lacune de plus de 10 s. Elle ne donne pas de probabilité."));
+  const items=current.map(r=>[r.app==="host"?appName(r.app):targetName(r),label(r.field),forecastMeasure(r,r.value),forecastMeasure(r,r.threshold),
+    r.eta_s==null?states[r.state]:`${number(r.eta_s)} s`,stamp(r.at)]);
+  const content=panel("Modèles en direct",box,items.length?rows("Tendances suivies",
+    ["Composant","Indicateur","Mesure","Seuil","Projection linéaire","Relevé"],items):
+    empty("Aucune mesure instantanée compatible avec cette projection."));
+  const learned=(d.baselines || []).filter(visible).flatMap(r=>r.bands.map(b=>{
+    const key=b.field==="status"?"error_rate":b.field;
+    return [targetName(r),label(key),measure(key,b.value),measure(key,b.median),measure(key,b.upper),stamp(r.at)];
+  }));
+  content.append(group("pad",el("h3","Référence comportementale · V8.5"),
+    el("p",learned.length?"Écarts sur la dernière minute complète. Ce signal est consultatif.":"Pas de comparaison disponible : 8 minutes saines validées par régime et une minute récente exploitable sont nécessaires."),
+    link("Voir l’apprentissage","learning"+(state.selected && state.selected!=="host"?"/"+state.selected:""))));
+  if(learned.length) content.append(rows("Écarts appris",["Composant","Indicateur","Observé","Médiane","Limite","Fin"],learned));
+  content.firstChild.append(link("Comparer les scores du rejeu","predictions//models"));
+  return content;
+}
+
+function recordedScore(f) {
+  if(!f || f.value==null) return "Aucun score enregistré pour cette fenêtre.";
+  const v=f.method==="probability"?pct(f.value):precise(f.value);
+  const limit=f.method==="probability"?pct(f.threshold):precise(f.threshold);
+  return `${scoreTitles["v7_"+f.method] || f.method} : ${v} · seuil ${limit} · ${instant(f.published)}`;
+}
+function shopPredictions() {
+  if(!state.data.shop_enabled) return panel("Boutique V7",empty("Connecteur désactivé. Démarrez la console avec --shop."));
+  if(!state.shopToken || !state.shop) return panel("Scores de la boutique",empty("Connectez le profil V7 pour consulter ses prévisions.",
+    link("Accéder à la boutique","shop")));
+  const {latest,shadow}=state.shop;
+  if(!latest || latest.stale || state.data.at-latest.tick>15) return panel("Boutique V7",
+    empty("Aucune mesure récente. Les anciens scores ne sont pas présentés comme des prévisions en cours.",link("Vérifier la boutique","shop")),
+    ...(latest?.forecast?.value!=null?[group("pad",el("h3","Dernière publication · historique"),el("p",recordedScore(latest.forecast)))]:[]));
+  const box=group("pad",pair("Décision enregistrée",instant(latest.tick)),el("p",recordedScore(latest.forecast)));
+  if(shadow?.status!=="ready" || state.data.at-shadow.tick>12) {
+    box.append(el("p",shadow?.status==="loading"?"Chargement des modèles…":"Comparaison indisponible : vérifier les modèles et la fraîcheur de la collecte."));
+    return panel("Boutique V7 · prévisions de la file",box);
+  }
+  const s=shadow.short;
+  box.append(el("h3","V7.5.4 · court terme"),pair("Délai FIFO",s.eta_s==null?"—":elapsedTime(s.eta_s)),
+    pair("Délai empirique",s.learned_eta_s==null?"—":elapsedTime(s.learned_eta_s)),
+    pair("Résorption spontanée",pct(s.clear_rate)),pair("Cas comparables",s.support));
+  const compare=shadow.comparison;
+  if(!compare || state.data.at-compare.tick>=60) return panel("Boutique V7 · prévisions de la file",box,
+    empty("En attente de la prochaine comparaison à la minute."));
+  box.append(el("p","Les scores nécessitent une fenêtre de mesures suffisante. "+(compare.legacy_available?"":"Modèles V7 absents ou non vérifiés.")));
+  return panel("Boutique · scores à "+stamp(compare.tick),box,scoreTable(compare.models));
+}
+
+function incidentPrediction(c) {
+  const box=group("incidentBlock",el("h3","Prévisions avant le signal"));
+  if(!c.onset) {
+    box.append(el("p","Aucun instantané prédictif conservé pour cet ancien dossier."));
+  } else {
+    for(const f of c.onset.projections) {
+      box.append(el("p",`Projection linéaire · ${stamp(f.at)} · ${label(f.field)} : ${forecastMeasure({...f,app:c.app},f.value)} → ${forecastMeasure({...f,app:c.app},f.threshold)} en ${number(f.eta_s)} s.`));
+    }
+    if(!c.onset.projections.length) box.append(el("p","Aucune projection linéaire active pour le signal observé."));
+    for(const b of c.onset.baseline?.bands || []) {
+      const key=b.field==="status"?"error_rate":b.field;
+      box.append(el("p",`V8.5 · ${label(key)} : ${measure(key,b.value)} · limite apprise ${measure(key,b.upper)}.`));
+    }
+  }
+  box.append(el("small","Pas de score ML pour cette source. Les modèles de la boutique évaluent les retards de sa file."));
+  return box;
+}
+function timeline(c,first,detected,resolved) {
+  return group("incidentTimes",...[
+    ["Premier signal",first?instant(first):"Non enregistré"],["Détection",instant(detected)],
+    ["Rétablissement",resolved?instant(resolved):c.state==="resolved"?"Heure indisponible":"En cours"]
+  ].map(([name,value])=>group("",el("small",name),el("strong",value))));
+}
+function incidentDetails(c) {
+  const r=c.investigation,p=c.proposal,det=c.detection;
+  const why=group("incidentBlock",el("h3","Comment et pourquoi ?"));
+  const limit=c.onset?.required || (c.app==="host"?3:2);
+  const source=c.app==="host"?"Agent du poste":c.evidenceKind==="probe"?"Sonde HTTP":"Règles documentées";
+  why.append(el("p",`${source} · ${limit} observations défavorables consécutives.`, "focus"));
+  if(c.onset) {
+    const delay=c.opened-c.onset.at;
+    if(delay>=0) why.append(el("p",`Délai entre le premier signal et la détection : ${delay<1?"moins d’une seconde":elapsedTime(delay)}.`));
+    if(c.onset.reason!==c.reason) why.append(el("p","Signal initial : "+label(c.onset.reason)));
+  }
+  if(det?.code) why.append(el("p","Code documenté : "+det.code));
+  if(det?.status!=null) why.append(el("p",`Dernier statut à la confirmation : HTTP ${det.status}.`));
+  for(const rule of det?.rules || []) {
+    const format=v=>c.app==="host"?percent(v):rule.metric==="oldest_age"?`${number(v)} s`:measure(rule.metric,v);
+    why.append(el("p",`${label(rule.metric)} : ${format(rule.observed)} ${rule.comparator===">="?"≥":rule.comparator} ${format(rule.threshold)}${rule.count>1?` · ${countText(rule.count,"mesure")}`:""}`));
+  }
+  why.append(el("p",r.finding || r.summary));
+  const action=group("incidentBlock",el("h3","Solution proposée"),
+    el("p",p?.plan || (r.verdict==="ambiguous"?"Aucune correction retenue : plusieurs pistes restent possibles.":"Aucune correction validée pour ce signal."),"focus"),
+    el("p",r.first),el("small",r.status==="validated"?`Conseiller : ${label(r.provider)}`:
+      r.status==="pending"?"Priorisation en cours…":r.status==="local"?"Règles locales":"Repli sur les règles locales"));
+  if(p) action.append(el("p",`Plan : ${p.state==="pending"&&!eligible(c)?"suspendu":label(p.state)} · aucune exécution automatique.`));
+  const recovery=group("incidentBlock",el("h3","Retour à la normale"));
+  recovery.append(el("p",c.resolved?"Trois observations saines consécutives ont clôturé l’alerte. La cause du retour à la normale n’est pas établie.":
+    `${c.healthy_streak || 0}/3 observations saines consécutives. Une absence de données ne clôture pas l’incident.`));
+  if(c.recovery?.observed!=null) recovery.append(el("p",`Dernier relevé : ${percent(c.recovery.observed)}`));
+  if(c.recovery?.fields) recovery.append(el("p",Object.entries(c.recovery.fields).map(([k,v])=>`${label(k)} : ${measure(k,v)}`).join(" · ")));
+  const actions=group("actions",link("Preuves et questions",`incidents/${c.app}/${c.id}`),
+    link("Logs associés",`logs/${c.app}/${c.trace || c.service}`),link("Prévisions de la source","predictions/"+c.app));
+  if(p) actions.append(link(p.state==="pending"?(eligible(c)?"Examiner le plan":"Plan suspendu"):"Décision du plan",planLink(c)));
+  return group("incidentBody",timeline(c,c.onset?.at,c.opened,c.resolved),group("incidentGrid",why,action,incidentPrediction(c),recovery),actions);
+}
+function shopDetails(c) {
+  const d=c.detection,report=c.report;
+  const box=group("incidentBody",timeline(c,d?.onset,d?.confirmed || c.opened,c.resolved));
+  if(d) {
+    const latency=c.family==="checkout_latency";
+    const value=latency?duration(d.value):pct(d.value);
+    const limit=latency?"1 000 ms":c.family==="checkout_errors"?"2 %":"5 %";
+    box.append(el("h3","Détection V7"),el("p",`${c.name} : ${value} · seuil ${limit} · ${d.count} observations.`),
+      el("p",`Dépassement continu pendant ${c.family==="fulfilment_delay"?60:30} s. Le rétablissement exige 120 s sous le seuil.`));
+  }
+  box.append(el("h3","Prévision à 5–10 minutes"),el("p",c.family==="fulfilment_delay"?recordedScore(c.forecast):
+    "La prévision de retard de file ne s’applique pas à ce type d’incident."),el("h3","Vérification proposée"),
+    el("p",report?.check || (report?.status==="pending"?"Analyse en cours…":"Aucune procédure disponible.")));
+  if(report?.status==="ready") box.append(btn("Lire le rapport",()=>modal(c.name,el("pre",report.markdown))));
+  if(c.comparison) box.append(el("h3","Scores publiés à "+instant(c.comparison.published)),scoreTable(c.comparison.models));
+  return box;
+}
+
+function incidentTable(items,shop=false) {
+  if(!items.length) return empty("Aucun incident pour cette sélection.",shop?null:link("Consulter les logs","logs"));
+  const table=el("table",null,"incidentTable");
+  const header=table.createTHead().insertRow();
+  const columns=["Incident","Composant","Détection","État","Durée"];
+  for(const name of columns) {
+    const th=el("th",name);th.scope="col";header.append(th);
+  }
+  for(const c of items) {
+    const key=(shop?"shop-":"live-")+(c.uid || c.id);
+    const body=table.createTBody(),summary=body.insertRow(),expanded=body.insertRow();
+    const content=expanded.insertCell();content.colSpan=columns.length;content.id="detail-"+key;
+    const trigger=btn(null,()=>{
+      if(state.expanded.has(key)) state.expanded.delete(key);
+      else state.expanded.add(key);
+      update();
+    },"incidentTrigger");
+    trigger.dataset.key=key;
+    trigger.setAttribute("aria-controls",content.id);
+    trigger.append(icon("right"),el("span",shop?c.name:label(c.reason)));
+    trigger.setAttribute("aria-label",`${shop?c.name:label(c.reason)} · ${c.service} · ${instant(c.opened)}`);
+    const component=shop?c.service:c.app==="host"?"Machine locale":`${c.name} · ${c.service}`;
+    const stateLabel=shop?c.state:c.resolved?"resolved":"open";
+    const durationText=stateLabel==="resolved" && !c.resolved?"—":elapsedTime((c.resolved || state.data.at)-c.opened);
+    const cells=[trigger,el("span",component),el("time",instant(c.opened)),status(stateLabel),el("span",durationText)];
+    cells.forEach((v,i)=>{const td=summary.insertCell();td.dataset.label=columns[i];td.append(v);});
+    function update() {
+      const open=state.expanded.has(key);
+      trigger.setAttribute("aria-expanded",String(open));expanded.hidden=!open;
+      body.classList.toggle("expanded",open);
+      if(open && !content.childElementCount) content.append(shop?shopDetails(c):incidentDetails(c));
+    }
+    update();
+  }
+  return table;
+}

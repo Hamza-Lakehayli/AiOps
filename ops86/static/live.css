@@ -417,3 +417,70 @@ dialog{overscroll-behavior:contain}
   #page{display:none}
   .pager{gap:4px}
 }
+
+/* One disclosure per case, keyed by incident rather than display position. */
+.incidentTable{table-layout:fixed;white-space:normal}
+.incidentTable th:first-child{width:26%}
+.incidentTable th:nth-child(2){width:26%}
+.incidentTable th:nth-child(3){width:20%}
+.incidentTable th:nth-child(4){width:15%}
+.incidentTable td,.incidentTable th{padding:10px 14px;overflow-wrap:anywhere}
+.incidentTable tbody tr:first-child{position:relative}
+.incidentTable tbody tr:first-child:hover td,.incidentTable .expanded tr:first-child td{background:var(--sky)}
+.incidentTable .incidentTrigger{color:var(--ink);text-align:left;min-height:44px;padding:0;justify-content:start;
+  font-weight:650;background:transparent;max-width:100%;border:none}
+.incidentTrigger span{min-width:0;overflow-wrap:anywhere}
+.incidentTrigger::after{content:"";position:absolute;inset:0}
+.incidentTrigger svg{color:var(--blue);width:17px}
+.incidentTrigger[aria-expanded="true"] svg{transform:rotate(90deg)}
+.incidentTable tbody tr:nth-child(2) td{padding:0;background:var(--paper);text-align:left}
+.incidentTable tr:first-child:focus-within{outline:2px solid var(--blue);outline-offset:-3px}
+.incidentTable .incidentBody{padding:18px var(--space) 22px;border-left:3px solid var(--blue)}
+.incidentTimes,.incidentGrid{display:grid;gap:14px}
+.incidentTimes{grid-template-columns:repeat(3,minmax(0,1fr));background:var(--soft);border-radius:10px;padding:13px 16px}
+.incidentTimes strong,.incidentTimes small{display:block}
+.incidentTimes small{font-size:.8rem;margin-bottom:4px}
+.incidentGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.incidentBlock{padding-bottom:12px;border-bottom:1px solid var(--line)}
+.incidentBlock p,.incidentBlock small,.incidentBody>p{display:block;margin:6px 0;white-space:pre-line}
+.incidentBlock .focus{color:var(--ink);font-weight:600}
+.incidentBody a{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;
+  background:var(--soft);color:var(--blue);border-radius:8px}
+.incidentBody a:first-child{background:var(--blue);color:var(--paper)}
+#predictionSources{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin:0 0 18px}
+#predictionSources a{min-height:44px;padding:10px 14px;color:var(--muted);font-size:.91rem;
+  border-bottom:3px solid transparent;display:flex;align-items:center}
+#predictionSources a[aria-current]{color:var(--blue);border-color:var(--blue)}
+#predictionSources a:hover{background:var(--sky);text-decoration:none}
+.replayView .panel{margin-bottom:18px}
+.replayView .toolbar{justify-content:space-between}
+.scorePlot{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:3px;margin:12px 0}
+.scoreTick{display:flex;flex-direction:column;justify-content:end;gap:5px;padding:8px 0 4px;min-height:120px;
+  background:var(--bg);border-color:transparent}
+.scoreTick[aria-pressed="true"]{background:var(--sky);border-color:var(--blue)}
+.forecastLegend{display:flex;flex-wrap:wrap;margin:12px 0;white-space:normal}
+.scoreBars{display:flex;gap:3px;height:90px;justify-content:center;width:100%}
+.scoreBars svg{height:100%;width:min(20%,11px);fill:var(--series);stroke:none;background:var(--line);border-radius:3px}
+.scoreTick small{font-size:.78rem}
+.scoreTick[aria-pressed="true"] small{color:var(--blue);font-weight:700}
+@media(max-width:1080px){
+  .incidentTable thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+  .incidentTable,.incidentTable tbody,.incidentTable tr:nth-child(2),.incidentTable tr:nth-child(2)>td{display:block}
+  .incidentTable tbody tr:first-child{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:8px 14px;gap:3px 10px;
+    align-items:center;border-top:1px solid var(--line)}
+  .incidentTable tbody tr:first-child:hover,.incidentTable .expanded tr:first-child{background:var(--sky)}
+  .incidentTable tbody tr:first-child>td{border:none;padding:0;min-width:0}
+  .incidentTable tbody tr:first-child td:nth-child(4){grid-column:2;grid-row:1;text-align:right}
+  .incidentTable tbody tr:first-child td:nth-child(2){grid-column:1/-1;color:var(--muted)}
+  .incidentTable tbody tr:first-child td:nth-child(n+3){font-size:.8rem}
+  .incidentGrid{grid-template-columns:1fr}
+  .incidentTimes{grid-template-columns:1fr;gap:10px}
+  .incidentTimes>div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:3px 10px}
+  .incidentTimes small{margin:0}
+}
+@media(max-width:860px){
+  .scorePlot{overflow-x:auto;grid-template-columns:repeat(16,minmax(44px,1fr));padding:4px}
+  #predictionSources a{font-size:.855rem;padding:8px}
+  .replayView select{max-width:100%}
+  .incidentTable .incidentBody{padding:12px}
+}

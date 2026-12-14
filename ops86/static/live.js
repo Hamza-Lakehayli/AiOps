@@ -46,8 +46,8 @@ const pages = {
   live:["Suivi en direct","pulse","Latence mesurée et activité par application"],
   logs:["Logs en direct","logs","Événements récents, messages masqués et références de trace"],
   map:["Topologie","map","Architecture déclarée et appels observés sur les cinq dernières minutes"],
-  incidents:["Incidents","incident","Diagnostic automatique, pistes classées et retours à la normale"],
-  predictions:["Prévisions","trend","Projections expérimentales à trois minutes · observation seule"],
+  incidents:["Incidents","incident","Dépliez une ligne pour suivre la détection, les prévisions et le rétablissement."],
+  predictions:["Prévisions","trend","Projections en direct, scores par modèle et historique des résultats."],
   prevention:["Prévention","spark","Décisions humaines sur les plans proposés · aucune exécution automatique"],
   activity:["Activité des agents","activity","Étapes enregistrées pour chaque incident"],
   knowledge:["Connaissances","book","Services, objectifs documentés et signaux manquants"],
@@ -57,7 +57,7 @@ const pages = {
 };
 const state = {data:null, paused:false, page:"home", loading:false, selected:"", shopToken:"",
   modal:0, details:null, lastDetail:0, pageRevision:0, shop:null, detailsBusy:false,
-  pageIndex:0, target:"", received:0, online:false};
+  pageIndex:0, target:"", received:0, online:false, expanded:new Set(),replay:null,replayIndex:8};
 const el = (tag,text,cls) => {
   const item = document.createElement(tag);
   if (text != null) item.textContent = text;
@@ -124,7 +124,8 @@ function rows(title,heads,data) {
   scroll.setAttribute("role","region");
   scroll.setAttribute("aria-label",title);
   const table = el("table");
-  if (["Applications","Événements","Projections","Processus","Comparaison des trajectoires simulées"].includes(title)) table.className="responsiveRows";
+  if (["Applications","Événements","Projections","Processus","Comparaison des trajectoires simulées",
+    "Scores par modèle","Tendances suivies","Écarts appris"].includes(title)) table.className="responsiveRows";
   if(title==="Événements") table.classList.add("logRows");
   const tr = table.createTHead().insertRow();
   heads.forEach(text => {
@@ -219,7 +220,7 @@ function route() {
   if ($("dialog").open) $("dialog").close();
   state.details = null;
   state.pageRevision++;
-  $("search").value = $("level").value = $("activityType").value = $("outcome").value = "";
+  $("search").value = $("level").value = $("activityType").value = $("outcome").value = $("incidentStatus").value = "";
   $("logTime").value="0";
   if(page==="logs" && target) $("search").value=target;
   $("title").textContent = $("page").textContent = pages[state.page][0];
@@ -236,6 +237,12 @@ function route() {
   $("search").setAttribute("aria-label",state.page==="knowledge"?"Rechercher dans les connaissances":"Rechercher dans les logs");
   $("level").hidden = $("logTime").hidden = state.page!=="logs";
   $("activityType").hidden=state.page!=="activity";
+  $("incidentStatus").hidden=state.page!=="incidents" || Boolean(state.target);
+  $("predictionSources").hidden=state.page!=="predictions";
+  for(const entry of $("predictionSources").children) {
+    if((entry.hash.split("/")[2] || "")===state.target) entry.setAttribute("aria-current","page");
+    else entry.removeAttribute("aria-current");
+  }
   $("outcome").hidden=state.page!=="predictions";
   menu(false);
   window.scrollTo(0,0);
@@ -597,23 +604,6 @@ async function openApp(key) {
     $("body").replaceChildren(...children);
   } catch(err) { if (token===state.modal) $("dialogError").textContent=errorText(err); }
 }
-function incidentTable(items) {
-  if (!items.length) return empty("Aucun incident enregistré sur cette sélection.",link("Consulter les logs","logs"));
-  return group("",...items.map(c=>{
-    const r=c.investigation;
-    const b=btn("Preuves et questions",()=>openCase(c.id));
-    b.dataset.key=c.id;
-    const actions=group("actions",b);
-    if(c.proposal?.state==="pending") actions.append(link(eligible(c)?"Examiner le plan":"Plan suspendu",planLink(c)));
-    const ranking=r.ranking.map(h=>`${label(h.cause)} · ${h.service}`).join("  /  ");
-    const source=r.status==="pending"?"Priorisation en cours":r.status==="validated"?`Priorité · ${label(r.provider)}`:
-      r.status==="local"?"Priorité locale":"Repli sur les règles locales";
-    return group("reportRow",group("toolbar",el("strong",`${c.name} · ${c.service}`),status(c.resolved?"resolved":"open")),
-      el("small",`${instant(c.opened)} · ${range(Math.round((c.resolved || state.data.at)-c.opened))}`),
-      el("p",r.finding || r.summary,"focus"),...(ranking?[el("p","Pistes classées : "+ranking)]:[]),
-      el("p",`${source} · ${r.first}`),actions);
-  }));
-}
 const forecastMeasure=(f,v)=>v==null?"—":f.app==="host"?percent(v):measure(f.field,v);
 const targetName=item=>`${appName(item.app)} · ${item.service==="machine"?label(item.field):item.service}`;
 function forecastHistory(items) {
@@ -970,11 +960,15 @@ async function workspace(uid) {
     const actions=group("toolbar",link("← Incidents","incidents/"+c.app),status(c.resolved?"resolved":"open"),
       link("Logs associés","logs/"+c.app+"/"+(c.trace || c.service)));
     if(c.proposal) actions.append(link("Plan de prévention",planLink(c)));
-    const parts=[pair("Confirmation",instant(c.opened))];
+    const parts=[];
+    if(c.onset) parts.push(pair("Premier signal",instant(c.onset.at)));
+    parts.push(pair("Détection",instant(c.opened)));
     if (c.resolved) parts.push(pair("Retour à la normale",instant(c.resolved)));
     if (c.trace) parts.push(pair("Trace locale",c.trace));
     if (e.declared_path?.length) parts.push(pair("Chemin déclaré",e.declared_path.join(" → ")));
     parts.push(caseFindings(c));
+    if(c.proposal) parts.push(el("h3","Solution proposée"),el("p",c.proposal.plan));
+    parts.push(incidentPrediction(c));
     const raw=el("details");
     raw.append(el("summary","Observations à la confirmation"));
     if (e.database) {
@@ -1120,21 +1114,19 @@ function shopView() {
     forecast.append(el("p",shadow?.status==="loading"?"Chargement des modèles scellés…":
       shadow?.status==="unavailable"?"Modèles V7.5.4 indisponibles. Vérifiez les études locales.":"En attente de mesures récentes de la boutique."));
   }
-  const incidents = info.cases.map(item=>[item.name,status(item.state),instant(item.opened),
-    item.report.status==="ready"?btn("Lire le rapport",()=>modal(item.name,el("pre",item.report.markdown))):
-      item.report.status==="pending"?"Analyse en cours…":"Preuves indisponibles"]);
-  return group("",group("columns",panel("Mesures de la boutique",box),panel("Prévisions V7.5.4 · observation",forecast)),panel("Dossiers enregistrés",incidents.length ?
-    rows("Dossiers V7",["Incident","État","Ouverture",""],incidents):empty("Aucun incident V7 enregistré.")));
+  forecast.append(link("Voir les scores par modèle","predictions//shop"));
+  return group("",group("columns",panel("Mesures de la boutique",box),panel("Prévisions V7.5.4 · observation",forecast)),
+    panel("Dossiers enregistrés",pager(info.cases,items=>incidentTable(items,true),10)));
 }
 async function loadDetails() {
   const page=state.page,revision=state.pageRevision;
   if (state.detailsBusy || Date.now()-state.lastDetail<4000 && state.details) return;
   state.detailsBusy=true;
   try {
-    if(page==="shop") {
+    if(page==="shop" || (page==="predictions" && state.target==="shop")) {
       const key=state.shopToken;
       const info=await api("shop",null,"GET",key);
-      if (key===state.shopToken && revision===state.pageRevision) state.shop=info;
+        if (key===state.shopToken && revision===state.pageRevision) state.shop=info;
     } else {
       const items=await Promise.all(chosen().map(async a=>page==="learning" ?
         {key:a.key,details:await api(`apps/${a.key}/learning`)} : api("apps/"+a.key)));
@@ -1170,14 +1162,14 @@ function drawView() {
     const list=panel(`Événements · ${filtered.length}`,pager(filtered,items=>logTable(items,q),innerWidth<=860?10:25));
     replace(out,list);
   } else if (page==="predictions") {
+    if(state.target==="models") return replayPanel(out);
+    if(state.target==="shop") return replace(out,shopPredictions());
     const risks=d.forecasts.filter(f=>!state.selected || state.selected===f.app);
     const history=d.forecast_history.filter(f=>!state.selected || state.selected===f.app);
-    replace(out,panel("Franchissements possibles",risks.length?rows("Projections",["Application","Indicateur","Actuel","Seuil","Horizon","Estimation"],
-      risks.map(f=>[targetName(f),label(f.field),forecastMeasure(f,f.value),forecastMeasure(f,f.threshold),badge(label(f.band),"warn"),number(f.eta_s)+" s"])):
-      empty("Aucun franchissement projeté avec les mesures disponibles.",link("Examiner les courbes","live"))),
-      forecastPanel(history),
-      panel("Interprétation",group("pad",el("p","Projection linéaire locale des mesures instantanées, sur la dernière minute. Six points récents, une hausse en deux étapes et au moins la moitié du seuil sont requis. Une lacune interrompt le calcul. Cette estimation ne déclenche aucune action."),
-        pair("Limites du poste","CPU 90 % · RAM 90 % · disque 95 %"),link("Prévision dédiée de la boutique","shop"))));
+    replace(out,risks.length?panel("Franchissements possibles",rows("Projections",["Application","Indicateur","Actuel","Seuil","Horizon","Estimation"],
+      risks.map(f=>[targetName(f),label(f.field),forecastMeasure(f,f.value),forecastMeasure(f,f.threshold),badge(label(f.band),"warn"),number(f.eta_s)+" s"]))):
+      group("attention",el("span","Aucun franchissement projeté avec les mesures disponibles."),link("Examiner les courbes","live")),
+      liveModels(d),forecastPanel(history));
   } else if (page==="activity") {
     const events=activity(d.incidents.filter(c=>!state.selected || c.app===state.selected))
       .filter(e=>!$("activityType").value || e.kind===$("activityType").value);
@@ -1211,9 +1203,14 @@ function drawView() {
     }
   } else if (page==="incidents") {
     if(state.target) {workspace(state.target);return;}
-    const all=d.incidents.filter(c=>!state.selected||c.app===state.selected);
-    const open=all.filter(c=>!c.resolved),resolved=all.filter(c=>c.resolved);
-    replace(out,panel("En cours · "+open.length,incidentTable(open)),panel("Résolus · "+resolved.length,pager(resolved,incidentTable,6)));
+    const mode=$("incidentStatus").value;
+    const all=d.incidents.filter(c=>(!state.selected||c.app===state.selected) &&
+      (!mode || mode===(c.resolved?"resolved":"open"))).sort((a,b)=>Number(!!a.resolved)-Number(!!b.resolved)||b.opened-a.opened);
+    const open=all.filter(c=>!c.resolved).length;
+    const list=panel("Incidents · "+all.length,pager(all,items=>incidentTable(items),10));
+    list.firstChild.append(group("toolbar",badge(`${open} en cours`,open?"error":"neutral"),
+      badge(countText(all.length-open,"résolu"))));
+    replace(out,list);
   } else if(page==="shop") {
     if (!state.shopToken && $("view").querySelector("form")) return;
     replace(out,shopView());
@@ -1255,7 +1252,7 @@ function render() {
   }
   $("overview").hidden=page!=="home";
   $("view").hidden=page==="home";
-  $("filters").hidden=["home","apps","shop","lab"].includes(page) || (page==="incidents" && Boolean(state.target));
+  $("filters").hidden=["home","apps","shop","lab"].includes(page) || (["incidents","predictions"].includes(page) && Boolean(state.target));
   if(d.sandbox && page==="prevention") {
     $("filters").hidden=true;
     $("description").textContent="Essais isolés sur des tâches synthétiques · accord humain obligatoire";
@@ -1279,7 +1276,8 @@ function render() {
     }
   }
   drawView();
-  if (["map","knowledge","live","learning"].includes(page) || page==="shop" && state.shopToken && Date.now()-state.lastDetail>=5000) loadDetails();
+  if (["map","knowledge","live","learning"].includes(page) ||
+      (page==="shop" || page==="predictions" && state.target==="shop") && state.shopToken && Date.now()-state.lastDetail>=5000) loadDetails();
 }
 async function refresh() {
   if (state.loading || state.paused) return;
@@ -1322,7 +1320,7 @@ async function refresh() {
 }
 $("appFilter").onchange=e=>navigate(state.page,e.target.value);
 $("search").oninput=$("level").onchange=$("logTime").onchange=()=>{state.pageIndex=0;if(state.data) drawView();};
-$("outcome").onchange=$("activityType").onchange=()=>{state.pageIndex=0;if(state.data) drawView();};
+$("outcome").onchange=$("incidentStatus").onchange=$("activityType").onchange=()=>{state.pageIndex=0;if(state.data) drawView();};
 $("period").onchange=()=>{if(state.data) drawView();};
 $("add").onclick=register;
 $("closeDialog").onclick=()=>$("dialog").close();

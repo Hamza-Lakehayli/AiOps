@@ -34,7 +34,7 @@ from .agent import endpoint
 from .impact import evidence as impact_evidence
 from .investigate import analysis, answer, recommend
 from .monitor import Monitor, http_policy
-from .shop import ShopForecast, ShopInvestigations
+from .shop import ShopForecast, ShopInvestigations, case_observations
 
 STATIC = Path(__file__).with_name("static")
 
@@ -175,7 +175,7 @@ def create_app(home=None, port=8790, *, profile=None, collect=True, advisor="off
 
     @app.get("/static/{name}")
     def asset(name: str):
-        if name not in ("live.css","live.js","operator.js"):
+        if name not in ("live.css","live.js","operator.js","signals.js","forecast-example.json"):
             raise HTTPException(404)
         return FileResponse(STATIC/name)
 
@@ -352,8 +352,11 @@ def create_app(home=None, port=8790, *, profile=None, collect=True, advisor="off
                     if row:
                         snap = json.loads(row[0])
                         latest = {k:snap[k] for k in ("tick","depth","age","payment_p95","checkout_errors","forecast","quality")}
-                        latest["stale"] = time.time()-latest["tick"] > 15
+                        latest["stale"] = not 0<=time.time()-latest["tick"]<=15
+                if items:
+                    case_observations(db,items,actor.scope)
         forecast = shadow.snapshot() if latest and not latest["stale"] else dict(status="stale")
+        shadow.attach(items)
         return dict(cases=shop_reports.snapshot(items),latest=latest,shadow=forecast,authority=False)
 
     @app.post("/api/shop/{uid}")
