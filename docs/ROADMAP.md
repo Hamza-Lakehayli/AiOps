@@ -36,7 +36,7 @@ Test this workflow on matched injected faults and benign controls with hidden la
 
 **Current decision — V7.5.4: hold, shadow only.** In the [paired study](v754-results.md), non-useful short warnings fell from 307 to 56 across 4,800 observations, with five additional misses under impaired shocks. All four regimes met the initial short-warning targets. The best staged recovery gain was 24.45% against a 30% target; the predictive policy had one extra episode. Impaired gateway recall and live support remain insufficient. Automatic intervention stays disabled.
 
-**Investigation track:** [V8.2 investigation](v82-investigation.md) and the [V8.3 dashboard](v83-dashboard.md) are the shop-specific reference. [V8.4](plans/v84-zero-history.md) removes dependence on prior application data. Continuous learning follows in V8.5; independent infrastructure trials move to V8.6.
+**Investigation track:** [V8.2 investigation](v82-investigation.md) and the [V8.3 dashboard](v83-dashboard.md) are the shop-specific reference. [V8.4](v84-zero-history.md) removes dependence on prior application data. [V8.5](plans/v85-continuous-learning.md) tests whether local experience improves that reference. Independent infrastructure trials follow in V8.6.
 
 ## Release sequence
 
@@ -54,11 +54,11 @@ Test this workflow on matched injected faults and benign controls with hidden la
 | **V8.1.2 · application topology** | Follow declared and observed dependencies, explain missing edges and identify potentially affected callers. | Validated on shop replay and isolated graph fixtures. [Plan](plans/v812-topology.md) · [Evidence](evidence/v812-context01.json). |
 | **V8.2 · root cause investigation** | Ask bounded diagnostic questions, rank alternatives and separate the immediate failure from an underlying cause. | Lab study complete, advisory only. [Plan](plans/v82-investigation.md) · [Results](v82-investigation.md) · [Evidence](evidence/v82-diagnosis01.json). |
 | **V8.3 · operator experience** | Inspect the path and citations, ask follow-ups and correct the investigation. | Local workspace available. [Plan](plans/v83-dashboard.md) · [Usage and validation](v83-dashboard.md). Measure operator outcomes separately. |
-| **V8.4 · documentation-first onboarding** | Start from an empty local workspace without historical telemetry. | [Plan](plans/v84-zero-history.md). Demonstrate no training, no external data transfer, and a first live diagnosis. |
+| **V8.4 · documentation-first onboarding** | Start from an empty local workspace without historical telemetry. | Local pilot. [Plan](plans/v84-zero-history.md) · [Results](v84-zero-history.md) · [Evidence](evidence/v84-cold01.json). |
 | **V8.4.1 · knowledge extraction** | Infer a versioned application model from documentation and optional configuration. | Source locations, conflict detection, missing information and operator inspection. |
 | **V8.4.2 · monitoring generation** | Derive checks and telemetry requirements from documented objectives. | Reject ambiguous units and thresholds. No invented baselines or executable document content. |
 | **V8.4.3 · cold-start investigation** | Diagnose fresh logs and measurements using the documented model. | Separate observations, hypotheses, counter-evidence and missing context. Test withheld failures and lookalikes. |
-| **V8.5 · continuous local learning** | Improve after onboarding while retaining the cold-start fallback. | [Plan](plans/v85-learning-and-v86-transfer.md). Compare frozen and learning systems on fresh workloads. |
+| **V8.5 · continuous local learning** | Improve after onboarding while retaining the cold-start fallback. | [Implementation plan](plans/v85-continuous-learning.md) · [Learning and transfer gates](plans/v85-learning-and-v86-transfer.md). Compare frozen and learning systems on fresh workloads. |
 | **V8.5.1 · patterns** | Discover log templates and unusual sequences locally. | Test novelty, redaction, drift, bounded memory and event-order gaps. |
 | **V8.5.2 · adaptive baselines** | Learn normal ranges by version, traffic and season. | Quarantine incidents, maintenance and uncertain windows; detect baseline contamination. |
 | **V8.5.3 · verified feedback** | Learn from confirmed causes and checked outcomes. | Evaluate challengers in shadow mode; retain rollback and export/deletion controls. |
