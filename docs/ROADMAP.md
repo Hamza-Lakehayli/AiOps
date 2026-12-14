@@ -36,7 +36,7 @@ Test this workflow on matched injected faults and benign controls with hidden la
 
 **Current decision — V7.5.4: hold, shadow only.** In the [paired study](v754-results.md), non-useful short warnings fell from 307 to 56 across 4,800 observations, with five additional misses under impaired shocks. All four regimes met the initial short-warning targets. The best staged recovery gain was 24.45% against a 30% target; the predictive policy had one extra episode. Impaired gateway recall and live support remain insufficient. Automatic intervention stays disabled.
 
-**Investigation track:** [V8.2 investigation](v82-investigation.md) and the [V8.3 dashboard](v83-dashboard.md) are the shop-specific reference. [V8.4](v84-zero-history.md) removes dependence on prior application data. [V8.5](plans/v85-continuous-learning.md) tests whether local experience improves that reference. Independent infrastructure trials follow in V8.6.
+**Investigation track:** [V8.2 investigation](v82-investigation.md) and the [V8.3 dashboard](v83-dashboard.md) are the shop-specific reference. [V8.4](v84-zero-history.md) removes dependence on prior application data. [V8.5](v85-learning.md) is shadow only: an eight-hour fault did not change the healthy reference, but the adaptive layer flagged 100 of 240 eligible benign minutes. Keep V8.4 available. Before promotion, evaluate persistence, benign novelty and ambiguity on fresh evidence. Independent application and infrastructure trials follow in V8.6.
 
 ## Release sequence
 
@@ -58,7 +58,7 @@ Test this workflow on matched injected faults and benign controls with hidden la
 | **V8.4.1 · knowledge extraction** | Infer a versioned application model from documentation and optional configuration. | Source locations, conflict detection, missing information and operator inspection. |
 | **V8.4.2 · monitoring generation** | Derive checks and telemetry requirements from documented objectives. | Reject ambiguous units and thresholds. No invented baselines or executable document content. |
 | **V8.4.3 · cold-start investigation** | Diagnose fresh logs and measurements using the documented model. | Separate observations, hypotheses, counter-evidence and missing context. Test withheld failures and lookalikes. |
-| **V8.5 · continuous local learning** | Improve after onboarding while retaining the cold-start fallback. | [Implementation plan](plans/v85-continuous-learning.md) · [Learning and transfer gates](plans/v85-learning-and-v86-transfer.md). Compare frozen and learning systems on fresh workloads. |
+| **V8.5 · continuous local learning** | Improve after onboarding while retaining the cold-start fallback. | Experiment complete; promotion withheld. [Plan](plans/v85-continuous-learning.md) · [Results](v85-learning.md) · [Evidence](evidence/v85-learning01.json). |
 | **V8.5.1 · patterns** | Discover log templates and unusual sequences locally. | Test novelty, redaction, drift, bounded memory and event-order gaps. |
 | **V8.5.2 · adaptive baselines** | Learn normal ranges by version, traffic and season. | Quarantine incidents, maintenance and uncertain windows; detect baseline contamination. |
 | **V8.5.3 · verified feedback** | Learn from confirmed causes and checked outcomes. | Evaluate challengers in shadow mode; retain rollback and export/deletion controls. |

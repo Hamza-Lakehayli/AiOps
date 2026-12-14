@@ -1,0 +1,385 @@
+{
+  "authority": false,
+  "contamination": {
+    "final_file_bytes": 262144,
+    "minutes": 480,
+    "refused_updates": 480,
+    "retained": {
+      "excluded": 128,
+      "healthy": 16
+    },
+    "revision": 16,
+    "unchanged": true
+  },
+  "decision": "shadow_only",
+  "inputs": {
+    "docs/plans/v85-continuous-learning.md": "7e0aeee8f251f045ef0c357a338e5c76a8b0162728c7f64a5d8523f633cb2116",
+    "knowledge/cold-start/dispatch.md": "e695654dd45532ebb6d59dcc198c9255ce6de0326c6a39c61053f4a6d90a6eb2",
+    "knowledge/cold-start/renderer.md": "00751d7d59d6227cf52f1a0b5a72278364c25d14b7042aa1be30694ce7b7813e",
+    "lab85/demo.py": "84d80aebf7f6a12f0aa5fa011d728d167100f83cca87861fd4b82593af6fef79",
+    "lab85/evaluate.py": "6305264e9109bee918d4f5ade34e1b826878c86a349c519251a380d3671987b5",
+    "lab85/workloads.py": "5844759f2320fb341d3892a519386d4224eeb42d63816840b3873b65e9f0ebd1",
+    "ops84/__main__.py": "ff3920e74b6f4abf91f5a3124d6494e417b75223f0af269c650c1b7c380ffa68",
+    "ops84/extract.py": "94fda2b12361ce7c78b89a0e73aafcba7120e1f604c0fe60537f0683b6cd7236",
+    "ops84/policy.py": "7543b66b088f3c88243178acdd56331136f8ccebc56338151bc4e70077a850c7",
+    "ops84/stream.py": "1890a36829b47337d3e0169503dd423e0718fd005a196b69ff6b0a0a504cb376",
+    "ops85/__main__.py": "b0d80e40c94791be322f76775e2370d2209b81cd453b08459278c81f88cc3171",
+    "ops85/baseline.py": "a56b2eece9d0d7472a7af0a683f75b56ca40aed2cdc5e0e8203eff74ca3b58dc",
+    "ops85/patterns.py": "d816746b3eb30eb2c15460e30843730b03339bb8ab2b056af3d4bfff5df94a62",
+    "ops85/store.py": "bd7346c0fc62054714a6f89ae9d45fa768614668c027b617378caea9ff3da347",
+    "ops85/stream.py": "c447bd2e0383d70611fb1883ce012d23fd4bd5cb0ae3fe8c54009b1304aec8df"
+  },
+  "repeats": 20,
+  "results": {
+    "dispatch": {
+      "adaptive": {
+        "false_minutes": 49,
+        "false_per_eligible_control_day": 588.0,
+        "hits": 100,
+        "median_delay_s": 60.0,
+        "recall": 1.0
+      },
+      "by_scenario": {
+        "benign_novelty": {
+          "adaptive": 20,
+          "cold": 0,
+          "eligible": 20,
+          "n": 20,
+          "predictions": {
+            "abstain": 20
+          }
+        },
+        "delayed": {
+          "adaptive": 0,
+          "cold": 0,
+          "eligible": 0,
+          "n": 20,
+          "predictions": {
+            "abstain": 20
+          }
+        },
+        "deployment": {
+          "adaptive": 0,
+          "cold": 0,
+          "eligible": 0,
+          "n": 20,
+          "predictions": {
+            "abstain": 20
+          }
+        },
+        "documented": {
+          "adaptive": 20,
+          "cold": 20,
+          "eligible": 20,
+          "n": 20,
+          "predictions": {
+            "abstain": 20
+          }
+        },
+        "drift": {
+          "adaptive": 29,
+          "cold": 0,
+          "eligible": 60,
+          "n": 60,
+          "predictions": {
+            "abstain": 31,
+            "dependency_latency": 29
+          }
+        },
+        "gap": {
+          "adaptive": 0,
+          "cold": 0,
+          "eligible": 0,
+          "n": 20,
+          "predictions": {
+            "abstain": 20
+          }
+        },
+        "identifiers": {
+          "adaptive": 0,
+          "cold": 0,
+          "eligible": 20,
+          "n": 20,
+          "predictions": {
+            "abstain": 20
+          }
+        },
+        "lookalike": {
+          "adaptive": 20,
+          "cold": 0,
+          "eligible": 20,
+          "n": 20,
+          "predictions": {
+            "dependency_latency": 20
+          }
+        },
+        "maintenance": {
+          "adaptive": 0,
+          "cold": 0,
+          "eligible": 0,
+          "n": 20,
+          "predictions": {
+            "abstain": 20
+          }
+        },
+        "sparse": {
+          "adaptive": 0,
+          "cold": 0,
+          "eligible": 0,
+          "n": 20,
+          "predictions": {
+            "abstain": 20
+          }
+        },
+        "subthreshold": {
+          "adaptive": 20,
+          "cold": 0,
+          "eligible": 20,
+          "n": 20,
+          "predictions": {
+            "dependency_latency": 20
+          }
+        },
+        "synthetic": {
+          "adaptive": 0,
+          "cold": 0,
+          "eligible": 0,
+          "n": 20,
+          "predictions": {
+            "abstain": 20
+          }
+        },
+        "template": {
+          "adaptive": 20,
+          "cold": 0,
+          "eligible": 20,
+          "n": 20,
+          "predictions": {
+            "abstain": 20
+          }
+        },
+        "traffic": {
+          "adaptive": 0,
+          "cold": 0,
+          "eligible": 20,
+          "n": 20,
+          "predictions": {
+            "abstain": 20
+          }
+        },
+        "transition": {
+          "adaptive": 20,
+          "cold": 0,
+          "eligible": 20,
+          "n": 20,
+          "predictions": {
+            "abstain": 20
+          }
+        }
+      },
+      "cold": {
+        "false_minutes": 0,
+        "false_per_eligible_control_day": 0.0,
+        "hits": 20,
+        "median_delay_s": 57.0,
+        "recall": 0.2
+      },
+      "coverage": 0.6470588235294118,
+      "eligible": 220,
+      "eligible_control_days": 0.08333333333333333,
+      "feedback": {
+        "abstained": 60,
+        "accuracy": 0.2,
+        "correct": 20,
+        "false_suggestions": 29,
+        "precision": 0.5,
+        "proposed": 40
+      },
+      "negative": 120,
+      "novelty": {
+        "detected": 60,
+        "incident_precision": 0.6666666666666666,
+        "incident_related": 40
+      },
+      "positive": 100,
+      "supported": 220,
+      "windows": 340
+    },
+    "renderer": {
+      "adaptive": {
+        "false_minutes": 51,
+        "false_per_eligible_control_day": 612.0,
+        "hits": 100,
+        "median_delay_s": 60.0,
+        "recall": 1.0
+      },
+      "by_scenario": {
+        "benign_novelty": {
+          "adaptive": 20,
+          "cold": 0,
+          "eligible": 20,
+          "n": 20,
+          "predictions": {
+            "abstain": 20
+          }
+        },
+        "delayed": {
+          "adaptive": 0,
+          "cold": 0,
+          "eligible": 0,
+          "n": 20,
+          "predictions": {
+            "abstain": 20
+          }
+        },
+        "deployment": {
+          "adaptive": 0,
+          "cold": 0,
+          "eligible": 0,
+          "n": 20,
+          "predictions": {
+            "abstain": 20
+          }
+        },
+        "documented": {
+          "adaptive": 20,
+          "cold": 20,
+          "eligible": 20,
+          "n": 20,
+          "predictions": {
+            "abstain": 20
+          }
+        },
+        "drift": {
+          "adaptive": 31,
+          "cold": 0,
+          "eligible": 60,
+          "n": 60,
+          "predictions": {
+            "abstain": 29,
+            "dependency_latency": 31
+          }
+        },
+        "gap": {
+          "adaptive": 0,
+          "cold": 0,
+          "eligible": 0,
+          "n": 20,
+          "predictions": {
+            "abstain": 20
+          }
+        },
+        "identifiers": {
+          "adaptive": 0,
+          "cold": 0,
+          "eligible": 20,
+          "n": 20,
+          "predictions": {
+            "abstain": 20
+          }
+        },
+        "lookalike": {
+          "adaptive": 20,
+          "cold": 0,
+          "eligible": 20,
+          "n": 20,
+          "predictions": {
+            "dependency_latency": 20
+          }
+        },
+        "maintenance": {
+          "adaptive": 0,
+          "cold": 0,
+          "eligible": 0,
+          "n": 20,
+          "predictions": {
+            "abstain": 20
+          }
+        },
+        "sparse": {
+          "adaptive": 0,
+          "cold": 0,
+          "eligible": 0,
+          "n": 20,
+          "predictions": {
+            "abstain": 20
+          }
+        },
+        "subthreshold": {
+          "adaptive": 20,
+          "cold": 0,
+          "eligible": 20,
+          "n": 20,
+          "predictions": {
+            "dependency_latency": 20
+          }
+        },
+        "synthetic": {
+          "adaptive": 0,
+          "cold": 0,
+          "eligible": 0,
+          "n": 20,
+          "predictions": {
+            "abstain": 20
+          }
+        },
+        "template": {
+          "adaptive": 20,
+          "cold": 0,
+          "eligible": 20,
+          "n": 20,
+          "predictions": {
+            "abstain": 20
+          }
+        },
+        "traffic": {
+          "adaptive": 0,
+          "cold": 0,
+          "eligible": 20,
+          "n": 20,
+          "predictions": {
+            "abstain": 20
+          }
+        },
+        "transition": {
+          "adaptive": 20,
+          "cold": 0,
+          "eligible": 20,
+          "n": 20,
+          "predictions": {
+            "abstain": 20
+          }
+        }
+      },
+      "cold": {
+        "false_minutes": 0,
+        "false_per_eligible_control_day": 0.0,
+        "hits": 20,
+        "median_delay_s": 57.0,
+        "recall": 0.2
+      },
+      "coverage": 0.6470588235294118,
+      "eligible": 220,
+      "eligible_control_days": 0.08333333333333333,
+      "feedback": {
+        "abstained": 60,
+        "accuracy": 0.2,
+        "correct": 20,
+        "false_suggestions": 31,
+        "precision": 0.5,
+        "proposed": 40
+      },
+      "negative": 120,
+      "novelty": {
+        "detected": 60,
+        "incident_precision": 0.6666666666666666,
+        "incident_related": 40
+      },
+      "positive": 100,
+      "supported": 220,
+      "windows": 340
+    }
+  },
+  "seed": 8500000,
+  "source": "isolated_controlled_streams"
+}
