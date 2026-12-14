@@ -198,7 +198,7 @@ function procedureView(c,procedure) {
   const box=group("procedureView",sourceTag(origin),
     el("small",`${procedure.service} · ${procedure.file} · ${procedure.locator} [${procedure.ref}]`));
   if(doc) box.append(el("blockquote",doc.statement));
-  else box.append(link("Lire le passage",`incidents/${c.app}/${c.id}`));
+  else box.append(el("small","Passage en attente de vérification."));
   return box;
 }
 function planView(c) {
@@ -239,6 +239,7 @@ function timeline(c,first,detected,resolved) {
   ].map(([name,value])=>group("",el("small",name),el("strong",value))));
 }
 function incidentDetails(c) {
+  const entry=caseDetail(c);
   const r=c.investigation,p=c.proposal,det=c.detection;
   const why=group("incidentBlock",el("h3","Comment et pourquoi ?"));
   const change=c.current_signal;
@@ -267,12 +268,11 @@ function incidentDetails(c) {
   }
   why.append(sourceTag("rules"),el("p",r.finding || r.summary));
   const action=group("incidentBlock",el("h3",c.contradicted?"Vérification initiale":"Vérification prioritaire"),adviceView(c));
-  for(const procedure of c.provenance?.procedures || []) action.append(procedureView(c,procedure));
+  for(const procedure of c.provenance?.procedures || []) action.append(procedureView(entry.data || c,procedure));
   action.append(el("h3","Solution proposée · à vérifier"),planView(c));
-  const actions=group("actions",link("Preuves et questions",`incidents/${c.app}/${c.id}`),
-    link("Logs associés",`logs/${c.app}/${c.trace || c.service}`),link("Prévisions de la source","predictions/"+c.app));
+  const actions=group("actions",link("Logs associés",`logs/${c.app}/${c.trace || c.service}`),link("Prévisions de la source","predictions/"+c.app));
   if(p) actions.append(link(p.state==="pending"?(eligible(c)?"Examiner le plan":"Plan suspendu"):"Décision du plan",planLink(c)));
-  return group("incidentBody",timeline(c,c.onset?.at,c.opened,c.resolved),group("incidentGrid",why,action,incidentPrediction(c),recoveryView(c)),actions);
+  return group("incidentBody",timeline(c,c.onset?.at,c.opened,c.resolved),group("incidentGrid",why,action,incidentPrediction(c),recoveryView(c)),inlineEvidence(c,entry),actions);
 }
 function shopDetails(c) {
   const d=c.detection,report=c.report;
@@ -312,7 +312,8 @@ function incidentTable(items,shop=false) {
     const trigger=btn(null,()=>{
       if(state.expanded.has(key)) state.expanded.delete(key);
       else state.expanded.add(key);
-      update();
+      if(shop) update();
+      else {state.focusedCase=c.id;drawView();}
     },"incidentTrigger");
     trigger.dataset.key=key;
     trigger.setAttribute("aria-controls",content.id);

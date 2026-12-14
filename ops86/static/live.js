@@ -215,7 +215,12 @@ function route() {
   state.target=target || "";
   state.pageIndex=0;
   state.focusTarget=true;
-  state.workspace=null;
+  const keepQueue=state.page==="incidents" && !!$("incidentQueue");
+  if(!keepQueue) {
+    state.caseCache=new Map();
+    state.focusedCase=null;
+    state.expanded.clear();
+  }
   state.modal++;
   if ($("dialog").open) $("dialog").close();
   state.details = null;
@@ -231,7 +236,7 @@ function route() {
   if($("more").contains($("nav-"+state.page))) $("more").open=true;
   $("overview").hidden = $("view").hidden = $("filters").hidden = true;
   $("loading").hidden = false;
-  $("view").replaceChildren();
+  if(!keepQueue) $("view").replaceChildren();
   $("period").hidden = !["home","live"].includes(state.page);
   if(state.page==="home") $("infrastructureTitle").append($("period"));
   else document.querySelector(".controls").prepend($("period"));
@@ -241,7 +246,7 @@ function route() {
   $("search").setAttribute("aria-label",state.page==="knowledge"?"Rechercher dans les connaissances":"Rechercher dans les logs");
   $("level").hidden = $("logTime").hidden = state.page!=="logs";
   $("activityType").hidden=state.page!=="activity";
-  $("incidentStatus").hidden=state.page!=="incidents" || Boolean(state.target);
+  $("incidentStatus").hidden=state.page!=="incidents";
   $("predictionSources").hidden=state.page!=="predictions";
   for(const entry of $("predictionSources").children) {
     if((entry.hash.split("/")[2] || "")===state.target) entry.setAttribute("aria-current","page");
@@ -833,8 +838,7 @@ function evidenceLine(inquiry,ref,caption="") {
 }
 function caseFindings(c) {
   const inquiry=c.inquiry;
-  const box=group("findings",el("h3","Diagnostic croisé"),sourceTag("rules"),el("p",c.investigation.finding || c.investigation.summary),
-    el("h3","Hypothèses et contre-indices"));
+  const box=group("findings",el("h3","Hypothèses et contre-indices"));
   for (const h of inquiry.candidates) {
     const panel=el("details");
     const title=el("summary",`${h.title} · ${h.service} `);
@@ -861,8 +865,7 @@ function caseFindings(c) {
       agents.append(row);
     }
   }
-  box.append(agents,el("h3","Vérification prioritaire"),adviceView(c));
-  for(const procedure of c.provenance?.procedures || []) box.append(procedureView(c,procedure));
+  box.append(agents);
   return box;
 }
 function evidenceChat(c) {
@@ -981,37 +984,26 @@ function openCase(uid) {
   if (!item) return modal("Incident",el("p","Ce dossier n’est plus disponible."));
   location.hash=`incidents/${item.app}/${uid}`;
 }
-async function workspace(uid) {
-  const out=$("view"),revision=state.pageRevision;
-  const item=state.data.incidents.find(c=>c.id===uid && c.app===state.selected);
-  if(!item || !/^[a-f0-9]{32}$/.test(uid)) {
-    replace(out,empty("Ce dossier n’est plus disponible.",link("Tous les incidents","incidents")));
-    return;
-  }
-  const version=[uid,item.resolved,item.investigation.status,item.proposal?.state].join(":");
-  if(state.workspace===version) return;
-  state.workspace=version;
-  const previousChat=out.querySelector(".evidenceChat");
-  if(!previousChat) replace(out,empty("Lecture des preuves…"));
-  try {
-    const c=await api(`incidents/${uid}`);
-    if (revision!==state.pageRevision || state.workspace!==version) return;
+function caseDetail(item) {
+  const uid=item.id,version=[item.resolved,item.investigation.status,item.proposal?.state,item.current_signal?.category].join(":");
+  const old=state.caseCache.get(uid);
+  if(old?.version===version) return old;
+  const entry={version};
+  state.caseCache.set(uid,entry);
+  api(`incidents/${uid}`).then(data=>{entry.data=data;},err=>{entry.error=errorText(err);}).finally(()=>{
+    if(state.page==="incidents" && state.caseCache.get(uid)===entry) drawView();
+  });
+  return entry;
+}
+function inlineEvidence(item,entry) {
+    const uid=item.id,c=entry.data;
+    if(!c) return entry.error?empty(entry.error,btn("Réessayer",()=>{state.caseCache.delete(uid);drawView();})):
+      el("p","Lecture des preuves…");
     const e=c.evidence;
-    $("title").textContent=`${c.name} · ${c.service}`;
-    $("description").textContent="Dossier d’incident · "+label(c.reason);
-    const actions=group("toolbar",link("← Incidents","incidents/"+c.app),status(c.resolved?"resolved":"open"),
-      link("Logs associés","logs/"+c.app+"/"+(c.trace || c.service)));
-    if(c.proposal) actions.append(link("Plan de prévention",planLink(c)));
-    const parts=[];
-    if(c.onset) parts.push(pair("Premier signal",instant(c.onset.at)));
-    parts.push(pair("Détection",instant(c.opened)));
-    if (c.resolved) parts.push(pair("Retour à la normale",instant(c.resolved)));
+    const detail=el("details"),parts=[el("summary","Preuves et chronologie")];
     if (c.trace) parts.push(pair("Trace locale",c.trace));
     if (e.declared_path?.length) parts.push(pair("Chemin déclaré",e.declared_path.join(" → ")));
     parts.push(caseFindings(c));
-    if(c.proposal) parts.push(el("h3","Solution proposée · à vérifier"),planView(c));
-    if(c.resolved) parts.push(recoveryView(c));
-    parts.push(incidentPrediction(c));
     const raw=el("details");
     raw.append(el("summary","Observations à la confirmation"));
     if (e.database) {
@@ -1037,15 +1029,59 @@ async function workspace(uid) {
       raw.append(pair(`${v.service} · ${label(v.metric)}`,`${measure(v.metric,v.observed)} ${v.breach&&v.comparator?v.comparator:"· limite"} ${measure(v.metric,v.threshold)}`));
     }
     if (Object.keys(e.missing || {}).length) raw.append(el("p","Données manquantes : "+Object.values(e.missing).flat().join(", ")));
-    const left=group("caseEvidence",panel("Diagnostic",group("pad",...parts)),panel("Chronologie",activityList(activity([item]),false)));
-    if(previousChat) {
-      out.querySelector(".caseEvidence").replaceWith(left);
-      out.querySelector(".toolbar").replaceWith(actions);
-    } else {
-      replace(out,actions,group("caseWorkspace",left,group("panel chatPane",evidenceChat(c))));
+    const logs=state.data.logs.filter(l=>l.app===c.app && l.incident===uid).slice(0,4);
+    parts.push(el("h3","Journaux associés"),...logs.map(l=>el("p",`${stamp(l.at)} · ${l.message}`)));
+    if(!logs.length) parts.push(el("p","Aucun journal associé dans la fenêtre récente."));
+    parts.push(el("h3","Chronologie"),activityList(activity([item]),false));
+    if(item.proposal?.state==="pending" && !item.contradicted) parts.push(preventionList([item],true));
+    detail.append(...parts);
+    return detail;
+}
+function workspace(all) {
+  if(!$("incidentQueue")) {
+    const queue=el("div"),agent=el("aside",null,"panel chatPane");
+    queue.id="incidentQueue";
+    agent.id="caseAgent";
+    agent.setAttribute("aria-label","Agent");
+    agent.tabIndex=-1;
+    const jump=btn("Aller à l’agent",()=>agent.focus(),"agentJump");
+    $("view").replaceChildren(jump,group("caseWorkspace",queue,agent));
+  }
+  const queue=$("incidentQueue"),agent=$("caseAgent");
+  const target=state.focusTarget && state.target;
+  if(target) {
+    const index=all.findIndex(c=>c.id===target);
+    state.targetMissing=index<0;
+    if(index>=0) {
+      state.pageIndex=Math.floor(index/10);
+      state.expanded.add("live-"+target);
+      state.focusedCase=target;
     }
-  } catch(err) {
-    if (revision===state.pageRevision) replace(out,empty(errorText(err),btn("Réessayer",()=>{state.workspace=null;workspace(uid);})));
+  }
+  state.focusTarget=false;
+  for(const uid of state.caseCache.keys()) {
+    if(!state.expanded.has("live-"+uid) || !state.data.incidents.some(i=>i.id===uid)) state.caseCache.delete(uid);
+  }
+  const open=all.filter(c=>!c.resolved).length;
+  const list=panel("Incidents · "+all.length,pager(all,items=>incidentTable(items),10));
+  list.firstChild.append(group("toolbar",badge(`${open} en cours`,open?"error":"neutral"),badge(countText(all.length-open,"résolu"))));
+  const message=state.targetMissing?[empty("Ce dossier n’est plus disponible.",btn("Fermer",()=>{state.targetMissing=false;drawView();}))]:[];
+  const expanded=new Set([...queue.querySelectorAll("details[open]")].map(d=>d.dataset.key));
+  for(const body of list.querySelectorAll("tbody")) {
+    const id=body.querySelector(".incidentTrigger").dataset.key;
+    body.querySelectorAll("summary,button,a,.scroll").forEach((e,i)=>e.dataset.key??=`${id}-${i}`);
+    body.querySelectorAll("details").forEach(d=>d.dataset.key=id+"-"+d.querySelector("summary").textContent);
+  }
+  replace(queue,...message,list);
+  for(const d of queue.querySelectorAll("details")) d.open=expanded.has(d.dataset.key);
+  if(target && !state.targetMissing) {
+    const trigger=document.getElementById("detail-live-"+target).closest("tbody").querySelector(".incidentTrigger");
+    trigger.focus({preventScroll:true});trigger.scrollIntoView({block:"nearest"});
+  }
+  const current=state.caseCache.get(state.focusedCase)?.data;
+  if(agent.dataset.id!==(current?.id || "empty")) {
+    agent.dataset.id=current?.id || "empty";
+    agent.replaceChildren(el("h2","Agent"),current?evidenceChat(current):el("p","Dépliez un dossier pour lire ses preuves."));
   }
 }
 function liveCharts(details) {
@@ -1257,15 +1293,10 @@ function drawView() {
       }
     }
   } else if (page==="incidents") {
-    if(state.target) {workspace(state.target);return;}
     const mode=$("incidentStatus").value;
     const all=d.incidents.filter(c=>(!state.selected||c.app===state.selected) &&
       (!mode || mode===(c.resolved?"resolved":"open"))).sort((a,b)=>Number(!!a.resolved)-Number(!!b.resolved)||b.opened-a.opened);
-    const open=all.filter(c=>!c.resolved).length;
-    const list=panel("Incidents · "+all.length,pager(all,items=>incidentTable(items),10));
-    list.firstChild.append(group("toolbar",badge(`${open} en cours`,open?"error":"neutral"),
-      badge(countText(all.length-open,"résolu"))));
-    replace(out,list);
+    workspace(all);
   } else if(page==="shop") {
     if (!state.shopToken && $("view").querySelector("form")) return;
     replace(out,shopView());
@@ -1307,7 +1338,7 @@ function render() {
   }
   $("overview").hidden=page!=="home";
   $("view").hidden=page==="home";
-  $("filters").hidden=["home","apps","shop","lab"].includes(page) || (["incidents","predictions"].includes(page) && Boolean(state.target));
+  $("filters").hidden=["home","apps","shop","lab"].includes(page) || page==="predictions" && Boolean(state.target);
   if(d.sandbox && page==="prevention") {
     $("filters").hidden=true;
     $("description").textContent="Essais isolés sur des tâches synthétiques · accord humain obligatoire";

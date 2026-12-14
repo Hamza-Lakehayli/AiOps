@@ -364,7 +364,15 @@ input::placeholder{opacity:1;color:var(--muted)}
 .activityFeed p{margin-top:3px;font-size:.82rem}
 .activityFeed li>div>small{display:block;margin-top:4px;color:var(--muted)}
 .activityFeed li>div>a{font-weight:650}
-.caseWorkspace{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;margin-top:16px;align-items:start}
+#view{container-type:inline-size}
+.caseWorkspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,34%);gap:16px;align-items:start}
+#incidentQueue{min-width:0;container-type:inline-size}
+.agentJump{display:none}
+.chatPane{overflow-wrap:anywhere}
+@container(max-width:935px){
+  #view .caseWorkspace{grid-template-columns:minmax(0,1fr)}
+  .agentJump{display:block;margin-bottom:10px}
+}
 .caseEvidence .panel+.panel{margin-top:18px}
 .caseEvidence,.chatPane{min-width:0}
 .chatPane{padding:0 var(--space) var(--space)}
@@ -391,7 +399,7 @@ input::placeholder{opacity:1;color:var(--muted)}
 mark{background:var(--yellow);color:var(--amber);font-weight:700}
 dialog{overscroll-behavior:contain}
 @media(max-width:1120px){
-  .caseWorkspace,.operatorPanels{grid-template-columns:minmax(0,1fr)}
+  .operatorPanels{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:860px){
   #page{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
@@ -495,7 +503,7 @@ dialog{overscroll-behavior:contain}
 .scoreBars svg{height:100%;width:min(20%,11px);fill:var(--series);stroke:none;background:var(--line);border-radius:3px}
 .scoreTick small{font-size:.78rem}
 .scoreTick[aria-pressed="true"] small{color:var(--blue);font-weight:700}
-@media(max-width:1080px){
+@container(max-width:900px){
   .incidentTable thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
   .incidentTable,.incidentTable tbody,.incidentTable tr:nth-child(2),.incidentTable tr:nth-child(2)>td{display:block}
   .incidentTable tbody tr:first-child{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:8px 14px;gap:3px 10px;
