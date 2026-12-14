@@ -62,6 +62,7 @@ def test_invalid_impact_preserves_facts_and_labels_fallback(monkeypatch,bad):
 
 def test_local_default_without_key_and_explicit_rules_dont_call_nvidia(tmp_path,monkeypatch):
     monkeypatch.delenv("NVIDIA_API_KEY",raising=False)
+    monkeypatch.setattr(investigate.nvidia,"ENV_FILE",tmp_path/".env")
     monkeypatch.setattr(investigate.nvidia,"chat",Mock(side_effect=AssertionError("No hosted inference")))
     local = Mock(return_value=json.dumps(REPLY))
     monkeypatch.setattr(impact,"local_impact",local)
@@ -80,3 +81,7 @@ def test_local_default_without_key_and_explicit_rules_dont_call_nvidia(tmp_path,
             assert result["status"]==expected and "21 contrôles" in result["facts"]
         assert client.get(path).json()["conversation"][-1]["elapsed_ms"]>=0
         local.assert_called_once()
+        (tmp_path/".env").write_text("NVIDIA_API_KEY=project-test",encoding="utf8")
+        detail = client.get(path).json()
+        assert detail["chat_provider"]=="nvidia" and detail["nvidia_configured"]
+        assert "project-test" not in str(detail)

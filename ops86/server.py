@@ -23,6 +23,7 @@ from ops7.api import principal
 from ops7.contracts import Strict
 from ops7.identity import SHOP
 from ops7.profile import ROOT, load_profile
+from ops8 import nvidia
 from ops82.investigate import run
 from ops82.report import render
 from ops83.server import cases
@@ -285,7 +286,7 @@ def create_app(home=None, port=8790, *, profile=None, collect=True, advisor="off
             item = cited_case(case(uid))
             source = monitor.apps.get(item["app"])
             probe = bool(source and source.config["url"])
-            configured = bool(os.environ.get("NVIDIA_API_KEY","").strip())
+            configured = nvidia.status() == "configured"
             return dict(**item, analysis=analysis(item),
                         provenance=provenance(item,probe),
                         impact_preview=impact_evidence(dict(item,probe=probe))[0],

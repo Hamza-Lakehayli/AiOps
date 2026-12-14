@@ -9,6 +9,8 @@ call .venv\Scripts\activate.bat
 python -m ops86.server --shop --advisor nvidia
 ```
 
+Pour NVIDIA, renseigner `NVIDIA_API_KEY` dans le fichier `.env` à la racine du projet puis vérifier avec `python -m ops8.nvidia check` ([instructions Windows](v8-investigation.md#ollama-dabord-nvidia-en-secours)). Rouvrir le dossier d’incident pour actualiser le sélecteur après modification de `.env`. L’option `--advisor nvidia` choisit le conseiller automatique au démarrage.
+
 Omettre `--shop` sans profil V7 et `--advisor nvidia` pour les analyses automatiques hors ligne. Après une mise à jour, redémarrer le processus puis actualiser le navigateur. Le sélecteur de thème conserve uniquement la préférence clair/sombre de cette origine.
 
 ## De l’alerte à la décision

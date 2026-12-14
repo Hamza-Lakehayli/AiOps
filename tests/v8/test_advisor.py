@@ -41,10 +41,30 @@ def test_invalid_or_unsupported_response_never_triggers_nvidia(monkeypatch, case
     cloud.assert_not_called()
 
 
-def test_missing_key_and_provider_error_do_not_disclose_secrets(monkeypatch):
+def test_missing_key_and_provider_error_do_not_disclose_secrets(monkeypatch, tmp_path):
+    monkeypatch.setattr(nvidia, "ENV_FILE", tmp_path / ".env")
     monkeypatch.delenv("NVIDIA_API_KEY", raising=False)
     assert nvidia.status(True) == "missing_key"
     monkeypatch.setenv("NVIDIA_API_KEY", "test-secret")
     monkeypatch.setattr(httpx.Client, "post", Mock(side_effect=httpx.ConnectError("test-secret")))
     assert nvidia.status() == "configured"
     assert nvidia.status(True) == "unavailable"
+
+
+def test_project_key_is_local_and_process_key_takes_priority(monkeypatch, tmp_path):
+    env = tmp_path / ".env"
+    monkeypatch.setattr(nvidia, "ENV_FILE", env)
+    monkeypatch.delenv("NVIDIA_API_KEY", raising=False)
+    env.write_text('# NVIDIA_API_KEY=ignored\nNVIDIA_API_KEY="project-test"\n', encoding="utf-8-sig")
+    post = Mock(return_value=Mock(status_code=401))
+    monkeypatch.setattr(httpx.Client, "post", post)
+    assert nvidia.status() == "configured"
+    post.assert_not_called()
+    assert nvidia.status(True) == "unauthorized"
+    assert post.call_args.kwargs["headers"]["Authorization"] == "Bearer project-test"
+    env.write_text("NVIDIA_API_KEY=\n", encoding="utf-8")
+    assert nvidia.status() == "missing_key"
+    env.write_text("NVIDIA_API_KEY=project-test\n", encoding="utf-8")
+    monkeypatch.setenv("NVIDIA_API_KEY", "process-test")
+    assert nvidia.status(True) == "unauthorized"
+    assert post.call_args.kwargs["headers"]["Authorization"] == "Bearer process-test"

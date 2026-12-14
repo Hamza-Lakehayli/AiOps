@@ -27,13 +27,19 @@ Le champ `cutoff` correspond à l’instant de la décision initiale, même en c
 
 Le mode `local` utilise uniquement `qwen3.5:4b` sur le port local 11434. En mode `auto`, après un délai d’attente de huit secondes pour Ollama, l’enquête essaie [Nemotron 3 Ultra](https://build.nvidia.com/nvidia/nemotron-3-ultra-550b-a55b/apireference) avec un délai réseau de vingt secondes. Un refus de connexion ou une réponse locale invalide ne déclenche pas ce relais. Le dossier de base reste disponible si l’inférence échoue.
 
-Pour configurer le relais, ouvrir **Modifier les variables d’environnement pour votre compte** dans Windows. Créer la variable utilisateur `NVIDIA_API_KEY`, coller la clé dans **Valeur de la variable**, puis relancer CMD ou VS Code. Ne pas mettre la valeur dans le dépôt, le terminal de démonstration ou les captures.
+Pour garder la clé sur ce poste, à la racine du projet (à côté de `requirements.txt`), ouvrir ou créer le fichier `.env` dans CMD :
+
+```cmd
+notepad .env
+```
+
+Ajouter une seule ligne `NVIDIA_API_KEY=` suivie de la clé sur la même ligne. Enregistrer en UTF-8 sous le nom `.env`, sans extension `.txt`. Git ignore ce fichier local. Seule cette clé est lue, sans exécuter le contenu du fichier. Si `NVIDIA_API_KEY` est déjà définie et non vide dans le processus Windows, elle a priorité sur le fichier.
 
 ```cmd
 python -m ops8.nvidia check
 ```
 
-`configured` confirme la présence de la variable dans le processus sans afficher sa valeur ni appeler le fournisseur. `python -m ops8.nvidia probe` effectue, sur demande, un test distant avec une phrase synthétique.
+`configured` confirme la présence et le format de la clé sans afficher sa valeur ni appeler le fournisseur. `python -m ops8.nvidia probe` effectue, sur demande, un test distant avec une phrase synthétique. `connected` confirme que le modèle a répondu.
 
 L’assistant choisit uniquement une référence parmi des observations autorisées. Il reçoit le code du constat et des libellés tels que `E1: net_jobs`, sans valeur mesurée, identifiant persistant, texte brut, transaction ou trace. La vérification proposée en français est produite localement à partir de la référence validée. Aucun texte libre du modèle n’est exécuté ou inséré dans le dossier. `advisor.status=validated` valide la référence, pas l’exactitude d’une cause.
 

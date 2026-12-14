@@ -14,7 +14,7 @@ python -m ops8.nvidia check
 python -m lab81.evaluate demo
 ```
 
-La démonstration utilise un exemple de file d’attente et une bibliothèque temporaire. Elle n’écrit pas dans le profil de la boutique. Le test `check` vérifie seulement la présence de `NVIDIA_API_KEY` dans le processus. Pour configurer la variable utilisateur, voir le [guide du fournisseur](v8-investigation.md). Si elle vient d’être ajoutée, rouvrir le terminal ou VS Code.
+La démonstration utilise un exemple de file d’attente et une bibliothèque temporaire. Elle n’écrit pas dans le profil de la boutique. Le test `check` vérifie localement `NVIDIA_API_KEY` dans le processus ou dans le fichier `.env` du projet. Voir le [guide du fournisseur](v8-investigation.md).
 
 ## Préparer la bibliothèque du profil
 
