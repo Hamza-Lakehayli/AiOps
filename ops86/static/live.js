@@ -390,8 +390,9 @@ function contractView(p) {
   }
   if (p.endpoints?.length) {
     const d=el("details");
-    d.append(el("summary",`Opérations OpenAPI · ${p.endpoints.length}`));
-    for (const endpoint of p.endpoints) d.append(pair(endpoint.node,endpoint.operation));
+    const endpoints=new Map(p.endpoints.map(e=>[e.ref,e]));
+    d.append(el("summary",`Opérations OpenAPI · ${endpoints.size}`));
+    for (const endpoint of endpoints.values()) d.append(pair(endpoint.node,endpoint.operation));
     items.push(d);
   }
   for(const c of p.checks) {
@@ -451,10 +452,21 @@ function readFile(file) {
     reader.readAsDataURL(file);
   });
 }
+function telemetryFields(p,key) {
+  const items=[el("h3","Mesures à fournir"),el("p","Envoyez chaque mesure avec le nom et la version du service.")];
+  for (const [name,fields] of Object.entries(p.required)) {
+    if (!fields.length || !p.nodes[name].version) continue;
+    items.push(pair(`${name} · ${p.nodes[name].version}`,fields.join(", ")));
+    if (p.lock_checks?.[name]) items.push(el("p",`Pour vérifier une contention sur ${name}, ajoutez aiops.db.lock_wait_ms au segment de la requête.`));
+  }
+  items.push(el("h3","OpenTelemetry · HTTP JSON"),el("p","En-tête X-AiOps: live · ajouter /v1/traces, /v1/logs ou /v1/metrics à cette base."),
+    el("pre",`${location.origin}/api/apps/${key}`));
+  return items;
+}
 function register() {
   modal("Ajouter une application",$("register").content.cloneNode(true));
   const form=$("newApp"),fields=form.elements,submit=$("submitApp");
-  let reviewed=null;
+  let reviewed=null, revision=0;
   fields.name.oninput=()=>{
     if (fields.key.dataset.manual) return;
     fields.key.value=fields.name.value.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()
@@ -468,6 +480,7 @@ function register() {
     if(docs && !fields.namespace.value && fields.key.value) fields.namespace.value=`local/live/service/${fields.key.value}`;
   };
   form.oninput=()=>{
+    revision++;
     reviewed=null;
     $("preview").replaceChildren();
     submit.textContent="Vérifier les règles";
@@ -485,7 +498,7 @@ function register() {
         openApp(config.key);
         return;
       }
-      const data={name:fields.name.value,key:fields.key.value};
+      const startRevision=revision,data={name:fields.name.value,key:fields.key.value};
       if (fields.type.value==="http") {
         data.url=fields.url.value;
         data.threshold=Number(fields.threshold.value);
@@ -501,9 +514,10 @@ function register() {
         }
       }
       const policy=await api("preview",data);
-      if (token!==state.modal) return;
+      if (token!==state.modal || startRevision!==revision) return;
       $("preview").replaceChildren(el("h3","Contrat généré"),...contractView(policy),el("h3","Services reconnus"),...appMap(policy));
       if (policy.gaps.some(g=>g.reason==="no_runnable_checks")) throw new Error("Ajoutez un service versionné et une limite ou un code d’erreur.");
+      if (data.documents) $("preview").append(...telemetryFields(policy,data.key));
       reviewed=data;
       submit.textContent="Démarrer la surveillance";
       submit.scrollIntoView({block:"nearest"});
@@ -522,10 +536,7 @@ async function openApp(key) {
       const sample={namespace:p.namespace,service,version:p.nodes[service].version,id:"id-unique",at:"ISO-8601 UTC"};
       children.push(el("h3","Connecter les mesures"),el("p","Ajouter une ligne JSON par événement dans ce fichier local :"),
         el("pre","artifacts/live/"+data.inbox),el("p",`Ou POST /api/apps/${key}/events · en-têtes X-AiOps: live et Content-Type: application/json.`),
-        el("pre",JSON.stringify(sample,null,2)),el("p","Ajouter les champs par service, avec une date actuelle et un identifiant unique :"),
-        ...Object.entries(p.required).map(([name,fields])=>pair(name,fields.join(", "))),
-        el("h3","OpenTelemetry · HTTP JSON"),el("p","En-tête X-AiOps: live · ajouter /v1/traces, /v1/logs ou /v1/metrics à cette base."),
-        el("pre",`${location.origin}/api/apps/${key}`),
+        el("pre",JSON.stringify(sample,null,2)),...telemetryFields(p,key),
         el("p","Attributs de ressource à fournir pour chaque service :"),
         el("pre",`service.namespace = ${p.namespace}\nservice.name = ${service}\nservice.version = ${p.nodes[service].version}`),
         el("h3","Suivre un fichier texte sur ce poste"),el("p","Remplacez le chemin et le service. Seules les nouvelles lignes sont lues."),

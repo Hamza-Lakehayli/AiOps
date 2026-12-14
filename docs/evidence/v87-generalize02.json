@@ -1,0 +1,251 @@
+{
+  "authority": false,
+  "collection": "b5bff11588e5905124ced0f0fb7a1b18eed05870f6a19d6a9f57c79e96d1f396",
+  "decision": "shadow_only",
+  "elapsed_s": 50.79,
+  "learning": {
+    "dispatch": {
+      "documented": {
+        "cold": 60,
+        "eligible": 60,
+        "episodes": 20,
+        "persistent": 60,
+        "persistent_delay_sum_s": 1140.0,
+        "persistent_episodes": 20,
+        "raw": 60,
+        "raw_delay_sum_s": 1140.0,
+        "raw_episodes": 20
+      },
+      "drift": {
+        "cold": 0,
+        "eligible": 60,
+        "episodes": 20,
+        "persistent": 35,
+        "persistent_delay_sum_s": 2700,
+        "persistent_episodes": 20,
+        "raw": 55,
+        "raw_delay_sum_s": 1500,
+        "raw_episodes": 20
+      },
+      "gap": {
+        "cold": 0,
+        "eligible": 40,
+        "episodes": 20,
+        "excluded": 20,
+        "persistent": 0,
+        "raw": 40,
+        "raw_delay_sum_s": 1200,
+        "raw_episodes": 20
+      },
+      "novelty": {
+        "cold": 0,
+        "eligible": 60,
+        "episodes": 20,
+        "persistent": 0,
+        "raw": 60,
+        "raw_delay_sum_s": 1200,
+        "raw_episodes": 20
+      },
+      "slow": {
+        "cold": 0,
+        "eligible": 60,
+        "episodes": 20,
+        "persistent": 40,
+        "persistent_delay_sum_s": 2400,
+        "persistent_episodes": 20,
+        "raw": 60,
+        "raw_delay_sum_s": 1200,
+        "raw_episodes": 20
+      },
+      "spike": {
+        "cold": 0,
+        "eligible": 60,
+        "episodes": 20,
+        "persistent": 0,
+        "raw": 20,
+        "raw_delay_sum_s": 2400,
+        "raw_episodes": 20
+      }
+    },
+    "renderer": {
+      "documented": {
+        "cold": 60,
+        "eligible": 60,
+        "episodes": 20,
+        "persistent": 60,
+        "persistent_delay_sum_s": 1140.0,
+        "persistent_episodes": 20,
+        "raw": 60,
+        "raw_delay_sum_s": 1140.0,
+        "raw_episodes": 20
+      },
+      "drift": {
+        "cold": 0,
+        "eligible": 60,
+        "episodes": 20,
+        "persistent": 33,
+        "persistent_delay_sum_s": 2820,
+        "persistent_episodes": 20,
+        "raw": 53,
+        "raw_delay_sum_s": 1620,
+        "raw_episodes": 20
+      },
+      "gap": {
+        "cold": 0,
+        "eligible": 40,
+        "episodes": 20,
+        "excluded": 20,
+        "persistent": 0,
+        "raw": 40,
+        "raw_delay_sum_s": 1200,
+        "raw_episodes": 20
+      },
+      "novelty": {
+        "cold": 0,
+        "eligible": 60,
+        "episodes": 20,
+        "persistent": 0,
+        "raw": 60,
+        "raw_delay_sum_s": 1200,
+        "raw_episodes": 20
+      },
+      "slow": {
+        "cold": 0,
+        "eligible": 60,
+        "episodes": 20,
+        "persistent": 40,
+        "persistent_delay_sum_s": 2400,
+        "persistent_episodes": 20,
+        "raw": 60,
+        "raw_delay_sum_s": 1200,
+        "raw_episodes": 20
+      },
+      "spike": {
+        "cold": 0,
+        "eligible": 60,
+        "episodes": 20,
+        "persistent": 0,
+        "raw": 20,
+        "raw_delay_sum_s": 2400,
+        "raw_episodes": 20
+      }
+    }
+  },
+  "limits": [
+    "single_application",
+    "lab_controls",
+    "no_field_accuracy"
+  ],
+  "postgres": "17.12",
+  "prior_events": 0,
+  "protocol": "9c6bb9fe56e67c2656da7dcd70d8b62eb291be0e61f8a4f2e837d88b1dfa97c9",
+  "receipts": 120,
+  "transfer": {
+    "brief": {
+      "delays_ms": [],
+      "detected": 0,
+      "episodes": 6,
+      "latency_lock": 0,
+      "measured_lock": 0,
+      "peak_ms": [
+        107.48,
+        112.95,
+        108.24,
+        116.62,
+        109.73,
+        107.75
+      ],
+      "wait_ms": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "lock": {
+      "delays_ms": [
+        935.06,
+        915.51,
+        915.16,
+        920.16,
+        920.0,
+        920.52
+      ],
+      "detected": 6,
+      "episodes": 6,
+      "latency_lock": 0,
+      "measured_lock": 6,
+      "peak_ms": [
+        470.85,
+        457.21,
+        460.99,
+        472.1,
+        459.86,
+        459.75
+      ],
+      "wait_ms": [
+        248.874,
+        249.447,
+        249.018,
+        248.613,
+        248.714,
+        248.952
+      ]
+    },
+    "normal": {
+      "delays_ms": [],
+      "detected": 0,
+      "episodes": 6,
+      "latency_lock": 0,
+      "measured_lock": 0,
+      "peak_ms": [
+        23.89,
+        9.79,
+        13.27,
+        10.81,
+        15.23,
+        17.87
+      ],
+      "wait_ms": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "slow": {
+      "delays_ms": [
+        935.51,
+        927.07,
+        919.62,
+        924.18,
+        925.84,
+        923.79
+      ],
+      "detected": 6,
+      "episodes": 6,
+      "latency_lock": 0,
+      "measured_lock": 0,
+      "peak_ms": [
+        477.69,
+        465.29,
+        459.57,
+        461.91,
+        465.45,
+        462.11
+      ],
+      "wait_ms": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "authority": false,
+  "collection": "79b0483db0419de6b016fdeab612495dc37f08e1ad96d6ab6760af29a49491bb",
+  "protocol": "c489f3a4d0ca31b15072dbdb79806ac8328d77dc02252c36d1f6f2dc5641a7ca",
+  "receipts": 120,
+  "transfer": {
+    "brief": {
+      "delays_ms": [],
+      "detected": 0,
+      "episodes": 6,
+      "latency_lock": 0,
+      "measured_lock": 0,
+      "peak_ms": [
+        111.21,
+        107.15,
+        108.4,
+        108.92,
+        109.48,
+        106.87
+      ],
+      "wait_ms": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "lock": {
+      "delays_ms": [
+        914.9,
+        914.88,
+        917.89,
+        917.46,
+        915.52,
+        915.19
+      ],
+      "detected": 6,
+      "episodes": 6,
+      "latency_lock": 0,
+      "measured_lock": 6,
+      "peak_ms": [
+        458.93,
+        457.14,
+        458.67,
+        458.54,
+        457.25,
+        457.9
+      ],
+      "wait_ms": [
+        249.288,
+        249.387,
+        249.306,
+        248.884,
+        249.301,
+        249.26
+      ]
+    },
+    "normal": {
+      "delays_ms": [],
+      "detected": 0,
+      "episodes": 6,
+      "latency_lock": 0,
+      "measured_lock": 0,
+      "peak_ms": [
+        31.11,
+        14.2,
+        15.89,
+        15.63,
+        12.35,
+        14.01
+      ],
+      "wait_ms": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "slow": {
+      "delays_ms": [
+        923.7,
+        921.06,
+        924.36,
+        920.29,
+        921.1,
+        925.34
+      ],
+      "detected": 6,
+      "episodes": 6,
+      "latency_lock": 0,
+      "measured_lock": 0,
+      "peak_ms": [
+        461.64,
+        461.22,
+        464.27,
+        460.32,
+        461.88,
+        464.84
+      ],
+      "wait_ms": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

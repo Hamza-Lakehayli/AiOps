@@ -2,6 +2,8 @@
 
 [Plan](plans/v86-live-product.md) · [Feuille de route](ROADMAP.md) · [Contrat documentaire](v84-zero-history.md) · [Apprentissage local](v85-learning.md)
 
+Depuis [V8.7](v87-generalization.md), la même console propose aussi la découverte de règles dans le texte, la collecte OTLP/HTTP JSON, les dépendances observées et les écarts persistants. Les commandes de lancement restent identiques.
+
 ## Où voir ce qui se passe maintenant ?
 
 Depuis la racine du dépôt dans **Windows CMD**, avec Python 3.13 et l’environnement du projet :

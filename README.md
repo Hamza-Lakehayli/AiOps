@@ -6,6 +6,8 @@ With Python 3.13 and the root `requirements.txt` installed, run **`python -m ops
 
 [Live console guide](docs/live-monitoring.md) · [Screenshot](docs/evidence/v866-live.png) · [V8.6.1–6 implementation plan](docs/plans/v86-live-product.md)
 
+**[V8.7 · onboarding and observed dependencies](docs/v87-generalization.md)** · [Study plan](docs/plans/v87-generalization.md) · [Results](docs/evidence/v87-generalize02.json). The live console accepts prose-assisted registration and scoped OTLP/HTTP JSON. Compare declared and observed calls, inspect measured SQL waits and separate persistent deviations from novelty. Run `python -m lab87.demo` for a temporary synthetic [service map](http://127.0.0.1:8791/#map/catalog).
+
 **[Product roadmap: V7 → V10](docs/ROADMAP.md)** · Start with documentation, diagnose current telemetry locally, learn from verified experience, then qualify individual responses.
 
 **[V8.6 independent infrastructure lab](docs/v86-transfer.md)** · [Protocol](docs/plans/v86-transfer.md) · [Evidence](docs/evidence/v86-transfer01.json). All 547 votes reconciled. Cold monitoring flagged the target first in three application tests and one auxiliary cache test. Learning added false signals in three of four brief controls without improving localization. **Shadow only.** With Docker Desktop running Linux containers, `python -m lab86.stack` exercises one real vote through the unmodified Docker Samples app, Redis, a .NET worker and PostgreSQL.

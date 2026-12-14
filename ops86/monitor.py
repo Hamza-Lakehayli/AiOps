@@ -16,7 +16,7 @@ from uuid import uuid4
 import httpx
 
 from ops84.extract import fingerprint
-from ops84.policy import compile_policy
+from ops84.policy import FIELDS, compile_policy
 from ops85.patterns import template
 from ops85.stream import Learner
 from ops87.otel import TraceMap
@@ -221,22 +221,32 @@ class Monitor:
             status = fields.get("status")
             failed = bool(probe_error or status is not None and status >= (400 if app.config["url"] else 500))
             trigger = cold["status"] in ("symptom","suspected","conflicting")
-            bad = failed or trigger
-            reason = probe_error or (f"HTTP {status}" if failed else cold["possible_mechanism"])
-            if not reason and trigger:
-                reason = next((s["code"] for s in cold["signatures"]), None)
-                reason = reason or next((s["metric"] for s in cold["evidence"].values() if s["breach"]), "Signal contradictoire")
-            fresh = bool(fields) and (bool(app.config["url"]) or cold["status"] == "within_observed_limits")
+            # A correlated log or unrelated gauge can explain a previous breach,
+            # but it is not another measurement of that breach.
+            current = [v for v in cold["evidence"].values() if v["service"] == service
+                       and FIELDS[v["metric"]] in fields and v["last"] == safe["at"]]
+            breaches = [v for v in current if v["breach"]]
+            relevant = bool(breaches) if trigger else bool(current or status is not None)
+            direct = failed or bool(safe["code"] or app.config["url"]) or relevant
+            bad = failed or (direct and trigger)
+            reason = probe_error or (f"HTTP {status}" if failed else None)
+            if not reason and bad:
+                reason = cold["possible_mechanism"] or safe["code"] or next(
+                    (v["metric"] for v in breaches), "Signal contradictoire")
+            fresh = direct and bool(fields) and (bool(app.config["url"]) or cold["status"] == "within_observed_limits")
             state = "error" if bad else "ok" if fresh else "partial"
             point = dict(at=safe["at"], service=service, fields=fields, state=state, **fields)
-            app.last[service] = point
+            if direct or service not in app.last or app.last[service]["state"] == "partial":
+                app.last[service] = point
             app.samples.append(point)
             message = probe_error or safe["code"] or template(event.get("message", ""))
             if app.config["url"]:
                 message = probe_error or f"GET · HTTP {status}"
-            log = self.log(app.key,service,"error" if bad else "info" if fresh else "warn",
+            log = self.log(app.key,service,"error" if bad else "info" if fresh or not direct else "warn",
                            message or reason or "Mesure reçue", fields=fields,
                            trace=safe["trace"][:12] if safe["trace"] else None, event=cold["trigger"])
+            if not direct:
+                return cold
             snapshot = dict(cold, latest_fields=fields)
             if measured:
                 snapshot["database"] = measured

@@ -78,6 +78,40 @@ def test_wrong_release_or_scope_refuses_whole_batch_before_mutation(client):
     assert not client.get("/api/apps/catalog").json()["samples"]
 
 
+def test_same_request_log_cannot_confirm_a_slow_span(client):
+    base = "/api/apps/catalog/v1/"
+    body = packet()
+    resource = body["resourceSpans"][0]
+    span = resource["scopeSpans"][0]["spans"][0]
+    assert client.post(base+"traces",json=body).json() == {}
+    log = dict(timeUnixNano=str(time_ns()),traceId=span["traceId"],body=dict(stringValue="INFO completed"))
+    logs = dict(resourceLogs=[dict(resource=resource["resource"],scopeLogs=[dict(logRecords=[log])])])
+    assert client.post(base+"logs",json=logs).json() == {}
+    assert not client.get("/api/live").json()["incidents"]
+    assert client.post(base+"traces",json=packet()).json() == {}
+    case, = client.get("/api/live").json()["incidents"]
+    detail = client.get("/api/incidents/"+case["id"]).json()
+    assert detail["evidence"]["database"]["mechanism"] == "relation_lock"
+
+
+def test_compose_startup_is_not_an_observed_call_and_operations_keep_provenance(tmp_path):
+    compose = tmp_path/"compose.json"
+    compose.write_text(json.dumps({"services":{"api":{"image":"example:v1","depends_on":["backend"]},
+                                                "backend":{"image":"backend:v2"}}}))
+    spec = tmp_path/"api.json"
+    spec.write_text(json.dumps({"openapi":"3.0.1","info":{"title":"api","version":"v1"},
+                                "paths":{"/items":{"get":{"summary":"List items."}}}}))
+    doc = tmp_path/"limits.md"
+    doc.write_text("The api service runs version v1. The request timeout is 400 ms.")
+    policy = compile_documents([compose,spec,doc],NAMESPACE)
+    hint, = policy["dependency_hints"]
+    assert not policy["edges"] and hint["target"] == "backend"
+    assert policy["references"][hint["ref"]]["locator"] == "services.api.depends_on"
+    operation, = policy["endpoints"]
+    assert operation["operation"] == "GET /items" and operation["node"] == "api"
+    assert policy["references"][operation["ref"]]["file"] == "api.json"
+
+
 def test_discovery_reversed_delivery_expires_and_trace_mismatch_does_not_join(client):
     route = "/api/apps/catalog/v1/traces"
     child = packet(wait=None)
