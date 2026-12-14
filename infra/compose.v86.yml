@@ -1,0 +1,58 @@
+networks:
+  default:
+    internal: true
+
+services:
+  db:
+    image: postgres:17-alpine@sha256:a77aa70e641402a21411b92b721c58d10f23b50ae5fdd2333efd22d166e1e5f7
+    # The unmodified sample worker and result images expect this local lab account.
+    environment:
+      POSTGRES_PASSWORD: postgres
+    tmpfs:
+      - /var/lib/postgresql/data:size=256m
+    mem_limit: 384m
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+  redis: &redis
+    image: redis:7.4-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    mem_limit: 96m
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+  cache:
+    <<: *redis
+  vote:
+    image: dockersamples/examplevotingapp_vote@sha256:7102d3b952ec84e3541ee12e7217e320c52aed60b13501c3158f46376a907466
+    mem_limit: 384m
+    depends_on:
+      redis: {condition: service_healthy}
+  worker:
+    image: dockersamples/examplevotingapp_worker@sha256:c8a8571065479c12567e8e440836e543d185c678cd4781a32b100f71e8f39c86
+    mem_limit: 384m
+    depends_on:
+      redis: {condition: service_healthy}
+      db: {condition: service_healthy}
+  result:
+    image: dockersamples/examplevotingapp_result@sha256:06c50992ab258e1d83406784040842bb920f6938eabac19261e7ec634f878935
+    mem_limit: 256m
+    depends_on:
+      db: {condition: service_healthy}
+  probe:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile.v86
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    depends_on:
+      vote: {condition: service_started}
+      worker: {condition: service_started}
+      result: {condition: service_started}
+      cache: {condition: service_healthy}
