@@ -221,6 +221,9 @@ function route() {
     state.checked=new Set();
     state.agentGeneration=(state.agentGeneration || 0)+1;
     state.agentNotice="";
+    state.chatProvider=null;
+    state.citation=null;
+    $("agentSheet")?.close();
     state.expanded.clear();
   }
   state.modal++;
@@ -294,6 +297,7 @@ function navigation() {
     railPreference=!document.documentElement.classList.contains("compact");
     try {localStorage.setItem("aiops-rail",railPreference?"compact":"wide");} catch {}
     updateRail();
+    layoutAgent();
     if(state.data && state.page==="home") hostCharts();
   };
   updateRail();
@@ -870,28 +874,38 @@ function caseFindings(c) {
   box.append(agents);
   return box;
 }
-function evidenceChat(c) {
+function evidenceChat(c,ids=[c.id]) {
   const uid=c.id;
+  const multiple=ids.length>1;
   const elapsed=ms=>ms>=1000?`${number(ms/1000)} s`:duration(ms);
   const engine=select(["nvidia","local","off"].map(k=>[k,label(k)]));
   if(c.nvidia_configured===false) {
     engine.options[0].disabled=true;
     engine.options[0].textContent="NVIDIA · clé absente";
   }
-  engine.value=c.chat_provider || "off";
+  engine.value=state.chatProvider || c.chat_provider || "off";
+  if(engine.selectedOptions[0]?.disabled) engine.value="off";
+  engine.onchange=()=>{state.chatProvider=engine.value;};
   engine.setAttribute("aria-label","Conseiller");
   const chat=el("div"),form=el("form",null,"askForm"),input=el("input"),send=el("button","Envoyer","primary");
   chat.setAttribute("role","log");
-  chat.setAttribute("aria-label","Échanges sur cet incident");
-  input.placeholder="Votre question sur cet incident…";
+  chat.setAttribute("aria-label","Échanges sur la sélection");
+  input.placeholder=multiple?"Comparer les incidents…":"Votre question sur cet incident…";
   input.setAttribute("aria-label","Question sur les mesures");
   input.required=true;input.maxLength=400;input.autocomplete="off";
   form.append(input,send);
   const history=el("details"),turns=c.conversation || [];
-  const clear=btn("Effacer la conversation",()=>guarded(clear,async token=>{
-    await api(`incidents/${uid}/conversation`,null,"DELETE");
-    if (token!==state.modal) return;
-    chat.replaceChildren();history.remove();clear.hidden=true;
+  const clear=btn("Effacer la conversation",()=>guarded(clear,async ()=>{
+    const generation=++state.agentGeneration;
+    try {
+      if(!multiple) {
+        await api(`incidents/${uid}/conversation`,null,"DELETE");
+        c.conversation=[];
+        state.caseCache.delete(uid);
+      }
+      if(generation!==state.agentGeneration) return;
+      chat.replaceChildren();history.remove();clear.hidden=true;
+    } catch(err) {chat.append(el("p",errorText(err),"notice"));}
   }),"link");
   clear.hidden=!turns.length;
   history.append(el("summary",`Échanges précédents · ${turns.length}`));
@@ -907,11 +921,14 @@ function evidenceChat(c) {
     if(turn.elapsed_ms!=null) row.append(el("small","Délai du conseiller : "+elapsed(turn.elapsed_ms)));
     history.append(row);
   }
-  const examples=group("actions",...["Pourquoi cette alerte ?","Autres hypothèses ?","Contre-indices ?","Comment résoudre ?","Quel impact ?"].map(q=>
+  const prompts=multiple?["Ces incidents sont-ils liés ?","Lequel vérifier en premier ?","Comparer les impacts"]:
+    ["Pourquoi cette alerte ?","Autres hypothèses ?","Contre-indices ?","Comment résoudre ?","Quel impact ?"];
+  const examples=group("actions",...prompts.map(q=>
     btn(q,()=>ask(q))));
   function ask(question) {
     if (send.disabled || !question.trim()) return;
     const provider=engine.value;
+    const generation=state.agentGeneration;
     const pending=el("div",null,"reply");
     if (c.impact_preview && /\b(impacts?|conséquences?)\b/i.test(question))
       pending.append(el("strong","Impact mesuré"),el("div",c.impact_preview));
@@ -923,20 +940,28 @@ function evidenceChat(c) {
     },5000);
     chat.append(el("div",question,"reply mine"),pending);
     input.value="";clear.disabled=true;
-    send.scrollIntoView({block:"nearest"});
-    guarded(send,async current=>{
+    pending.scrollIntoView({block:"nearest"});
+    guarded(send,async ()=>{
       try {
-        const a=await api(`incidents/${uid}/ask`,{question,provider});
-        if (current!==state.modal) return;
+        const a=await api(`incidents/${multiple?"compare":uid}/ask`,multiple?{ids,question,provider}:{question,provider});
+        if(generation!==state.agentGeneration || !chat.isConnected) return;
         clear.hidden=false;
+        if(multiple) {
+          const response=groupReply(a);
+          pending.replaceWith(response);
+          response.scrollIntoView({block:"nearest"});
+          return;
+        }
+        state.caseCache.delete(uid);
         const response=group("reply",el("strong",a.topic==="impact"?"Impact mesuré":"Constat local"),el("div",a.facts || a.text));
-        const generated=a.status==="validated";
+        const generated=a.origins?.steps==="model" || a.origins?.interpretation==="model";
+        if(a.model_selected) response.append(el("small",`Priorité : ${label(a.provider)} · ${elapsed(a.elapsed_ms)} · formulation locale`));
         for(const p of a.procedures || []) response.append(procedureView(c,p));
         if (a.interpretation && generated) {
           response.append(el("strong",`Impact possible · ${label(a.provider)} · ${elapsed(a.elapsed_ms)}`),
             el("div",a.interpretation),el("strong","Vérification proposée · "+label(a.provider)),el("div",a.verification));
         }
-        if (!generated && a.status!=="local") {
+        if (!generated && !a.model_selected && a.status!=="local") {
           const reason=({missing_key:"clé absente",timeout:"délai dépassé",rejected:"réponse non conforme",
             rate_limited:"limite atteinte",unauthorized:"accès refusé"})[a.status] || "indisponible";
           response.append(el("small",`${label(a.provider)} : ${reason}. Réponse locale uniquement.`));
@@ -964,9 +989,11 @@ function evidenceChat(c) {
         }
         pending.replaceWith(response);
         input.focus({preventScroll:true});
-        send.scrollIntoView({block:"nearest"});
+        response.scrollIntoView({block:"nearest"});
       } catch(err) {
+        if(generation!==state.agentGeneration) return;
         progress.textContent=errorText(err);
+        pending.append(btn("Réessayer",()=>ask(question)));
         if (!input.value) input.value=question;
       } finally {
         clearInterval(timer);
@@ -977,9 +1004,9 @@ function evidenceChat(c) {
     for (const b of examples.children) b.disabled=true;
   }
   form.onsubmit=ev=>{ev.preventDefault();ask(input.value.trim());};
-  return group("evidenceChat",el("h3","Questions sur les preuves"),engine,
-    el("p","Seuls les thèmes, réponses et références des huit derniers échanges restent dans ce dossier. Le conseiller reçoit des catégories anonymisées."),
-    ...(turns.length?[history]:[]),examples,chat,form,clear);
+  return group("evidenceChat",engine,group("chatScroll",
+    el("p",multiple?"Comparaison temporaire · aucun historique individuel modifié.":"Huit échanges conservés dans ce dossier. Le conseiller reçoit des catégories anonymisées."),
+    ...(turns.length?[history]:[]),examples,chat,clear),form);
 }
 function openCase(uid) {
   const item=state.data.incidents.find(c=>c.id===uid);
@@ -1040,6 +1067,7 @@ function inlineEvidence(item,entry) {
     return detail;
 }
 function changeSelection(id) {
+  state.citation=null;
   if(!id) state.checked.clear();
   else if(state.checked.has(id)) state.checked.delete(id);
   else if(state.checked.size<5) state.checked.add(id);
@@ -1071,15 +1099,35 @@ function selectionView(agent,all) {
   agent.querySelector(".selectionNotice").textContent=[state.agentNotice,hidden?`${hidden} hors filtre`:"",
     size===5?"Limite de 5 incidents atteinte. Décochez un dossier pour en ajouter un.":""].filter(Boolean).join(" · ");
   const single=size===1?caseDetail(items[0]):null;
+  if(body.dataset.selection===key && body.querySelector(".evidenceChat")) return;
+  body.dataset.selection=key;
   const version=[key,single?.data?.id,single?.error].join("|");
   if(body.dataset.version===version) return;
   body.dataset.version=version;
-  if(single?.data) body.replaceChildren(evidenceChat(single.data));
+  if(size>1) body.replaceChildren(evidenceChat(state.data,ids));
+  else if(single?.data) body.replaceChildren(evidenceChat(single.data));
   else if(single) body.replaceChildren(inlineEvidence(items[0],single));
   else {
     const disabled=btn("Envoyer",()=>{},"primary");
     disabled.disabled=true;
     body.replaceChildren(el("p",size?`${size} incidents sélectionnés`:"Cochez un incident pour poser une question"),disabled);
+  }
+}
+function layoutAgent() {
+  const sheet=$("agentSheet"),agent=$("caseAgent");
+  if(!sheet || !agent) return;
+  const narrow=$("view").clientWidth<936;
+  if(narrow && agent.parentNode!==sheet) sheet.append(agent);
+  if(!narrow && agent.parentNode===sheet) {
+    sheet.close();
+    $("incidentQueue").parentNode.append(agent);
+  }
+  $("openAgent").hidden=!narrow;
+  $("openAgent").textContent=`Agent (${state.checked.size})`;
+  if(narrow) agent.style.removeProperty("max-height");
+  else {
+    const top=Math.max(78,$("incidentQueue").getBoundingClientRect().top);
+    agent.style.maxHeight=`${Math.max(300,innerHeight-top-16)}px`;
   }
 }
 function workspace(all) {
@@ -1089,8 +1137,15 @@ function workspace(all) {
     agent.id="caseAgent";
     agent.setAttribute("aria-label","Agent");
     agent.tabIndex=-1;
-    const jump=btn("Aller à l’agent",()=>agent.focus(),"agentJump");
-    $("view").replaceChildren(jump,group("caseWorkspace",queue,agent));
+    const sheet=el("dialog");
+    sheet.id="agentSheet";
+    sheet.setAttribute("aria-label","Agent d’investigation");
+    const jump=btn("Agent",()=>sheet.showModal(),"agentJump primary");
+    jump.id="openAgent";
+    jump.setAttribute("aria-haspopup","dialog");
+    sheet.append(btn("Fermer l’agent",()=>sheet.close(),"link"));
+    sheet.onclose=()=>{if(!jump.hidden && jump.isConnected) jump.focus({preventScroll:true});};
+    $("view").replaceChildren(jump,group("caseWorkspace",queue,agent),sheet);
   }
   const queue=$("incidentQueue"),agent=$("caseAgent");
   const target=state.focusTarget && state.target;
@@ -1131,6 +1186,7 @@ function workspace(all) {
     trigger.focus({preventScroll:true});trigger.scrollIntoView({block:"nearest"});
   }
   selectionView(agent,all);
+  layoutAgent();
 }
 function liveCharts(details) {
   const charts=[];
@@ -1489,8 +1545,10 @@ $("themeButton").onclick=()=>{
   if(state.data) drawView();
 };
 window.addEventListener("hashchange",route);
+window.addEventListener("scroll",()=>{if(state.page==="incidents") layoutAgent();},{passive:true});
 window.addEventListener("resize",()=>{
   updateRail();
+  layoutAgent();
   if(innerWidth>860 && $("rail").classList.contains("open")) menu(false);
   if(!state.data) return;
   if(state.page==="home") hostCharts();

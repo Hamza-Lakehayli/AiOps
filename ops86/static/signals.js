@@ -272,7 +272,9 @@ function incidentDetails(c) {
   action.append(el("h3","Solution proposée · à vérifier"),planView(c));
   const actions=group("actions",link("Logs associés",`logs/${c.app}/${c.trace || c.service}`),link("Prévisions de la source","predictions/"+c.app));
   if(p) actions.append(link(p.state==="pending"?(eligible(c)?"Examiner le plan":"Plan suspendu"):"Décision du plan",planLink(c)));
-  return group("incidentBody",timeline(c,c.onset?.at,c.opened,c.resolved),group("incidentGrid",why,action,incidentPrediction(c),recoveryView(c)),inlineEvidence(c,entry),actions);
+  const body=group("incidentBody",timeline(c,c.onset?.at,c.opened,c.resolved),group("incidentGrid",why,action,incidentPrediction(c),recoveryView(c)),inlineEvidence(c,entry),actions);
+  if(state.citation?.id===c.id) body.prepend(el("p",state.citation.text,"notice citation"));
+  return body;
 }
 function shopDetails(c) {
   const d=c.detection,report=c.report;
@@ -297,6 +299,39 @@ function shopDetails(c) {
   return box;
 }
 
+function groupReply(reply) {
+  const box=group("reply",el("strong",reply.synthesis));
+  if(reply.ranking_status) {
+    const elapsed=reply.elapsed_ms==null?"":` · ${duration(reply.elapsed_ms)}`;
+    box.append(el("small",`${label(reply.provider)}${elapsed} · ${reply.model_selected?"priorité retenue · formulation locale":"repli local : "+label(reply.ranking_status)}`));
+  } else box.append(sourceTag("rules"));
+  for(const line of [...reply.differences,...reply.unknowns]) box.append(el("p",line));
+  for(const r of reply.cases) {
+    const section=group("",el("strong",`${r.alias} · ${r.service} · ${label(r.verdict)}`),el("div",r.facts));
+    for(const step of r.steps) section.append(el("p",step));
+    const refs=group("actions");
+    for(const e of r.references) {
+      const b=btn(`${r.alias} · ${e.ref}`,()=>{
+        const item=state.data.incidents.find(c=>c.id===e.id);
+        if(!item) return;
+        const sheet=$("agentSheet");
+        if(sheet.open) sheet.close();
+        state.citation={id:e.id,text:`${r.alias} · ${e.ref} — ${e.text}`};
+        state.focusTarget=true;
+        state.target=e.id;
+        state.selected="";
+        $("incidentStatus").value="";
+        render();
+        $("detail-live-"+e.id)?.querySelector(".citation")?.scrollIntoView({block:"center"});
+      });
+      b.title=e.text;
+      refs.append(b);
+    }
+    section.append(refs);
+    box.append(section);
+  }
+  return box;
+}
 function incidentTable(items,shop=false) {
   if(!items.length) return empty("Aucun incident pour cette sélection.",shop?null:link("Consulter les logs","logs"));
   const table=el("table",null,shop?"incidentTable":"incidentTable liveCases");

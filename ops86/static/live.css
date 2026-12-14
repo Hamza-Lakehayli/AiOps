@@ -367,8 +367,18 @@ input::placeholder{opacity:1;color:var(--muted)}
 #view{container-type:inline-size}
 .caseWorkspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,34%);gap:16px;align-items:start}
 #incidentQueue{min-width:0;container-type:inline-size}
-.agentJump{display:none}
-.chatPane{overflow-wrap:anywhere}
+.agentJump{position:sticky;top:68px;z-index:3}
+.chatPane{overflow-wrap:anywhere;position:sticky;top:78px;max-height:calc(100dvh - 94px);
+  display:flex;flex-direction:column;overflow:auto}
+.agentBody,.chatPane .evidenceChat{display:flex;flex-direction:column;min-height:0}
+.chatPane .chatScroll{overflow:auto;overscroll-behavior:contain;min-height:100px}
+.chatPane .askForm,.chatPane select{flex:none}
+.chatPane .askForm input{min-width:0}
+.agentScope{overflow:auto;max-height:20dvh;flex:none}
+#agentSheet{width:min(100%,620px);max-width:100%;margin:auto auto 0;border-radius:18px 18px 0 0;
+  padding:0 12px max(12px,env(safe-area-inset-bottom))}
+#agentSheet .chatPane{position:static;border:0;box-shadow:none;max-height:calc(90dvh - 70px);padding:0 6px}
+#agentSheet .chatPane>h2{margin-top:0}
 @container(max-width:935px){
   #view .caseWorkspace{grid-template-columns:minmax(0,1fr)}
   .agentJump{display:block;margin-bottom:10px}
