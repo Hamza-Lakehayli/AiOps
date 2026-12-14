@@ -80,7 +80,7 @@ def recommend(case, provider):
                 dict(role="user", content=json.dumps({"available_checks":options}))]
     status, reply = completion(provider, messages)
     if isinstance(reply,dict) and set(reply) == {"check"} and reply["check"] in options:
-        return dict(result, status="validated", check=CHECKS[reply["check"]])
+        return dict(result, status="validated", choice=reply["check"], check=CHECKS[reply["check"]])
     return dict(result, status="rejected" if status == "connected" else status)
 
 

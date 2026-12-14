@@ -148,6 +148,17 @@ td .identity{color:var(--ink);padding:0}
 .level.warn{color:var(--amber);background:var(--yellow)}
 .logLine{overflow:hidden;text-overflow:ellipsis;max-width:min(38vw,550px)}
 .pad{padding:0 var(--space) var(--space)}
+.machineDetails summary{padding:7px var(--space);color:var(--blue)}
+.machineDetails .columns{margin:12px var(--space) 0}
+.reportRow{padding:16px var(--space);border-top:1px solid var(--line);overflow-wrap:anywhere}
+.reportRow .toolbar,.attention{justify-content:space-between}
+.reportRow p{margin:8px 0;white-space:pre-line}
+.reportRow .focus{font-size:.91rem;color:var(--ink)}
+.reportRow .actions{margin-top:10px}
+.attention{padding:12px var(--space);display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px;background:var(--sky);border-radius:10px;font-size:.9rem}
+.decision{background:var(--soft);padding:12px;border-radius:8px;margin:12px 0}
+.decision .values{padding:8px 0}
+.decision .values strong{text-align:left}
 .pad>p,.pad>pre{margin:8px 0}
 .actions,.toolbar,.flow,.values{gap:10px;flex-wrap:wrap}
 .actions{margin-top:16px}

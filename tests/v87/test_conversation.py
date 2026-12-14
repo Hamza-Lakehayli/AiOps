@@ -10,7 +10,7 @@ from ops86 import investigate
 
 @pytest.fixture
 def conversation(tmp_path):
-    app = workspace(tmp_path,8791)
+    app = workspace(tmp_path,8791,collect=False)
     with TestClient(app,base_url="http://127.0.0.1:8791",headers={"X-AiOps":"live"}) as client:
         case, = [c for c in client.get("/api/live").json()["incidents"] if c["service"] == "catalog"]
         path = "/api/incidents/"+case["id"]

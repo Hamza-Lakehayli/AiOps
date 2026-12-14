@@ -32,7 +32,7 @@ from ops87.otel import normalize
 from .agent import endpoint
 from .investigate import analysis, answer, recommend
 from .monitor import Monitor, http_policy
-from .shop import ShopForecast
+from .shop import ShopForecast, ShopInvestigations
 
 STATIC = Path(__file__).with_name("static")
 
@@ -50,6 +50,10 @@ class Registration(Strict):
 class Review(Strict):
     ref: str = Field(pattern="^[a-f0-9]{64}$")
     decision: Literal["healthy","reject"]
+
+
+class Decision(Strict):
+    decision: Literal["approved","declined"]
 
 
 class Query(Strict):
@@ -79,18 +83,22 @@ def compile_registration(data):
         return compile_policy(paths, data.namespace)
 
 
-def create_app(home=None, port=8790, *, profile=None, collect=True):
-    monitor = Monitor(home or ROOT/"artifacts/live", port)
+def create_app(home=None, port=8790, *, profile=None, collect=True, advisor="off"):
+    monitor = Monitor(home or ROOT/"artifacts/live", port, advisor=advisor)
 
     @asynccontextmanager
     async def lifespan(_app):
         thread = Thread(target=monitor.run, daemon=True)
+        worker = Thread(target=monitor.investigate, daemon=True)
+        worker.start()
         if collect:
             thread.start()
         try:
             yield
         finally:
             monitor.stop.set()
+            monitor.ready.set()
+            worker.join(1)
             if collect:
                 thread.join(6)
 
@@ -98,6 +106,7 @@ def create_app(home=None, port=8790, *, profile=None, collect=True):
     app.state.monitor = monitor
     app.state.registry = profile.registry() if profile else {}
     shadow = ShopForecast(profile.home, monitor.stop) if profile else None
+    shop_reports = ShopInvestigations(profile.home,monitor.stop,advisor) if profile else None
     capacity = BoundedSemaphore(2)
 
     @app.middleware("http")
@@ -242,6 +251,13 @@ def create_app(home=None, port=8790, *, profile=None, collect=True):
         item = case(uid)
         return dict(**item, analysis=analysis(item))
 
+    @app.post("/api/prevention/{uid}")
+    def decide(uid: str, data: Decision):
+        try:
+            return monitor.decide(uid,data.decision)
+        except ValueError as exc:
+            raise HTTPException(409,str(exc)) from None
+
     @app.post("/api/incidents/{uid}/ask")
     def ask(uid: str, data: Query):
         with monitor.lock:
@@ -284,7 +300,7 @@ def create_app(home=None, port=8790, *, profile=None, collect=True):
                         latest = {k:snap[k] for k in ("tick","depth","age","payment_p95","checkout_errors","forecast","quality")}
                         latest["stale"] = time.time()-latest["tick"] > 15
         forecast = shadow.snapshot() if latest and not latest["stale"] else dict(status="stale")
-        return dict(cases=items,latest=latest,shadow=forecast,authority=False)
+        return dict(cases=shop_reports.snapshot(items),latest=latest,shadow=forecast,authority=False)
 
     @app.post("/api/shop/{uid}")
     def shop_case(uid: str, data: Query, request: Request):
@@ -305,6 +321,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=8790)
     parser.add_argument("--shop", action="store_true", help="Enable authenticated V7 bridge")
+    parser.add_argument("--advisor", choices=["off","nvidia","local"], default="off",
+                        help="Optional automatic check prioritization for new incidents")
     args = parser.parse_args()
-    uvicorn.run(create_app(port=args.port, profile=load_profile() if args.shop else None),
+    uvicorn.run(create_app(port=args.port, profile=load_profile() if args.shop else None,advisor=args.advisor),
                 host="127.0.0.1", port=args.port, access_log=False)

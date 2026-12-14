@@ -4,6 +4,41 @@ from threading import Lock, Thread
 import time
 
 
+class ShopInvestigations:
+    """Run V8.2 once per visible case, behind the authenticated shop boundary."""
+    def __init__(self, home, stop, advisor):
+        self.home, self.stop, self.advisor = home, stop, advisor
+        self.lock = Lock()
+        self.reports = {}
+        self.running = False
+
+    def snapshot(self, cases):
+        with self.lock:
+            self.reports = {c["uid"]:self.reports.get(c["uid"],dict(status="pending")) for c in cases}
+            if not self.running and any(r["status"]=="pending" for r in self.reports.values()):
+                self.running = True
+                Thread(target=self._investigate,daemon=True).start()
+            return [dict(c,report=self.reports[c["uid"]]) for c in cases]
+
+    def _investigate(self):
+        from ops82.investigate import run
+        from ops82.report import render
+        while not self.stop.is_set():
+            with self.lock:
+                uid = next((k for k,r in self.reports.items() if r["status"]=="pending"),None)
+                if not uid:
+                    self.running = False
+                    return
+            try:
+                report = run(self.home,uid,self.advisor)
+                result = dict(status="ready",markdown=render(report),check=report["follow_up"]["next_check"])
+            except Exception:
+                result = dict(status="unavailable")
+            with self.lock:
+                if uid in self.reports:
+                    self.reports[uid] = result
+
+
 class ShopForecast:
     def __init__(self, home, stop):
         self.home, self.stop = home, stop

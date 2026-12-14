@@ -33,12 +33,23 @@ def example(end):
     return dict(resourceSpans=resources)
 
 
-def workspace(home, port):
-    app = create_app(home, port)
+def workspace(home, port, advisor="off", *, collect=True):
+    app = create_app(home, port, advisor=advisor,collect=collect)
     monitor = app.state.monitor
     policy = compile_documents([DOC],NAMESPACE)
     monitor.register("catalog","Démo synthétique · Catalogue",None,policy)
     item = monitor.apps["catalog"]
+    # Isolated historical projections, never observations for healthy learning.
+    for age,final in ((90,80),(30,455)):
+        start = monitor.clock()-age
+        points = [dict(at=start+i*2,duration_ms=125+20*i) for i in range(6)]
+        stream = [("catalog","catalog",points,"duration_ms",300)]
+        monitor.forecasts.update(stream,start+10)
+        points.append(dict(at=start+12,duration_ms=final))
+        monitor.forecasts.update(stream,start+12)
+        if final<300:
+            points.extend(dict(at=start+i,duration_ms=final) for i in (14,16))
+            monitor.forecasts.update(stream,start+16)
     now = time_ns()
     for end in (now-1_000_000_000,now):
         for event,span,wait in normalize(policy,"traces",example(end),monitor.clock()):
@@ -49,7 +60,9 @@ def workspace(home, port):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port",type=int,default=8791)
-    port = parser.parse_args().port
+    parser.add_argument("--advisor",choices=["off","nvidia","local"],default="off")
+    args = parser.parse_args()
+    port = args.port
     with TemporaryDirectory() as directory:
         print(f"Démo synthétique : http://127.0.0.1:{port}/#map/catalog",flush=True)
-        uvicorn.run(workspace(Path(directory),port),host="127.0.0.1",port=port,access_log=False)
+        uvicorn.run(workspace(Path(directory),port,args.advisor),host="127.0.0.1",port=port,access_log=False)

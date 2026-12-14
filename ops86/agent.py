@@ -118,10 +118,18 @@ class Inbox:
 
 def forecast(points, field, threshold, now):
     """Experimental, advisory-only linear trend with two independent rising intervals."""
-    values = [(p["at"], p[field]) for p in points if now-60 <= p["at"] <= now and p.get(field) is not None]
+    values = sorted((p["at"], p[field]) for p in points if now-60 <= p["at"] <= now and p.get(field) is not None)
+    return projection(values,field,threshold,now)
+
+
+def covered(values, now):
     if len(values) < 6 or now-values[-1][0] > 10 or values[-1][0]-values[0][0] < 10:
-        return None
-    if any(b[0]-a[0] > 10 for a,b in zip(values, values[1:])):
+        return False
+    return all(b[0]-a[0] <= 10 for a,b in zip(values,values[1:]))
+
+
+def projection(values, field, threshold, now):
+    if not covered(values,now):
         return None
     a, mid, b = values[0], values[len(values)//2], values[-1]
     if not a[1] < mid[1] < b[1] < threshold or b[1] < threshold*.5:

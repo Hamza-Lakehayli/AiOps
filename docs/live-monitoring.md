@@ -23,14 +23,14 @@ La collecte fonctionne tant que le processus Python tourne, même si le navigate
 
 | Vue | Ce qui est mesuré ou consultable |
 |---|---|
-| Vue d’ensemble | CPU, RAM, disque du projet, octets réseau entrants et sortants, état des applications, dernières observations |
+| Vue d’ensemble | Alertes et décisions attendues, CPU, RAM, disque, réseau, état des applications et dernières observations. Déplier **Infrastructure · machine et processus** pour le détail du poste et les 15 processus principaux par mémoire résidente. |
 | Applications | Source, dernier signal, mesures par minute, P95 et part des réponses 5xx reçues sur la dernière minute |
 | Suivi en direct | Derniers champs par service et courbe du premier indicateur disponible, avec sélection de l’application |
-| Infrastructure | Ressources du poste, durée depuis le démarrage et 15 processus principaux par mémoire résidente |
 | Logs en direct | Événements filtrables par niveau, application, service, motif et alias de trace ; lien vers le dossier associé |
 | Carte des services et connaissances | Versions, liens déclarés, limites, codes, procédures et passages d’origine du contrat importé |
-| Incidents et enquête IA | Détections confirmées, rétablissements, observations à la confirmation, hypothèses, contrôles conseillés et questions locales |
-| Prévisions | Tendances expérimentales à trois minutes pour les ressources et mesures instantanées |
+| Incidents | Diagnostic automatique à la confirmation, pistes classées, contrôles proposés, preuves, questions et rétablissements |
+| Prévisions | Tendances à trois minutes puis historique des épisodes et motif de clôture |
+| Prévention | Plans à approuver ou refuser, bénéfice attendu, risque, critère de vérification et décisions passées |
 | Apprentissage | Minutes récentes, admissibilité, révision, motifs masqués, écarts et références par régime |
 | Boutique V7 | Connecteur facultatif authentifié vers les mesures V7, prévisions V7.5.4 et enquêtes V8.2 du profil actif |
 
@@ -39,7 +39,7 @@ La collecte fonctionne tant que le processus Python tourne, même si le navigate
 1. Cliquer sur **Ajouter une application**. Donner un nom et un identifiant stable, par exemple `api-commandes`.
 2. Choisir **Sonde HTTP locale** et une route GET de santé sans effet de bord, par exemple `http://127.0.0.1:8000/health`. Définir un délai maximal en millisecondes.
 3. Cliquer sur **Vérifier les règles**, puis **Démarrer la surveillance**. Vérifier la ligne dans **Applications** et la courbe dans **Suivi en direct**.
-4. En laboratoire, arrêter puis redémarrer uniquement le serveur de test. Consulter **Incidents**, ouvrir **Enquêter** et examiner les mesures. La clôture exige un retour durable sous les limites.
+4. En laboratoire, arrêter puis redémarrer uniquement le serveur de test. Consulter le diagnostic déjà calculé dans **Incidents**. **Preuves et questions** permet d’approfondir. La clôture exige un retour durable sous les limites.
 
 L’agent interroge les cibles inscrites environ toutes les deux secondes. Il n’explore pas les ports de la machine. Seuls `localhost` et `127.0.0.1` en HTTP avec port explicite sont admis, sans identifiants, paramètres, redirection ou proxy. L’attente réseau est limitée à 1,5 s par opération. La durée s’arrête à réception des en-têtes. Un échec de connexion ou une expiration produit un code local 503 ou 504, distingué d’une réponse du serveur dans le message.
 
@@ -72,11 +72,29 @@ Les champs suivent le [format V8.4](v84-zero-history.md) et les exclusions [V8.5
 
 ## 3. Distinguer alerte, prédiction et enquête
 
+### Enquête automatique · V8.7.2
+
+```cmd
+python -m ops86.server --shop --advisor nvidia
+```
+
+La collecte confirme les incidents sans navigateur ouvert. Le moteur local corrèle les observations disponibles à la confirmation, classe les hypothèses étayées et prépare une première vérification. Le résultat est lisible directement dans [Incidents](http://127.0.0.1:8790/#incidents). Le classement privilégie un mécanisme étayé par une mesure directe par rapport au seul symptôme. Un déclencheur inconnu reste inconnu.
+
+`--advisor nvidia` active la priorisation des vérifications et la formulation de contrôles en arrière-plan. `--advisor local` utilise Ollama ; sans option, le calcul automatique reste local sans inférence. Un seul travailleur traite les incidents actifs. Un échec laisse les contrôles locaux disponibles. L’actualisation de l’interface ne relance pas l’analyse. Les travaux en attente reprennent au redémarrage sur les incidents encore ouverts. Les dossiers anciens déjà résolus disposent d’une synthèse locale. Les questions facultatives disposent de leur propre sélecteur.
+
 - Deux signaux défavorables consécutifs du même composant ouvrent un dossier ; trois observations exploitables redevenues normales le clôturent. Un intervalle de plus de 60 s interrompt la série. Les seuils agrégés sur une minute, dont le taux d’erreur de 2 % de la sonde HTTP, peuvent maintenir un incident après le retour du serveur. Un signal absent ne ferme pas un incident.
 - Sur le poste, les limites de laboratoire sont 90 % de CPU, 90 % de RAM et 95 % d’espace disque occupé, avec trois observations consécutives. Elles décrivent la machine entière, pas la consommation imputable à une application.
-- Les projections génériques utilisent jusqu’à une minute de mesures, au moins six points sur dix secondes, une hausse en deux étapes et une valeur déjà supérieure à la moitié de la limite. Une lacune de plus de dix secondes invalide la projection. Seuls les franchissements estimés dans les trois prochaines minutes sont affichés. Il s’agit d’une extrapolation linéaire, pas d’une prévision qualifiée ou d’une permission d’action.
+- Les projections génériques utilisent jusqu’à une minute de mesures, au moins six points sur dix secondes, une hausse en deux étapes et une valeur déjà supérieure à la moitié de la limite. Une lacune de plus de dix secondes invalide la projection. Seuls les franchissements estimés dans les trois prochaines minutes sont actifs. Cette extrapolation linéaire est expérimentale.
 - **Questions sur les preuves** interprète localement la demande, même « comment resourdre ? ». Les faits, la chronologie et les sources viennent du dossier. NVIDIA Nemotron ou Ollama peuvent formuler des vérifications en français à partir de catégories prédéfinies et de l’état de rétablissement. Les questions, identifiants, mesures et documents restent sur le poste. Le vocabulaire et la portée sont contrôlés ; la réponse indique son origine et tout repli sur les règles locales. Choisir **Règles locales** pour interroger sans modèle. « Et après ? » explore un autre contrôle disponible. Aucune commande corrective n’est exécutée.
 - L’apprentissage est propre au contrat de chaque application. Vérifier les minutes avant de les déclarer saines. Huit minutes saines du même régime sont nécessaires pour former une référence. Les écarts comportementaux et les suggestions restent consultatifs ; ils ne déclenchent pas d’incident. Les revues avancées et le retour arrière restent disponibles dans le CLI V8.5.
+
+### Historique et décision humaine
+
+Dans [Prévisions](http://127.0.0.1:8790/#predictions), chaque épisode regroupe les estimations successives du même seuil. Les 200 derniers épisodes terminés sont conservés dans `workspace.sqlite`, sous la liste active. L’historique commence avec cette version. La clôture indique une baisse, un franchissement mesuré, un retrait de la projection, une perte de couverture ou un redémarrage. **Stabilisé** exige au moins trois instants distincts sous le seuil, une dernière valeur inférieure à la dernière projection et aucune reprise du risque pendant le suivi (30 secondes maximum). Ce constat concerne la mesure, pas la santé globale du service.
+
+Les incidents avec un plan applicable et les projections imminentes maintenues au moins dix secondes peuvent alimenter [Prévention](http://127.0.0.1:8790/#prevention). Un plan vient d’un catalogue local et reste lié à son épisode. Examiner la cible, les mesures, le bénéfice, le risque et le critère de vérification. **Approuver le plan** ou **Refuser** enregistre une seule décision datée. Un plan en attente expire à la résolution ou à la fin du risque imminent. Une approbation ne lance aucune commande, ne valide aucune cause et ne devient pas une étiquette d’apprentissage. L’historique suit la durée de conservation de chaque dossier et est supprimé avec l’application.
+
+Essai isolé : `python -m lab87.demo --advisor nvidia`, puis [diagnostics](http://127.0.0.1:8791/#incidents/catalog), [deux projections synthétiques](http://127.0.0.1:8791/#predictions/catalog) et [plans](http://127.0.0.1:8791/#prevention/catalog). Les décisions de cet espace temporaire sont indépendantes de la console de travail.
 
 ## 4. Connecter la boutique V7
 
@@ -86,7 +104,7 @@ Avec le même `OPS7_HOME` que la boutique, démarrer la console avec l’option 
 python -m ops86.server --shop
 ```
 
-Dans **Boutique V7**, entrer la clé locale `viewer` du profil V7. Ce n’est pas la clé NVIDIA. Le navigateur ne conserve la clé V7 qu’en mémoire. La lecture des dossiers fonctionne aussi sur un profil arrêté. Les mesures de plus de 15 s sont signalées comme périmées. La prévision expérimentale V7.5.4 nécessite les modèles scellés [stable01](v754-results.md) et un historique suffisant ; si les données manquent, le statut reste indéterminé. Le bouton d’enquête reconstruit le dossier V8.2 avec les preuves disponibles à l’ouverture.
+Dans **Boutique V7**, entrer la clé locale `viewer` du profil V7. Ce n’est pas la clé NVIDIA. Le navigateur ne conserve la clé V7 qu’en mémoire. La lecture des dossiers fonctionne aussi sur un profil arrêté. Les mesures de plus de 15 s sont signalées comme périmées. La prévision expérimentale V7.5.4 nécessite les modèles scellés [stable01](v754-results.md) et un historique suffisant ; si les données manquent, le statut reste indéterminé. La lecture authentifiée programme la reconstruction V8.2 des dossiers visibles et leur classement avec le conseiller configuré. **Lire le rapport** ouvre le résultat déjà préparé.
 
 Le serveur principal est destiné à un **poste local de confiance**. Tout utilisateur du poste pouvant accéder à la boucle locale peut consulter les mesures générales, inscrire des applications et effectuer des revues locales. L’accès aux dossiers V7 est distinct et authentifié. Ne pas exposer ce service sur Internet. Les sources HTTP, incidents et références sont sous `artifacts/live/`. Les 300 derniers événements sont accessibles au navigateur ; la mémoire des courbes du poste est limitée à 450 points. Le retrait d’une inscription efface ses incidents clôturés, mais conserve le journal d’apprentissage et le fichier source. Une application en incident ne peut pas être retirée avant rétablissement.
 

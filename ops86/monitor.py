@@ -21,8 +21,10 @@ from ops85.patterns import template
 from ops85.stream import Learner
 from ops87.otel import TraceMap
 from ops87.signals import diagnose, persistence
-from .agent import Host, Inbox, endpoint, forecast, probe
-from .investigate import analysis
+from .agent import Host, Inbox, endpoint, probe
+from .forecasts import Forecasts
+from .investigate import analysis, observations
+from .operations import expire, prioritize, triage
 
 BUILTIN = "aiops"
 DEFAULTS = {"cpu":90, "ram":90, "disk":95}
@@ -100,8 +102,10 @@ class Application:
 
 
 class Monitor:
-    def __init__(self, home, port, clock=time.time):
+    def __init__(self, home, port, clock=time.time, advisor="off"):
         self.home, self.clock = home, clock
+        self.advisor = advisor
+        self.ready = Event()
         self.host = Host()
         self.lock = RLock()
         self.stop = Event()
@@ -111,7 +115,6 @@ class Monitor:
         self.active = {}
         self.streaks = {}
         self.warnings = {}
-        self.predictions = []
         self.started = self.clock()
         self.db = home/"workspace.sqlite"
         (home/"inbox").mkdir(exist_ok=True, parents=True)
@@ -125,9 +128,55 @@ class Monitor:
                 self.apps[config["key"]] = Application(home, config)
             for raw, in db.execute("SELECT body FROM cases ORDER BY rowid"):
                 item = json.loads(raw)
+                if "investigation" not in item:
+                    triage(item,advisor)
                 self.incidents[item["id"]] = item
                 if not item["resolved"]:
                     self.active[item["app"], item["service"]] = item
+                    if item["investigation"]["status"] == "pending":
+                        item["investigation"]["provider"] = advisor
+                        self.ready.set()
+        self.forecasts = Forecasts(self.db,self.clock())
+
+    def investigate(self):
+        """A pending case is the queue entry; no raw telemetry is copied to a broker."""
+        while not self.stop.is_set():
+            if not self.ready.wait(.5):
+                continue
+            with self.lock:
+                case = next((c for c in self.active.values() if c["investigation"]["status"]=="pending"),None)
+                if not case:
+                    self.ready.clear()
+                    continue
+                snapshot = dict(case)
+            report = prioritize(snapshot)
+            with self.lock:
+                if not self.stop.is_set() and self.active.get((case["app"],case["service"])) is case:
+                    case["investigation"] = report
+                    try:
+                        self.persist(case)
+                        self.warnings.pop("investigation",None)
+                    except sqlite3.Error:
+                        self.warnings["investigation"] = "Rapport disponible en mémoire, enregistrement impossible."
+
+    def decide(self, uid, decision):
+        with self.lock:
+            now = self.clock()
+            item = self.incidents.get(uid)
+            if item is None:
+                item = next((f for f in self.forecasts.active.values() if f["id"]==uid),None)
+            review = item and item.get("proposal")
+            if not review or review["state"] != "pending" or item.get("resolved") is not None:
+                raise ValueError("Proposition indisponible ou déjà traitée.")
+            if "field" in item and not 0 <= now-item["at"] <= 10:
+                raise ValueError("Prévision périmée.")
+            updated = dict(item,proposal=dict(review,state=decision,closed=now))
+            if "field" in item:
+                self.forecasts.save([updated])
+            else:
+                self.persist(updated)
+            item.update(updated)
+            return item["proposal"]
 
     def register(self, key, name, url, policy):
         if (not re.fullmatch("[a-z][a-z0-9_-]{0,39}", key) or not 1 <= len(name.strip()) <= 64
@@ -153,12 +202,13 @@ class Monitor:
                 raise ValueError("Un incident est encore ouvert pour cette application.")
             with closing(sqlite3.connect(self.db)) as db, db:
                 db.execute("DELETE FROM apps WHERE key=?", (key,))
+                db.execute("DELETE FROM forecasts WHERE app=?", (key,))
                 db.executemany("DELETE FROM cases WHERE id=?", [(i,) for i,c in self.incidents.items() if c["app"] == key])
             removed = self.apps.pop(key)
             self.logs = deque((r for r in self.logs if r["app"] != key), maxlen=1500)
             self.incidents = {i:c for i,c in self.incidents.items() if c["app"] != key}
             self.streaks = {k:v for k,v in self.streaks.items() if k[0] != key}
-            self.predictions = [p for p in self.predictions if p["app"] != key]
+            self.forecasts.remove(key)
             self.warnings.pop(key,None)
         removed.close()
 
@@ -192,12 +242,19 @@ class Monitor:
                         name=self.apps[app].config["name"] if app in self.apps else "Machine locale",
                         reason=reason, evidence=report, trace=log.get("trace"), authority=False)
             case["diagnostic"] = analysis(case)
+            triage(case,self.advisor)
             self.active[key] = self.incidents[case["id"]] = case
             self.persist(case)
+            if case["investigation"]["status"]=="pending":
+                self.ready.set()
         if case:
             log["incident"] = case["id"]
             if streak <= -3:
                 case["resolved"] = now
+                expire(case,now)
+                case["investigation"]["summary"] = observations(case,"why")[0]
+                if case["investigation"]["status"]=="pending":
+                    case["investigation"]["status"] = "local"
                 del self.active[key]
                 self.persist(case)
                 self.log(app,service,"info","Retour à la normale confirmé",incident=case["id"])
@@ -289,20 +346,15 @@ class Monitor:
             app.closed(app.learner.close())
 
     def update_predictions(self):
-        now = self.clock()
-        forecasts = []
-        def add(app, service, points, field, limit):
-            risk = forecast(points,field,limit,now)
-            if risk:
-                forecasts.append(dict(app=app, service=service, **risk))
-        for field, limit in DEFAULTS.items():
-            add("host","machine",self.host.samples,field,limit)
-        for app in self.apps.values():
-            for rule in app.policy["checks"]:
-                if rule["minimum"] == 1:
-                    add(app.key, rule["service"], (s for s in app.samples if s["service"] == rule["service"]),
-                        rule["field"],rule["threshold"])
-        self.predictions = forecasts
+        def streams():
+            for field, limit in DEFAULTS.items():
+                yield "host","machine",self.host.samples,field,limit
+            for app in self.apps.values():
+                for rule in app.policy["checks"]:
+                    if rule["minimum"] == 1:
+                        points = (s for s in app.samples if s["service"] == rule["service"])
+                        yield app.key,rule["service"],points,rule["field"],rule["threshold"]
+        self.forecasts.update(streams(),self.clock())
 
     def run(self):
         with ThreadPoolExecutor(max_workers=6) as pool:
@@ -330,7 +382,9 @@ class Monitor:
         with self.lock:
             now = self.clock()
             return dict(at=now, started=self.started, host=self.host.info, points=list(self.host.samples),
-                        processes=self.host.processes, warnings=dict(self.warnings), forecasts=self.predictions,
+                         processes=self.host.processes, warnings=dict(self.warnings), advisor=self.advisor,
+                         forecasts=[dict(f) for f in self.forecasts.active.values()],
+                         forecast_history=list(self.forecasts.history),
                         apps=[a.describe(now) for a in self.apps.values()],
                         incidents=[{k:v for k,v in item.items() if k not in ("evidence","diagnostic")}
                                    for item in reversed(self.incidents.values())],

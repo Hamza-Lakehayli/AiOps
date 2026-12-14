@@ -64,6 +64,7 @@
       </div>
       <div id="error" role="alert" hidden></div>
       <section id="overview">
+        <div id="attention"></div>
         <div id="cards" class="cards"></div>
         <div class="charts">
           <section class="panel">
@@ -75,6 +76,10 @@
             <div id="netChart" class="plot"></div>
           </section>
         </div>
+        <details class="panel machineDetails" id="machineDetails">
+          <summary>Infrastructure · machine et processus</summary>
+          <div id="machineReport"></div>
+        </details>
         <section class="panel" id="overviewApps">
           <div class="panelHead"><h2>Applications surveillées <span id="appCount" class="badge"></span></h2>
             <a href="#apps">Tout voir <svg aria-hidden="true"><use href="#right"/></svg></a></div>
@@ -89,7 +94,7 @@
       </div>
       <section id="view" hidden></section>
       <div id="loading" role="status">Lecture des mesures…</div>
-      <footer>AiOps · Observation locale <span>V8.7.1</span></footer>
+      <footer>AiOps · Observation locale <span>V8.7.2</span></footer>
     </main>
   </div>
   <dialog id="dialog" aria-labelledby="dialogTitle">

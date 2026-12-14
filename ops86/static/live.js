@@ -30,19 +30,20 @@ const labels = {
   pending:"À examiner",healthy:"Saine",excluded:"Exclue",reject:"Rejetée",incident:"Incident",reviewed:"Examinée",
   checkout_latency:"Latence de commande",checkout_errors:"Erreurs de commande",fulfilment_delay:"Retard de traitement",
   investigating:"En enquête",monitoring:"Sous surveillance",acknowledged:"Pris en charge",
-  nvidia:"NVIDIA Nemotron",local:"Ollama · Qwen",off:"Règles locales"
+  nvidia:"NVIDIA Nemotron",local:"Ollama · Qwen",off:"Règles locales",relation_lock:"Contention SQL",
+  approved:"Approuvé",declined:"Refusé",expired:"Expiré",eased:"Risque en baisse",crossed:"Seuil atteint",
+  withdrawn:"Projection retirée",gap:"Données insuffisantes",restart:"Collecte redémarrée",imminent:"Imminent",near:"Proche"
 };
 const label = key => labels[key] || key;
 const pages = {
   home:["Vue d’ensemble","grid","Ressources de la machine et disponibilité des applications"],
   apps:["Applications","layers","Sondes locales et applications connectées par télémétrie"],
   live:["Suivi en direct","pulse","Latence mesurée et activité par application"],
-  host:["Infrastructure","server","Ressources et processus de cette machine"],
   logs:["Logs en direct","logs","Événements récents, messages masqués et références de trace"],
   map:["Carte des services","map","Architecture déclarée et appels observés sur les cinq dernières minutes"],
-  incidents:["Incidents","incident","Détections confirmées et historique des rétablissements"],
+  incidents:["Incidents","incident","Diagnostic automatique, pistes classées et retours à la normale"],
   predictions:["Prévisions","trend","Projections expérimentales à trois minutes · observation seule"],
-  ai:["Enquête IA","spark","Sélectionnez un incident pour consulter les preuves et interroger l’assistant"],
+  prevention:["Prévention","spark","Décisions humaines sur les plans proposés · aucune exécution automatique"],
   knowledge:["Connaissances","book","Services, objectifs documentés et signaux manquants"],
   learning:["Apprentissage","learn","Références locales et fenêtres en quarantaine · mode observation"],
   shop:["Boutique V7","box","Mesures et enquêtes du profil V7 · accès authentifié"]
@@ -196,7 +197,7 @@ function navigate(page,key="") {
 function route() {
   if(location.hash==="#main") { $("main").focus();return; }
   const [page,key] = location.hash.slice(1).split("/");
-  state.page = Object.hasOwn(pages,page) ? page : "home";
+  state.page = page==="ai" ? "incidents" : Object.hasOwn(pages,page) ? page : "home";
   state.selected = key || "";
   state.details = null;
   state.pageRevision++;
@@ -207,7 +208,8 @@ function route() {
   $("overview").hidden = $("view").hidden = $("filters").hidden = true;
   $("loading").hidden = false;
   $("view").replaceChildren();
-  $("period").hidden = !["home","live","host"].includes(state.page);
+  $("period").hidden = !["home","live"].includes(state.page);
+  if (page==="host") $("machineDetails").open=true;
   $("search").hidden = $("level").hidden = state.page!=="logs";
   menu(false);
   window.scrollTo(0,0);
@@ -562,11 +564,72 @@ async function openApp(key) {
 }
 function incidentTable(items) {
   if (!items.length) return empty("Aucun incident enregistré sur cette sélection.",link("Consulter les logs","logs"));
-  return rows("Incidents",["État","Application","Composant","Signal","Ouverture","Durée",""],items.map(c=>{
-    const b=btn("Enquêter",()=>openCase(c.id));
+  return group("",...items.map(c=>{
+    const r=c.investigation;
+    const b=btn("Preuves et questions",()=>openCase(c.id));
     b.dataset.key=c.id;
-    return [status(c.resolved?"resolved":"open"),c.name,c.service,label(c.reason),instant(c.opened),
-      range((c.resolved || state.data.at)-c.opened),b];
+    const actions=group("actions",b);
+    if(c.proposal?.state==="pending") actions.append(link("Examiner le plan","prevention/"+c.app));
+    const ranking=r.ranking.map(h=>`${label(h.cause)} · ${h.service}`).join("  /  ");
+    const source=r.status==="pending"?"Priorisation en cours":r.status==="validated"?`Priorité · ${label(r.provider)}`:
+      r.status==="local"?"Priorité locale":"Repli sur les règles locales";
+    return group("reportRow",group("toolbar",el("strong",`${c.name} · ${c.service}`),status(c.resolved?"resolved":"open")),
+      el("small",`${instant(c.opened)} · ${range(Math.round((c.resolved || state.data.at)-c.opened))}`),
+      el("p",r.summary,"focus"),...(ranking?[el("p","Pistes classées : "+ranking)]:[]),
+      el("p",`${source} · ${r.first}`),actions);
+  }));
+}
+const forecastMeasure=(f,v)=>v==null?"—":f.app==="host"?percent(v):measure(f.field,v);
+const targetName=item=>`${appName(item.app)} · ${item.service==="machine"?label(item.field):item.service}`;
+function forecastHistory(items) {
+  if (!items.length) return empty("Les prévisions terminées apparaîtront ici avec leur motif de clôture.");
+  return group("",...items.map(f=>{
+    const style=f.outcome==="crossed"?"error":"neutral";
+    const end=f.final==null?"aucune mesure finale fiable":`à la clôture : ${forecastMeasure(f,f.final)}`;
+    return group("reportRow",group("toolbar",el("strong",targetName(f)),group("toolbar",
+      badge(label(f.initial_band),"warn"),icon("right"),badge(label(f.outcome),style),
+      ...(f.stable_at?[icon("right"),badge("Stabilisé")]:[]))),
+      el("p",`${label(f.field)} : ${forecastMeasure(f,f.initial)} · seuil : ${forecastMeasure(f,f.threshold)} · ${end}`),
+      ...(f.stable_at?[el("p",`Trois relevés sous le seuil · ${forecastMeasure(f,f.stable_value)} à ${stamp(f.stable_at)}`)]:[]),
+      el("small",`${instant(f.started)} → ${instant(f.ended)} · horizon initial : ${number(f.initial_eta)} s`));
+  }));
+}
+function proposals(data) {
+  return [...data.incidents,...data.forecasts,...data.forecast_history].filter(f=>f.proposal)
+    .sort((a,b)=>(b.proposal.closed || b.proposal.created)-(a.proposal.closed || a.proposal.created));
+}
+function preventionList(items,pending) {
+  if (!items.length) return empty(pending?"Aucun plan en attente de décision.":"Aucune décision enregistrée.");
+  return group("",...items.map(item=>{
+    const p=item.proposal;
+    const basis=item.investigation?.summary || `Projection : ${label(item.field)} à ${forecastMeasure(item,item.value)} · seuil ${forecastMeasure(item,item.threshold)}.`;
+    const row=group("reportRow",group("toolbar",el("strong",targetName(item)),badge(label(p.state),pending?"warn":"neutral")),
+      el("small",`${item.field?"Prévision":"Incident"} · ${instant(p.created)}`),el("p",p.plan,"focus"));
+    if (!pending) {
+      row.append(el("small",`Clôture : ${instant(p.closed)} · aucune exécution`));
+      return row;
+    }
+    row.append(el("p",basis),group("decision",pair("Objectif",p.benefit),pair("Risque",p.risk),pair("Vérification",p.verification)));
+    const actions=group("actions");
+    for (const [decision,text] of [["approved","Approuver le plan"],["declined","Refuser"]]) {
+      const control=btn(text,()=>{
+        const confirm=btn("Confirmer",()=>guarded(confirm,async token=>{
+          const result=await api("prevention/"+item.id,{decision});
+          if(token!==state.modal) return;
+          $("dialog").close();
+          const latest=proposals(state.data).find(i=>i.id===item.id);
+          if(latest) latest.proposal=result;
+          render();
+          await refresh();
+        }),"primary");
+        modal(text,el("strong",targetName(item)),el("p",p.plan),el("p","Décision enregistrée sur ce poste. Aucune modification du service."),
+          group("actions",confirm,btn("Annuler",()=>$("dialog").close())));
+      },decision==="approved"?"primary":"");
+      control.dataset.key=item.id+decision;
+      actions.append(control);
+    }
+    row.append(actions);
+    return row;
   }));
 }
 function evidenceChat(uid) {
@@ -667,7 +730,8 @@ async function openCase(uid) {
       const d=el("details");d.append(el("summary",`${doc.file} · ${doc.locator}`),el("pre",doc.statement));parts.push(d);
     }
     const checks=el("details");
-    checks.append(el("summary","Vérifications des règles locales"),...c.analysis.checks.map(x=>el("p",x)));
+    checks.append(el("summary","Vérifications classées automatiquement"),...c.investigation.checks.map(k=>
+      el("p",c.analysis.checks[c.analysis.choices.indexOf(k)])));
     parts.push(checks,evidenceChat(uid));
     $("body").replaceChildren(...parts);
   } catch(err) { if (state.modal===token) $("dialogError").textContent=errorText(err); }
@@ -779,15 +843,8 @@ function shopView() {
       shadow?.status==="unavailable"?"Modèles V7.5.4 indisponibles. Vérifiez les études locales.":"En attente de mesures récentes de la boutique."));
   }
   const incidents = info.cases.map(item=>[item.name,status(item.state),instant(item.opened),
-    btn("Enquêter",()=>{
-      const engine=select(["nvidia","local","off"].map(k=>[k,label(k)]));engine.setAttribute("aria-label","Conseiller V7");
-      const content=el("pre","Analyse V8.2 sur la confirmation initiale.");
-      const b=btn("Analyser",()=>guarded(b,async token=>{
-        const report=await api("shop/"+item.uid,{provider:engine.value},"POST",state.shopToken);
-        if (token===state.modal) content.textContent=report.markdown;
-      }),"primary");
-      modal(item.name,group("toolbar",engine,b),content);
-    })]);
+    item.report.status==="ready"?btn("Lire le rapport",()=>modal(item.name,el("pre",item.report.markdown))):
+      item.report.status==="pending"?"Analyse en cours…":"Preuves indisponibles"]);
   return group("",group("columns",panel("Mesures de la boutique",box),panel("Prévisions V7.5.4 · observation",forecast)),panel("Dossiers enregistrés",incidents.length ?
     rows("Dossiers V7",["Incident","État","Ouverture",""],incidents):empty("Aucun incident V7 enregistré.")));
 }
@@ -812,18 +869,20 @@ async function loadDetails() {
 }
 function drawView() {
   const d=state.data,page=state.page,out=$("view");
-  if (page==="home" || page==="host") {
+  if (page==="home") {
     cards();hostCharts();
-    if (page==="home") {
-      $("appCount").textContent=d.apps.length;
-      replace($("appTable"),appsTable(d.apps.slice(0,5)));
-      replace($("logPreview"),logTable(d.logs.slice(0,6)));
-    } else {
-      replace(out,panel("Machine locale",group("pad",pair("Système",d.host.system),pair("Machine",d.host.name),
+    const decisions=proposals(d).filter(i=>i.proposal.state==="pending").length;
+    const open=d.incidents.filter(i=>!i.resolved);
+    replace($("attention"),...(open.length || decisions ? [group("attention",
+      link(`${open.length} incident(s) en cours · diagnostics automatiques`,"incidents"),
+      link(`${decisions} plan(s) à examiner`,"prevention"))]:[]));
+    $("appCount").textContent=d.apps.length;
+    replace($("appTable"),appsTable(d.apps.slice(0,5)));
+    replace($("logPreview"),logTable(d.logs.slice(0,6)));
+    replace($("machineReport"),group("columns",panel("Machine locale",group("pad",pair("Système",d.host.system),pair("Machine",d.host.name),
         pair("Depuis le démarrage",range(d.at-d.host.boot)),pair("Collecte active depuis",range(d.at-d.started)))),
         panel("Processus par mémoire résidente",rows("Processus",["Processus","PID","Mémoire"],
-          d.processes.map(p=>[p.name,p.pid,bytes(p.ram)]))));
-    }
+          d.processes.map(p=>[p.name,p.pid,bytes(p.ram)])))));
   } else if (page==="apps") {
     replace(out,panel("Applications · "+d.apps.length,appsTable(d.apps)),
       panel("Connecter une source",group("pad",el("p","Utilisez une sonde HTTP pour tester la disponibilité d’un serveur local. Pour suivre ses journaux et ses mesures internes, importez la documentation puis connectez le flux JSON dans sa fiche."),
@@ -837,12 +896,19 @@ function drawView() {
     replace(out,list);
   } else if (page==="predictions") {
     const risks=d.forecasts.filter(f=>!state.selected || state.selected===f.app);
+    const history=d.forecast_history.filter(f=>!state.selected || state.selected===f.app);
     replace(out,panel("Franchissements possibles",risks.length?rows("Projections",["Application","Indicateur","Actuel","Seuil","Horizon","Estimation"],
-      risks.map(f=>[appName(f.app)+" · "+f.service,label(f.field),number(f.value),number(f.threshold),badge(f.band==="near"?"Proche":"Imminent","warn"),number(f.eta_s)+" s"])):
+      risks.map(f=>[targetName(f),label(f.field),forecastMeasure(f,f.value),forecastMeasure(f,f.threshold),badge(label(f.band),"warn"),number(f.eta_s)+" s"])):
       empty("Aucun franchissement projeté avec les mesures disponibles.",link("Examiner les courbes","live"))),
+      panel("Historique des prévisions · "+history.length,forecastHistory(history)),
       panel("Interprétation",group("pad",el("p","Projection linéaire locale des mesures instantanées, sur la dernière minute. Six points récents, une hausse en deux étapes et au moins la moitié du seuil sont requis. Une lacune interrompt le calcul. Cette estimation ne déclenche aucune action."),
         pair("Limites du poste","CPU 90 % · RAM 90 % · disque 95 %"),link("Prévision dédiée de la boutique","shop"))));
-  } else if (page==="incidents" || page==="ai") {
+  } else if (page==="prevention") {
+    const all=proposals(d).filter(i=>!state.selected||i.app===state.selected);
+    const pending=all.filter(i=>i.proposal.state==="pending"),history=all.filter(i=>i.proposal.state!=="pending");
+    replace(out,panel("Décisions attendues · "+pending.length,preventionList(pending,true)),
+      panel("Historique des décisions · "+history.length,preventionList(history,false)));
+  } else if (page==="incidents") {
     const all=d.incidents.filter(c=>!state.selected||c.app===state.selected);
     const open=all.filter(c=>!c.resolved),resolved=all.filter(c=>c.resolved);
     replace(out,panel("En cours · "+open.length,incidentTable(open)),panel("Résolus · "+resolved.length,incidentTable(resolved)));
@@ -872,16 +938,17 @@ function render() {
     if (k===page) $("nav-"+k).setAttribute("aria-current","page");
     else $("nav-"+k).removeAttribute("aria-current");
   }
-  const marker=$("nav-incidents");
-  marker.querySelector(".badge")?.remove();
-  if(count) marker.append(el("span",count,"badge"));
-  $("overview").hidden=!["host","home"].includes(page);
-  $("overviewApps").hidden=$("overviewLogs").hidden=page!=="home";
+  for(const [name,total] of [["incidents",count],["prevention",proposals(d).filter(i=>i.proposal.state==="pending").length]]) {
+    const marker=$("nav-"+name);
+    marker.querySelector(".badge")?.remove();
+    if(total) marker.append(el("span",total,"badge"));
+  }
+  $("overview").hidden=page!=="home";
   $("view").hidden=page==="home";
-  $("filters").hidden=["home","host","apps","shop"].includes(page);
+  $("filters").hidden=["home","apps","shop"].includes(page);
   const filter=$("appFilter");
   const options=[["","Toutes les applications"],...d.apps.map(a=>[a.key,a.name])];
-  if (["logs","incidents","ai","predictions"].includes(page)) options.push(["host","Machine locale"]);
+  if (["logs","incidents","prevention","predictions"].includes(page)) options.push(["host","Machine locale"]);
   if (!options.some(([k])=>k===state.selected)) state.selected="";
   if (filter.dataset.options!==JSON.stringify(options)){
     filter.replaceChildren(...options.map(([k,n])=>new Option(n,k)));
@@ -939,7 +1006,7 @@ $("pauseButton").onclick=()=>{
   } else refresh();
 };
 window.addEventListener("hashchange",route);
-window.addEventListener("resize",()=>{if(state.data && ["host","home"].includes(state.page)) hostCharts();});
+window.addEventListener("resize",()=>{if(state.data && state.page==="home") hostCharts();});
 navigation();
 route();
 refresh();
