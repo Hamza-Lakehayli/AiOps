@@ -29,6 +29,7 @@ from ops83.server import cases
 from ops84.policy import compile_policy
 from ops87.onboard import compile_documents
 from ops87.otel import normalize
+from ops9.results import summary as prevention_summary
 from .agent import endpoint
 from .investigate import analysis, answer, recommend
 from .monitor import Monitor, http_policy
@@ -54,6 +55,14 @@ class Review(Strict):
 
 class Decision(Strict):
     decision: Literal["approved","declined"]
+
+
+class LabScenario(Strict):
+    scenario: Literal["pressure","stall","benign"]
+
+
+class LabDecision(Strict):
+    decision: Literal["approved","declined","stop"]
 
 
 class Query(Strict):
@@ -83,7 +92,9 @@ def compile_registration(data):
         return compile_policy(paths, data.namespace)
 
 
-def create_app(home=None, port=8790, *, profile=None, collect=True, advisor="off"):
+def create_app(home=None, port=8790, *, profile=None, collect=True, advisor="off",sandbox=None):
+    if sandbox is not None and (profile is not None or home is None):
+        raise ValueError("Le laboratoire exige un espace isolé sans boutique.")
     monitor = Monitor(home or ROOT/"artifacts/live", port, advisor=advisor)
 
     @asynccontextmanager
@@ -97,6 +108,8 @@ def create_app(home=None, port=8790, *, profile=None, collect=True, advisor="off
             yield
         finally:
             monitor.stop.set()
+            if sandbox is not None:
+                sandbox.close()
             monitor.ready.set()
             worker.join(1)
             if collect:
@@ -108,6 +121,7 @@ def create_app(home=None, port=8790, *, profile=None, collect=True, advisor="off
     shadow = ShopForecast(profile.home, monitor.stop) if profile else None
     shop_reports = ShopInvestigations(profile.home,monitor.stop,advisor) if profile else None
     capacity = BoundedSemaphore(2)
+    qualification = prevention_summary()
 
     @app.middleware("http")
     async def scope(request: Request, call_next):
@@ -170,7 +184,24 @@ def create_app(home=None, port=8790, *, profile=None, collect=True, advisor="off
 
     @app.get("/api/live")
     def snapshot():
-        return dict(**monitor.snapshot(), shop_enabled=bool(profile))
+        return dict(**monitor.snapshot(), shop_enabled=bool(profile),
+                    sandbox=sandbox.snapshot() if sandbox is not None else None,
+                    qualification=qualification)
+
+    if sandbox is not None:
+        @app.post("/api/lab/queue")
+        def prepare_trial(data: LabScenario):
+            try:
+                return sandbox.propose(data.scenario)
+            except ValueError as exc:
+                raise HTTPException(409,str(exc)) from None
+
+        @app.post("/api/lab/queue/{uid}")
+        def decide_trial(uid: str, data: LabDecision):
+            try:
+                return sandbox.decide(uid,data.decision)
+            except ValueError as exc:
+                raise HTTPException(409,str(exc)) from None
 
     @app.post("/api/preview")
     @app.post("/api/apps")

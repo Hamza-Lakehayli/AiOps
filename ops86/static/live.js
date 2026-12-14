@@ -603,6 +603,126 @@ function proposals(data) {
   return [...data.incidents,...data.forecasts,...data.forecast_history].filter(f=>f.proposal)
     .sort((a,b)=>(b.proposal.closed || b.proposal.created)-(a.proposal.closed || a.proposal.created));
 }
+const labNames={
+  pressure:"File sous pression",stall:"Réserve sans progression",benign:"Charge bénigne",
+  pending:"Décision attendue",preparing:"Préparation",active:"Réserve active",verifying:"Vérification",
+  declined:"Refusé",abstained:"Abstention",expired:"Expiré",verified:"Gain vérifié",rolled_back:"Réserve retirée",failed:"Non vérifié",
+  deadline_risk:"Risque de retard",no_benefit:"Le traitement normal suffit",human_approval:"Accord de l’opérateur",
+  human_refusal:"Aucun démarrage",approval_timeout:"Délai d’accord dépassé",standby_started:"Un consommateur temporaire",
+  no_progress:"Aucun progrès de la réserve",degradation:"Dégradation observée",operator_stop:"Arrêt demandé",
+  drained:"File vidée sur trois relevés",lease_expired:"Budget épuisé",shutdown:"Fermeture du laboratoire",
+  baseline_restored:"Retour à la capacité initiale",worker_error:"Erreur du consommateur",
+  receipt_mismatch:"Reçus incomplets ou incohérents",fewer_late_jobs:"Moins de tâches en retard"
+};
+function labButton(text,body,uid,style="") {
+  const b=btn(text,async()=>{
+    if (state.labBusy) return;
+    state.labBusy=true;
+    b.disabled=true;
+    try {
+      const lab=await api("lab/queue"+(uid?"/"+uid:""),body);
+      state.data.sandbox=lab;
+      if(state.paused) {
+        state.paused=false;
+        $("pauseButton").replaceChildren(icon("pause"));
+        $("pauseButton").title="Suspendre l’affichage";
+        $("pauseButton").setAttribute("aria-label","Suspendre l’affichage");
+      }
+      render();
+    } catch(err) {modal("Essai interrompu",el("p",errorText(err)));}
+    finally {state.labBusy=false;b.disabled=false;}
+  },style);
+  b.dataset.key=(uid || "new")+text;
+  return b;
+}
+function labView(lab) {
+  const item=lab.current;
+  const box=group("pad",el("p","Deux files locales identiques, un seul renfort temporaire. Cet essai utilise des tâches synthétiques dans un espace isolé."));
+  if(item) {
+    const pending=item.state==="pending",running=["preparing","active"].includes(item.state);
+    const title=labNames[item.scenario];
+    box.append(group("trialHead",el("strong",title),badge(labNames[item.state],item.state==="verified"?"":pending?"warn":"neutral")),
+      group("trialBlock",el("p",`${item.target} · ${item.owner} · ${item.count} tâches · échéance ${item.deadline_s} s`),
+        el("p",`Estimation avant essai : ${item.projected_passive} retard(s) sans renfort, ${item.projected_trial} avec renfort.`),
+        el("p",`Préparation ${number(item.setup_s)} s · un consommateur pendant ${item.lease_s} s au maximum. Arrêt sur vidage, absence de progrès, dégradation ou expiration.`)));
+    if(pending) {
+      box.append(el("p",`Accord valable jusqu’à ${stamp(item.expires)}. Les deux files démarrent à la validation.`),
+        group("actions labButtons",labButton("Approuver et lancer l’essai",{decision:"approved"},item.id,"primary"),
+          labButton("Refuser",{decision:"declined"},item.id)));
+    }
+    if(item.decision==="approved") {
+      const lanes=group("trialCompare");
+      for(const [key,title] of [["passive","Témoin sans renfort"],["trial","File expérimentale"]]) {
+        const bar=el("progress");
+        bar.max=item.count;bar.value=item.progress[key];bar.setAttribute("aria-label",title);
+        const outcome=item.outcome?.[key];
+        lanes.append(group("trialLane",el("strong",title),bar,el("small",`${bar.value} / ${bar.max} reçus`+
+          (outcome?` · ${outcome.late} retard(s) · ${number(outcome.finish_s)} s`:""))));
+      }
+      box.append(lanes,el("p",`Réserve : ${item.reserve_done} tâche(s) terminée(s) · coût ${number(item.cost_s)} s-consommateur.`));
+      if(running) box.append(group("actions labButtons",labButton("Arrêter la réserve",{decision:"stop"},item.id,"danger")));
+      if(item.outcome?.verified) box.append(el("strong",`Reçus rapprochés · écart de retards (témoin − essai) : ${item.outcome.saved}.`));
+    }
+    box.append(el("h3","Chronologie de l’essai"));
+    for(const event of item.timeline) box.append(group("trialEvent",el("time",stamp(event.at)),el("strong",labNames[event.state]),el("span",labNames[event.reason])));
+  }
+  if(!item || !["pending","preparing","active","verifying"].includes(item.state)) {
+    box.append(el("h3",item?"Nouvel essai":"Préparer un essai"),
+      group("actions labButtons",...["pressure","stall","benign"].map(k=>labButton(labNames[k],{scenario:k},null,k==="pressure"?"primary":""))));
+  }
+  if(lab.history.length) {
+    const d=el("details");
+    d.append(el("summary",`Essais précédents · ${lab.history.length}`));
+    for(const h of lab.history) d.append(pair(`${stamp(h.created)} · ${labNames[h.scenario]}`,
+      labNames[h.state]+(h.outcome?.verified?` · écart ${h.outcome.saved} · coût ${number(h.cost_s)} s`:"")));
+    box.append(d);
+  }
+  return panel("Laboratoire V9 · réserve FIFO",box);
+}
+function reserveView(items) {
+  const box=group("pad",el("p","Projection à débits constants · simulation sans permission d’exécution."));
+  for(const p of items) {
+    box.append(group("trialBlock",el("strong",targetName(p)),
+      el("p",`${p.depth} tâches · âge ${number(p.age)} s · seuil ${number(p.deadline_s)} s · franchissement projeté dans ${number(p.eta)} s`),
+      el("p",`Entrées ${number(p.arrivals)}/s · sorties ${number(p.throughput)}/s · capacité de réserve déclarée ${number(p.capacity)}/s`),
+      el("p",`Après ${p.setup} s de préparation et ${p.worker_seconds} s de renfort : ${number(p.assisted_depth)} tâches estimées contre ${number(p.passive_depth)} sans renfort.`),
+      el("p","Responsable : exploitant de la file. Vérifier les reçus, puis retirer le renfort en cas de dégradation ou à expiration.")));
+  }
+  return panel("Scénarios de capacité · observation",box);
+}
+function labEntry() {
+  const anchor=el("a","Ouvrir le laboratoire local");
+  anchor.href="http://127.0.0.1:8793/#prevention";
+  anchor.target="_blank";
+  anchor.rel="noopener";
+  return panel("Laboratoire de prévention",group("pad",
+    el("p","Tester le renfort d’une file synthétique et comparer les retards à un témoin indépendant."),
+    el("pre","python -m lab9.demo"),anchor));
+}
+function studyView(study) {
+  const titles={progressive:"Progressif",progressive_impaired:"Progressif dégradé",shock:"Brusque",shock_impaired:"Brusque dégradé",
+    moderate:"Modérée",growing:"Croissante",severe:"Forte",fixed:"Fixe · 300 s",delayed:"Départ différé",
+    staged:"Deux paliers",feedback:"Retrait sur mesure",passive:"Sans renfort",
+    recovery:"Gain de durée inférieur à 30 %",additional_episodes:"Épisodes supplémentaires",late_jobs:"Trop de tâches en retard",
+    net_prevention:"Gain net incertain",support:"Échantillon insuffisant"};
+  const detail=el("details",null,"studyDetails");
+  detail.append(el("summary","Résultats par régime et stratégies apprises"));
+  const records=Object.entries(study.regimes);
+  const worse=records.filter(([,r])=>r.late>r.feedback_late).length;
+  detail.append(rows("Comparaison des trajectoires simulées",["Régime","Épisodes témoins","Évités","Ajoutés","Gain de durée","Retards avant → après"],
+    records.map(([key,r])=>[titles[key],r.episodes,r.prevented,r.extra,pct(r.gain),`${number(r.passive_late)} → ${number(r.late)}`])));
+  for(const [key,r] of records) {
+    const ci=r.net_95?` · gain net à 95 % : ${pct(r.net_95[0])} à ${pct(r.net_95[1])}`:"";
+    detail.append(el("p",`${titles[key]} · ${r.pairs} paires${ci} · ${number(r.cost)} s-consommateur`),
+      el("p",`${r.control_starts} démarrages simulés sur ${r.controls} témoins sans incident. Retards avec retrait sur mesure seul : ${number(r.feedback_late)}.`));
+    if(r.failures.length) detail.append(el("p",r.failures.map(k=>titles[k]).join(" · "),"notice"));
+  }
+  detail.append(el("h3","Sélection sur les paires de développement"));
+  for(const [key,r] of Object.entries(study.model)) detail.append(pair(`Pression ${titles[key].toLowerCase()} · ${r.pairs} paires`,titles[r.choice]));
+  return panel("Qualification de la réserve FIFO",group("pad",
+    badge(study.decision==="hold"?"Critères non atteints":"Revue indépendante requise","warn"),
+    el("p",`Simulations appariées · observation seule. Le gain de durée inclut les épisodes évités. La stratégie apprise entraîne plus de retards que le retrait sur mesure seul dans ${worse} régime(s) sur ${records.length}.`),detail));
+}
 function preventionList(items,pending) {
   if (!items.length) return empty(pending?"Aucun plan en attente de décision.":"Aucune décision enregistrée.");
   return group("",...items.map(item=>{
@@ -971,9 +1091,18 @@ function drawView() {
         pair("Limites du poste","CPU 90 % · RAM 90 % · disque 95 %"),link("Prévision dédiée de la boutique","shop"))));
   } else if (page==="prevention") {
     const all=proposals(d).filter(i=>!state.selected||i.app===state.selected);
+    const plans=d.reserve_estimates.filter(i=>!state.selected||i.app===state.selected);
     const pending=all.filter(i=>i.proposal.state==="pending"),history=all.filter(i=>i.proposal.state!=="pending");
-    replace(out,panel("Décisions attendues · "+pending.length,preventionList(pending,true)),
-      panel("Historique des décisions · "+history.length,preventionList(history,false)));
+    const qualification=d.qualification?[studyView(d.qualification)]:[];
+    if(d.sandbox) {
+      replace(out,labView(d.sandbox),...qualification);
+    } else {
+      replace(out,...(plans.length?[reserveView(plans)]:[]),
+        panel("Décisions attendues · "+pending.length,preventionList(pending,true)),
+        ...qualification,labEntry(),
+        panel("Historique des décisions · "+history.length,preventionList(history,false)),
+      );
+    }
   } else if (page==="incidents") {
     const all=d.incidents.filter(c=>!state.selected||c.app===state.selected);
     const open=all.filter(c=>!c.resolved),resolved=all.filter(c=>c.resolved);
@@ -1012,6 +1141,11 @@ function render() {
   $("overview").hidden=page!=="home";
   $("view").hidden=page==="home";
   $("filters").hidden=["home","apps","shop"].includes(page);
+  if(d.sandbox && page==="prevention") {
+    $("filters").hidden=true;
+    $("description").textContent="Essais isolés sur des tâches synthétiques · accord humain obligatoire";
+  }
+  $("add").hidden=Boolean(d.sandbox && page==="prevention");
   const filter=$("appFilter");
   const options=[["","Toutes les applications"],...d.apps.map(a=>[a.key,a.name])];
   if (["logs","incidents","prevention","predictions"].includes(page)) options.push(["host","Machine locale"]);

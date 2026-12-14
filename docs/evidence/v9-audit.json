@@ -1,0 +1,39 @@
+{
+  "authority": false,
+  "regimes": {
+    "progressive": {
+      "control_cost_s": 37620,
+      "controls": 386,
+      "starts_without_passive_episode": 164,
+      "unrecovered": 1,
+      "worse_late_vs_feedback": 3,
+      "worse_late_vs_passive": 0
+    },
+    "progressive_impaired": {
+      "control_cost_s": 68100,
+      "controls": 386,
+      "starts_without_passive_episode": 115,
+      "unrecovered": 1,
+      "worse_late_vs_feedback": 1,
+      "worse_late_vs_passive": 0
+    },
+    "shock": {
+      "control_cost_s": 46650,
+      "controls": 382,
+      "starts_without_passive_episode": 196,
+      "unrecovered": 0,
+      "worse_late_vs_feedback": 3,
+      "worse_late_vs_passive": 0
+    },
+    "shock_impaired": {
+      "control_cost_s": 94800,
+      "controls": 382,
+      "starts_without_passive_episode": 161,
+      "unrecovered": 0,
+      "worse_late_vs_feedback": 4,
+      "worse_late_vs_passive": 0
+    }
+  },
+  "release": "61762c939ac957542ff6ba8387b10904cd817c1e8421896ff456d412915fdefb",
+  "verified_pairs": 2176
+}

@@ -1,0 +1,99 @@
+{
+  "authority": false,
+  "code": {
+    "lab7.evidence": "8ccfbd0a08897abf1da1dd2e3d6bdf4de3e044799a744d4ef4194605adfff038",
+    "lab9.sandbox": "a9f7620bdaf6782b07dc5cb9195d48248ada7ac302d907b143c9d38d41aa5f9f",
+    "ops9.policy": "52a424cdc8a186a58b48d1a7f02982b73c0390fd67687aebd76825a06192cafa"
+  },
+  "driver": "browser_test",
+  "exercises": [
+    {
+      "authority": false,
+      "claims": 49,
+      "cost_s": 9.12,
+      "count": 100,
+      "deadline_s": 10,
+      "lease_s": 12,
+      "outcome": {
+        "accepted": 100,
+        "passive": {
+          "completed": 100,
+          "finish_s": 17.342,
+          "late": 43
+        },
+        "saved": 43,
+        "trial": {
+          "completed": 100,
+          "finish_s": 9.02,
+          "late": 0
+        },
+        "verified": true
+      },
+      "projected_passive": 38,
+      "projected_trial": 0,
+      "reserve_done": 49,
+      "rollback": "drained",
+      "scenario": "pressure",
+      "state": "verified"
+    },
+    {
+      "authority": false,
+      "claims": 0,
+      "cost_s": 1.645,
+      "count": 100,
+      "deadline_s": 10,
+      "lease_s": 12,
+      "outcome": {
+        "accepted": 100,
+        "passive": {
+          "completed": 100,
+          "finish_s": 17.143,
+          "late": 42
+        },
+        "saved": 0,
+        "trial": {
+          "completed": 100,
+          "finish_s": 17.201,
+          "late": 42
+        },
+        "verified": true
+      },
+      "projected_passive": 38,
+      "projected_trial": 0,
+      "reserve_done": 0,
+      "rollback": "no_progress",
+      "scenario": "stall",
+      "state": "rolled_back"
+    },
+    {
+      "authority": false,
+      "claims": 2,
+      "cost_s": 0.294,
+      "count": 100,
+      "deadline_s": 10,
+      "lease_s": 12,
+      "outcome": {
+        "accepted": 100,
+        "passive": {
+          "completed": 100,
+          "finish_s": 17.03,
+          "late": 42
+        },
+        "saved": 2,
+        "trial": {
+          "completed": 100,
+          "finish_s": 16.686,
+          "late": 40
+        },
+        "verified": true
+      },
+      "projected_passive": 38,
+      "projected_trial": 0,
+      "reserve_done": 2,
+      "rollback": "operator_stop",
+      "scenario": "pressure",
+      "state": "rolled_back"
+    }
+  ],
+  "synthetic": true
+}

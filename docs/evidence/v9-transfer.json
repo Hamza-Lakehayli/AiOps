@@ -1,0 +1,22 @@
+{
+  "actions": 0,
+  "authority": false,
+  "code": {
+    "lab7.evidence": "8ccfbd0a08897abf1da1dd2e3d6bdf4de3e044799a744d4ef4194605adfff038",
+    "lab9.transfer": "456f1e7443c09d44ea1cb353b0dfe37387c9c5461049eeed7e8b8310562a4ea4",
+    "ops9.policy": "52a424cdc8a186a58b48d1a7f02982b73c0390fd67687aebd76825a06192cafa",
+    "ops9.shadow": "8e27141dd97256ba139fb966a4244447680d2bb311be5347e295df81887c66e5"
+  },
+  "postgrest": {
+    "abstained": 120,
+    "observations": 120,
+    "source": "5546e2a9115f1351c4725a63620c65596ab6acef1896278d1c2589ae8d83ec6c"
+  },
+  "voting": {
+    "abstained": 2592,
+    "accepted": 547,
+    "observations": 2592,
+    "source": "23d9e966d7282084b8c22b28ac356c33227df4ef8b0bf911d9b0dbee6408a77a",
+    "workers": 432
+  }
+}

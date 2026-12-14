@@ -23,6 +23,7 @@ from ops87.otel import TraceMap
 from ops87.signals import diagnose, persistence
 from ops88.agents import coordinate
 from ops88.reasoning import finding
+from ops9.shadow import Planner, pressure
 from .agent import Host, Inbox, endpoint, probe
 from .forecasts import Forecasts
 from .investigate import analysis, observations
@@ -61,6 +62,7 @@ class Application:
         self.last = {}
         self.errors = 0
         self.graph = TraceMap()
+        self.planner = Planner()
         self.transport = Lock()
         self.client = None
 
@@ -286,6 +288,14 @@ class Monitor:
         with self.lock:
             if self.apps.get(app.key) is not app:
                 raise ValueError("Application supprimée.")
+            window = None
+            if isinstance(event,dict) and "queue_window" in event:
+                event = dict(event)
+                try:
+                    window = pressure(app.policy,event,event.pop("queue_window"),self.clock())
+                except (KeyError,ValueError,TypeError,OverflowError,StopIteration):
+                    app.errors += 1
+                    return app.learner.base.reject("queue_window")
             result = app.learner.ingest(event)
             app.closed(result["closed"])
             cold = result["cold"]
@@ -295,6 +305,8 @@ class Monitor:
                 return cold
             safe = next(reversed(app.learner.base.events.values()))
             fields, service = safe["fields"], safe["service"]
+            if window:
+                app.planner.update(service,window)
             measured = diagnose(app.policy, event, cold, lock_wait)
             if span:
                 rule = app.learner.base.rules.get((service,"timeout"))
@@ -415,6 +427,8 @@ class Monitor:
                          processes=self.host.processes, warnings=dict(self.warnings), advisor=self.advisor,
                          forecasts=[dict(f) for f in self.forecasts.active.values()],
                          forecast_history=list(self.forecasts.history),
+                         reserve_estimates=[dict(v,app=a.key) for a in self.apps.values()
+                            for v in a.planner.visible(now) if (a.key,v["service"]) not in self.active],
                         apps=[a.describe(now) for a in self.apps.values()],
                          incidents=[{k:v for k,v in item.items() if k not in ("evidence","diagnostic","inquiry","conversation","revision")}
                                    for item in reversed(self.incidents.values())],

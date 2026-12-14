@@ -159,6 +159,22 @@ td .identity{color:var(--ink);padding:0}
 .decision{background:var(--soft);padding:12px;border-radius:8px;margin:12px 0}
 .decision .values{padding:8px 0}
 .decision .values strong{text-align:left}
+.trialHead,.trialEvent{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.trialHead{justify-content:space-between}
+.trialEvent{border-top:1px solid var(--line);padding:11px 0;font-size:.86rem}
+.trialEvent time{font:.8rem var(--mono);color:var(--muted)}
+.trialEvent strong{color:var(--blue)}
+.trialCompare{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));margin:15px 0}
+.trialLane{padding:14px;border-radius:10px;background:var(--soft)}
+.trialLane:last-child{background:var(--mint)}
+.trialLane progress{margin-top:12px}
+.trialLane small{display:block;margin-top:8px}
+.trialLane strong{font-size:1.05rem}
+.trialBlock{border-left:3px solid var(--blue);padding:8px 15px;margin:15px 0}
+.trialBlock p{margin:5px 0}
+.labButtons button{min-height:44px}
+.studyDetails p{margin-top:10px}
+.studyDetails summary{margin-bottom:10px;color:var(--blue)}
 .pad>p,.pad>pre{margin:8px 0}
 .actions,.toolbar,.flow,.values{gap:10px;flex-wrap:wrap}
 .actions{margin-top:16px}
