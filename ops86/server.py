@@ -3,6 +3,7 @@
 import argparse
 import base64
 from contextlib import asynccontextmanager, closing
+from copy import deepcopy
 import json
 import os
 from pathlib import Path
@@ -32,6 +33,7 @@ from ops87.onboard import compile_documents
 from ops87.otel import normalize
 from ops9.results import summary as prevention_summary
 from .agent import endpoint
+from .compare import assist, compare
 from .guidance import cited_case, provenance
 from .impact import evidence as impact_evidence
 from .investigate import analysis, answer, recommend
@@ -72,6 +74,12 @@ class Query(Strict):
     provider: Literal["off","local","nvidia"] = "off"
     question: str = Field(default="",max_length=400)
     previous: str | None = Field(default=None,max_length=32)
+
+
+class GroupQuery(Strict):
+    ids: list[str] = Field(min_length=2,max_length=5)
+    question: str = Field(min_length=1,max_length=400)
+    provider: Literal["off","local","nvidia"]
 
 
 def compile_registration(data):
@@ -185,9 +193,14 @@ def create_app(home=None, port=8790, *, profile=None, collect=True, advisor="off
     def health():
         return dict(live=True)
 
+    def readiness():
+        configured = nvidia.status()=="configured"
+        return dict(nvidia_configured=configured,
+                    chat_provider="local" if advisor=="local" or not configured else "nvidia")
+
     @app.get("/api/live")
     def snapshot():
-        return dict(**monitor.snapshot(), shop_enabled=bool(profile),
+        return dict(**monitor.snapshot(), **readiness(), shop_enabled=bool(profile),
                     sandbox=sandbox.snapshot() if sandbox is not None else None,
                     qualification=qualification)
 
@@ -286,12 +299,10 @@ def create_app(home=None, port=8790, *, profile=None, collect=True, advisor="off
             item = cited_case(case(uid))
             source = monitor.apps.get(item["app"])
             probe = bool(source and source.config["url"])
-            configured = nvidia.status() == "configured"
             return dict(**item, analysis=analysis(item),
                         provenance=provenance(item,probe),
                         impact_preview=impact_evidence(dict(item,probe=probe))[0],
-                        chat_provider="local" if advisor=="local" or not configured else "nvidia",
-                        nvidia_configured=configured,
+                        **readiness(),
                         review=monitor.review_state(item,monitor.clock()) if item.get("proposal") else None)
 
     @app.post("/api/prevention/{uid}")
@@ -307,6 +318,29 @@ def create_app(home=None, port=8790, *, profile=None, collect=True, advisor="off
             case(uid)
             monitor.remember(uid,None)
         return dict(cleared=True)
+
+    @app.post("/api/incidents/compare/ask")
+    def ask_group(data: GroupQuery):
+        if (not data.question.strip() or len(set(data.ids))!=len(data.ids)
+                or any(not re.fullmatch("[a-f0-9]{32}",uid) for uid in data.ids)):
+            raise HTTPException(422,"Sélection ou question invalide.")
+        def version(item):
+            return item.get("revision",0),item["resolved"],item.get("current_signal"),item.get("contradicted")
+        with monitor.lock:
+            items = []
+            for uid in data.ids:
+                original = case(uid)
+                source = monitor.apps.get(original["app"])
+                if original["app"]!="host" and not source:
+                    raise HTTPException(404,"Dossier inaccessible.")
+                item = deepcopy({k:v for k,v in original.items() if k!="conversation"})
+                item["probe"] = bool(source and source.config["url"])
+                items.append(item)
+        result = assist(compare(items,data.question.strip()),data.provider,capacity)
+        with monitor.lock:
+            if any(i["id"] not in monitor.incidents or version(i)!=version(monitor.incidents[i["id"]]) for i in items):
+                raise HTTPException(409,"Sélection modifiée. Reposez la question.")
+        return result
 
     @app.post("/api/incidents/{uid}/ask")
     def ask(uid: str, data: Query):

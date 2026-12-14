@@ -1,10 +1,12 @@
 """Local comparisons: an evidence alias is meaningful only inside one case."""
 
+import json
 import re
+from time import monotonic
 from unicodedata import normalize
 
 from .guidance import cited_case
-from .investigate import answer, intent
+from .investigate import answer, completion, intent
 
 
 def _topic(question):
@@ -100,3 +102,34 @@ def compare(snapshots, question):
     elif topic!="links":
         summary = " ".join(f"{r['alias']} : {r['facts'].splitlines()[0]}" for r in result["cases"])
     return dict(result,synthesis=summary)
+
+
+def assist(result, provider, capacity):
+    """At most one selection; only temporary aliases and fixed enums go on the wire."""
+    if provider=="off" or result["topic"] not in ("priority","next","resolve") or not result["cases"]:
+        return result
+    options = {c["alias"]:dict(active=c["resolved"] is None,verdict=c["verdict"])
+               for c in result["cases"] if c["verdict"] in ("supported","symptom","ambiguous","insufficient")}
+    result.update(provider=provider,ranking_status="busy",status="busy")
+    if not options or not capacity.acquire(blocking=False):
+        return result
+    try:
+        started = monotonic()
+        status,reply = completion(provider,[
+            dict(role="system",content='Choose one case to check first. Prefer active, then supported. JSON {"alias":"A"} only.'),
+            dict(role="user",content=json.dumps(options))])
+        result["elapsed_ms"] = round(1000*(monotonic()-started))
+    finally:
+        capacity.release()
+    if status=="connected":
+        status = "rejected"
+        if isinstance(reply,dict) and set(reply)=={"alias"} and reply["alias"] in list(options):
+            choice = reply["alias"]
+            best = options[result["priority"]]
+            if (options[choice]["active"]==best["active"] and
+                    (best["verdict"]!="supported" or options[choice]["verdict"]=="supported")):
+                status = "validated"
+                result.update(priority=choice,model_selected=True,
+                              synthesis=f"Examiner {choice} en premier. Priorité de diagnostic, sans estimation d’impact.")
+    result.update(status=status,ranking_status=status)
+    return result
