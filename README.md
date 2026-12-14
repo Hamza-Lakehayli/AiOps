@@ -2,6 +2,8 @@
 
 **[Product roadmap: V7 → V10](docs/ROADMAP.md)** · Detection reliability, evidence-backed investigation, adaptive prevention and a staged company pilot.
 
+**[V8.1.1–V8.1.2 application documentation and topology](docs/v812-context.md)** · [Shop package](knowledge/shop/application.json) · [Validation](docs/evidence/v812-context01.json). Try `python -m lab812.demo --advisor off` to follow a slow checkout through correlated traces, retrieve cited passages and identify missing database evidence. Omit `--advisor off` to use NVIDIA or select `--advisor local` for Ollama.
+
 **[V8.1 knowledge retrieval and incident memory](docs/v81-knowledge.md)** · [Plan](docs/plans/v81-knowledge.md) · [Evidence](docs/evidence/v81-knowledge01.json). Run `python -m lab81.evaluate demo` for an isolated example. NVIDIA Nemotron 3 Ultra is the default advisor; use `--advisor local` for Ollama or `--advisor off` for retrieval alone. Check `NVIDIA_API_KEY` without displaying it using `python -m ops8.nvidia check`.
 
 **[V8.0 incident investigation](docs/v8-investigation.md)** · [Plan](docs/plans/v8-investigation.md). Run `python -m ops8.investigate` against a V7 shop profile with a recorded incident. V8.1 adds reviewed procedures and similar resolved cases. Use `--knowledge current` for retrospective review with newly approved guides.

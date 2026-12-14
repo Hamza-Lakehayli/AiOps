@@ -1,0 +1,34 @@
+{
+  "scope": "pilot/lab",
+  "journey": "checkout",
+  "application": "shop",
+  "revision": 1,
+  "nodes": {
+    "gateway": {"kind": "service", "version": "v1"},
+    "orders": {"kind": "service", "version": "v1"},
+    "payments": {"kind": "service", "version": "v1"},
+    "fulfilment": {"kind": "worker", "version": "v1"},
+    "orders-db": {"kind": "database", "version": "v1"},
+    "payments-db": {"kind": "database", "version": "v1"},
+    "jobs": {"kind": "queue", "version": "v1"}
+  },
+  "edges": [
+    ["gateway", "calls", "orders"],
+    ["orders", "calls", "payments"],
+    ["orders", "writes", "orders-db"],
+    ["payments", "writes", "payments-db"],
+    ["orders", "produces", "jobs"],
+    ["fulfilment", "consumes", "jobs"],
+    ["fulfilment", "writes", "orders-db"],
+    ["jobs", "stored_in", "orders-db"]
+  ],
+  "sources": [
+    {"file": "architecture.md", "nodes": ["gateway", "orders", "payments", "fulfilment"], "checks": ["pay-path"]},
+    {"file": "gateway.md", "nodes": ["gateway"], "checks": ["edge-errors"]},
+    {"file": "orders.md", "nodes": ["orders", "orders-db"]},
+    {"file": "payments.md", "nodes": ["payments", "payments-db"], "checks": ["pay-tail", "pay-path"]},
+    {"file": "fulfilment.md", "nodes": ["fulfilment", "jobs"], "checks": ["fifo-flow", "fifo-head"]},
+    {"file": "storage.md", "nodes": ["orders-db", "payments-db", "jobs"]},
+    {"file": "checkout.openapi.yaml", "nodes": ["gateway"]}
+  ]
+}

@@ -24,8 +24,12 @@ def versions(db, finding, tick):
     """Deployment state can predate the 15-minute symptom window."""
     if finding not in CONTEXT:
         return {}
+    return deployments(db, CONTEXT[finding][1], tick)
+
+
+def deployments(db, services, tick):
     result = {}
-    for service in CONTEXT[finding][1]:
+    for service in services:
         latest = None
         rows = db.execute("""SELECT o.payload,o.received,p.available FROM outbox o
             JOIN projection p ON p.seq=o.seq WHERE o.scope=? AND o.service=? AND o.received<=?
@@ -167,7 +171,7 @@ def assemble(uid, decision, windows, events):
                 finding=supported[0] if len(supported) == 1 else "unknown", authority=False)
 
 
-def investigate(path, uid=None):
+def investigate(path, uid=None, *, context_home=None, mode="initial", method="lexical"):
     if not path.is_file():
         raise ValueError("No platform database for this profile")
     with closing(sqlite3.connect(path.resolve().as_uri()+"?mode=ro", uri=True, timeout=1)) as db:
@@ -188,6 +192,11 @@ def investigate(path, uid=None):
         windows, events = collect(db, decision["tick"])
         result = assemble(key, decision, windows, events)
         result["versions"] = versions(db, result["finding"], decision["tick"])
+        if context_home is not None and mode != "off":
+            releases = deployments(db, sorted(SHOP), decision["tick"])
+    if context_home is not None and mode != "off":
+        from ops812.context import enrich
+        result["application_context"] = enrich(context_home, result, releases, windows, mode, method)
     return result
 
 
@@ -201,7 +210,8 @@ if __name__ == "__main__":
     args = parser.parse_args()
     home = load_profile().home
     try:
-        case = investigate(home/"platform.sqlite", args.incident)
+        case = investigate(home/"platform.sqlite", args.incident, context_home=home,
+                           mode=args.knowledge, method=args.retrieval)
     except (sqlite3.Error, ValueError, KeyError, TypeError):
         parser.exit(1, "Investigation unavailable. Check the local profile and incident ID.\n")
     if args.knowledge != "off":

@@ -81,10 +81,16 @@ def advise(case, mode="nvidia"):
     aliases = {f"E{i}":f for i,f in enumerate(facts, 1)}
     # Only locally defined categories and temporary citation labels reach providers.
     if options:
+        from ops812.context import citations
         prior = precedents(case, options)
+        links = {k:citations(case, guide.key) for k,(guide,_,_) in options.items()}
         payload = dict(finding=finding, checks={
             k:dict(observation=g.observation, purpose=g.purpose, prior_recovery=bool(prior[k]))
             for k,(g,_,_) in options.items()})
+        for label, link in links.items():
+            if link:
+                payload["checks"][label].update(documented=bool(link["passage"]),
+                                                observed_path=link["path_corroborated"])
         subject, example = "reviewed diagnostic check", "R1"
     else:
         payload = {"finding":finding, "observations":{k:v["code"] for k,v in aliases.items()}}
@@ -115,7 +121,8 @@ def advise(case, mode="nvidia"):
         if options:
             guide, ref, references = options[reply["reference"]]
             return dict(result, status="validated", references=references, runbook=ref,
-                        precedent=prior[reply["reference"]], check=guide.check, revision=guide.revision)
+                        precedent=prior[reply["reference"]], check=guide.check, revision=guide.revision,
+                        **links[reply["reference"]])
         fact = aliases[reply["reference"]]
         return dict(result, status="validated", reference=fact["id"], check=CHECKS[finding][fact["code"]])
     except httpx.HTTPError:

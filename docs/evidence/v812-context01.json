@@ -1,0 +1,174 @@
+{
+  "authority": false,
+  "code": {
+    "lab7.evidence": "8ccfbd0a08897abf1da1dd2e3d6bdf4de3e044799a744d4ef4194605adfff038",
+    "lab812.evaluate": "2b1019e0dcafa66159e91f8f4bd938ec68d642e5d9e40aa80dac40b9a3caa16c",
+    "ops8.advisor": "a88e5f963b70c8b2ce1117ab19fdac14657d9a1f5ff38ee45cdfece61b9fe81a",
+    "ops8.investigate": "067613872b097b884c04e8ec5638a4a6f107dfa6f3fb1e4c6ffb8c26238fd120",
+    "ops81.retrieve": "46866999886991120329de4bee80b1a33f0638d6ddc69837b6b60c5956652ad8",
+    "ops811.library": "a7a7eac1fa5bfb82206ca347e887e5583a1b258481b9694490b325078856a408",
+    "ops811.sources": "cbbcb4c12183aafc8ecc4369071266981419f77bf83ee6bb876188a00a63553d",
+    "ops812.context": "dc13ca2e8c69f2cb268b83c77a0e0230559dfb90319bb668dd765a5a50575c49",
+    "ops812.graph": "6677bae689d8af979925090f7f3c93cc05561544a77ef41f9e8b1ab9c6ad8a65"
+  },
+  "edges": 8,
+  "nodes": 7,
+  "package": "c551ff723ae643fec46e118dd815ea459884a722c0cf5fc18d7c1c7b63251b78",
+  "passages": 18,
+  "queries": {
+    "hybrid": {
+      "methods": [
+        "hybrid"
+      ],
+      "queries": 10,
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "top1": 10,
+      "top3": 10
+    },
+    "lexical": {
+      "methods": [
+        "lexical"
+      ],
+      "queries": 10,
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "top1": 10,
+      "top3": 10
+    }
+  },
+  "retrospective": [
+    {
+      "cited_file": "fulfilment.md",
+      "declared_only": 6,
+      "family": "fulfilment_delay",
+      "finding": "queue_pressure",
+      "guide": "fifo-flow",
+      "locator": "line 5: Diagnostic de croissance de la file",
+      "observed_paths": [
+        {
+          "path": [
+            "gateway",
+            "orders"
+          ],
+          "trace_count": 169
+        },
+        {
+          "path": [
+            "gateway",
+            "orders",
+            "payments"
+          ],
+          "trace_count": 169
+        },
+        {
+          "path": [
+            "orders",
+            "payments"
+          ],
+          "trace_count": 169
+        }
+      ],
+      "path_corroborated": false,
+      "provider": "nvidia",
+      "seconds": 4.59,
+      "status": "validated",
+      "top_document": "fulfilment.md"
+    },
+    {
+      "cited_file": "payments.md",
+      "declared_only": 6,
+      "family": "checkout_latency",
+      "finding": "payment_latency",
+      "guide": "pay-tail",
+      "locator": "line 1: Payments \u2014 latence des autorisations",
+      "observed_paths": [
+        {
+          "path": [
+            "gateway",
+            "orders"
+          ],
+          "trace_count": 62
+        },
+        {
+          "path": [
+            "gateway",
+            "orders",
+            "payments"
+          ],
+          "trace_count": 62
+        },
+        {
+          "path": [
+            "orders",
+            "payments"
+          ],
+          "trace_count": 62
+        }
+      ],
+      "path_corroborated": true,
+      "provider": "nvidia",
+      "seconds": 2.527,
+      "status": "validated",
+      "top_document": "payments.md"
+    },
+    {
+      "cited_file": "gateway.md",
+      "declared_only": 6,
+      "family": "checkout_errors",
+      "finding": "gateway_only_errors",
+      "guide": "edge-errors",
+      "locator": "line 1: Gateway \u2014 erreurs de commande et isolation du premier saut",
+      "observed_paths": [
+        {
+          "path": [
+            "gateway",
+            "orders"
+          ],
+          "trace_count": 58
+        },
+        {
+          "path": [
+            "gateway",
+            "orders",
+            "payments"
+          ],
+          "trace_count": 58
+        },
+        {
+          "path": [
+            "orders",
+            "payments"
+          ],
+          "trace_count": 58
+        }
+      ],
+      "path_corroborated": true,
+      "provider": "nvidia",
+      "seconds": 1.674,
+      "status": "validated",
+      "top_document": "gateway.md"
+    }
+  ],
+  "sources": 7
+}

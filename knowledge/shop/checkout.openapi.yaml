@@ -1,0 +1,28 @@
+openapi: 3.0.3
+info:
+  title: Boutique pilote — extraits des opérations client
+  version: v1
+paths:
+  /checkout:
+    post:
+      operationId: checkout
+      summary: Passer une commande à la passerelle
+      description: Transmet la demande à orders. La réponse d'acceptation précède la fin du traitement.
+      responses:
+        "201": {description: Commande acceptée}
+        "402": {description: Paiement refusé}
+        "409": {description: Conflit de clé d'idempotence}
+        "503": {description: Service indisponible}
+        "504": {description: Autorisation non confirmée à temps}
+  /orders/{order_id}:
+    get:
+      operationId: orderStatus
+      summary: Lire le statut d'une commande déjà admise
+      parameters:
+        - name: order_id
+          in: path
+          required: true
+          schema: {type: string}
+      responses:
+        "200": {description: Statut courant de la commande}
+        "404": {description: Commande inconnue}
