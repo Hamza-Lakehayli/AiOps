@@ -89,7 +89,7 @@
       </div>
       <section id="view" hidden></section>
       <div id="loading" role="status">Lecture des mesures…</div>
-      <footer>AiOps · Observation locale <span>V8.6.6</span></footer>
+      <footer>AiOps · Observation locale <span>V8.7</span></footer>
     </main>
   </div>
   <dialog id="dialog" aria-labelledby="dialogTitle">
@@ -100,16 +100,17 @@
     <form id="newApp" autocomplete="off">
       <label>Nom de l’application<input name="name" autocomplete="off" required maxlength="64" placeholder="Mon API"></label>
       <label>Identifiant local<input name="key" required maxlength="40" pattern="[a-z][a-z0-9_\-]{0,39}" placeholder="mon-api"></label>
-      <label>Mode de collecte<select name="type"><option value="http">Sonde HTTP locale</option><option value="docs">Documentation + flux JSON</option></select></label>
+      <label>Mode de collecte<select name="type"><option value="http">Sonde HTTP locale</option><option value="docs">Documentation + JSON / OpenTelemetry</option></select></label>
       <fieldset id="httpFields">
         <label>URL de santé<input name="url" type="url" required autocomplete="off" placeholder="http://127.0.0.1:8000/health"></label>
         <label>Délai maximal en ms<input name="threshold" type="number" min="10" max="60000" value="500" required></label>
         <p>Requête GET locale toutes les 2 secondes, sans redirection. Choisissez une route sans effet de bord.</p>
       </fieldset>
       <fieldset id="docFields" hidden disabled>
-        <label>Périmètre<input name="namespace" required placeholder="organisation/environnement/parcours/application"></label>
+        <label>Périmètre<input name="namespace" required autocomplete="off" placeholder="organisation/environnement/parcours/application"></label>
+        <label class="discovery"><input type="checkbox" name="discover" checked> Déduire les règles du texte et de la configuration</label>
         <label>Documents locaux<input name="files" type="file" multiple required accept=".md,.txt,.docx,.pdf,.json,.yaml,.yml"></label>
-        <p>Exemple : « Service api v1 » puis « P95 latency must be below 500 ms. » sur la ligne suivante. Connectez ensuite le flux dans la fiche de l’application.</p>
+        <p>Exemple : « The catalog API runs version v14.1. The request timeout is 300 milliseconds. » Relisez les extraits et les seuils avant connexion.</p>
       </fieldset>
       <div id="preview"></div>
       <button class="primary" id="submitApp">Vérifier les règles</button>

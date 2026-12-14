@@ -131,3 +131,11 @@ def test_no_lock_inference_or_continuity_across_blind_windows():
     assert persistence(item(60),item(0))["advisory"]
     for prior in (None,item(0,excluded=True),item(0,"api:1:high"),item(-60)):
         assert not persistence(item(60),prior)["advisory"]
+
+
+def test_heldout_driver_runs_in_temporary_workspaces(monkeypatch):
+    from lab87 import study
+    monkeypatch.setattr(study, "APPS", {"dispatch":None})
+    monkeypatch.setattr(study, "range", lambda n:range(1) if n == 20 else range(n), raising=False)
+    scores = study.behavioural()["dispatch"]
+    assert scores["slow"]["episodes"] == 1 and scores["gap"]["excluded"] == 1

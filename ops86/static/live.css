@@ -38,6 +38,15 @@ select{padding-right:7px}
 label{display:grid;gap:6px;margin:15px 0;font-size:.86rem;font-weight:600}
 label input,label select,textarea{font:400 1rem/1.4 "Segoe UI",system-ui,sans-serif;width:100%}
 fieldset{border:0;padding:0;min-width:0}
+label.discovery{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+.discovery input{width:18px;height:18px;flex:none;accent-color:var(--blue)}
+.sourceLine{border-left:3px solid var(--blue);padding:4px 12px;margin:12px 0;overflow-wrap:anywhere}
+.sourceLine small{display:block}
+.pathRow{border-top:1px solid var(--line);padding:10px 0}
+.pathRow .flow{padding:2px 0 8px}
+.pathRow .flow span{overflow-wrap:anywhere}
+.pathRow .pill{white-space:normal}
+.pathRow .observed span{background:var(--mint);color:var(--teal)}
 button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible,.scroll:focus-visible{outline:3px solid oklch(66% .145 235);outline-offset:2px}
 #rail{position:fixed;inset:0 auto 0 0;width:var(--rail);display:flex;flex-direction:column;
   background:var(--nav);color:var(--navtext);padding:0 14px;z-index:5;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--nav2) var(--nav)}

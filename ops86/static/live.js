@@ -39,7 +39,7 @@ const pages = {
   live:["Suivi en direct","pulse","Latence mesurée et activité par application"],
   host:["Infrastructure","server","Ressources et processus de cette machine"],
   logs:["Logs en direct","logs","Événements récents, messages masqués et références de trace"],
-  map:["Carte des services","map","Dépendances déclarées par la documentation locale"],
+  map:["Carte des services","map","Architecture déclarée et appels observés sur les cinq dernières minutes"],
   incidents:["Incidents","incident","Détections confirmées et historique des rétablissements"],
   predictions:["Prévisions","trend","Projections expérimentales à trois minutes · observation seule"],
   ai:["Enquête IA","spark","Sélectionnez un incident pour consulter les preuves et interroger l’assistant"],
@@ -373,6 +373,27 @@ function openLog(r) {
 function contractView(p) {
   const items = [pair("Périmètre",p.namespace),pair("Composants",Object.keys(p.nodes).length),
     pair("Contrôles",p.checks.length),pair("Codes documentés",p.signatures.length)];
+  if(p.transformations?.length) {
+    const d=el("details");
+    d.append(el("summary",`Interprétations à vérifier · ${p.transformations.length}`));
+    for (const change of p.transformations) {
+      const source=p.references[change.ref];
+      d.append(group("sourceLine",el("small",`${source.file} · ${source.locator}`),
+        el("p",source.statement),el("code","→ "+change.normalized)));
+    }
+    items.push(d);
+  }
+  for (const [name,check] of Object.entries(p.lock_checks || {})) {
+    const doc=p.references[check.ref];
+    items.push(group("sourceLine",el("strong",`${name} · Attente de verrou ≥ ${duration(check.threshold_ms)}`),
+      el("small",`${doc.file} · ${doc.locator}`),el("p",doc.statement)));
+  }
+  if (p.endpoints?.length) {
+    const d=el("details");
+    d.append(el("summary",`Opérations OpenAPI · ${p.endpoints.length}`));
+    for (const endpoint of p.endpoints) d.append(pair(endpoint.node,endpoint.operation));
+    items.push(d);
+  }
   for(const c of p.checks) {
     const d = el("details");
     d.append(el("summary",`${c.service} · ${label(c.metric)} ${c.breach} ${measure(c.metric,c.threshold)}`),
@@ -385,19 +406,41 @@ function contractView(p) {
   }
   for(const c of p.signatures) items.push(pair(`${c.node} · ${c.code}`,c.description));
   for(const c of p.instructions) items.push(pair(c.node,c.instruction));
-  if (p.gaps.length) items.push(el("p",`${p.gaps.length} point(s) à vérifier : `+
-    [...new Set(p.gaps.map(g=>g.reason))].join(", "),"notice"));
+  if (p.gaps.length) {
+    const d=el("details",null,"notice");
+    d.append(el("summary",`${p.gaps.length} point(s) à vérifier`));
+    const explanations={unknown_dependency:"Dépendance non déclarée",undocumented_version:"Version manquante",
+      no_documented_checks:"Aucun contrôle",unparsed:"Passage non interprété",missing_service:"Service non identifié",
+      invalid_unit_or_value:"Valeur ou unité non reconnue",no_runnable_checks:"Aucun contrôle utilisable",
+      pool_needs_occupancy_and_wait:"Occupation et attente nécessaires"};
+    for (const g of p.gaps) {
+      const source=p.references[g.ref] || g;
+      d.append(el("p",[g.node,source.file,source.locator,explanations[g.reason] || g.reason].filter(Boolean).join(" · ")));
+    }
+    items.push(d);
+  }
   return items;
 }
-function appMap(p) {
+function appMap(p,topology) {
   const items = [];
+  const observed=topology?.links || [];
+  if (topology?.retained) {
+    items.push(pair("Segments récents",topology.retained),pair("Parents manquants",topology.missing_parents));
+  }
   for (const [name,data] of Object.entries(p.nodes)) {
     items.push(pair(name,`${label(data.kind)} · ${data.version || "version inconnue"}`));
   }
-  for (const e of p.edges) {
-    items.push(group("flow",el("span",e.source),el("small",label(e.relation)),icon("right"),el("span",e.target)));
+  const extra=observed.filter(e=>e.status==="observed_only").map(e=>({...e,relation:"calls"}));
+  for (const e of [...p.edges,...extra]) {
+    const hit=e.relation==="calls" && observed.find(o=>o.source===e.source && o.target===e.target);
+    const row=group("pathRow",group(hit?"flow observed":"flow",el("span",e.source),el("small",label(e.relation)),icon("right"),el("span",e.target)));
+    if (hit) row.append(badge(`${hit.status==="corroborated"?"Corroboré":"Observé, non déclaré"} · ${hit.count} trace(s)`,
+      hit.status==="corroborated"?"":"warn"));
+    else row.append(badge("Déclaré uniquement","neutral"));
+    items.push(row);
   }
-  if (!p.edges.length) items.push(el("p","Aucune dépendance déclarée pour cette application."));
+  for (const h of p.dependency_hints || []) items.push(el("p",`Indice de démarrage : ${h.node} dépend de ${h.target}.`));
+  if (!p.edges.length && !observed.length) items.push(el("p","Aucune dépendance déclarée ou observée."));
   return items;
 }
 function readFile(file) {
@@ -422,6 +465,7 @@ function register() {
     const docs=fields.type.value==="docs";
     $("httpFields").hidden=$("httpFields").disabled=docs;
     $("docFields").hidden=$("docFields").disabled=!docs;
+    if(docs && !fields.namespace.value && fields.key.value) fields.namespace.value=`local/live/service/${fields.key.value}`;
   };
   form.oninput=()=>{
     reviewed=null;
@@ -447,6 +491,7 @@ function register() {
         data.threshold=Number(fields.threshold.value);
       } else {
         data.namespace=fields.namespace.value;
+        data.discover=fields.discover.checked;
         data.documents={};
         const files=[...fields.files.files];
         if (files.length>12 || files.reduce((n,f)=>n+f.size,0)>8*1024*1024) throw new Error("Limite : 12 fichiers et 8 Mio au total.");
@@ -457,7 +502,7 @@ function register() {
       }
       const policy=await api("preview",data);
       if (token!==state.modal) return;
-      $("preview").replaceChildren(el("h3","Contrat généré"),...contractView(policy));
+      $("preview").replaceChildren(el("h3","Contrat généré"),...contractView(policy),el("h3","Services reconnus"),...appMap(policy));
       if (policy.gaps.some(g=>g.reason==="no_runnable_checks")) throw new Error("Ajoutez un service versionné et une limite ou un code d’erreur.");
       reviewed=data;
       submit.textContent="Démarrer la surveillance";
@@ -479,6 +524,10 @@ async function openApp(key) {
         el("pre","artifacts/live/"+data.inbox),el("p",`Ou POST /api/apps/${key}/events · en-têtes X-AiOps: live et Content-Type: application/json.`),
         el("pre",JSON.stringify(sample,null,2)),el("p","Ajouter les champs par service, avec une date actuelle et un identifiant unique :"),
         ...Object.entries(p.required).map(([name,fields])=>pair(name,fields.join(", "))),
+        el("h3","OpenTelemetry · HTTP JSON"),el("p","En-tête X-AiOps: live · ajouter /v1/traces, /v1/logs ou /v1/metrics à cette base."),
+        el("pre",`${location.origin}/api/apps/${key}`),
+        el("p","Attributs de ressource à fournir pour chaque service :"),
+        el("pre",`service.namespace = ${p.namespace}\nservice.name = ${service}\nservice.version = ${p.nodes[service].version}`),
         el("h3","Suivre un fichier texte sur ce poste"),el("p","Remplacez le chemin et le service. Seules les nouvelles lignes sont lues."),
         el("pre",`python -m ops86.forward ${key} ${service} --port ${location.port} --follow "C:\\Logs\\service.log"`));
     }
@@ -521,6 +570,14 @@ async function openCase(uid) {
     if (c.trace) parts.push(pair("Trace locale",c.trace));
     if (e.declared_path?.length) parts.push(pair("Chemin déclaré",e.declared_path.join(" → ")));
     parts.push(el("h3","Observations à la confirmation"));
+    if (e.database) {
+      const db=e.database;
+      parts.push(pair("Attente de verrou SQL",db.lock_wait_ms==null?"Non mesurée":duration(db.lock_wait_ms)),
+        pair("Limite documentaire",duration(db.limit_ms)), el("p",db.mechanism ?
+          "Contention étayée par une attente mesurée pendant la requête lente. Déclencheur non confirmé." :
+          "La latence seule ne prouve pas une contention SQL.","notice"));
+    }
+    for(const edge of e.observed_links || []) parts.push(pair(`${edge.source} → ${edge.target}`,`${edge.count} trace(s) · 5 min`));
     if (c.app==="host") parts.push(pair("Utilisation",percent(e.observed)),pair("Limite",percent(e.threshold)));
     for(const [k,v] of Object.entries(e.latest_fields || {})) parts.push(pair(label(k),measure(k,v)));
     if (c.trace) {
@@ -601,6 +658,8 @@ function learning(items) {
         const content=[pair("Service",w.service),pair("Mesures",w.count),pair("Régime",w.group),
           pair("Révision observée",item.revision),pair("Support",comparison.support),
           pair("Indice comportemental",comparison.advisory?"Oui":"Non"),
+          pair("Écart persistant",item.persistence?.persistent.map(label).join(", ") || "Aucun"),
+          pair("Nouveauté de motif",item.persistence?.novelty?"Oui · observation seule":"Non"),
           pair("Suggestion vérifiée antérieure",item.shadow.cause || "Aucune"),
           el("p","Les indices restent en observation. Une minute ne doit être déclarée saine qu’après vérification indépendante.")];
         if (w.exclusions.length) content.push(el("p","Exclusions : "+w.exclusions.join(", "),"notice"));
@@ -748,11 +807,11 @@ function drawView() {
   } else if(page==="live") {
     replace(out,liveCharts(state.details));
   } else if(page==="learning"){
-    replace(out,group("notice","Référence après 8 minutes saines validées par régime. Les écarts ne déclenchent pas d’incident."),
+    replace(out,group("notice","Référence après 8 minutes saines validées par régime. Deux minutes consécutives sur la même mesure sont nécessaires pour un écart persistant. Aucune alerte automatique."),
       learning(state.details));
   } else {
     replace(out,group("grid",...state.details.map(a=>panel(a.name,group("pad",
-      ...(page==="map"?appMap(a.policy):contractView(a.policy)),group("actions",btn("Fiche de l’application",()=>openApp(a.key))))))));
+      ...(page==="map"?appMap(a.policy,a.topology):contractView(a.policy)),group("actions",btn("Fiche de l’application",()=>openApp(a.key))))))));
   }
 }
 function render() {
