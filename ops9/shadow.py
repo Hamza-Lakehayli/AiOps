@@ -38,8 +38,18 @@ class Planner:
     def __init__(self):
         self.recent = {}
         self.estimates = {}
+        self.watermarks = {}
+
+    def invalidate(self, service, at):
+        if at>=self.watermarks.get(service,-1):
+            self.watermarks[service] = at
+            self.recent.pop(service,None)
+            self.estimates.pop(service,None)
 
     def update(self, service, data):
+        if data["at"]<=self.watermarks.get(service,-1):
+            return
+        self.watermarks[service] = data["at"]
         history = self.recent.setdefault(service,deque(maxlen=3))
         if history and (not 0<data["at"]-history[-1]["at"]<=FRESH or data["capacity"]!=history[-1]["capacity"]):
             history.clear()

@@ -437,6 +437,8 @@ class Monitor:
             fields, service = safe["fields"], safe["service"]
             if window:
                 app.planner.update(service,window)
+            elif "queue_depth" in fields or "oldest_age_s" in fields:
+                app.planner.invalidate(service,safe["at"])
             measured = diagnose(app.policy, event, cold, lock_wait)
             if span:
                 rule = app.learner.base.rules.get((service,"timeout"))
