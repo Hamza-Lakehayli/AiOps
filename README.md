@@ -2,6 +2,8 @@
 
 **[Product roadmap: V7 → V10](docs/ROADMAP.md)** · Detection reliability, evidence-backed investigation, adaptive prevention and a staged company pilot.
 
+**[V8.3 investigation dashboard](docs/v83-dashboard.md)** · [Plan](docs/plans/v83-dashboard.md) · [Screenshot](docs/evidence/v83-demo.png). Run `python -m ops83.server` and open [127.0.0.1:8785](http://127.0.0.1:8785/) to explore 12 synthetic incidents. Inspect citations, ask evidence-based questions, record a review or export Markdown. Use `--profile` for authenticated V7 shop records. Analysis starts locally; **Analyser** requests the selected advisor, NVIDIA by default.
+
 **[V8.2 root cause investigation](docs/v82-investigation.md)** · [Plan](docs/plans/v82-investigation.md) · [Results](docs/evidence/v82-diagnosis01.json). Run `python -m lab82.demo --scenario pool --markdown` and compare with `--scenario ambiguous` or `--scenario authorization`. The investigator distinguishes a slow component from a supported mechanism, cites contradictory or missing observations, and abstains on unresolved conflicts. NVIDIA is the default; `--advisor off` runs locally without inference. Read-only assistance.
 
 **[V8.1.1–V8.1.2 application documentation and topology](docs/v812-context.md)** · [Shop package](knowledge/shop/application.json) · [Validation](docs/evidence/v812-context01.json). Try `python -m lab812.demo --advisor off` to follow a slow checkout through correlated traces, retrieve cited passages and identify missing database evidence. Omit `--advisor off` to use NVIDIA or select `--advisor local` for Ollama.
