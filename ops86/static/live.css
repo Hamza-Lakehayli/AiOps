@@ -340,6 +340,8 @@ input::placeholder{opacity:1;color:var(--muted)}
 .activityFeed time{font: .76rem var(--mono);color:var(--muted)}
 .activityFeed time small{display:block;font:inherit}
 .activityFeed p{margin-top:3px;font-size:.82rem}
+.activityFeed li>div>small{display:block;margin-top:4px;color:var(--muted)}
+.activityFeed li>div>a{font-weight:650}
 .caseWorkspace{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;margin-top:16px;align-items:start}
 .caseEvidence .panel+.panel{margin-top:18px}
 .caseEvidence,.chatPane{min-width:0}

@@ -188,7 +188,8 @@ function adviceView(c) {
   if(report.status==="pending") box.append(el("small","Analyse du conseiller en cours…"));
   else if(report.status!=="local" && report.status!=="validated")
     box.append(el("small",`${label(report.provider)} · ${report.status==="rejected"?"réponse rejetée":"conseil indisponible"} · repli local.`));
-  if(report.model_selected) box.append(el("small",`Ordre des contrôles proposé par ${label(report.provider)}.`));
+  if(report.model_selected) box.append(el("small",`Ordre des contrôles proposé par ${label(report.provider)}${report.wording_status==="local"?" · formulation locale":""}.`));
+  if(report.elapsed_ms!=null && report.status!=="local") box.append(el("small",`Délai du conseiller : ${duration(report.elapsed_ms)}`));
   return box;
 }
 function procedureView(c,procedure) {

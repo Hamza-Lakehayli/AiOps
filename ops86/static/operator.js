@@ -24,23 +24,30 @@ function activity(items) {
     const add=(kind,at,title,detail,href="incidents/"+item.app+"/"+item.id)=>{
       if(at!=null) events.push({kind,at,title,detail,href,item});
     };
-    add("detection",item.opened,"Détection",label(item.reason));
+    const event={ACQUISITION_TIMEOUT:"Délai d’acquisition dépassé",DB_ACQUIRE_TIMEOUT:"Délai d’acquisition dépassé",
+      timeout:item.evidenceKind==="probe"?"Délai HTTP dépassé":"Délai dépassé",error_rate:"Taux d’erreur glissant dépassé"};
+    add("detection",item.opened,event[item.reason] || label(item.reason),item.reason);
     if(item.evidence_at) {
       const details=Object.entries(item.investigation.specialists || {}).filter(([,n])=>n)
         .map(([k,n])=>`${label(k)} : ${n}`).join(" · ");
-      add("evidence",item.evidence_at,"Analyse des preuves",details || "Aucune preuve attribuable");
+      const count=Object.values(item.investigation.specialists || {}).reduce((a,b)=>a+b,0);
+      add("evidence",item.evidence_at,count?countText(count,"élément analysé","éléments analysés"):"Analyse sans preuve",details);
     }
     if(item.advisor_at) {
       const r=item.investigation;
-      add("advisor",item.advisor_at,label(r.provider),r.status==="validated"?"Suggestion retenue pour examen":
-        r.model_selected?"Priorité proposée par le modèle · vérification locale":"Repli sur les règles locales");
+      const title=r.model_selected?`Contrôle priorisé par ${r.provider==="nvidia"?"Nemotron":label(r.provider)}`:
+        r.status==="validated"?"Suggestion retenue pour examen":"Analyse locale utilisée";
+      add("advisor",item.advisor_at,title,r.wording_status==="local"?"Formulation locale":
+        r.status==="validated"?label(r.provider):"Vérification locale");
     }
     const p=item.proposal;
     if(p) {
-      add("plan",p.created,"Prévention","Plan proposé · catalogue local",planLink(item));
-      if(p.closed) add("plan",p.closed,"Prévention",label(p.state),planLink(item));
+      add("plan",p.created,"Plan proposé","Catalogue local",planLink(item));
+      if(p.closed) add("plan",p.closed,({approved:"Plan approuvé · non exécuté",expired:"Plan expiré sans décision",
+        declined:"Plan refusé"})[p.state] || label(p.state),"Prévention",planLink(item));
     }
-    add("recovery",item.resolved,"Rétablissement",item.recovery?.consecutive?"Retour à la normale confirmé":"Clôture enregistrée");
+    add("recovery",item.resolved,item.recovery?.consecutive?"Retour à la normale confirmé":"Dossier clôturé",
+      item.recovery?.consecutive?countText(item.recovery.consecutive,"observation saine","observations saines"):"Relevés non conservés");
   }
   return events.sort((a,b)=>b.at-a.at);
 }
@@ -54,8 +61,10 @@ function activityList(events,withLinks=true) {
       when.prepend(el("small",eventDay.toLocaleDateString("fr-FR",{day:"numeric",month:"short"})));
     when.dateTime=new Date(e.at*1000).toISOString();
     when.title=instant(e.at);
-    const title=withLinks?link(`${e.item.name} · ${e.item.service}`,e.href):el("strong",e.title);
-    row.append(when,group("",title,el("p",(withLinks?e.title+" · ":"")+e.detail)));
+    const source=`${e.item.name} · ${e.item.service}`;
+    const title=withLinks?link(e.title,e.href):el("strong",e.title);
+    if(withLinks) title.setAttribute("aria-label",`${e.title} · ${source} · ${instant(e.at)}`);
+    row.append(when,group("",title,el("small",source),el("p",e.detail)));
     list.append(row);
   }
   return list;
@@ -71,7 +80,15 @@ function overview(d) {
     summaryCard("Prévisions","trend",d.forecasts.length,countText(imminent,"risque imminent","risques imminents"),"predictions",imminent?"caution":""),
     summaryCard("Décisions","spark",decisions.length,waiting.length>decisions.length?`${waiting.length-decisions.length} en attente de signal`:"Plans à examiner","prevention",decisions.length?"caution":""));
   const tasks=group("taskList");
-  for(const i of decisions.slice(0,2)) {
+  const risk=d.forecasts.filter(f=>f.band==="imminent").sort((a,b)=>a.eta_s-b.eta_s)[0];
+  if(risk) {
+    const task=group("task",badge("Risque imminent","warn"),link(targetName(risk),"predictions/"+risk.app),
+      el("p",`${label(risk.field)} · seuil projeté dans ${number(risk.eta_s)} s`));
+    if(eligible(risk)) task.append(link("Examiner le plan",planLink(risk)));
+    if(d.forecasts.length>1) task.append(link("Autres prévisions","predictions"));
+    tasks.append(task);
+  }
+  for(const i of decisions.filter(i=>i.id!==risk?.id).slice(0,2)) {
     tasks.append(group("task",badge("Décision","warn"),link(targetName(i),planLink(i)),el("p",i.proposal.plan)));
   }
   const needsSignal=d.apps.filter(a=>["stale","waiting","partial"].includes(appStatus(a)));
@@ -83,7 +100,7 @@ function overview(d) {
     for (const app of needsSignal.slice(0,3)) {
       tasks.append(group("task",status(appStatus(app)),link(app.name,"live/"+app.key),el("p","Vérifier la collecte et les dernières mesures.")));
     }
-    for (const f of d.forecasts.slice(0,2)) {
+    for (const f of d.forecasts.filter(f=>!risk).slice(0,2)) {
       tasks.append(group("task",badge(label(f.band),"warn"),link(targetName(f),"predictions/"+f.app),
         el("p",`${label(f.field)} · seuil projeté dans ${number(f.eta_s)} s`)));
     }
