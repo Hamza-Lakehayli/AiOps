@@ -1,0 +1,1 @@
+"""Incident ranking contracts."""
