@@ -125,9 +125,26 @@ def create_app(service: RunService | None = None) -> FastAPI:
             raise HTTPException(status_code=422, detail="Aucun paramètre attendu.")
         return _service_call(lab.stop, run_id)
 
+    @app.get("/api/continuous")
+    def inventory(request: Request):
+        _require_loopback(request)
+        return run_service.continuous_status()
+
+    @app.post("/api/continuous/reset")
+    async def reset(request: Request):
+        if await _require_local_json(request)!={"confirm":"rewind"}:
+            raise HTTPException(422,"Confirmation requise.")
+        return await to_thread(_service_call,run_service.rewind)
+
     @app.post("/api/runs", status_code=202)
     async def start_run(request: Request):
         body = await _require_local_json(request)
+        if body.get("source")=="bgl-continuous":
+            rate = body.get("rate",200)
+            if (body.keys()-{"source","mode","rate"} or body.get("mode")!="monitor"
+                    or type(rate)!=int or rate not in (50,200,500)):
+                raise HTTPException(422,"Mode ou vitesse de rejeu invalide.")
+            return await to_thread(_service_call,run_service.start,mode="monitor",source="bgl-continuous",rate=rate)
         if body.keys() - {"mode", "source", "scenario"} or any(type(value) is not str for value in body.values()):
             raise HTTPException(status_code=422, detail="Paramètres de rejeu invalides.")
         result = _service_call(run_service.start, mode=body.get("mode", "models"),

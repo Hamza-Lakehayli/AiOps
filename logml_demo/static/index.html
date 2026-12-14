@@ -23,7 +23,7 @@
                 <span id="connection-label">Vérification de Kafka…</span>
               </div>
             </div>
-            <p>Suivez le traitement des logs, ligne par ligne.</p>
+            <p>Rejeu historique accéléré · données distinctes de la supervision en direct.</p>
             <p class="scope-note" id="replay-duration"></p>
             <a class="lab-link" href="#prevention">Laboratoire de prévention · simulation →</a>
           </div>
@@ -46,10 +46,17 @@
         <div class="panel-note">
           <label for="log-source">Source</label>
           <select id="log-source">
-            <option value="bgl">BGL — rejeu de référence</option>
+            <option value="bgl-continuous" selected>BGL · période de test complète</option>
+            <option value="bgl">Extrait de référence · 35 événements</option>
             <option value="delta" hidden>Export Delta — BGL</option>
             <option value="synthetic">Application simulée</option>
           </select>
+          <span id="long-controls">
+            <label for="rate">Plafond par seconde</label>
+            <select id="rate"><option>50</option><option selected>200</option><option>500</option></select>
+            <button type="button" class="button button-secondary" id="rewind" disabled>Recommencer depuis le début</button>
+          </span>
+          <p id="long-progress" role="status">Lecture des limites de la période historique…</p>
           <span id="synthetic-options" hidden>
             <label for="synthetic-scenario">Scénario</label>
             <select id="synthetic-scenario">
@@ -60,7 +67,7 @@
             </select>
           </span>
           <p id="synthetic-note" hidden>Scénario synthétique : les modèles BGL sont utilisés pour démontrer la chaîne, sans validation prédictive sur cette source.</p>
-          <p>Surveillance : règle de sévérité seule, sur BGL ou son export Delta.</p>
+          <p>Surveillance : règle de sévérité seule. La période complète évalue uniquement la cohorte historique de 5 % des emplacements.</p>
         </div>
         <p class="panel-note" id="qwen-availability" hidden>Le mode Qwen est désactivé sur ce serveur.</p>
         <div class="run-state-line">

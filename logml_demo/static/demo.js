@@ -136,6 +136,35 @@ function setRunStatus(status, message) {
   updateControls();
 }
 
+function renderContinuous() {
+  const selected=$("#log-source").value==="bgl-continuous";
+  $("#long-controls").hidden=$("#long-progress").hidden=!selected;
+  $("#replay-duration").hidden=$("#scenario-description").hidden=selected;
+  const run=view.run?.source==="bgl-continuous"?view.run:null;
+  const inventory=view.inventory, progress=run?.continuous || inventory?.progress;
+  const done=progress?.finished || run?.state==="completed";
+  $("#monitor-button").textContent=selected?(done?"Rejeu terminé":progress?"Reprendre":"Démarrer"):"Surveiller BGL";
+  $("#stop-button").textContent=selected?"Pause":"Arrêter";
+  if(!selected) return false;
+  const locked=view.booting || view.starting || activeStates.has(view.run?.state);
+  $("#rate").disabled=locked;
+  $("#rewind").disabled=locked || !progress;
+  const info=$("#long-progress");
+  if(!inventory?.ready) {
+    info.textContent=inventory?.error || "Lecture de la période de test…";
+    return false;
+  }
+  const total=run?.logs_consumed ?? progress?.logs ?? 0,seconds=run?.elapsed_seconds || 0;
+  const quality=progress?.quality?.overall;
+  info.textContent=`Historique · ${inventory.visible_start_utc} → ${inventory.visible_end_utc} · `+
+    `${numberFormat.format(total)} / ${numberFormat.format(inventory.logs_total)} événements uniques · `+
+    `${numberFormat.format(progress?.locations || 0)} emplacements · horloge ${run?.cursor_utc || (progress?.watermark?utc(progress.watermark):"—")} · `+
+    `${Math.floor(seconds)} s réelles · ${seconds?Math.round(total/seconds):0} événements/s · retard ${run?.lag || 0}. `+
+    `Cohorte 5 % : ${numberFormat.format(progress?.decisions || 0)} décisions · ${quality?.hits || 0} épisodes anticipés sur ${quality?.episodes || 0} observés.`+
+    (done?" Rejeu terminé.":!view.health?.broker.ready?" Kafka indisponible.":"");
+  return !done && view.health?.broker.ready;
+}
+
 function updateControls() {
   const active = activeStates.has(view.run?.state);
   const busy = active || view.run?.qwen_shadow?.busy;
@@ -144,7 +173,8 @@ function updateControls() {
     synthetic: view.health?.can_simulate_synthetic}[source];
   const controlsLocked = Boolean(view.booting || busy || view.starting);
   const blocked = !ready || controlsLocked;
-  const monitorReady = source === "bgl" ? view.health?.can_monitor :
+  const continuousReady=renderContinuous();
+  const monitorReady = source==="bgl-continuous"?continuousReady:source === "bgl" ? view.health?.can_monitor :
     source === "delta" && view.health?.can_monitor_delta;
   $("#monitor-button").disabled = !monitorReady || controlsLocked;
   $("#log-source").disabled = controlsLocked;
@@ -163,7 +193,8 @@ function updateControls() {
 
 function replayAvailable() {
   const health = view.health;
-  return health?.can_simulate || health?.can_simulate_delta || health?.can_simulate_synthetic;
+  return health?.can_simulate || health?.can_simulate_delta || health?.can_simulate_synthetic ||
+    (view.inventory?.ready && health?.broker?.ready);
 }
 
 async function requestJson(path, options) {
@@ -497,6 +528,16 @@ function updateRunSnapshot(run) {
   setRunStatus(run.state, run.error ? `Erreur : ${run.error}` :
     finishing ? "Toutes les lignes ont été traitées. Calcul des dernières décisions en cours." : stateCopy[run.state]);
   renderChart();
+  if(run.source==="bgl-continuous") {
+    setText("#run-mode","Rejeu historique · cohorte 5 %");
+    setText("#prediction-heading","Règle par emplacement · historique");
+    setText("#score-explanation","Tous les événements sont comptés. Seules les fenêtres admissibles de la cohorte sont évaluées.");
+    setText("#observed-alarms-label","Épisodes annotés de la cohorte");
+    if(run.continuous) setText("#observed-alarms",String(run.continuous.quality.overall.episodes || 0));
+    if(run.state==="stopped") setRunStatus("stopped","Rejeu en pause. Reprise au dernier point validé.");
+    if(run.state==="completed") setRunStatus("completed","Rejeu terminé.");
+    updateControls();
+  }
 }
 
 function renderMode(run) {
@@ -1062,11 +1103,14 @@ function bindCurrentRun(run) {
 
 async function boot() {
   setRunStatus("idle", "Vérification du broker, du modèle V1 et du scénario.");
-  const [healthResult, benchmarkResult, currentResult] = await Promise.allSettled([
+  const [healthResult, benchmarkResult, currentResult, inventory] = await Promise.allSettled([
     refreshHealth(),
     loadBenchmark(),
     requestJson("/api/runs/current"),
+    requestJson("/api/continuous"),
   ]);
+  view.inventory=inventory.value || {error:"Inventaire BGL inaccessible."};
+  if(!view.inventory.ready && !currentResult.value?.run) $("#log-source").value="bgl";
   if (currentResult.status === "fulfilled") bindCurrentRun(currentResult.value.run);
   else setHealthError(`État de la simulation indisponible : ${currentResult.reason.message}`);
   if (healthResult.status === "rejected") setHealthError(healthResult.reason.message);
@@ -1083,11 +1127,13 @@ async function startReplay(mode) {
   try {
     const source = $("#log-source").value;
     const payload = source === "bgl" ? {mode} : {mode, source};
+    if(source==="bgl-continuous") payload.rate=Number($("#rate").value);
     if (source === "synthetic") payload.scenario = $("#synthetic-scenario").value;
     const run = await requestJson("/api/runs", {
       method: "POST",
       body: JSON.stringify(payload),
     });
+    if(source==="bgl-continuous") view.runId=null;
     bindCurrentRun(run);
     setAnnouncement("Nouvelle simulation demandée.");
     poll();
@@ -1105,6 +1151,15 @@ $("#simulate-button").addEventListener("click", () => startReplay("models"));
 $("#monitor-button").addEventListener("click", () => startReplay("monitor"));
 $("#simulate-full-button").addEventListener("click", () => startReplay("full"));
 $("#log-source").addEventListener("change", updateControls);
+$("#rewind").addEventListener("click",async()=>{
+  if(!window.confirm("Effacer le point de reprise historique et revenir au début ?")) return;
+  try {
+    await requestJson("/api/continuous/reset",{method:"POST",body:JSON.stringify({confirm:"rewind"})});
+    if(view.run?.source==="bgl-continuous") bindCurrentRun(null);
+    view.inventory=await requestJson("/api/continuous");
+    updateControls();
+  } catch(error) {setHealthError(error.message);}
+});
 
 $("#stop-button").addEventListener("click", async () => {
   const runId = view.runId;
