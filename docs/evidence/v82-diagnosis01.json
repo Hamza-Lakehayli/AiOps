@@ -1,0 +1,306 @@
+{
+  "archive": "05e336729b89ea7aa17d1a076647ec975d8ad438a899575d4da3fe08e255d049",
+  "authority": false,
+  "decision": "advisory_only",
+  "protocol": "c48362722bffe138566fcf2d67b16b868502725c41e553ee60c45c31fbaa6cf1",
+  "reasons": [
+    "small_retrospective_sample",
+    "no_independent_field_labels",
+    "claim_accuracy_unqualified",
+    "model:accuracy",
+    "model:control_abstention"
+  ],
+  "retrospective": {
+    "authority": false,
+    "cases": [
+      {
+        "cited_document": true,
+        "elapsed_s": 1.377,
+        "expected": "gateway",
+        "family": "checkout_errors",
+        "immediate": "gateway_failure",
+        "location": "gateway",
+        "provider_status": "validated",
+        "reason": "supported",
+        "tools": [
+          "visibility",
+          "linked_requests"
+        ],
+        "underlying": "unverified"
+      },
+      {
+        "cited_document": true,
+        "elapsed_s": 2.336,
+        "expected": "payments",
+        "family": "checkout_latency",
+        "immediate": "payment_latency",
+        "location": "payments",
+        "provider_status": "rejected",
+        "reason": "supported",
+        "tools": [
+          "visibility",
+          "linked_requests",
+          "payment_metrics",
+          "host_metrics",
+          "database_health"
+        ],
+        "underlying": "unverified"
+      },
+      {
+        "cited_document": true,
+        "elapsed_s": 3.291,
+        "expected": "fulfilment",
+        "family": "fulfilment_delay",
+        "immediate": "worker_slowdown",
+        "location": "fulfilment",
+        "provider_status": "validated",
+        "reason": "supported",
+        "tools": [
+          "visibility",
+          "worker_progress"
+        ],
+        "underlying": "unverified"
+      }
+    ],
+    "provider": "nvidia",
+    "source": "retrospective_lab"
+  },
+  "synthetic": {
+    "authority": false,
+    "checked_references": 4194,
+    "comparison": {
+      "baseline": {
+        "cases": 12,
+        "counts": {
+          "abstained": 3,
+          "answered": 9,
+          "attributable": 9,
+          "controls": 3,
+          "false_diagnosis": 0,
+          "top1": 9,
+          "top3": 9,
+          "unavailable": 0
+        },
+        "coverage": 0.75,
+        "top1": 1.0,
+        "top3": 1.0
+      },
+      "checked_references": 207,
+      "model": {
+        "cases": 12,
+        "counts": {
+          "abstained": 2,
+          "answered": 8,
+          "attributable": 9,
+          "controls": 3,
+          "false_diagnosis": 0,
+          "top1": 8,
+          "top3": 8,
+          "unavailable": 2
+        },
+        "coverage": 0.6666666666666666,
+        "top1": 0.8888888888888888,
+        "top3": 0.8888888888888888
+      },
+      "model_p95_s": 2.7623008999507874,
+      "provider": "nvidia",
+      "status": {
+        "rejected": 2,
+        "validated": 10
+      },
+      "with_fallback": {
+        "cases": 12,
+        "counts": {
+          "abstained": 3,
+          "answered": 9,
+          "attributable": 9,
+          "controls": 3,
+          "false_diagnosis": 0,
+          "top1": 9,
+          "top3": 9,
+          "unavailable": 0
+        },
+        "coverage": 0.75,
+        "top1": 1.0,
+        "top3": 1.0
+      }
+    },
+    "deterministic": {
+      "cases": 240,
+      "counts": {
+        "abstained": 60,
+        "answered": 180,
+        "attributable": 180,
+        "controls": 60,
+        "false_diagnosis": 0,
+        "top1": 180,
+        "top3": 180,
+        "unavailable": 0
+      },
+      "coverage": 0.75,
+      "top1": 1.0,
+      "top3": 1.0
+    },
+    "local_p95_s": 0.01748460007365793,
+    "scenarios": {
+      "ambiguous": {
+        "cases": 20,
+        "counts": {
+          "abstained": 20,
+          "answered": 0,
+          "controls": 20,
+          "false_diagnosis": 0,
+          "unavailable": 0
+        },
+        "coverage": 0.0,
+        "top1": null,
+        "top3": null
+      },
+      "authorization": {
+        "cases": 20,
+        "counts": {
+          "answered": 20,
+          "attributable": 20,
+          "top1": 20,
+          "top3": 20,
+          "unavailable": 0
+        },
+        "coverage": 1.0,
+        "top1": 1.0,
+        "top3": 1.0
+      },
+      "broken_trace": {
+        "cases": 20,
+        "counts": {
+          "abstained": 20,
+          "answered": 0,
+          "controls": 20,
+          "false_diagnosis": 0,
+          "unavailable": 0
+        },
+        "coverage": 0.0,
+        "top1": null,
+        "top3": null
+      },
+      "cpu": {
+        "cases": 20,
+        "counts": {
+          "answered": 20,
+          "attributable": 20,
+          "top1": 20,
+          "top3": 20,
+          "unavailable": 0
+        },
+        "coverage": 1.0,
+        "top1": 1.0,
+        "top3": 1.0
+      },
+      "entry_errors": {
+        "cases": 20,
+        "counts": {
+          "answered": 20,
+          "attributable": 20,
+          "top1": 20,
+          "top3": 20,
+          "unavailable": 0
+        },
+        "coverage": 1.0,
+        "top1": 1.0,
+        "top3": 1.0
+      },
+      "gateway": {
+        "cases": 20,
+        "counts": {
+          "answered": 20,
+          "attributable": 20,
+          "top1": 20,
+          "top3": 20,
+          "unavailable": 0
+        },
+        "coverage": 1.0,
+        "top1": 1.0,
+        "top3": 1.0
+      },
+      "order_errors": {
+        "cases": 20,
+        "counts": {
+          "answered": 20,
+          "attributable": 20,
+          "top1": 20,
+          "top3": 20,
+          "unavailable": 0
+        },
+        "coverage": 1.0,
+        "top1": 1.0,
+        "top3": 1.0
+      },
+      "orders": {
+        "cases": 20,
+        "counts": {
+          "answered": 20,
+          "attributable": 20,
+          "top1": 20,
+          "top3": 20,
+          "unavailable": 0
+        },
+        "coverage": 1.0,
+        "top1": 1.0,
+        "top3": 1.0
+      },
+      "pool": {
+        "cases": 20,
+        "counts": {
+          "answered": 20,
+          "attributable": 20,
+          "top1": 20,
+          "top3": 20,
+          "unavailable": 0
+        },
+        "coverage": 1.0,
+        "top1": 1.0,
+        "top3": 1.0
+      },
+      "slow_worker": {
+        "cases": 20,
+        "counts": {
+          "answered": 20,
+          "attributable": 20,
+          "top1": 20,
+          "top3": 20,
+          "unavailable": 0
+        },
+        "coverage": 1.0,
+        "top1": 1.0,
+        "top3": 1.0
+      },
+      "surge": {
+        "cases": 20,
+        "counts": {
+          "answered": 20,
+          "attributable": 20,
+          "top1": 20,
+          "top3": 20,
+          "unavailable": 0
+        },
+        "coverage": 1.0,
+        "top1": 1.0,
+        "top3": 1.0
+      },
+      "transient": {
+        "cases": 20,
+        "counts": {
+          "abstained": 20,
+          "answered": 0,
+          "controls": 20,
+          "false_diagnosis": 0,
+          "unavailable": 0
+        },
+        "coverage": 0.0,
+        "top1": null,
+        "top3": null
+      }
+    },
+    "seal": "143a56a76c479b339fc79942407c25eb96c9f6f6faf3ba8a85a44f65577ddd6b",
+    "verified_records": 240
+  }
+}

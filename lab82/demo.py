@@ -21,5 +21,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--scenario", choices=list(scenarios.TARGETS), default="pool")
     parser.add_argument("--advisor", choices=["nvidia", "local", "off"], default="nvidia")
+    parser.add_argument("--markdown", action="store_true")
     args = parser.parse_args()
-    print(json.dumps(demo(args.scenario, args.advisor), indent=2, ensure_ascii=False, allow_nan=False))
+    result = demo(args.scenario, args.advisor)
+    if args.markdown:
+        from ops82.report import render
+        print(render(result))
+    else:
+        print(json.dumps(result, indent=2, ensure_ascii=False, allow_nan=False))
