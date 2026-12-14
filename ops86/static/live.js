@@ -31,6 +31,11 @@ const labels = {
   checkout_latency:"Latence de commande",checkout_errors:"Erreurs de commande",fulfilment_delay:"Retard de traitement",
   investigating:"En enquête",monitoring:"Sous surveillance",acknowledged:"Pris en charge",
   nvidia:"NVIDIA Nemotron",local:"Ollama · Qwen",off:"Règles locales",relation_lock:"Contention SQL",
+  symptom:"Symptôme",unlinked:"Lien non vérifié",ambiguous:"Plusieurs pistes",insufficient:"Données insuffisantes",
+  measurements:"Mesures",infrastructure:"Infrastructure",documents:"Documentation",dependencies:"Dépendances",
+  logs:"Journaux",resolve:"Résolution",why:"Diagnostic",alternatives:"Hypothèses",contradictions:"Contre-indices",
+  path:"Parcours",impact:"Impact",next:"Suite",timeline:"Chronologie",missing:"Lacunes",docs:"Sources",
+  lock:"Verrou SQL",pool:"Pool de connexions",sql:"SQL",reference:"Preuve",signature:"Code documenté",http:"Échec HTTP",
   approved:"Approuvé",declined:"Refusé",expired:"Expiré",eased:"Risque en baisse",crossed:"Seuil atteint",
   withdrawn:"Projection retirée",gap:"Données insuffisantes",restart:"Collecte redémarrée",imminent:"Imminent",near:"Proche"
 };
@@ -575,7 +580,7 @@ function incidentTable(items) {
       r.status==="local"?"Priorité locale":"Repli sur les règles locales";
     return group("reportRow",group("toolbar",el("strong",`${c.name} · ${c.service}`),status(c.resolved?"resolved":"open")),
       el("small",`${instant(c.opened)} · ${range(Math.round((c.resolved || state.data.at)-c.opened))}`),
-      el("p",r.summary,"focus"),...(ranking?[el("p","Pistes classées : "+ranking)]:[]),
+      el("p",r.finding || r.summary,"focus"),...(ranking?[el("p","Pistes classées : "+ranking)]:[]),
       el("p",`${source} · ${r.first}`),actions);
   }));
 }
@@ -602,7 +607,7 @@ function preventionList(items,pending) {
   if (!items.length) return empty(pending?"Aucun plan en attente de décision.":"Aucune décision enregistrée.");
   return group("",...items.map(item=>{
     const p=item.proposal;
-    const basis=item.investigation?.summary || `Projection : ${label(item.field)} à ${forecastMeasure(item,item.value)} · seuil ${forecastMeasure(item,item.threshold)}.`;
+    const basis=p.basis || item.investigation?.summary || `Projection : ${label(item.field)} à ${forecastMeasure(item,item.value)} · seuil ${forecastMeasure(item,item.threshold)}.`;
     const row=group("reportRow",group("toolbar",el("strong",targetName(item)),badge(label(p.state),pending?"warn":"neutral")),
       el("small",`${item.field?"Prévision":"Incident"} · ${instant(p.created)}`),el("p",p.plan,"focus"));
     if (!pending) {
@@ -611,6 +616,7 @@ function preventionList(items,pending) {
     }
     row.append(el("p",basis),group("decision",pair("Objectif",p.benefit),pair("Risque",p.risk),pair("Vérification",p.verification)));
     const actions=group("actions");
+    if(item.investigation) actions.append(btn("Voir les preuves",()=>openCase(item.id),"link"));
     for (const [decision,text] of [["approved","Approuver le plan"],["declined","Refuser"]]) {
       const control=btn(text,()=>{
         const confirm=btn("Confirmer",()=>guarded(confirm,async token=>{
@@ -632,7 +638,52 @@ function preventionList(items,pending) {
     return row;
   }));
 }
-function evidenceChat(uid) {
+function evidenceLine(inquiry,ref,caption="") {
+  const entry=inquiry.entries[ref];
+  return group("sourceLine",el("small",`${caption} [${ref}] · ${entry.service}`),el("div",entry.text));
+}
+function caseFindings(c) {
+  const inquiry=c.inquiry;
+  const box=group("findings",el("h3","Diagnostic croisé"),el("p",c.investigation.finding || c.investigation.summary),
+    el("h3","Hypothèses et contre-indices"));
+  for (const h of inquiry.candidates) {
+    const panel=el("details");
+    const title=el("summary",`${h.title} · ${h.service} `);
+    title.append(badge(label(h.state),h.state==="supported"?"":h.state==="opposed"?"warn":"neutral"));
+    panel.append(title);
+    for (const [key,caption] of [["path","Appel vérifié"],["support","Indice favorable"],["against","Contre-indice"]]) {
+      for (const ref of h[key]) panel.append(evidenceLine(inquiry,ref,caption));
+    }
+    if(h.missing.length) panel.append(el("p","À mesurer : "+h.missing.map(label).join(", ")));
+    if(h.state==="unlinked") panel.append(el("p","Lien parent-enfant non établi pour cette requête."));
+    box.append(panel);
+  }
+  if (!inquiry.candidates.length) box.append(el("p","Aucune hypothèse vérifiable."));
+  const agents=el("details");
+  agents.append(el("summary",`Sources de l’enquête · ${Object.keys(inquiry.entries).length} éléments`));
+  for (const [agent,refs] of Object.entries(inquiry.agents)) {
+    agents.append(el("h3",`${label(agent)} · ${refs.length}`));
+    if (!refs.length) agents.append(el("p","Aucun élément attribuable à la confirmation."));
+    for (const ref of refs) {
+      const entry=inquiry.entries[ref];
+      const row=evidenceLine(inquiry,ref);
+      if (agent==="documents") row.append(el("pre",c.evidence.citations[entry.source].statement));
+      agents.append(row);
+    }
+  }
+  box.append(agents,el("h3","Vérification prioritaire"),el("p",c.investigation.first));
+  for(const ref of inquiry.agents.documents) {
+    const entry=inquiry.entries[ref];
+    if(entry.signal!=="procedure") continue;
+    const quote=el("details");
+    quote.append(el("summary",`Procédure documentée · ${entry.service} [${ref}]`),
+      el("small",entry.text),el("pre",c.evidence.citations[entry.source].statement));
+    box.append(quote);
+  }
+  return box;
+}
+function evidenceChat(c) {
+  const uid=c.id;
   const engine=select(["nvidia","local","off"].map(k=>[k,label(k)]));
   engine.setAttribute("aria-label","Conseiller");
   const chat=el("div"),form=el("form",null,"askForm"),input=el("input"),send=el("button","Envoyer","primary");
@@ -642,26 +693,38 @@ function evidenceChat(uid) {
   input.setAttribute("aria-label","Question sur les mesures");
   input.required=true;input.maxLength=400;input.autocomplete="off";
   form.append(input,send);
-  let previous=null;
-  const examples=group("actions",...["Pourquoi cette alerte ?","Comment résoudre ?","Quel impact ?"].map(q=>
+  const history=el("details"),turns=c.conversation || [];
+  const clear=btn("Effacer la conversation",()=>guarded(clear,async token=>{
+    await api(`incidents/${uid}/conversation`,null,"DELETE");
+    if (token!==state.modal) return;
+    chat.replaceChildren();history.remove();clear.hidden=true;
+  }),"link");
+  clear.hidden=!turns.length;
+  history.append(el("summary",`Échanges précédents · ${turns.length}`));
+  for(const turn of turns) {
+    history.append(group("reply",el("strong",`${label(turn.topic)} · ${instant(turn.at)}`),
+      el("small",turn.status==="validated"?label(turn.provider):"Règles locales"),el("div",turn.text)));
+  }
+  const examples=group("actions",...["Pourquoi cette alerte ?","Autres hypothèses ?","Contre-indices ?","Comment résoudre ?","Quel impact ?"].map(q=>
     btn(q,()=>ask(q))));
   function ask(question) {
     if (send.disabled || !question.trim()) return;
     const provider=engine.value;
     const pending=el("div","Analyse des preuves…","reply");
     chat.append(el("div",question,"reply mine"),pending);
-    input.value="";
+    input.value="";clear.disabled=true;
     send.scrollIntoView({block:"nearest"});
     guarded(send,async current=>{
       try {
-        const a=await api(`incidents/${uid}/ask`,{question,provider,previous});
+        const a=await api(`incidents/${uid}/ask`,{question,provider});
         if (current!==state.modal) return;
-        previous=a.check || previous;
+        clear.hidden=false;
         const response=group("reply",el("strong","Constat local"),el("div",a.facts || a.text));
         if (a.steps.length) {
           const generated=a.status==="validated";
           const source=generated ? label(a.provider) : "Règles locales";
           response.append(el("strong","Vérifications · "+source));
+          if(a.anchor) response.append(evidenceLine(c.inquiry,a.anchor,"Point de départ"));
           if (!generated && a.status!=="local") {
             const reason=({missing_key:"clé absente",timeout:"délai dépassé",rejected:"réponse non conforme",
               rate_limited:"limite atteinte",unauthorized:"accès refusé"})[a.status] || "indisponible";
@@ -672,6 +735,12 @@ function evidenceChat(uid) {
           response.append(list);
         }
         if (a.recovery) response.append(el("strong","Suivi du rétablissement"),el("div",a.recovery));
+        if(a.references?.length) {
+          const refs=el("details");
+          refs.append(el("summary","Preuves · "+a.references.join(", ")));
+          for (const ref of a.references) refs.append(evidenceLine(c.inquiry,ref));
+          response.append(refs);
+        }
         for (const doc of a.sources) {
           const d=el("details");
           d.append(el("summary",`${doc.file} · ${doc.locator}`),el("pre",doc.statement));
@@ -684,6 +753,7 @@ function evidenceChat(uid) {
         pending.textContent=errorText(err);
         if (!input.value) input.value=question;
       } finally {
+        clear.disabled=false;
         for (const b of examples.children) b.disabled=false;
       }
     });
@@ -691,8 +761,8 @@ function evidenceChat(uid) {
   }
   form.onsubmit=ev=>{ev.preventDefault();ask(input.value.trim());};
   return group("evidenceChat",el("h3","Questions sur les preuves"),engine,
-    el("p","Question et mesures conservées sur ce poste. Le conseiller reçoit uniquement des catégories pour formuler des vérifications. Aucune action automatique."),
-    examples,chat,form);
+    el("p","Seuls les thèmes, réponses et références des huit derniers échanges restent dans ce dossier. Le conseiller reçoit des catégories anonymisées."),
+    ...(turns.length?[history]:[]),examples,chat,form,clear);
 }
 async function openCase(uid) {
   const token=modal("Enquête",el("p","Lecture des preuves…"));
@@ -705,34 +775,30 @@ async function openCase(uid) {
     if (c.resolved) parts.push(pair("Retour à la normale",instant(c.resolved)));
     if (c.trace) parts.push(pair("Trace locale",c.trace));
     if (e.declared_path?.length) parts.push(pair("Chemin déclaré",e.declared_path.join(" → ")));
-    parts.push(el("h3","Observations à la confirmation"));
+    parts.push(caseFindings(c));
+    const raw=el("details");
+    raw.append(el("summary","Observations à la confirmation"));
     if (e.database) {
       const db=e.database;
-      parts.push(pair("Attente de verrou SQL",db.lock_wait_ms==null?"Non mesurée":duration(db.lock_wait_ms)),
+      raw.append(pair("Attente de verrou SQL",db.lock_wait_ms==null?"Non mesurée":duration(db.lock_wait_ms)),
         pair("Limite documentaire",duration(db.limit_ms)), el("p",db.mechanism ?
           "Contention étayée par une attente mesurée pendant la requête lente. Déclencheur non confirmé." :
           "La latence seule ne prouve pas une contention SQL.","notice"));
     }
-    for(const edge of e.observed_links || []) parts.push(pair(`${edge.source} → ${edge.target}`,`${edge.count} trace(s) · 5 min`));
-    if (c.app==="host") parts.push(pair("Utilisation",percent(e.observed)),pair("Limite",percent(e.threshold)));
-    for(const [k,v] of Object.entries(e.latest_fields || {})) parts.push(pair(label(k),measure(k,v)));
+    for(const edge of e.observed_links || []) raw.append(pair(`${edge.source} → ${edge.target}`,`${edge.count} trace(s) · contexte sur 5 min`));
+    if (c.app==="host") raw.append(pair("Utilisation",percent(e.observed)),pair("Limite",percent(e.threshold)));
+    for(const [k,v] of Object.entries(e.latest_fields || {})) raw.append(pair(label(k),measure(k,v)));
+    parts.push(raw);
     if (c.trace) {
       for (const related of state.data.incidents.filter(i=>i.id!==uid && i.app===c.app && i.trace===c.trace)) {
         parts.push(btn(`Même trace : ${related.service} · ${label(related.reason)}`,()=>openCase(related.id),"link"));
       }
     }
     for(const v of Object.values(e.evidence || {})) {
-      parts.push(pair(`${v.service} · ${label(v.metric)}`,`${measure(v.metric,v.observed)} ${v.breach?v.comparator:"· limite"} ${measure(v.metric,v.threshold)}`));
+      raw.append(pair(`${v.service} · ${label(v.metric)}`,`${measure(v.metric,v.observed)} ${v.breach?v.comparator:"· limite"} ${measure(v.metric,v.threshold)}`));
     }
-    for(const h of e.hypotheses || []) parts.push(pair(label(h.cause),status(h.status)));
-    if (e.missing) parts.push(el("p","Données manquantes : "+Object.values(e.missing).flat().join(", ")));
-    for(const doc of Object.values(e.citations || {})){
-      const d=el("details");d.append(el("summary",`${doc.file} · ${doc.locator}`),el("pre",doc.statement));parts.push(d);
-    }
-    const checks=el("details");
-    checks.append(el("summary","Vérifications classées automatiquement"),...c.investigation.checks.map(k=>
-      el("p",c.analysis.checks[c.analysis.choices.indexOf(k)])));
-    parts.push(checks,evidenceChat(uid));
+    if (Object.keys(e.missing || {}).length) raw.append(el("p","Données manquantes : "+Object.values(e.missing).flat().join(", ")));
+    parts.push(evidenceChat(c));
     $("body").replaceChildren(...parts);
   } catch(err) { if (state.modal===token) $("dialogError").textContent=errorText(err); }
 }

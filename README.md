@@ -6,6 +6,8 @@ With Python 3.13 and the root `requirements.txt` installed, run **`python -m ops
 
 [Live console guide](docs/live-monitoring.md) · [Screenshot](docs/evidence/v866-live.png) · [V8.6.1–6 implementation plan](docs/plans/v86-live-product.md)
 
+**[V8.8 · Autonomous investigation](docs/v88-investigation.md)** · [Plan](docs/plans/v88-autonomous-investigation.md) · [Replay](docs/evidence/v88-generalize02-replay.json). Inspect supporting and contrary evidence from five local specialists. Run `python -m lab88.demo --advisor nvidia` for [nested calls](http://127.0.0.1:8791/#incidents/catalog) and [competing explanations](http://127.0.0.1:8791/#incidents/processing). Omit the advisor flag for offline automatic investigation.
+
 **V8.7.2 · Automatic investigations.** Incidents now includes ranked findings and follow-up questions. Prévisions keeps a history of ended projections. Prévention records human decisions on proposed plans without executing them. Use `python -m ops86.server --shop --advisor nvidia` for background advisor prioritization, or `python -m lab87.demo --advisor nvidia` to try the isolated [incident](http://127.0.0.1:8791/#incidents/catalog), [forecast](http://127.0.0.1:8791/#predictions/catalog) and [review](http://127.0.0.1:8791/#prevention/catalog) views.
 
 **[V8.7 · onboarding and observed dependencies](docs/v87-generalization.md)** · [Study plan](docs/plans/v87-generalization.md) · [Results](docs/evidence/v87-generalize02.json). The live console accepts prose-assisted registration and scoped OTLP/HTTP JSON. Compare declared and observed calls, inspect measured SQL waits and separate persistent deviations from novelty. Run `python -m lab87.demo` for a temporary synthetic [service map](http://127.0.0.1:8791/#map/catalog).

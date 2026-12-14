@@ -21,6 +21,8 @@ from ops85.patterns import template
 from ops85.stream import Learner
 from ops87.otel import TraceMap
 from ops87.signals import diagnose, persistence
+from ops88.agents import coordinate
+from ops88.reasoning import finding
 from .agent import Host, Inbox, endpoint, probe
 from .forecasts import Forecasts
 from .investigate import analysis, observations
@@ -128,8 +130,12 @@ class Monitor:
                 self.apps[config["key"]] = Application(home, config)
             for raw, in db.execute("SELECT body FROM cases ORDER BY rowid"):
                 item = json.loads(raw)
+                if "inquiry" not in item:
+                    item["inquiry"] = coordinate(item)
                 if "investigation" not in item:
                     triage(item,advisor)
+                elif "verdict" not in item["investigation"]:
+                    item["investigation"].update(verdict=item["inquiry"]["verdict"],finding=finding(item["inquiry"]))
                 self.incidents[item["id"]] = item
                 if not item["resolved"]:
                     self.active[item["app"], item["service"]] = item
@@ -177,6 +183,22 @@ class Monitor:
                 self.persist(updated)
             item.update(updated)
             return item["proposal"]
+
+    def remember(self, uid, revision, reply=None):
+        """Optimistic versioning prevents a late advisor from restoring erased history."""
+        with self.lock:
+            case = self.incidents.get(uid)
+            if not case or revision is not None and revision!=case.get("revision",0):
+                raise ValueError("Conversation modifiée. Rouvrez le dossier.")
+            turns = []
+            if reply:
+                turn = {k:reply.get(k) for k in ("topic","subject","references","check","status","provider")}
+                turn.update(at=self.clock(),text=reply["text"][:3000])
+                turns = [*case.get("conversation",[])[-7:],turn]
+            updated = dict(case,conversation=turns,revision=case.get("revision",0)+1)
+            self.persist(updated)
+            case.update(updated)
+            return turns
 
     def register(self, key, name, url, policy):
         if (not re.fullmatch("[a-z][a-z0-9_-]{0,39}", key) or not 1 <= len(name.strip()) <= 64
@@ -228,7 +250,7 @@ class Monitor:
                     db.execute("DELETE FROM cases WHERE id=?", (old,))
                     del self.incidents[old]
 
-    def detect(self, app, service, bad, reason, report, log, limit=2):
+    def detect(self, app, service, bad, reason, report, log, limit=2, span=None):
         key = app, service
         now = self.clock()
         last, streak = self.streaks.get(key, (0, 0))
@@ -241,6 +263,7 @@ class Monitor:
             case = dict(id=uuid4().hex, app=app, service=service, opened=now, resolved=None,
                         name=self.apps[app].config["name"] if app in self.apps else "Machine locale",
                         reason=reason, evidence=report, trace=log.get("trace"), authority=False)
+            case["inquiry"] = coordinate(case,self.apps.get(app),span,self.host)
             case["diagnostic"] = analysis(case)
             triage(case,self.advisor)
             self.active[key] = self.incidents[case["id"]] = case
@@ -272,9 +295,16 @@ class Monitor:
                 return cold
             safe = next(reversed(app.learner.base.events.values()))
             fields, service = safe["fields"], safe["service"]
-            if span:
-                app.graph.add(span, self.clock())
             measured = diagnose(app.policy, event, cold, lock_wait)
+            if span:
+                rule = app.learner.base.rules.get((service,"timeout"))
+                timeout = None
+                if rule:
+                    timeout = dict(threshold=rule["threshold"],comparator=rule["breach"],documents=rule["refs"],
+                                   breach=fields["duration_ms"]>=rule["threshold"])
+                span = dict(span,start=safe["at"]-fields["duration_ms"]/1000,duration=fields["duration_ms"],
+                            event=cold["trigger"],database=measured,timeout=timeout)
+                app.graph.add(span, self.clock())
             status = fields.get("status")
             failed = bool(probe_error or status is not None and status >= (400 if app.config["url"] else 500))
             trigger = cold["status"] in ("symptom","suspected","conflicting")
@@ -313,7 +343,7 @@ class Monitor:
                 topology = app.graph.snapshot(app.policy, self.clock())
                 snapshot["observed_links"] = [edge for edge in topology["links"]
                                               if service in (edge["source"], edge["target"])]
-            self.detect(app.key,service,True if bad else False if fresh else None, reason, snapshot, log)
+            self.detect(app.key,service,True if bad else False if fresh else None, reason, snapshot, log,span=span)
             return cold
 
     def sample_host(self):
@@ -386,6 +416,6 @@ class Monitor:
                          forecasts=[dict(f) for f in self.forecasts.active.values()],
                          forecast_history=list(self.forecasts.history),
                         apps=[a.describe(now) for a in self.apps.values()],
-                        incidents=[{k:v for k,v in item.items() if k not in ("evidence","diagnostic")}
+                         incidents=[{k:v for k,v in item.items() if k not in ("evidence","diagnostic","inquiry","conversation","revision")}
                                    for item in reversed(self.incidents.values())],
                         logs=list(self.logs)[:300], authority=False)

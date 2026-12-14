@@ -1,5 +1,6 @@
 """Local incident triage and prevention review. Nothing here executes a plan."""
 
+from ops88.reasoning import diagnostic_plan, finding, recommend_local
 from .investigate import CHECKS, analysis, observations, proposed_steps, recommend
 
 
@@ -44,25 +45,30 @@ def expire(item, now):
 
 def triage(case, provider):
     """Compute the report immediately; the optional advisor only reorders checks."""
-    facts = case["evidence"]
+    inquiry = case["inquiry"]
     checks = analysis(case)["choices"]
-    supported = [h for h in facts.get("hypotheses",[]) if h["status"] == "supported"]
-    supported.sort(key=lambda h:(h["cause"] in ("timeout","latency_p95","error_rate"),-len(h["support"])))
+    supported = [h for h in inquiry["candidates"] if h["state"] in ("supported","symptom")]
     ranking = [dict(service=h["service"],cause=h["cause"]) for h in supported]
-    if facts.get("database",{}).get("mechanism") == "relation_lock":
-        ranking.insert(0,dict(service=case["service"],cause="relation_lock"))
     report, _ = observations(case,"why")
     active = case["resolved"] is None
-    case["investigation"] = dict(summary=report, ranking=ranking, checks=checks, first=CHECKS[checks[0]],
+    case["investigation"] = dict(summary=report, ranking=ranking, checks=checks,
+                                 finding=finding(inquiry),verdict=inquiry["verdict"],
+                                 first=recommend_local(inquiry,checks[0]) or CHECKS[checks[0]],
                                  provider=provider, status="pending" if active and provider!="off"
                                  else "local", authority=False)
-    if active:
+    if active and inquiry["verdict"] not in ("ambiguous","insufficient"):
         kind = case["service"] if case["app"]=="host" else checks[0]
+        if supported and supported[0]["service"]!=case["service"]:
+            # The dependency owner must verify the mechanism. Do not issue a
+            # downstream action against the calling service.
+            kind = "latency" if "latency" in checks else None
         if kind == "host":
             kind = "cpu"
         target = ("Trois relevés sous le seuil du poste." if case["app"]=="host" else
                   "Trois observations consécutives dans les limites du service.")
         case["proposal"] = proposal(kind,case["opened"],target)
+        if case["proposal"]:
+            case["proposal"]["basis"] = diagnostic_plan(inquiry)
 
 
 def prioritize(case):
@@ -81,8 +87,13 @@ def prioritize(case):
         focus = checks[0]
         if focus == "host" and case["app"]=="host" and case["service"] in ("cpu","ram","disk"):
             focus = case["service"]
-        status, steps = proposed_steps(provider,"resolve",focus,False)
-        return dict(report,checks=checks,first=" ".join(steps) or CHECKS[checks[0]],status=status)
+        status, steps, ref = proposed_steps(provider,"resolve",focus,False,case)
+        first = " ".join(steps) or recommend_local(case["inquiry"],checks[0]) or CHECKS[checks[0]]
+        if steps and report["verdict"]=="ambiguous":
+            first = report["first"]+" "+first
+        if ref:
+            first = f"[{ref}] {first}"
+        return dict(report,checks=checks,first=first,status=status)
     except Exception:
         # A disconnected advisor must not take down the collector or retry forever.
         return dict(report,status="unavailable")

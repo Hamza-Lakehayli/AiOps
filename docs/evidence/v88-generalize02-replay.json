@@ -1,0 +1,48 @@
+{
+  "arms": {
+    "latency_only": {
+      "document_checks": 12,
+      "lock_evidence": {
+        "brief": {
+          "no_incident": 6
+        },
+        "lock": {
+          "incomplete": 6
+        },
+        "normal": {
+          "no_incident": 6
+        },
+        "slow": {
+          "incomplete": 6
+        }
+      }
+    },
+    "measured_wait": {
+      "document_checks": 24,
+      "lock_evidence": {
+        "brief": {
+          "no_incident": 6
+        },
+        "lock": {
+          "supported": 6
+        },
+        "normal": {
+          "no_incident": 6
+        },
+        "slow": {
+          "opposed": 6
+        }
+      }
+    }
+  },
+  "authority": false,
+  "code": {
+    "lab7.evidence": "8ccfbd0a08897abf1da1dd2e3d6bdf4de3e044799a744d4ef4194605adfff038",
+    "lab88.replay": "c86235c41b9c9337330ae342003591578a57a53cd3b71ac6f49aa6258eeb43bf",
+    "ops88.agents": "393af648d7430a11d5c5bbbfe9fefe6a974c9c0e6f3449c5e057cdb00d17d0b8",
+    "ops88.reasoning": "f1a342f86e8130d293addb8b370d8f8b3872733a3109da07c94ba257f5b29078"
+  },
+  "new_observations": 0,
+  "receipts": 120,
+  "source": "5546e2a9115f1351c4725a63620c65596ab6acef1896278d1c2589ae8d83ec6c"
+}

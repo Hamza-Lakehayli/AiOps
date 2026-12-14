@@ -9,6 +9,8 @@ from unicodedata import normalize
 import httpx
 
 from ops8 import advisor, nvidia
+from ops88.agents import FOCUS
+from ops88.reasoning import comparison, finding, packet, recommend_local, references
 
 CHECKS = {
     "lock":"Attente de verrou mesurée pendant une requête lente. Comparer les transactions bloquantes, sans conclure à une fuite de connexions.",
@@ -33,6 +35,14 @@ def analysis(case):
     choices = []
     if case["app"] == "host":
         choices = ["host", "visibility"]
+    elif "inquiry" in case:
+        if case["reason"] in ("Connexion impossible", "Délai de connexion dépassé"):
+            choices.append("reachability")
+        for h in case["inquiry"]["candidates"]:
+            if h["state"] in ("supported","symptom"):
+                choices.append(FOCUS[h["cause"]])
+        if facts.get("missing") or not choices:
+            choices.append("visibility")
     else:
         if facts.get("database", {}).get("mechanism") == "relation_lock":
             choices.append("lock")
@@ -76,8 +86,10 @@ def recommend(case, provider):
     result = dict(provider=provider, status="local", check=CHECKS[options[0]], authority=False)
     if provider == "off":
         return result
-    messages = [dict(role="system", content='Select one diagnostic check. Return only JSON {"check":"name"} using an exact supplied name.'),
-                dict(role="user", content=json.dumps({"available_checks":options}))]
+    messages = [dict(role="system", content='Prioritize the check that can distinguish the competing hypotheses. '
+                     'Prefer a directly supported mechanism over a latency symptom. A missing measurement is not a negative. '
+                     'Return only JSON {"check":"name"} using an exact available check.'),
+                dict(role="user", content=json.dumps({"available_checks":options,**packet(case)}))]
     status, reply = completion(provider, messages)
     if isinstance(reply,dict) and set(reply) == {"check"} and reply["check"] in options:
         return dict(result, status="validated", choice=reply["check"], check=CHECKS[reply["check"]])
@@ -85,6 +97,10 @@ def recommend(case, provider):
 
 
 TOPICS = {
+    "alternatives": "alternative alternatives autre autres hypotheses hypothese concurrence explications pistes",
+    "contradictions": "contre contradiction contradictions contredit ecarter ecartee oppose contraire infirmer exclure",
+    "logs": "journaux logs journal signatures signature log codes motifs",
+    "infrastructure": "infrastructure ressources machine serveur processeur memoire",
     "resolve": "resoudre solution corriger reparer regler remede remedier retablir depanner faire agir fix resolve solve",
     "next": "ensuite apres verifie verifier controle procedure prochaine suite piste check next tester",
     "missing": "manque manquent manquant manquantes absent lacune incertitude missing",
@@ -97,6 +113,7 @@ TOPICS = {
     "sql": "sql attente database bdd base",
     "why": "pourquoi cause origine raison signal diagnostic incident explique probleme panne why alerte alert erreur lenteur cpu ram disque",
 }
+DATABASE_TOPICS = {"sql":("relation_lock","pool_pressure"),"lock":("relation_lock",),"pool":("pool_pressure",)}
 
 
 def intent(question):
@@ -104,6 +121,8 @@ def intent(question):
     words = set(re.findall("[a-z]+", text))
     if words.intersection({"redemarre","supprime","execute","restart","delete","modifie","lance","arrete"}):
         return "action"
+    if "pourquoi" in words and "pas" in words:
+        return "contradictions"
     if words.intersection({"combien","nombre"}) and words.intersection({"clients","personnes","utilisateurs"}):
         return "impact"
     # Tolerate transpositions and insertions such as "resourdre", without
@@ -135,6 +154,8 @@ def observations(case, topic):
     else:
         lines.append(f"{service} : {REASONS.get(case['reason'],case['reason'])} à la confirmation.")
     for item in facts.get("evidence", {}).values():
+        if case.get("inquiry") and item["service"]!=service:
+            continue
         metric = item["metric"]
         if not item["breach"] and topic not in ("docs","pool","sql","why"):
             continue
@@ -166,16 +187,14 @@ def observations(case, topic):
         upstream = [s for s in facts.get("potential_impact",{}) if s != service]
         if upstream:
             lines.append("Services potentiellement concernés : "+", ".join(upstream)+".")
-        for edge in facts.get("observed_links",[])[:5]:
-            lines.append(f"{edge['source']} → {edge['target']} : {edge['count']} trace(s) sur les cinq minutes avant confirmation.")
-        if topic == "path" and not facts.get("observed_links"):
-            lines.append("Aucun lien parent-enfant observé dans ce dossier.")
+        if topic == "path" and not case.get("inquiry",{}).get("agents",{}).get("dependencies"):
+            lines.append("Aucun lien parent-enfant vérifié sur la requête de confirmation.")
         lines.append("Le nombre de clients touchés n’est pas mesuré.")
     if topic == "missing":
         missing = [f"{k} : {', '.join(v)}" for k,v in facts.get("missing", {}).items() if v]
         lines.append("Mesures absentes : "+" ; ".join(missing) if missing else
                      "Les règles ne signalent pas de champ manquant. Cela ne valide pas la cause profonde.")
-    if topic == "why" and not (db and db["mechanism"]):
+    if topic == "why" and not case.get("inquiry") and not (db and db["mechanism"]):
         lines.append("Ces observations ne suffisent pas à confirmer la cause profonde.")
     refs.extend(s["document"] for s in facts.get("signatures",[]))
     citations = facts.get("citations",{})
@@ -205,7 +224,7 @@ OBJECTS = {
     "ram":"RAM mémoire processus consommation utilisation ressources applications allocation disponible",
     "disk":"disque espace libre occupation fichiers volumes répertoires taille croissance stockage",
     "host":"processus consommation ressources système utilisation machine",
-    "lock":"SQL verrous verrou attentes attente transactions transaction bloquantes bloquante bloquées bloquée requêtes requête sessions session blocage contention blocages base actives longues maintiennent bloquants",
+    "lock":"SQL verrous verrou attentes attente transactions transaction bloquantes bloquante bloquées bloquée requêtes requête sessions session blocage contention blocages base actives longues maintiennent bloquants relationnels relationnel",
     "pool":"pool connexions connexion occupation acquisition attente attentes emprunts restitution actives libres saturation",
     "latency":"latence délais délai réponse réponses requête requêtes lentes lents appels dépendances traces trace segments rapides latences distribuées anormales percentiles dépendance",
     "errors":"HTTP erreurs erreur codes code statut requêtes réponses serveur échecs réussies accès",
@@ -216,8 +235,15 @@ OBJECTS = {
 }
 
 
-def proposed_steps(provider, topic, focus, resolved):
+def proposed_steps(provider, topic, focus, resolved, case=None):
     vocabulary = OBJECTS[focus]
+    context = packet(case or {})
+    eligible = []
+    for h in context.get("hypotheses",[]):
+        if h["state"]=="unlinked":
+            continue
+        if FOCUS[h["cause"]]==focus or (focus in ("cpu","ram","disk") and FOCUS[h["cause"]]=="host"):
+            eligible.extend(v["ref"] for v in h["support"]+h["contrary"])
     prompt = (
         'Tu es ingénieur de fiabilité. Propose deux contrôles précis en lecture seule pour le sujet indiqué. '
         'Écris deux phrases courtes en français naturel et grammatical, avec articles et prépositions. '
@@ -228,34 +254,40 @@ def proposed_steps(provider, topic, focus, resolved):
         'rechercher un risque de récidive. Ne pas affirmer de cause ni de mesure. '
         'Utilise seulement le lexique fourni : un verbe initial, un ou deux termes du sujet et les mots '
         'de liaison et de contexte utiles. Ne juxtapose jamais de mots clés. '
-        'Respecte la priorité fournie. Ne suppose aucun changement de configuration ou déploiement.'
+        'Respecte la priorité fournie. Distingue indices et contre-indices des hypothèses fournies. '
+        'Ne suppose aucun changement de configuration ou déploiement.'
     )
+    if eligible:
+        prompt += (' Ajoute une clé JSON "ref" à côté de "steps" avec un seul identifiant parmi '
+                   'les références admissibles. Choisis la mesure la plus utile pour distinguer les hypothèses.')
     # No interpolation of case data, user text, document passages or client history.
     messages = [dict(role="system",content=prompt),dict(role="user",content=json.dumps(
         dict(intent=topic, check=focus, recovered=resolved, verbes=VERBS, sujet=vocabulary, contexte=COMMON,
              priorite={"cpu":"processus les plus consommateurs de CPU", "lock":"transaction bloquante",
-                       "reachability":"port du serveur et réponse de la sonde"}.get(focus,focus)),
+                       "reachability":"port du serveur et réponse de la sonde"}.get(focus,focus),
+             admissibles=eligible,**context),
         ensure_ascii=False))]
     status, reply = completion(provider, messages)
     if status != "connected":
-        return status, []
-    if not isinstance(reply,dict) or set(reply) != {"steps"} or not isinstance(reply["steps"],list):
-        return "rejected", []
+        return status, [], None
+    if (not isinstance(reply,dict) or set(reply) not in ({"steps"},{"steps","ref"})
+            or not isinstance(reply["steps"],list) or "ref" in reply and reply["ref"] not in eligible):
+        return "rejected", [], None
     steps = reply["steps"]
     if not 1 <= len(steps) <= 2:
-        return "rejected", []
+        return "rejected", [], None
     anchors = set(vocabulary.casefold().split())
     allowed = anchors.union(COMMON.split())
     validated = []
     for step in steps:
         if not isinstance(step,str) or not re.fullmatch(r"[A-Za-zÀ-ÿœŒ’' ,\-]{8,160}\.?",step):
-            return "rejected", []
+            return "rejected", [], None
         words = re.findall(r"[a-zà-ÿœ]+",step.casefold())
         if (len(words) < 3 or words[0] not in VERBS.casefold().split()
                 or not anchors.intersection(words) or not allowed.issuperset(words[1:])):
-            return "rejected", []
+            return "rejected", [], None
         validated.append(step.rstrip(". ")+".")
-    return "validated", list(dict.fromkeys(validated))
+    return "validated", list(dict.fromkeys(validated)), reply.get("ref")
 
 
 def recovery(case, focus):
@@ -283,30 +315,146 @@ def recovery(case, focus):
     return f"Pour confirmer le rétablissement, vérifier trois observations consécutives{limits}."
 
 
+def contextualize(case, question, topic):
+    """Resolve follow-ups against this case's previous focus, never another dialog."""
+    turns = case.get("conversation",[])
+    last = turns[-1] if turns else {}
+    inquiry = case.get("inquiry",{})
+    text = normalize("NFKD",question.casefold()).encode("ascii","ignore").decode()
+    explicit = re.findall(r"\bE\d+\b",question.upper())
+    subject = next((h["service"] for h in inquiry.get("candidates",[])
+                    if re.search(rf"\b{re.escape(h['service'])}\b",text)),None)
+    if topic=="action":
+        return topic,None,[]
+    if explicit:
+        return "reference",None,list(dict.fromkeys(explicit))
+    if topic=="unknown" and subject:
+        topic = "why"
+    if turns and re.search(r"\b(precise|details|developpe|lui|elle|celui|celle|cela|ca|encore|detaille)\b",text):
+        subject = subject or last.get("subject")
+        if topic=="unknown":
+            topic = "why" if subject or last["topic"]=="reference" else last["topic"]
+    if turns and topic=="docs" and not subject:
+        return topic,last.get("subject"),last.get("references",[])
+    if topic in ("next","resolve","contradictions") and not subject:
+        subject = last.get("subject")
+    return topic,subject,[]
+
+
+def explain(case,topic,subject,selected):
+    inquiry = case["inquiry"]
+    entries = inquiry["entries"]
+    candidates = [h for h in inquiry["candidates"] if not subject or h["service"]==subject]
+    if topic=="reference":
+        if any(ref not in entries for ref in selected):
+            return "Référence absente de cette enquête.",[]
+        return "\n".join(f"[{ref}] {entries[ref]['service']} · {entries[ref]['text']}" for ref in selected),selected
+    if topic=="docs":
+        refs = [ref for ref in selected if ref in entries and entries[ref]["documents"]]
+        refs = refs or inquiry["agents"]["documents"]
+        return ("Sources du dossier : "+", ".join(refs) if refs else "Aucun passage documentaire lié."),refs
+    if topic in ("logs","infrastructure","path"):
+        agent = "dependencies" if topic=="path" else topic
+        refs = inquiry["agents"][agent]
+        if not refs:
+            return {"logs":"Aucun journal exploitable à la confirmation.",
+                    "infrastructure":"Aucune mesure d’infrastructure attribuable à ce service. La charge du poste ne suffit pas.",
+                    "path":"Aucun appel enfant vérifié pour cette requête."}[topic],[]
+        return "\n".join(f"[{ref}] {entries[ref]['text']}" for ref in refs),refs
+    if topic in ("alternatives","contradictions","missing") or subject and topic=="why":
+        if topic=="contradictions":
+            candidates = [h for h in candidates if h["against"] or h["state"]=="unlinked"]
+            if not candidates:
+                return "Aucun contre-indice mesuré pour cette sélection. Une mesure absente ne réfute pas une hypothèse.",[]
+        if topic=="missing":
+            candidates = [h for h in candidates if h["missing"]]
+        if candidates:
+            return comparison(inquiry,candidates)
+    if topic in DATABASE_TOPICS:
+        related = [h for h in candidates if h["cause"] in DATABASE_TOPICS[topic]]
+        if related:
+            return comparison(inquiry,related)
+    if topic in ("resolve","why","next","impact"):
+        refs = [r for h in candidates[:3] for r in references(h)]
+        if topic in ("resolve","next"):
+            refs.extend(ref for ref,e in entries.items() if e["signal"]=="procedure" and
+                        (not subject or e["service"]==subject))
+        lines = [finding(inquiry)]
+        if candidates and candidates[0]["path"]:
+            for ref in candidates[0]["path"]+candidates[0]["support"]:
+                lines.append(f"[{ref}] {entries[ref]['text']}")
+        if inquiry["verdict"]=="ambiguous":
+            compared,more = comparison(inquiry,[h for h in candidates if h["state"]=="supported"])
+            lines.append(compared)
+            refs.extend(more)
+        return "\n".join(lines),list(dict.fromkeys(refs))
+    return "",[]
+
+
 def answer(case, question, provider="off", previous=None):
     topic = intent(question)
-    result = dict(provider=provider, status="local", authority=False, topic=topic, sources=[], steps=[])
+    topic, subject, selected = contextualize(case,question,topic)
+    turns = case.get("conversation",[])
+    if turns:
+        previous = next((t["check"] for t in reversed(turns) if t.get("check")),None)
+    result = dict(provider=provider, status="local", authority=False, topic=topic, sources=[], steps=[],
+                  subject=subject,references=[])
     if topic == "action":
         return dict(result,text="Cette console ne peut pas exécuter d’action. Demandez « Que vérifier avant d’intervenir ? ».")
     if topic == "unknown":
         return dict(result,text=f"Sur {case['service']}, voulez-vous comprendre l’alerte « {REASONS.get(case['reason'],case['reason'])} » "
                                 "ou vérifier comment rétablir le service ?")
     text, sources = observations(case,topic)
+    inquiry = case.get("inquiry")
+    if inquiry:
+        detail, refs = explain(case,topic,subject,selected)
+        result["references"] = refs
+        if detail:
+            if topic in ("resolve","why","next","impact") and not (topic=="why" and subject):
+                text += "\n"+detail
+            else:
+                text = detail
+                sources = []
+        citations = case["evidence"].get("citations",{})
+        documents = dict.fromkeys(key for ref in refs for key in inquiry["entries"][ref]["documents"])
+        known = {s["ref"] for s in sources}
+        sources.extend(dict(ref=k,**citations[k]) for k in documents if k in citations and k not in known)
     result.update(text=text,sources=sources)
-    if topic in ("docs","timeline"):
+    if topic in ("docs","timeline","reference") or (topic in ("logs","infrastructure","path","contradictions") and not result["references"]):
         return result
     choices = analysis(case)["choices"]
+    if inquiry:
+        options = [h for h in inquiry["candidates"] if not subject or h["service"]==subject]
+        if subject:
+            choices = list(dict.fromkeys(FOCUS[h["cause"]] for h in options if h["state"] in ("symptom","supported"))) or ["visibility"]
+        if topic=="missing":
+            choices = ["visibility"]
+        if topic=="logs" and "documentation" in choices:
+            choices = ["documentation"]
+        if topic in ("alternatives","contradictions") and any(h["against"] or h["missing"] for h in options):
+            choices = ["visibility"]
+        if topic in DATABASE_TOPICS:
+            relevant = [h for h in options if h["cause"] in DATABASE_TOPICS[topic] and h["state"]=="supported"]
+            if not relevant:
+                return result
+            choices = [FOCUS[h["cause"]] for h in relevant]
     if topic == "next" and previous in choices and len(choices) > 1:
         choices.remove(previous)
     check = topic if topic in choices else choices[0]
+    if inquiry and not subject:
+        result["subject"] = next((h["service"] for h in options if FOCUS[h["cause"]]==check),None)
     focus = check
     if check == "host" and case["app"] == "host" and case["service"] in ("cpu","ram","disk"):
         focus = case["service"]
-    status, steps = "local", []
+    status, steps, citation = "local", [], None
     if provider != "off":
-        status, steps = proposed_steps(provider,topic,focus,case.get("resolved") is not None)
+        status, steps, citation = proposed_steps(provider,topic,focus,case.get("resolved") is not None,case)
+    if citation:
+        result["references"] = list(dict.fromkeys([citation,*result["references"]]))
+        result["anchor"] = citation
     if not steps:
-        steps = [CHECKS[check]]
+        specific = recommend_local(inquiry,check) if inquiry and (provider=="off" or check=="visibility") else None
+        steps = [specific or CHECKS[check]]
     result.update(check=check,status=status,steps=steps)
     if topic in ("resolve","next"):
         result["recovery"] = recovery(case,focus)

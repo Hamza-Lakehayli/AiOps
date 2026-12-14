@@ -190,6 +190,10 @@ dialog h2,dialog p,.pad{overflow-wrap:anywhere}
 #dialogError:empty{display:none}
 #dialogError{margin:0 18px 18px}
 .evidenceChat p,.evidenceChat .actions{margin:10px 0}
+.findings{margin:12px 0;overflow-wrap:anywhere}
+.findings>p{background:var(--sky);color:var(--ink);padding:12px;border-radius:9px;white-space:pre-line}
+.findings details .sourceLine{font-size:.88rem}
+.findings summary .pill{margin-left:5px}
 .evidenceChat button,.evidenceChat select{min-height:44px}
 .evidenceChat .actions{flex-wrap:wrap}
 .askForm{display:flex;gap:8px;flex-wrap:wrap}

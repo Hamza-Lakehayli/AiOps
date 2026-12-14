@@ -258,6 +258,13 @@ def create_app(home=None, port=8790, *, profile=None, collect=True, advisor="off
         except ValueError as exc:
             raise HTTPException(409,str(exc)) from None
 
+    @app.delete("/api/incidents/{uid}/conversation")
+    def erase_conversation(uid: str):
+        with monitor.lock:
+            case(uid)
+            monitor.remember(uid,None)
+        return dict(cleared=True)
+
     @app.post("/api/incidents/{uid}/ask")
     def ask(uid: str, data: Query):
         with monitor.lock:
@@ -266,16 +273,21 @@ def create_app(home=None, port=8790, *, profile=None, collect=True, advisor="off
                 latest = monitor.host.samples[-1]
                 if 0 <= monitor.clock()-latest["at"] <= 10:
                     item["current"] = latest.get(item["service"])
-        if data.question and data.provider == "off":
-            return answer(item,data.question,previous=data.previous)
-        if not capacity.acquire(blocking=False):
+        use_model = data.provider!="off"
+        if use_model and not capacity.acquire(blocking=False):
             raise HTTPException(429,"Analyse en cours. Réessayez.")
         try:
             if data.question:
-                return answer(item,data.question,data.provider,data.previous)
+                result = answer(item,data.question,data.provider,data.previous)
+                if result["topic"] not in ("unknown","action"):
+                    monitor.remember(uid,item.get("revision",0),result)
+                return result
             return recommend(item,data.provider)
+        except ValueError as exc:
+            raise HTTPException(409,"Conversation modifiée. Rouvrez le dossier.") from exc
         finally:
-            capacity.release()
+            if use_model:
+                capacity.release()
 
     def shop_actor(request):
         if not profile:

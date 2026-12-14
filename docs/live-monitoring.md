@@ -72,6 +72,8 @@ Les champs suivent le [format V8.4](v84-zero-history.md) et les exclusions [V8.5
 
 ## 3. Distinguer alerte, prédiction et enquête
 
+Depuis [V8.8](v88-investigation.md), les hypothèses, les preuves contraires, les liens parent-enfant et les procédures se trouvent dans **Preuves et questions**. Les huit derniers échanges exploitables sont mémorisés par incident sur le poste, sans la formulation des questions.
+
 ### Enquête automatique · V8.7.2
 
 ```cmd
