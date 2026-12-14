@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AiOps · Supervision en direct</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/live.css">
+  <script defer src="/static/live.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Aller au contenu</a>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="pulse" viewBox="0 0 24 24"><path d="M1 12h5l4-10 4 20 4-10h5"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+    <symbol id="server" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h1M6 17.5h1"/></symbol>
+    <symbol id="logs" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m6 9 3 3-3 3m6 0h5"/></symbol>
+    <symbol id="map" viewBox="0 0 24 24"><rect x="2" y="9" width="6" height="6" rx="1"/><rect x="16" y="2" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M8 12h4V5h4m-4 7v7h4"/></symbol>
+    <symbol id="incident" viewBox="0 0 24 24"><path d="M10 5 2 19q-1 2 2 2h16q3 0 2-2L14 5q-2-4-4 0ZM12 10v4m0 3v.1"/></symbol>
+    <symbol id="trend" viewBox="0 0 24 24"><path d="m2 18 7-7 4 4 9-10m-7 0h7v7"/></symbol>
+    <symbol id="spark" viewBox="0 0 24 24"><path d="m10 3 2 7 7 2-7 2-2 7-2-7-7-2 7-2zM19 2v6m-3-3h6"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15"/></symbol>
+    <symbol id="learn" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5zM6 11v6q6 5 12 0v-6m4-2v8"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="cpu" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 2v3m6-3v3m0 14v3m-6-3v3M2 9h3m-3 6h3m14 0h3m-3-6h3"/></symbol>
+    <symbol id="memory" viewBox="0 0 24 24"><path d="M3 5h18v5a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4ZM6 18v2m4-2v2m4-2v2m4-2v2M7 9v4m5-4v4m5-4v4"/></symbol>
+    <symbol id="disk" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></symbol>
+    <symbol id="network" viewBox="0 0 24 24"><path d="M6 20V4m-4 4 4-4 4 4m8-4v16m-4-4 4 4 4-4"/></symbol>
+    <symbol id="right" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l14-8z"/></symbol>
+    <symbol id="box" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M8 5l9 5"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  </svg>
+  <aside id="rail">
+    <div class="logo"><svg aria-hidden="true"><use href="#pulse"/></svg>AiOps<button id="hideNav" aria-label="Fermer la navigation"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+    <nav id="navigation" aria-label="Navigation principale"></nav>
+    <div class="nodeInfo"><div class="machine"><svg aria-hidden="true"><use href="#server"/></svg><div><strong id="hostname">Machine locale</strong><small id="os"></small></div></div>
+      <div id="agent" role="status">Connexion…</div></div>
+  </aside>
+  <button id="scrim" aria-label="Fermer la navigation" hidden></button>
+  <div class="work">
+    <header>
+      <button id="menuButton" aria-controls="rail" aria-expanded="false" aria-label="Menu"><svg aria-hidden="true"><use href="#menu"/></svg></button>
+      <span class="crumb">Espace local</span><span class="divider">/</span><strong id="page">Vue d’ensemble</strong>
+      <div class="liveTools">
+        <span id="live" class="pill neutral">Connexion</span>
+        <time id="clock"></time>
+        <button id="pauseButton" title="Suspendre l’affichage" aria-label="Suspendre l’affichage"><svg aria-hidden="true"><use href="#pause"/></svg></button>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <div class="heading">
+        <div><h1 id="title">Vue d’ensemble</h1><p id="description">Supervision de la machine et des services locaux</p></div>
+        <div class="controls">
+          <select id="period" aria-label="Période des graphiques">
+            <option value="60">1 minute</option><option value="300" selected>5 minutes</option><option value="900">15 minutes</option>
+          </select>
+          <button class="primary" id="add"><svg aria-hidden="true"><use href="#plus"/></svg>Ajouter une application</button>
+        </div>
+      </div>
+      <div id="error" role="alert" hidden></div>
+      <section id="overview">
+        <div id="cards" class="cards"></div>
+        <div class="charts">
+          <section class="panel">
+            <div class="panelHead"><h2>Activité du serveur</h2><div class="legend"><span class="cpu">CPU</span><span class="ram">RAM</span></div></div>
+            <div id="hostChart" class="plot"></div>
+          </section>
+          <section class="panel">
+            <div class="panelHead"><h2>Trafic réseau</h2><div class="legend"><span class="rx">Entrant</span><span class="tx">Sortant</span></div></div>
+            <div id="netChart" class="plot"></div>
+          </section>
+        </div>
+        <section class="panel" id="overviewApps">
+          <div class="panelHead"><h2>Applications surveillées <span id="appCount" class="badge"></span></h2>
+            <a href="#apps">Tout voir <svg aria-hidden="true"><use href="#right"/></svg></a></div>
+          <div id="appTable"></div>
+        </section>
+        <section id="overviewLogs" class="panel"><div class="panelHead"><h2>Derniers événements</h2><a href="#logs">Explorer les logs <svg aria-hidden="true"><use href="#right"/></svg></a></div><div id="logPreview"></div></section>
+      </section>
+      <div id="filters" hidden>
+        <select id="appFilter" aria-label="Application"></select>
+        <input id="search" type="search" maxlength="100" placeholder="Message, trace ou service…" aria-label="Rechercher dans les logs">
+        <select id="level" aria-label="Niveau"><option value="">Tous niveaux</option><option value="info">Info</option><option value="warn">Attention</option><option value="error">Erreur</option></select>
+      </div>
+      <section id="view" hidden></section>
+      <div id="loading" role="status">Lecture des mesures…</div>
+      <footer>AiOps · Observation locale <span>V8.6.6</span></footer>
+    </main>
+  </div>
+  <dialog id="dialog" aria-labelledby="dialogTitle">
+    <div class="panelHead"><h2 id="dialogTitle"></h2><button id="closeDialog" aria-label="Fermer"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+    <div id="body"></div><p id="dialogError" role="alert"></p>
+  </dialog>
+  <template id="register">
+    <form id="newApp" autocomplete="off">
+      <label>Nom de l’application<input name="name" autocomplete="off" required maxlength="64" placeholder="Mon API"></label>
+      <label>Identifiant local<input name="key" required maxlength="40" pattern="[a-z][a-z0-9_\-]{0,39}" placeholder="mon-api"></label>
+      <label>Mode de collecte<select name="type"><option value="http">Sonde HTTP locale</option><option value="docs">Documentation + flux JSON</option></select></label>
+      <fieldset id="httpFields">
+        <label>URL de santé<input name="url" type="url" required autocomplete="off" placeholder="http://127.0.0.1:8000/health"></label>
+        <label>Délai maximal en ms<input name="threshold" type="number" min="10" max="60000" value="500" required></label>
+        <p>Requête GET locale toutes les 2 secondes, sans redirection. Choisissez une route sans effet de bord.</p>
+      </fieldset>
+      <fieldset id="docFields" hidden disabled>
+        <label>Périmètre<input name="namespace" required placeholder="organisation/environnement/parcours/application"></label>
+        <label>Documents locaux<input name="files" type="file" multiple required accept=".md,.txt,.docx,.pdf,.json,.yaml,.yml"></label>
+        <p>Exemple : « Service api v1 » puis « P95 latency must be below 500 ms. » sur la ligne suivante. Connectez ensuite le flux dans la fiche de l’application.</p>
+      </fieldset>
+      <div id="preview"></div>
+      <button class="primary" id="submitApp">Vérifier les règles</button>
+    </form>
+  </template>
+</body>
+</html>

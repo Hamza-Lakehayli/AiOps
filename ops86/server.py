@@ -1,0 +1,273 @@
+"""One loopback operations console, with an optional authenticated V7 bridge."""
+
+import argparse
+import base64
+from contextlib import asynccontextmanager, closing
+import json
+import os
+from pathlib import Path
+import re
+import sqlite3
+from tempfile import TemporaryDirectory
+from threading import BoundedSemaphore, Thread
+import time
+from typing import Literal
+
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import FileResponse, JSONResponse
+from pydantic import Field
+import uvicorn
+
+from ops7.api import principal
+from ops7.contracts import Strict
+from ops7.identity import SHOP
+from ops7.profile import ROOT, load_profile
+from ops82.investigate import run
+from ops82.report import render
+from ops83.server import cases
+from ops84.policy import compile_policy
+from .agent import endpoint
+from .investigate import analysis, answer, recommend
+from .monitor import Monitor, http_policy
+from .shop import ShopForecast
+
+STATIC = Path(__file__).with_name("static")
+
+
+class Registration(Strict):
+    key: str = Field(pattern=r"^[a-z][a-z0-9_-]{0,39}$")
+    name: str = Field(min_length=1,max_length=64)
+    url: str | None = None
+    threshold: int = Field(default=500,ge=10,le=60000)
+    namespace: str | None = None
+    documents: dict[str,str] | None = None
+
+
+class Review(Strict):
+    ref: str = Field(pattern="^[a-f0-9]{64}$")
+    decision: Literal["healthy","reject"]
+
+
+class Query(Strict):
+    provider: Literal["off","local","nvidia"] = "off"
+    question: str = Field(default="",max_length=400)
+
+
+def compile_registration(data):
+    if data.url and not data.documents:
+        endpoint(data.url)
+        return http_policy(data.key,data.threshold)
+    if data.url or not data.documents or not data.namespace or len(data.documents) > 12:
+        raise ValueError("Indiquez une URL locale ou des documents et leur périmètre.")
+    with TemporaryDirectory() as tmp:
+        paths = []
+        for name, encoded in data.documents.items():
+            if not re.fullmatch(r"[\w .-]{1,120}\.(md|txt|pdf|docx|yaml|yml|json)",name,re.I):
+                raise ValueError("Nom du document invalide.")
+            path = Path(tmp)/name
+            if (os.name == "nt" and os.path.isreserved(name)) or path.exists():
+                raise ValueError("Nom réservé ou en double.")
+            path.write_bytes(base64.b64decode(encoded, validate=True))
+            paths.append(path)
+        return compile_policy(paths, data.namespace)
+
+
+def create_app(home=None, port=8790, *, profile=None, collect=True):
+    monitor = Monitor(home or ROOT/"artifacts/live", port)
+
+    @asynccontextmanager
+    async def lifespan(_app):
+        thread = Thread(target=monitor.run, daemon=True)
+        if collect:
+            thread.start()
+        try:
+            yield
+        finally:
+            monitor.stop.set()
+            if collect:
+                thread.join(6)
+
+    app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None, lifespan=lifespan)
+    app.state.monitor = monitor
+    app.state.registry = profile.registry() if profile else {}
+    shadow = ShopForecast(profile.home, monitor.stop) if profile else None
+    capacity = BoundedSemaphore(2)
+
+    @app.middleware("http")
+    async def scope(request: Request, call_next):
+        host = request.headers.get("host", "")
+        if host not in (f"127.0.0.1:{port}", f"localhost:{port}"):
+            return JSONResponse({"detail":"Accès local requis."},status_code=403)
+        if request.url.path.startswith("/api/"):
+            origins = request.headers.getlist("origin")
+            if ((origins and origins != ["http://"+host]) or request.headers.get("x-aiops") != "live"
+                    or request.headers.get("sec-fetch-site") not in (None,"same-origin","none")):
+                return JSONResponse({"detail":"Origine refusée."},status_code=403)
+            if request.method == "POST":
+                size = request.headers.get("content-length", "")
+                limit = 12*1024*1024 if request.url.path in ("/api/apps","/api/preview") else 16384
+                if not size.isdigit() or len(size)>9 or int(size)>limit:
+                    return JSONResponse({"detail":"Requête trop grande."},status_code=413)
+                if request.headers.get("content-type","").split(";")[0] != "application/json":
+                    return JSONResponse({"detail":"JSON requis."},status_code=415)
+        response = await call_next(request)
+        response.headers["Cache-Control"] = "no-store"
+        response.headers["Content-Security-Policy"] = ("default-src 'self'; img-src 'self' data:; "
+            "object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'")
+        return response
+
+    @app.exception_handler(RequestValidationError)
+    async def invalid(_request, _exc):
+        return JSONResponse({"detail":"Vérifiez les champs du formulaire."}, status_code=422)
+
+    @app.exception_handler(sqlite3.Error)
+    async def database(_request, _exc):
+        return JSONResponse({"detail":"Stockage indisponible. Réessayez."}, status_code=503)
+
+    def application(key):
+        item = monitor.apps.get(key)
+        if item is None:
+            raise HTTPException(404,"Application introuvable.")
+        return item
+
+    def case(uid):
+        item = monitor.incidents.get(uid)
+        if item is None:
+            raise HTTPException(404,"Incident introuvable.")
+        return item
+
+    @app.get("/")
+    def index():
+        return FileResponse(STATIC/"index.html")
+
+    @app.get("/static/{name}")
+    def asset(name: str):
+        if name not in ("live.css","live.js"):
+            raise HTTPException(404)
+        return FileResponse(STATIC/name)
+
+    @app.get("/health/live")
+    def health():
+        return dict(live=True)
+
+    @app.get("/api/live")
+    def snapshot():
+        return dict(**monitor.snapshot(), shop_enabled=bool(profile))
+
+    @app.post("/api/preview")
+    @app.post("/api/apps")
+    def register(data: Registration, request: Request):
+        try:
+            policy = compile_registration(data)
+            if request.url.path.endswith("preview"):
+                return policy
+            return monitor.register(data.key,data.name,data.url,policy)
+        except (OSError, ValueError, KeyError, TypeError, AttributeError, RecursionError):
+            raise HTTPException(422,"Vérifiez l’adresse locale, les déclarations, le périmètre et les doublons.") from None
+
+    @app.get("/api/apps/{key}")
+    def app_detail(key: str):
+        with monitor.lock:
+            item = application(key)
+            return dict(**item.config, samples=list(item.samples)[-450:], inbox=f"inbox/{key}.jsonl",
+                        contract=item.learner.base.ref)
+
+    @app.delete("/api/apps/{key}")
+    def remove(key: str):
+        try:
+            monitor.remove(key)
+        except ValueError as exc:
+            raise HTTPException(409,str(exc)) from None
+        return dict(removed=True)
+
+    @app.post("/api/apps/{key}/events")
+    def ingest(key: str, event: dict):
+        item = application(key)
+        if item.config["url"]:
+            raise HTTPException(409,"Ce service est réservé aux sondes HTTP.")
+        result = monitor.ingest(item,event)
+        if result["status"] == "rejected":
+            raise HTTPException(422,result["reason"])
+        return dict(status=result["status"],event=result["trigger"],authority=False)
+
+    @app.get("/api/apps/{key}/learning")
+    def learning(key: str):
+        item = application(key)
+        with monitor.lock:
+            recent = list(item.recent)
+            return dict(**item.learner.journal.inspect(), recent=recent)
+
+    @app.post("/api/apps/{key}/review")
+    def review(key: str, data: Review):
+        item = application(key)
+        try:
+            version = item.learner.journal.review(data.ref,data.decision)
+        except ValueError:
+            raise HTTPException(409,"Fenêtre non admissible ou déjà examinée.") from None
+        return dict(revision=version,authority=False)
+
+    @app.get("/api/incidents/{uid}")
+    def incident(uid: str):
+        item = case(uid)
+        return dict(**item, analysis=analysis(item))
+
+    @app.post("/api/incidents/{uid}/ask")
+    def ask(uid: str, data: Query):
+        item = case(uid)
+        if data.question:
+            return dict(text=answer(item,data.question),provider="off",authority=False)
+        if not capacity.acquire(blocking=False):
+            raise HTTPException(429,"Analyse en cours. Réessayez.")
+        try:
+            return recommend(item,data.provider)
+        finally:
+            capacity.release()
+
+    def shop_actor(request):
+        if not profile:
+            raise HTTPException(404,"Connecteur inactif.")
+        actor = principal(request,"read")
+        if not SHOP <= actor.services:
+            raise HTTPException(403,"Accès refusé.")
+        return actor
+
+    @app.get("/api/shop")
+    def shop(request: Request):
+        actor = shop_actor(request)
+        items = cases(profile.home,actor,False)
+        latest = None
+        path = profile.home/"platform.sqlite"
+        if path.is_file():
+            with closing(sqlite3.connect(path.resolve().as_uri()+"?mode=ro",uri=True)) as db:
+                if db.execute("SELECT 1 FROM sqlite_master WHERE name='runtime_state'").fetchone():
+                    row = db.execute("SELECT snapshot FROM runtime_state WHERE scope=?", (actor.scope,)).fetchone()
+                    if row:
+                        snap = json.loads(row[0])
+                        latest = {k:snap[k] for k in ("tick","depth","age","payment_p95","checkout_errors","forecast","quality")}
+                        latest["stale"] = time.time()-latest["tick"] > 15
+        forecast = shadow.snapshot() if latest and not latest["stale"] else dict(status="stale")
+        return dict(cases=items,latest=latest,shadow=forecast,authority=False)
+
+    @app.post("/api/shop/{uid}")
+    def shop_case(uid: str, data: Query, request: Request):
+        actor = shop_actor(request)
+        if not any(c["uid"] == uid for c in cases(profile.home,actor,False)):
+            raise HTTPException(404,"Dossier introuvable.")
+        if not capacity.acquire(blocking=False):
+            raise HTTPException(429,"Analyse en cours.")
+        try:
+            return dict(markdown=render(run(profile.home,uid,data.provider)),authority=False)
+        finally:
+            capacity.release()
+
+    return app
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--port", type=int, default=8790)
+    parser.add_argument("--shop", action="store_true", help="Enable authenticated V7 bridge")
+    args = parser.parse_args()
+    uvicorn.run(create_app(port=args.port, profile=load_profile() if args.shop else None),
+                host="127.0.0.1", port=args.port, access_log=False)

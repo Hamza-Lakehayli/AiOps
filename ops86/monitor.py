@@ -1,0 +1,304 @@
+"""Bind each local app to its own V8.4 detector, V8.5 journal and incident stream."""
+
+from collections import deque
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing
+import json
+from math import ceil
+from pathlib import Path
+import re
+import sqlite3
+from tempfile import TemporaryDirectory
+from threading import Event, Lock, RLock
+import time
+from uuid import uuid4
+
+import httpx
+
+from ops84.extract import fingerprint
+from ops84.policy import compile_policy
+from ops85.patterns import template
+from ops85.stream import Learner
+from .agent import Host, Inbox, endpoint, forecast, probe
+from .investigate import analysis
+
+BUILTIN = "aiops"
+DEFAULTS = {"cpu":90, "ram":90, "disk":95}
+MAX_APPS = 16
+
+
+def http_policy(key, threshold):
+    with TemporaryDirectory() as tmp:
+        doc = Path(tmp)/"http.md"
+        doc.write_text(f"Service http v1\nRequest timeout: {threshold} ms\nError rate must not exceed 2%.\n"
+                       "Check: Vérifier la disponibilité de la route et les dépendances du serveur.",
+                       encoding="utf8")
+        return compile_policy([doc], f"local/live/http/{key}")
+
+
+def percentile(data):
+    return sorted(data)[ceil(.95*len(data))-1] if data else None
+
+
+class Application:
+    def __init__(self, home, config):
+        self.config = config
+        self.key, self.policy = config["key"], config["policy"]
+        self.home = home/"learning"/self.key/fingerprint(self.policy)
+        self.learner = Learner(self.policy, self.home)
+        self.inbox = Inbox(home/"inbox"/(self.key+".jsonl"))
+        self.samples = deque(maxlen=2048)
+        self.recent = deque(maxlen=12)
+        with self.learner.journal.transaction() as (db, _, _):
+            for row in db.execute("SELECT ref,body,phase FROM windows ORDER BY end DESC,rowid DESC LIMIT 12"):
+                self.recent.append(dict(**json.loads(row["body"]),ref=row["ref"],phase=row["phase"]))
+        self.last = {}
+        self.errors = 0
+        self.transport = Lock()
+        self.client = None
+
+    def close(self):
+        with self.transport:
+            if self.client:
+                self.client.close()
+                self.client = None
+
+    def closed(self, summaries):
+        self.recent.extendleft(summaries)
+
+    def describe(self, now):
+        config = self.config
+        last = self.samples[-1] if self.samples else None
+        recent = [s for s in self.samples if s["at"] > now-60]
+        statuses = [s["status"] for s in recent if "status" in s]
+        services = []
+        for name, node in self.policy["nodes"].items():
+            if node["kind"] not in ("service", "worker"):
+                continue
+            sample = self.last.get(name)
+            age = now-sample["at"] if sample else None
+            status = "waiting" if not sample else "stale" if age > (10 if config["url"] else 60) else sample["state"]
+            services.append(dict(name=name, version=node["version"], status=status,
+                                 at=sample["at"] if sample else None, fields=sample["fields"] if sample else {}))
+        return dict(key=self.key, name=config["name"], url=config["url"], namespace=self.policy["namespace"],
+                    at=last["at"] if last else None, services=services, count=len(recent), rejected=self.errors,
+                    p95=percentile([s["duration_ms"] for s in recent if "duration_ms" in s]),
+                    error_rate=sum(s >= 500 for s in statuses)/len(statuses) if statuses else None,
+                    checks=len(self.policy["checks"]), gaps=len(self.policy["gaps"]))
+
+
+class Monitor:
+    def __init__(self, home, port, clock=time.time):
+        self.home, self.clock = home, clock
+        self.host = Host()
+        self.lock = RLock()
+        self.stop = Event()
+        self.apps = {}
+        self.logs = deque(maxlen=1500)
+        self.incidents = {}
+        self.active = {}
+        self.streaks = {}
+        self.warnings = {}
+        self.predictions = []
+        self.started = self.clock()
+        self.db = home/"workspace.sqlite"
+        (home/"inbox").mkdir(exist_ok=True, parents=True)
+        with closing(sqlite3.connect(self.db)) as db, db:
+            db.execute("CREATE TABLE IF NOT EXISTS apps(key TEXT PRIMARY KEY, config TEXT)")
+            db.execute("CREATE TABLE IF NOT EXISTS cases(id TEXT PRIMARY KEY, body TEXT)")
+            self.apps[BUILTIN] = Application(home, dict(key=BUILTIN, name="AiOps · API locale",
+                url=f"http://127.0.0.1:{port}/health/live", policy=http_policy(BUILTIN, 500)))
+            for raw, in db.execute("SELECT config FROM apps"):
+                config = json.loads(raw)
+                self.apps[config["key"]] = Application(home, config)
+            for raw, in db.execute("SELECT body FROM cases ORDER BY rowid"):
+                item = json.loads(raw)
+                self.incidents[item["id"]] = item
+                if not item["resolved"]:
+                    self.active[item["app"], item["service"]] = item
+
+    def register(self, key, name, url, policy):
+        if (not re.fullmatch("[a-z][a-z0-9_-]{0,39}", key) or not 1 <= len(name.strip()) <= 64
+                or key in ("host", "shop", BUILTIN) or any(g["reason"] == "no_runnable_checks" for g in policy["gaps"])):
+            raise ValueError("Identifiant réservé ou aucune règle exploitable.")
+        config = dict(key=key, name=name.strip(), url=endpoint(url) if url else None, policy=policy)
+        with self.lock:
+            if len(self.apps) >= MAX_APPS or key in self.apps or any(
+                    a.policy["namespace"] == policy["namespace"] for a in self.apps.values()):
+                raise ValueError("Application déjà inscrite ou capacité atteinte.")
+            app = Application(self.home, config)
+            with closing(sqlite3.connect(self.db)) as db, db:
+                db.execute("INSERT INTO apps VALUES(?,?)", (key, json.dumps(config)))
+            self.apps[key] = app
+            self.log(key, "agent", "info", "Surveillance activée")
+        return config
+
+    def remove(self, key):
+        with self.lock:
+            if key == BUILTIN or key not in self.apps:
+                raise ValueError("Application non modifiable.")
+            if any(app == key for app, _ in self.active):
+                raise ValueError("Un incident est encore ouvert pour cette application.")
+            with closing(sqlite3.connect(self.db)) as db, db:
+                db.execute("DELETE FROM apps WHERE key=?", (key,))
+                db.executemany("DELETE FROM cases WHERE id=?", [(i,) for i,c in self.incidents.items() if c["app"] == key])
+            removed = self.apps.pop(key)
+            self.logs = deque((r for r in self.logs if r["app"] != key), maxlen=1500)
+            self.incidents = {i:c for i,c in self.incidents.items() if c["app"] != key}
+            self.streaks = {k:v for k,v in self.streaks.items() if k[0] != key}
+            self.predictions = [p for p in self.predictions if p["app"] != key]
+            self.warnings.pop(key,None)
+        removed.close()
+
+    def log(self, app, service, level, message, **data):
+        row = dict(id=uuid4().hex, at=self.clock(), app=app, service=service, level=level,
+                   message=message, **data)
+        self.logs.appendleft(row)
+        return row
+
+    def persist(self, case):
+        with closing(sqlite3.connect(self.db)) as db, db:
+            db.execute("INSERT INTO cases VALUES(?,?) ON CONFLICT(id) DO UPDATE SET body=excluded.body",
+                       (case["id"], json.dumps(case, allow_nan=False)))
+            if len(self.incidents) > 300:
+                old = next((c["id"] for c in self.incidents.values() if c["resolved"]), None)
+                if old:
+                    db.execute("DELETE FROM cases WHERE id=?", (old,))
+                    del self.incidents[old]
+
+    def detect(self, app, service, bad, reason, report, log, limit=2):
+        key = app, service
+        now = self.clock()
+        last, streak = self.streaks.get(key, (0, 0))
+        if now-last > 60 or bad is None:
+            streak = 0
+        streak = 0 if bad is None else max(0,streak)+1 if bad else min(0,streak)-1
+        self.streaks[key] = now, streak
+        case = self.active.get(key)
+        if not case and streak >= limit:
+            case = dict(id=uuid4().hex, app=app, service=service, opened=now, resolved=None,
+                        name=self.apps[app].config["name"] if app in self.apps else "Machine locale",
+                        reason=reason, evidence=report, trace=log.get("trace"), authority=False)
+            case["diagnostic"] = analysis(case)
+            self.active[key] = self.incidents[case["id"]] = case
+            self.persist(case)
+        if case:
+            log["incident"] = case["id"]
+            if streak <= -3:
+                case["resolved"] = now
+                del self.active[key]
+                self.persist(case)
+                self.log(app,service,"info","Retour à la normale confirmé",incident=case["id"])
+
+    def ingest(self, app, event, *, probe_error=None):
+        with self.lock:
+            if self.apps.get(app.key) is not app:
+                raise ValueError("Application supprimée.")
+            result = app.learner.ingest(event)
+            app.closed(result["closed"])
+            cold = result["cold"]
+            if cold["status"] == "rejected":
+                app.errors += 1
+                self.log(app.key,"agent","warn","Événement refusé : "+cold["reason"])
+                return cold
+            safe = next(reversed(app.learner.base.events.values()))
+            fields, service = safe["fields"], safe["service"]
+            status = fields.get("status")
+            failed = bool(probe_error or status is not None and status >= (400 if app.config["url"] else 500))
+            trigger = cold["status"] in ("symptom","suspected","conflicting")
+            bad = failed or trigger
+            reason = probe_error or (f"HTTP {status}" if failed else cold["possible_mechanism"])
+            if not reason and trigger:
+                reason = next((s["code"] for s in cold["signatures"]), None)
+                reason = reason or next((s["metric"] for s in cold["evidence"].values() if s["breach"]), "Signal contradictoire")
+            fresh = bool(fields) and (bool(app.config["url"]) or cold["status"] == "within_observed_limits")
+            state = "error" if bad else "ok" if fresh else "partial"
+            point = dict(at=safe["at"], service=service, fields=fields, state=state, **fields)
+            app.last[service] = point
+            app.samples.append(point)
+            message = probe_error or safe["code"] or template(event.get("message", ""))
+            if app.config["url"]:
+                message = probe_error or f"GET · HTTP {status}"
+            log = self.log(app.key,service,"error" if bad else "info" if fresh else "warn",
+                           message or reason or "Mesure reçue", fields=fields,
+                           trace=safe["trace"][:12] if safe["trace"] else None, event=cold["trigger"])
+            snapshot = dict(cold, latest_fields=fields)
+            self.detect(app.key,service,True if bad else False if fresh else None, reason, snapshot, log)
+            return cold
+
+    def sample_host(self):
+        with self.lock:
+            point = self.host.sample()
+            for field, limit in DEFAULTS.items():
+                value = point[field]
+                if value is not None and (value >= limit or ("host",field) in self.active):
+                    line = self.log("host",field,"warn" if value >= limit else "info",f"{field.upper()} · {value} %")
+                    self.detect("host", field, value >= limit, f"{field.upper()} ≥ {limit} %",
+                                dict(observed=value, threshold=limit, at=point["at"]), line, 3)
+                elif value is not None:
+                    self.streaks["host",field] = point["at"], 0
+            return list(self.apps.values())
+
+    def sample_app(self, app):
+        if app.config["url"]:
+            with app.transport:
+                if self.apps.get(app.key) is not app:
+                    return
+                if app.client is None:
+                    app.client = httpx.Client(trust_env=False, follow_redirects=False, timeout=1.5)
+                status, duration, error = probe(app.config["url"], app.client)
+            self.ingest(app, dict(namespace=app.policy["namespace"], service="http", version="v1",
+                        id=uuid4().hex, at=self.clock(), status=status, duration_ms=duration), probe_error=error)
+        else:
+            for record in app.inbox.read():
+                self.ingest(app, record)
+        with self.lock:
+            app.closed(app.learner.close())
+
+    def update_predictions(self):
+        now = self.clock()
+        forecasts = []
+        def add(app, service, points, field, limit):
+            risk = forecast(points,field,limit,now)
+            if risk:
+                forecasts.append(dict(app=app, service=service, **risk))
+        for field, limit in DEFAULTS.items():
+            add("host","machine",self.host.samples,field,limit)
+        for app in self.apps.values():
+            for rule in app.policy["checks"]:
+                if rule["minimum"] == 1:
+                    add(app.key, rule["service"], (s for s in app.samples if s["service"] == rule["service"]),
+                        rule["field"],rule["threshold"])
+        self.predictions = forecasts
+
+    def run(self):
+        with ThreadPoolExecutor(max_workers=6) as pool:
+            while not self.stop.is_set():
+                start = time.monotonic()
+                try:
+                    apps = self.sample_host()
+                    jobs = [(a,pool.submit(self.sample_app,a)) for a in apps]
+                    for app,job in jobs:
+                        try:
+                            job.result()
+                            self.warnings.pop(app.key,None)
+                        except (OSError, ValueError, TypeError, sqlite3.Error, KeyError, OverflowError):
+                            self.warnings[app.key] = "Collecte interrompue"
+                    with self.lock:
+                        self.update_predictions()
+                        self.warnings.pop("host",None)
+                except Exception:
+                    self.warnings["host"] = "Mesures locales indisponibles"
+                self.stop.wait(max(.2, 2-(time.monotonic()-start)))
+        for app in list(self.apps.values()):
+            app.close()
+
+    def snapshot(self):
+        with self.lock:
+            now = self.clock()
+            return dict(at=now, started=self.started, host=self.host.info, points=list(self.host.samples),
+                        processes=self.host.processes, warnings=dict(self.warnings), forecasts=self.predictions,
+                        apps=[a.describe(now) for a in self.apps.values()],
+                        incidents=[{k:v for k,v in item.items() if k not in ("evidence","diagnostic")}
+                                   for item in reversed(self.incidents.values())],
+                        logs=list(self.logs)[:300], authority=False)

@@ -1,0 +1,840 @@
+"use strict";
+
+const $ = id => document.getElementById(id);
+const fmt = new Intl.NumberFormat("fr-FR",{maximumFractionDigits:1});
+const clock = new Intl.DateTimeFormat("fr-FR",{timeStyle:"medium"});
+const date = new Intl.DateTimeFormat("fr-FR",{dateStyle:"short",timeStyle:"medium"});
+const number = n => n == null ? "—" : fmt.format(n);
+const stamp = t => t ? clock.format(t*1000) : "—";
+const instant = t => t ? date.format(t*1000) : "—";
+const percent = n => n == null ? "—" : `${number(n)} %`;
+const pct = n => n == null ? "—" : percent(n*100);
+const measure = (k,n) => ["cpu_ratio","error_rate","cpu"].includes(k) ? pct(n) :
+  ["duration_ms","db_wait_ms","timeout","latency_p95","db_wait"].includes(k) ? duration(n) : number(n);
+const duration = n => n == null ? "—" : `${number(n)} ms`;
+const bytes = n => n == null ? "—" : n>=1048576 ? `${number(n/1048576)} Mo` : `${number(n/1024)} Ko`;
+const GB = n => number(n/1073741824);
+const range = t => t < 60 ? `${Math.floor(t)} s` : t < 3600 ? `${Math.floor(t/60)} min` :
+  t<86400 ? `${Math.floor(t/3600)} h` : `${Math.floor(t/86400)} j`;
+const labels = {
+  ok:"En ligne",partial:"Données partielles",waiting:"En attente",stale:"Sans signal",error:"En alerte",
+  resolved:"Résolu",open:"En cours",info:"INFO",warn:"ATTENTION",cpu:"Processeur",ram:"Mémoire",disk:"Disque",
+  incoming:"Entrant",outgoing:"Sortant",status:"Code HTTP",duration_ms:"Durée (ms)",cpu_ratio:"Ratio CPU",
+  oldest_age_s:"Âge de tête (s)",db_used:"Connexions occupées",db_wait_ms:"Attente SQL (ms)",
+  queue_depth:"File",timeout:"Délai dépassé",error_rate:"Taux d’erreur",latency_p95:"Latence P95",
+  pool_pressure:"Pression sur les connexions",cpu_pressure:"Pression CPU",backlog:"File engorgée",
+  db_limit:"Limite de connexions",db_wait:"Attente SQL",oldest_age:"Âge de tête",calls:"appelle",
+  writes:"écrit dans",reads:"lit dans",consumes:"consomme",produces:"alimente",stored_in:"stockée dans",
+  service:"Service",worker:"Consommateur",database:"Base de données",queue:"File",external:"Externe",
+  supported:"Étayée",opposed:"Contredite",incomplete:"Incomplète",suspected:"Mécanisme possible",
+  pending:"À examiner",healthy:"Saine",excluded:"Exclue",reject:"Rejetée",incident:"Incident",reviewed:"Examinée",
+  checkout_latency:"Latence de commande",checkout_errors:"Erreurs de commande",fulfilment_delay:"Retard de traitement",
+  investigating:"En enquête",monitoring:"Sous surveillance",acknowledged:"Pris en charge",
+  nvidia:"NVIDIA Nemotron",local:"Ollama · Qwen",off:"Règles locales"
+};
+const label = key => labels[key] || key;
+const pages = {
+  home:["Vue d’ensemble","grid","Ressources de la machine et disponibilité des applications"],
+  apps:["Applications","layers","Sondes locales et applications connectées par télémétrie"],
+  live:["Suivi en direct","pulse","Latence mesurée et activité par application"],
+  host:["Infrastructure","server","Ressources et processus de cette machine"],
+  logs:["Logs en direct","logs","Événements récents, messages masqués et références de trace"],
+  map:["Carte des services","map","Dépendances déclarées par la documentation locale"],
+  incidents:["Incidents","incident","Détections confirmées et historique des rétablissements"],
+  predictions:["Prévisions","trend","Projections expérimentales à trois minutes · observation seule"],
+  ai:["Enquête IA","spark","Sélectionnez un incident pour consulter les preuves et interroger l’assistant"],
+  knowledge:["Connaissances","book","Services, objectifs documentés et signaux manquants"],
+  learning:["Apprentissage","learn","Références locales et fenêtres en quarantaine · mode observation"],
+  shop:["Boutique V7","box","Mesures et enquêtes du profil V7 · accès authentifié"]
+};
+const state = {data:null, paused:false, page:"home", loading:false, selected:"", logsLimit:60, shopToken:"",
+  modal:0, details:null, lastDetail:0, pageRevision:0, shop:null, detailsBusy:false};
+const el = (tag,text,cls) => {
+  const item = document.createElement(tag);
+  if (text != null) item.textContent = text;
+  if (cls) item.className = cls;
+  return item;
+};
+function svgEl(tag, attributes={}) {
+  const element = document.createElementNS("http://www.w3.org/2000/svg",tag);
+  Object.entries(attributes).forEach(([k,v]) => element.setAttribute(k,v));
+  return element;
+}
+function icon(id) {
+  const s = svgEl("svg",{"aria-hidden":"true"});
+  s.append(svgEl("use",{href:`#${id}`}));
+  return s;
+}
+function glyph(name) {
+  const root = el("span",null,"glyph");
+  root.append(icon(name));
+  return root;
+}
+function btn(text,fn,cls) {
+  const b = el("button",text,cls);
+  b.type = "button";
+  b.onclick = fn;
+  return b;
+}
+function link(text,hash) {
+  const a = el("a",text);
+  a.href = "#"+hash;
+  return a;
+}
+function group(cls,...items) {
+  const div = el("div",null,cls);
+  div.append(...items);
+  return div;
+}
+function pair(name,value) {
+  return group("values",el("span",name),value instanceof Node ? value : el("strong",value));
+}
+function badge(text,cls="") {
+  return el("span",text,`pill ${cls}`);
+}
+function status(key) {
+  return badge(label(key),({error:"error",open:"error",partial:"warn",stale:"warn",waiting:"neutral",
+    pending:"warn",excluded:"neutral",opposed:"error",incomplete:"warn"})[key]);
+}
+function panel(title,...children) {
+  return group("panel",group("panelHead",el("h2",title)),...children);
+}
+function empty(message,action) {
+  const box = group("empty",icon("layers"),el("p",message));
+  if (action) box.append(action);
+  return box;
+}
+function select(options) {
+  const input = el("select");
+  for (const [key,text] of options) input.add(new Option(text,key));
+  return input;
+}
+function rows(title,heads,data) {
+  const scroll = el("div",null,"scroll");
+  scroll.tabIndex = 0;
+  scroll.setAttribute("role","region");
+  scroll.setAttribute("aria-label",title);
+  const table = el("table");
+  const tr = table.createTHead().insertRow();
+  heads.forEach(text => {
+    const th = el("th",text);
+    th.scope = "col";
+    tr.append(th);
+  });
+  const body = table.createTBody();
+  for (const record of data) {
+    const row = body.insertRow();
+    for (const value of record) {
+      const cell = row.insertCell();
+      cell.append(value instanceof Node ? value : document.createTextNode(value ?? "—"));
+    }
+  }
+  scroll.append(table);
+  return scroll;
+}
+function replace(root,...items) {
+  const focus = root.contains(document.activeElement) ? document.activeElement : null;
+  const selector = "button,a,select,input,.scroll,summary";
+  const key = focus?.dataset.key;
+  const index = focus ? [...root.querySelectorAll(selector)].indexOf(focus) : -1;
+  const offset = [...root.querySelectorAll(".scroll")].map(x=>x.scrollLeft);
+  const opened = [...root.querySelectorAll("details")].map(x=>x.open);
+  root.replaceChildren(...items);
+  root.querySelectorAll(".scroll").forEach((s,i)=>s.scrollLeft=offset[i]||0);
+  root.querySelectorAll("details").forEach((s,i)=>s.open=!!opened[i]);
+  if (index>=0) {
+    const targets = [...root.querySelectorAll(selector)];
+    (key ? targets.find(x=>x.dataset.key===key) : targets[index])?.focus({preventScroll:true});
+  }
+}
+async function api(path, data, method, token) {
+  const headers = {"X-AiOps":"live"};
+  if (data) headers["Content-Type"] = "application/json";
+  if (token) headers.Authorization = "Bearer "+token;
+  const res = await fetch("/api/"+path,{method:method || (data ? "POST":"GET"),headers,cache:"no-store",
+    body:data ? JSON.stringify(data) : undefined,signal:AbortSignal.timeout(path.includes("ask") || path.startsWith("shop/") ? 30000 : 10000)});
+  if (!res.ok) {
+    const error = await res.json().catch(()=>({}));
+    throw new Error(res.status===401 ? "Clé de lecture V7 requise." : error.detail || "Requête refusée.");
+  }
+  return res.json();
+}
+function errorText(err) {
+  return err.name === "TimeoutError" ? "Délai dépassé. Réessayez." :
+    err instanceof TypeError ? "Serveur inaccessible. Vérifiez la connexion locale." : err.message;
+}
+function modal(title,...content) {
+  state.modal++;
+  $("dialogTitle").textContent = title;
+  $("body").replaceChildren(...content);
+  $("dialogError").textContent = "";
+  if (!$("dialog").open) $("dialog").showModal();
+  $("dialog").scrollTop = 0;
+  return state.modal;
+}
+async function guarded(control, callback) {
+  const token = state.modal;
+  control.disabled = true;
+  $("dialogError").textContent = "";
+  try { await callback(token); }
+  catch(err) { if (token === state.modal) $("dialogError").textContent = errorText(err); }
+  finally { control.disabled = false; }
+}
+function appName(key) {
+  return state.data.apps.find(a=>a.key===key)?.name || (key === "host" ? "Machine locale":key);
+}
+function appStatus(app) {
+  const states = app.services.map(s=>s.status);
+  return ["error","stale","partial","waiting","ok"].find(k=>states.includes(k)) || "waiting";
+}
+function chosen() {
+  return state.data.apps.filter(a=>!state.selected || a.key===state.selected);
+}
+function navigate(page,key="") {
+  location.hash = page+(key ? "/"+encodeURIComponent(key) : "");
+}
+function route() {
+  if(location.hash==="#main") { $("main").focus();return; }
+  const [page,key] = location.hash.slice(1).split("/");
+  state.page = Object.hasOwn(pages,page) ? page : "home";
+  state.selected = key || "";
+  state.details = null;
+  state.pageRevision++;
+  state.logsLimit = 60;
+  $("search").value = $("level").value = "";
+  $("title").textContent = $("page").textContent = pages[state.page][0];
+  $("description").textContent = pages[state.page][2];
+  $("overview").hidden = $("view").hidden = $("filters").hidden = true;
+  $("loading").hidden = false;
+  $("view").replaceChildren();
+  $("period").hidden = !["home","live","host"].includes(state.page);
+  $("search").hidden = $("level").hidden = state.page!=="logs";
+  menu(false);
+  window.scrollTo(0,0);
+  if (state.data) render();
+}
+function navigation() {
+  for (const [key,[name,id]] of Object.entries(pages)) {
+    const heading = {home:"Supervision",incidents:"Analyse",knowledge:"Intelligence",shop:"Connecteurs"}[key];
+    if (heading) $("navigation").append(el("h2",heading));
+    const a = link(name,key);
+    a.id = "nav-"+key;
+    a.prepend(icon(id));
+    $("navigation").append(a);
+  }
+}
+function menu(open) {
+  $("rail").classList.toggle("open",open);
+  $("scrim").hidden = !open;
+  $("menuButton").setAttribute("aria-expanded",String(open));
+  if (open) $("hideNav").focus();
+}
+function recent(points) {
+  return points.filter(p => p.at > state.data.at-Number($("period").value));
+}
+function spark(points,key,cls) {
+  const svg = svgEl("svg",{viewBox:"0 0 96 42",class:`sparkline ${cls}`,"aria-hidden":"true",preserveAspectRatio:"none"});
+  const series = points.filter(p=>p[key]!=null).slice(-45);
+  if (series.length<2) return svg;
+  const values = series.map(p=>p[key]);
+  const min = Math.min(...values), max = Math.max(...values);
+  const line = values.map((v,i)=>`${i?"L":"M"}${i*94/(values.length-1)+1},${max===min ? 23:37-(v-min)*31/(max-min)}`).join(" ");
+  svg.append(svgEl("path",{d:line}));
+  return svg;
+}
+function cards() {
+  const history = state.data.points, p = history.at(-1);
+  if (!p) return;
+  const values = [
+    ["cpu","cpu","Processeur",number(p.cpu),"%",`${state.data.host.cores} processeurs logiques`],
+    ["ram","memory","Mémoire",number(p.ram),"%",`${GB(p.used_ram)} / ${GB(p.total_ram)} Go`],
+    ["disk","disk","Disque",number(p.disk),"%",`${GB(p.total_disk-p.used_disk)} Go disponibles`],
+    ["rx","network","Réseau entrant",p.incoming==null ? "—" : number(p.incoming/(p.incoming>=1048576 ? 1048576:1024)),
+      p.incoming>=1048576?"Mo/s":"Ko/s",`Sortant : ${bytes(p.outgoing)}/s`]
+  ];
+  $("cards").replaceChildren(...values.map(([cls,symbol,title,value,unit,sub])=>{
+    const n = el("div",value,"value");
+    n.append(el("small",unit));
+    return group("card "+cls,group("kpiHead",glyph(symbol),el("span",title)),n,el("p",sub),
+      spark(history,cls==="rx"?"incoming":cls,cls));
+  }));
+}
+function plot(root, points, fields, unit, floor=0) {
+  const data = recent(points).filter(p=>fields.some(([key])=>p[key]!=null));
+  if (!data.length) return root.replaceChildren(empty("En attente des premières mesures."));
+  const w = Math.max(220,root.clientWidth), h = root.clientHeight || 220;
+  const left=unit==="%"?37:56, right=w-10, top=14, bottom=h-30;
+  const max = Math.max(floor,...data.flatMap(p=>fields.map(([key])=>p[key]||0)));
+  const scale = unit==="%" ? 100 : Math.max(1,Math.ceil(max*1.1));
+  const end = state.data.at;
+  const begin = Math.min(end-10,Math.max(end-Number($("period").value),data[0].at));
+  const x = t=>left+(right-left)*(t-begin)/(end-begin);
+  const y = n=>bottom-(bottom-top)*n/scale;
+  const svg = svgEl("svg",{viewBox:`0 0 ${w} ${h}`,role:"img","aria-label":fields.map(([k])=>`${label(k)} : ${number(data.at(-1)[k])} ${unit}`).join(", ")});
+  function text(px,py,value,anchor) {
+    const t = svgEl("text",{x:px,y:py,"text-anchor":anchor});
+    t.textContent=value;
+    svg.append(t);
+  }
+  for(let i=0;i<=4;i++) {
+    const n=scale*i/4;
+    svg.append(svgEl("line",{x1:left,y1:y(n),x2:right,y2:y(n),class:"guide"}));
+    text(left-8,y(n)+4,number(n)+(unit==="%"?"%":""),"end");
+  }
+  const steps=w>470?4:2;
+  for(let i=0;i<=steps;i++){
+    const t=begin+(end-begin)*i/steps;
+    text(x(t),h-5,stamp(t),i===0?"start":i===steps?"end":"middle");
+  }
+  for (const [key,cls] of fields) {
+    const valid = data.filter(p=>p[key]!=null);
+    if(!valid.length) continue;
+    const gradient = svgEl("linearGradient",{id:root.id+"-"+key,x1:0,x2:0,y1:0,y2:1});
+    const color = getComputedStyle(document.documentElement).getPropertyValue("--"+cls);
+    gradient.append(svgEl("stop",{offset:"0%","stop-color":color,"stop-opacity":.16}),
+                    svgEl("stop",{offset:"100%","stop-color":color,"stop-opacity":.01}));
+    svg.append(gradient);
+    const segments = [];
+    for (const p of valid) {
+      if (!segments.length || p.at-segments.at(-1).at(-1).at>10) segments.push([]);
+      segments.at(-1).push(p);
+    }
+    for(const segment of segments) {
+      const line=segment.map((p,i)=>`${i?"L":"M"}${x(p.at)},${y(p[key])}`).join(" ");
+      svg.append(svgEl("path",{d:`${line} L${x(segment.at(-1).at)},${bottom} L${x(segment[0].at)},${bottom}Z`,
+        fill:`url(#${root.id}-${key})`}),svgEl("path",{d:line,class:`line ${cls}`}));
+      const last = segment.at(-1);
+      svg.append(svgEl("circle",{cx:x(last.at),cy:y(last[key]),r:3.5,class:`dot ${cls}`}));
+    }
+  }
+  const tip = el("div",null,"tip");
+  tip.hidden=true;
+  root.replaceChildren(svg,tip);
+  root.onpointermove = e=>{
+    const px=e.clientX-root.getBoundingClientRect().left;
+    const nearest=data.reduce((a,p)=>Math.abs(x(p.at)-px)<Math.abs(x(a.at)-px)?p:a);
+    tip.textContent=stamp(nearest.at)+"\n"+fields.map(([k])=>`${label(k)} : ${number(nearest[k])} ${unit}`).join("\n");
+    tip.hidden=false;
+    tip.style.left=Math.max(0,Math.min(w-tip.offsetWidth,px+8))+"px";
+  };
+  root.onpointerleave=()=>tip.hidden=true;
+}
+function hostCharts() {
+  plot($("hostChart"),state.data.points,[["cpu","cpu"],["ram","ram"]],"%");
+  const points = state.data.points.map(v=>({...v,incoming:v.incoming==null?null:v.incoming/1024,
+                                            outgoing:v.outgoing==null?null:v.outgoing/1024}));
+  const peak = Math.max(...recent(points).map(p=>Math.max(p.incoming,p.outgoing)),0);
+  const unit = peak>=1024 ? "Mo/s":"Ko/s";
+  if (peak>=1024) for(const p of points) {
+    if (p.incoming!=null) p.incoming/=1024;
+    if (p.outgoing!=null) p.outgoing/=1024;
+  }
+  $("netChart").previousElementSibling.querySelector("h2").textContent = `Trafic réseau · ${unit}`;
+  plot($("netChart"),points,[["incoming","rx"],["outgoing","tx"]],unit);
+}
+function appsTable(apps) {
+  return rows("Applications",["Application","État","Mesures / min","P95 · 1 min","Erreurs · 1 min","Dernier signal",""],
+    apps.map(a=>{
+      const title=btn(null,()=>openApp(a.key),"identity");
+      title.dataset.key=a.key;
+      const text=el("span",a.name);
+      text.append(el("small",a.url || a.namespace));
+      title.append(glyph(a.url?"pulse":"box"),text);
+      return [title,status(appStatus(a)),a.count,duration(a.p95),pct(a.error_rate),stamp(a.at),
+        btn("Détails",()=>openApp(a.key))];
+    }));
+}
+function logTable(logs) {
+  if (!logs.length) return empty("Aucun événement correspondant. Vérifiez les filtres ou la collecte.");
+  return rows("Événements",["Heure","Niveau","Application","Service","Message","Durée",""],
+    logs.map(r=>{
+      const b=btn("Ouvrir",()=>openLog(r));
+      b.dataset.key=r.id;
+      return [el("span",stamp(r.at),"mono"),el("span",r.level==="error"?"ERREUR":label(r.level),"level "+r.level),
+        appName(r.app),r.service,el("span",r.message,"logLine"),duration(r.fields?.duration_ms),b];
+    }));
+}
+function openLog(r) {
+  const links = [];
+  if (r.incident) links.push(btn("Examiner l’incident",()=>openCase(r.incident),"primary"));
+  if (r.trace) links.push(btn("Suivre la trace",()=>{
+    $("dialog").close();
+    const target="logs/"+r.app;
+    history.replaceState(null,"","#"+target);
+    route();
+    $("search").value=r.trace;
+    render();
+  }));
+  modal("Détail de l’événement",el("p",r.message),pair("Application",appName(r.app)),pair("Service",r.service),
+    pair("Heure",instant(r.at)),pair("Niveau",r.level==="error"?"Erreur":label(r.level)),
+    ...Object.entries(r.fields || {}).map(([k,v])=>pair(label(k),measure(k,v))),
+    ...(r.trace?[pair("Trace locale",r.trace)]:[]),el("pre",r.event || r.id),group("actions",...links));
+}
+function contractView(p) {
+  const items = [pair("Périmètre",p.namespace),pair("Composants",Object.keys(p.nodes).length),
+    pair("Contrôles",p.checks.length),pair("Codes documentés",p.signatures.length)];
+  for(const c of p.checks) {
+    const d = el("details");
+    d.append(el("summary",`${c.service} · ${label(c.metric)} ${c.breach} ${measure(c.metric,c.threshold)}`),
+      el("p",`${c.field} · minimum ${c.minimum} mesure(s) sur ${c.window_s} s`));
+    for (const ref of c.refs) {
+      const doc = p.references[ref];
+      d.append(el("p",`${doc.file} · ${doc.locator}`),el("pre",doc.statement));
+    }
+    items.push(d);
+  }
+  for(const c of p.signatures) items.push(pair(`${c.node} · ${c.code}`,c.description));
+  for(const c of p.instructions) items.push(pair(c.node,c.instruction));
+  if (p.gaps.length) items.push(el("p",`${p.gaps.length} point(s) à vérifier : `+
+    [...new Set(p.gaps.map(g=>g.reason))].join(", "),"notice"));
+  return items;
+}
+function appMap(p) {
+  const items = [];
+  for (const [name,data] of Object.entries(p.nodes)) {
+    items.push(pair(name,`${label(data.kind)} · ${data.version || "version inconnue"}`));
+  }
+  for (const e of p.edges) {
+    items.push(group("flow",el("span",e.source),el("small",label(e.relation)),icon("right"),el("span",e.target)));
+  }
+  if (!p.edges.length) items.push(el("p","Aucune dépendance déclarée pour cette application."));
+  return items;
+}
+function readFile(file) {
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onload=()=>resolve(reader.result.split(",")[1]);
+    reader.onerror=()=>reject(new Error("Lecture du fichier impossible."));
+    reader.readAsDataURL(file);
+  });
+}
+function register() {
+  modal("Ajouter une application",$("register").content.cloneNode(true));
+  const form=$("newApp"),fields=form.elements,submit=$("submitApp");
+  let reviewed=null;
+  fields.name.oninput=()=>{
+    if (fields.key.dataset.manual) return;
+    fields.key.value=fields.name.value.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()
+       .replace(/[^a-z0-9]+/g,"-").replace(/^[^a-z]+/,"").slice(0,40);
+  };
+  fields.key.oninput=()=>fields.key.dataset.manual="yes";
+  fields.type.onchange=()=>{
+    const docs=fields.type.value==="docs";
+    $("httpFields").hidden=$("httpFields").disabled=docs;
+    $("docFields").hidden=$("docFields").disabled=!docs;
+  };
+  form.oninput=()=>{
+    reviewed=null;
+    $("preview").replaceChildren();
+    submit.textContent="Vérifier les règles";
+  };
+  form.onsubmit=e=>{
+    e.preventDefault();
+    guarded(submit,async token=>{
+      if (reviewed) {
+        const config=await api("apps",reviewed);
+        if (state.modal!==token) return;
+        $("dialog").close();
+        state.paused=false;
+        await refresh();
+        navigate("apps");
+        openApp(config.key);
+        return;
+      }
+      const data={name:fields.name.value,key:fields.key.value};
+      if (fields.type.value==="http") {
+        data.url=fields.url.value;
+        data.threshold=Number(fields.threshold.value);
+      } else {
+        data.namespace=fields.namespace.value;
+        data.documents={};
+        const files=[...fields.files.files];
+        if (files.length>12 || files.reduce((n,f)=>n+f.size,0)>8*1024*1024) throw new Error("Limite : 12 fichiers et 8 Mio au total.");
+        for (const file of files) {
+          if (Object.hasOwn(data.documents,file.name)) throw new Error("Deux documents portent le même nom.");
+          data.documents[file.name]=await readFile(file);
+        }
+      }
+      const policy=await api("preview",data);
+      if (token!==state.modal) return;
+      $("preview").replaceChildren(el("h3","Contrat généré"),...contractView(policy));
+      if (policy.gaps.some(g=>g.reason==="no_runnable_checks")) throw new Error("Ajoutez un service versionné et une limite ou un code d’erreur.");
+      reviewed=data;
+      submit.textContent="Démarrer la surveillance";
+      submit.scrollIntoView({block:"nearest"});
+    });
+  };
+}
+async function openApp(key) {
+  const token=modal(appName(key),el("p","Chargement…"));
+  try {
+    const data=await api(`apps/${key}`);
+    if (token!==state.modal) return;
+    const children=[pair("Source",data.url || "Flux JSON local")];
+    if (!data.url) {
+      const p=data.policy;
+      const service=Object.keys(p.required).find(k=>p.nodes[k].version && p.required[k].length);
+      const sample={namespace:p.namespace,service,version:p.nodes[service].version,id:"id-unique",at:"ISO-8601 UTC"};
+      children.push(el("h3","Connecter les mesures"),el("p","Ajouter une ligne JSON par événement dans ce fichier local :"),
+        el("pre","artifacts/live/"+data.inbox),el("p",`Ou POST /api/apps/${key}/events · en-têtes X-AiOps: live et Content-Type: application/json.`),
+        el("pre",JSON.stringify(sample,null,2)),el("p","Ajouter les champs par service, avec une date actuelle et un identifiant unique :"),
+        ...Object.entries(p.required).map(([name,fields])=>pair(name,fields.join(", "))),
+        el("h3","Suivre un fichier texte sur ce poste"),el("p","Remplacez le chemin et le service. Seules les nouvelles lignes sont lues."),
+        el("pre",`python -m ops86.forward ${key} ${service} --port ${location.port} --follow "C:\\Logs\\service.log"`));
+    }
+    const actions=group("actions");
+    for (const v of ["live","logs","learning"]) actions.append(btn(pages[v][0],()=>{
+      $("dialog").close();navigate(v,key);
+    }));
+    children.push(actions,el("h3","Documentation et limites"),...contractView(data.policy));
+    if (key!=="aiops") {
+      const remove=btn("Retirer de la supervision",()=>{
+        const confirm=btn("Confirmer le retrait",()=>guarded(confirm,async()=>{
+          await api("apps/"+key,null,"DELETE");
+          $("dialog").close();navigate("apps");await refresh();
+        }),"danger");
+        modal("Retirer "+data.name,el("p","Supprime le suivi et l’historique des incidents de cette application. Les fichiers de collecte et le journal d’apprentissage restent locaux."),group("actions",confirm));
+      },"danger");
+      children.push(group("actions",remove));
+    }
+    $("body").replaceChildren(...children);
+  } catch(err) { if (token===state.modal) $("dialogError").textContent=errorText(err); }
+}
+function incidentTable(items) {
+  if (!items.length) return empty("Aucun incident enregistré sur cette sélection.",link("Consulter les logs","logs"));
+  return rows("Incidents",["État","Application","Composant","Signal","Ouverture","Durée",""],items.map(c=>{
+    const b=btn("Enquêter",()=>openCase(c.id));
+    b.dataset.key=c.id;
+    return [status(c.resolved?"resolved":"open"),c.name,c.service,label(c.reason),instant(c.opened),
+      range((c.resolved || state.data.at)-c.opened),b];
+  }));
+}
+async function openCase(uid) {
+  const token=modal("Enquête",el("p","Lecture des preuves…"));
+  try {
+    const c=await api(`incidents/${uid}`);
+    if (state.modal!==token) return;
+    const e=c.evidence;
+    const parts=[group("actions",status(c.resolved?"resolved":"open"),el("strong",`${c.name} / ${c.service}`)),
+      el("h3",label(c.reason)),pair("Confirmation",instant(c.opened))];
+    if (c.resolved) parts.push(pair("Retour à la normale",instant(c.resolved)));
+    if (c.trace) parts.push(pair("Trace locale",c.trace));
+    if (e.declared_path?.length) parts.push(pair("Chemin déclaré",e.declared_path.join(" → ")));
+    parts.push(el("h3","Observations à la confirmation"));
+    if (c.app==="host") parts.push(pair("Utilisation",percent(e.observed)),pair("Limite",percent(e.threshold)));
+    for(const [k,v] of Object.entries(e.latest_fields || {})) parts.push(pair(label(k),measure(k,v)));
+    if (c.trace) {
+      for (const related of state.data.incidents.filter(i=>i.id!==uid && i.app===c.app && i.trace===c.trace)) {
+        parts.push(btn(`Même trace : ${related.service} · ${label(related.reason)}`,()=>openCase(related.id),"link"));
+      }
+    }
+    for(const v of Object.values(e.evidence || {})) {
+      parts.push(pair(`${v.service} · ${label(v.metric)}`,`${measure(v.metric,v.observed)} ${v.breach?v.comparator:"· limite"} ${measure(v.metric,v.threshold)}`));
+    }
+    for(const h of e.hypotheses || []) parts.push(pair(label(h.cause),status(h.status)));
+    if (e.missing) parts.push(el("p","Données manquantes : "+Object.values(e.missing).flat().join(", ")));
+    for(const doc of Object.values(e.citations || {})){
+      const d=el("details");d.append(el("summary",`${doc.file} · ${doc.locator}`),el("pre",doc.statement));parts.push(d);
+    }
+    parts.push(el("h3","Vérifications proposées"),...c.analysis.checks.map(x=>el("p",x)));
+    const engine=select(["nvidia","local","off"].map(k=>[k,label(k)]));
+    engine.setAttribute("aria-label","Conseiller");
+    const ai=btn("Analyser",()=>guarded(ai,async current=>{
+      reply.textContent="Sélection d’une vérification…";
+      const a=await api(`incidents/${uid}/ask`,{provider:engine.value});
+      if (current===state.modal) reply.textContent=(a.status==="validated"?`${label(a.provider)} · `:
+        a.status==="local"?"Règles locales · ":`Repli local (${a.status}) · `)+a.check;
+    }),"primary");
+    const reply=el("p");reply.setAttribute("role","status");
+    parts.push(group("toolbar",engine,ai),reply,el("h3","Questions sur les preuves"));
+    const chat=el("div");chat.setAttribute("role","log");
+    const form=el("form"),input=el("input"),send=el("button","Envoyer","primary");
+    input.placeholder="Pourquoi ce signal ? Quel impact ?";
+    input.setAttribute("aria-label","Question sur les mesures");
+    input.required=true;input.maxLength=400;
+    form.append(input,send);
+    form.onsubmit=ev=>{
+      ev.preventDefault();
+      if (send.disabled || !input.value.trim()) return;
+      const question=input.value;input.value="";
+      guarded(send,async current=>{
+        const a=await api(`incidents/${uid}/ask`,{question});
+        if (current!==state.modal) return;
+        chat.append(el("div",question,"reply mine"),el("div",a.text,"reply"));
+        input.focus();send.scrollIntoView({block:"nearest"});
+      });
+    };
+    parts.push(chat,form,el("p","Réponses locales · aucune remédiation automatique."));
+    $("body").replaceChildren(...parts);
+  } catch(err) { if (state.modal===token) $("dialogError").textContent=errorText(err); }
+}
+function liveCharts(details) {
+  const charts=[];
+  for(const app of details) {
+    for (const name of Object.keys(app.policy.required)) {
+      const samples=app.samples.filter(s=>s.service===name);
+      const service=state.data.apps.find(a=>a.key===app.key)?.services.find(s=>s.name===name);
+      const values=Object.entries(service?.fields || {}).map(([k,v])=>pair(label(k),measure(k,v)));
+      const box=group("pad",el("p",app.url || name),...values);
+      const key=["duration_ms","queue_depth","cpu_ratio","db_wait_ms","db_used","oldest_age_s","status"].find(k=>samples.some(s=>s[k]!=null));
+      if(key) {
+        const plotEl=el("div",null,"plot");plotEl.id="plot-"+app.key+"-"+name;
+        box.append(el("h3",label(key)),plotEl);
+        requestAnimationFrame(()=>{if (plotEl.isConnected) plot(plotEl,samples,[[key,"cpu"]],key.endsWith("_ms")?"ms":"");});
+      } else box.append(empty("En attente de valeurs mesurées."));
+      box.append(btn("Explorer les logs",()=>navigate("logs",app.key)));
+      charts.push(panel(app.name+" · "+name,box));
+    }
+  }
+  return group("grid",...charts);
+}
+function learning(items) {
+  return group("grid",...items.map(({key,details})=>{
+    const box=group("pad",pair("Révision",details.revision),pair("Minutes saines conservées",details.counts.healthy || 0),
+      pair("Exclues",details.counts.excluded || 0),pair("Propositions",details.feedback.length));
+    if (!details.recent.length) box.append(empty("Première fenêtre à la prochaine minute complète."));
+    for(const item of details.recent.slice(0,6)) {
+      const w=item.window,comparison=item.comparison;
+      const waiting=details.review_queue.find(x=>x.ref===item.ref);
+      const title=`${w.service} · ${stamp(w.start)} · ${comparison.support} références`;
+      const control=btn(title,()=>{
+        const content=[pair("Service",w.service),pair("Mesures",w.count),pair("Régime",w.group),
+          pair("Révision observée",item.revision),pair("Support",comparison.support),
+          pair("Indice comportemental",comparison.advisory?"Oui":"Non"),
+          pair("Suggestion vérifiée antérieure",item.shadow.cause || "Aucune"),
+          el("p","Les indices restent en observation. Une minute ne doit être déclarée saine qu’après vérification indépendante.")];
+        if (w.exclusions.length) content.push(el("p","Exclusions : "+w.exclusions.join(", "),"notice"));
+        for (const [k,v] of Object.entries(w.values)) {
+          const band=comparison.bands[k];
+          const field=k==="status"?"error_rate":k;
+          content.push(pair(label(field),measure(field,v)+(band?` · médiane ${measure(field,band.median)} · limite ${measure(field,band.upper)}`:"")));
+        }
+        content.push(el("h3","Motifs masqués et nouveautés"),el("pre",JSON.stringify({motifs:w.templates,nouveautés:comparison.novelty},null,2)));
+        if(waiting?.phase==="pending"){
+          const actions=group("actions");
+          for (const [decision,text] of [["healthy","Valider comme saine"],["reject","Écarter"]]) {
+            const b=btn(text,()=>guarded(b,async()=>{
+              await api(`apps/${key}/review`,{ref:item.ref,decision});
+              $("dialog").close();state.lastDetail=0;render();
+            }),decision==="healthy"?"primary":"");
+            actions.append(b);
+          }
+          content.push(actions);
+        }
+        modal("Revue de la minute",...content);
+      },"link");
+      control.dataset.key=item.ref;
+      box.append(pair("",group("actions",control,status(waiting?.phase || "reviewed"))));
+    }
+    return panel(appName(key),box);
+  }));
+}
+function shopView() {
+  if (!state.data.shop_enabled) return panel("Connecteur V7",group("pad",el("p","Redémarrez le serveur avec --shop pour activer la lecture authentifiée du profil V7.")));
+  if (!state.shopToken) {
+    const form=el("form",null,"pad"),key=el("input"),login=el("button","Ouvrir la boutique","primary");
+    const field=el("label","Clé de lecture V7");
+    key.type="password";key.required=true;key.autocomplete="off";field.append(key);
+    form.append(field,login,el("p","La clé locale reste en mémoire jusqu’au rechargement ou à la déconnexion."));
+    form.onsubmit=async e=>{
+      e.preventDefault();login.disabled=true;
+      try {
+        const token=key.value.trim();
+        const info=await api("shop",null,"GET",token);
+        state.shopToken=token;state.shop=info;state.lastDetail=Date.now();
+        render();
+      } catch(err) {login.disabled=false;key.value="";form.querySelector("p").textContent=errorText(err);}
+    };
+    return panel("Profil V7 · accès local",form);
+  }
+  const info=state.shop;
+  const latest=info.latest;
+  const box=group("pad",btn("Déconnexion V7",()=>{state.shopToken="";state.shop=null;$("view").replaceChildren();render();}));
+  if(latest) {
+    box.append(pair("Dernière décision",instant(latest.tick)),status(latest.stale?"stale":"ok"),
+      pair("Profondeur de file",number(latest.depth)),pair("Âge de tête",number(latest.age)+" s"),
+      pair("P95 paiements",duration(latest.payment_p95)),pair("Erreurs",pct(latest.checkout_errors)),
+      pair("Prévision V7",latest.stale?"Périmée":latest.forecast?.warning?"Avertissement":latest.forecast?.value!=null?
+        `Score ${number(latest.forecast.value)}`:"Indisponible"));
+    for(const [k,v] of Object.entries(latest.quality)) box.append(pair(k,v));
+  } else box.append(empty("Pas de décision V7. Démarrez la boutique avec python -m lab7.stack up."));
+  const shadow=info.shadow;
+  const forecast=group("pad");
+  if(shadow?.status==="ready") {
+    const levels={unknown:"Données insuffisantes",healthy:"Normal",watch:"Surveillance",warning:"Avertissement",critical:"Imminent",confirmed:"Confirmé"};
+    const s=shadow.short;
+    forecast.append(pair("Décision",stamp(shadow.tick)),pair("File",levels[s.level] || s.level),
+      pair("Délai FIFO",s.eta_s==null?"Indisponible":number(s.eta_s)+" s"),
+      pair("Résorption spontanée",pct(s.clear_rate)),pair("Support historique",s.support),
+      pair("Prévision 5–10 min",shadow.early?.value==null?"Indisponible":
+        (shadow.early.warning?"Avertissement":"Score")+" · "+pct(shadow.early.value)));
+  } else {
+    forecast.append(el("p",shadow?.status==="loading"?"Chargement des modèles scellés…":
+      shadow?.status==="unavailable"?"Modèles V7.5.4 indisponibles. Vérifiez les études locales.":"En attente de mesures récentes de la boutique."));
+  }
+  const incidents = info.cases.map(item=>[item.name,status(item.state),instant(item.opened),
+    btn("Enquêter",()=>{
+      const engine=select(["nvidia","local","off"].map(k=>[k,label(k)]));engine.setAttribute("aria-label","Conseiller V7");
+      const content=el("pre","Analyse V8.2 sur la confirmation initiale.");
+      const b=btn("Analyser",()=>guarded(b,async token=>{
+        const report=await api("shop/"+item.uid,{provider:engine.value},"POST",state.shopToken);
+        if (token===state.modal) content.textContent=report.markdown;
+      }),"primary");
+      modal(item.name,group("toolbar",engine,b),content);
+    })]);
+  return group("",group("columns",panel("Mesures de la boutique",box),panel("Prévisions V7.5.4 · observation",forecast)),panel("Dossiers enregistrés",incidents.length ?
+    rows("Dossiers V7",["Incident","État","Ouverture",""],incidents):empty("Aucun incident V7 enregistré.")));
+}
+async function loadDetails() {
+  const page=state.page,revision=state.pageRevision;
+  if (state.detailsBusy || Date.now()-state.lastDetail<4000 && state.details) return;
+  state.detailsBusy=true;
+  try {
+    if(page==="shop") {
+      const key=state.shopToken;
+      const info=await api("shop",null,"GET",key);
+      if (key===state.shopToken && revision===state.pageRevision) state.shop=info;
+    } else {
+      const items=await Promise.all(chosen().map(async a=>page==="learning" ?
+        {key:a.key,details:await api(`apps/${a.key}/learning`)} : api("apps/"+a.key)));
+      if (revision===state.pageRevision) state.details=items;
+    }
+    if(revision===state.pageRevision) {state.lastDetail=Date.now();drawView();}
+  } catch(err) {
+    if (revision===state.pageRevision) replace($("view"),empty(errorText(err),btn("Réessayer",()=>loadDetails())));
+  } finally {state.detailsBusy=false;}
+}
+function drawView() {
+  const d=state.data,page=state.page,out=$("view");
+  if (page==="home" || page==="host") {
+    cards();hostCharts();
+    if (page==="home") {
+      $("appCount").textContent=d.apps.length;
+      replace($("appTable"),appsTable(d.apps.slice(0,5)));
+      replace($("logPreview"),logTable(d.logs.slice(0,6)));
+    } else {
+      replace(out,panel("Machine locale",group("pad",pair("Système",d.host.system),pair("Machine",d.host.name),
+        pair("Depuis le démarrage",range(d.at-d.host.boot)),pair("Collecte active depuis",range(d.at-d.started)))),
+        panel("Processus par mémoire résidente",rows("Processus",["Processus","PID","Mémoire"],
+          d.processes.map(p=>[p.name,p.pid,bytes(p.ram)]))));
+    }
+  } else if (page==="apps") {
+    replace(out,panel("Applications · "+d.apps.length,appsTable(d.apps)),
+      panel("Connecter une source",group("pad",el("p","Utilisez une sonde HTTP pour tester la disponibilité d’un serveur local. Pour suivre ses journaux et ses mesures internes, importez la documentation puis connectez le flux JSON dans sa fiche."),
+        group("actions",btn("Ajouter une application",register),link("Voir la carte","map")))));
+  } else if (page==="logs") {
+    const q=$("search").value.toLowerCase();
+    const filtered=d.logs.filter(r=>(!state.selected || state.selected===r.app) && (!$("level").value || $("level").value===r.level)
+      && `${r.service} ${r.message} ${r.trace || ""} ${appName(r.app)}`.toLowerCase().includes(q));
+    const list=panel(`Événements · ${filtered.length}`,logTable(filtered.slice(0,state.logsLimit)));
+    if (filtered.length>state.logsLimit) list.append(group("pad",btn("Afficher la suite",()=>{state.logsLimit+=60;drawView();})));
+    replace(out,list);
+  } else if (page==="predictions") {
+    const risks=d.forecasts.filter(f=>!state.selected || state.selected===f.app);
+    replace(out,panel("Franchissements possibles",risks.length?rows("Projections",["Application","Indicateur","Actuel","Seuil","Horizon","Estimation"],
+      risks.map(f=>[appName(f.app)+" · "+f.service,label(f.field),number(f.value),number(f.threshold),badge(f.band==="near"?"Proche":"Imminent","warn"),number(f.eta_s)+" s"])):
+      empty("Aucun franchissement projeté avec les mesures disponibles.",link("Examiner les courbes","live"))),
+      panel("Interprétation",group("pad",el("p","Projection linéaire locale des mesures instantanées, sur la dernière minute. Six points récents, une hausse en deux étapes et au moins la moitié du seuil sont requis. Une lacune interrompt le calcul. Cette estimation ne déclenche aucune action."),
+        pair("Limites du poste","CPU 90 % · RAM 90 % · disque 95 %"),link("Prévision dédiée de la boutique","shop"))));
+  } else if (page==="incidents" || page==="ai") {
+    const all=d.incidents.filter(c=>!state.selected||c.app===state.selected);
+    const open=all.filter(c=>!c.resolved),resolved=all.filter(c=>c.resolved);
+    replace(out,panel("En cours · "+open.length,incidentTable(open)),panel("Résolus · "+resolved.length,incidentTable(resolved)));
+  } else if(page==="shop") {
+    if (!state.shopToken && $("view").querySelector("form")) return;
+    replace(out,shopView());
+  } else if(!state.details) {
+    replace(out,empty("Lecture des données locales…"));
+  } else if(page==="live") {
+    replace(out,liveCharts(state.details));
+  } else if(page==="learning"){
+    replace(out,group("notice","Référence après 8 minutes saines validées par régime. Les écarts ne déclenchent pas d’incident."),
+      learning(state.details));
+  } else {
+    replace(out,group("grid",...state.details.map(a=>panel(a.name,group("pad",
+      ...(page==="map"?appMap(a.policy):contractView(a.policy)),group("actions",btn("Fiche de l’application",()=>openApp(a.key))))))));
+  }
+}
+function render() {
+  const d=state.data,page=state.page;
+  $("loading").hidden=true;
+  $("hostname").textContent=d.host.name;
+  $("os").textContent=d.host.system;
+  $("clock").textContent=stamp(d.at);
+  const count=d.incidents.filter(c=>!c.resolved).length;
+  for (const k of Object.keys(pages)) {
+    if (k===page) $("nav-"+k).setAttribute("aria-current","page");
+    else $("nav-"+k).removeAttribute("aria-current");
+  }
+  const marker=$("nav-incidents");
+  marker.querySelector(".badge")?.remove();
+  if(count) marker.append(el("span",count,"badge"));
+  $("overview").hidden=!["host","home"].includes(page);
+  $("overviewApps").hidden=$("overviewLogs").hidden=page!=="home";
+  $("view").hidden=page==="home";
+  $("filters").hidden=["home","host","apps","shop"].includes(page);
+  const filter=$("appFilter");
+  const options=[["","Toutes les applications"],...d.apps.map(a=>[a.key,a.name])];
+  if (["logs","incidents","ai","predictions"].includes(page)) options.push(["host","Machine locale"]);
+  if (!options.some(([k])=>k===state.selected)) state.selected="";
+  if (filter.dataset.options!==JSON.stringify(options)){
+    filter.replaceChildren(...options.map(([k,n])=>new Option(n,k)));
+    filter.dataset.options=JSON.stringify(options);
+  }
+  filter.value=state.selected;
+  drawView();
+  if (["map","knowledge","live","learning"].includes(page) || page==="shop" && state.shopToken && Date.now()-state.lastDetail>=5000) loadDetails();
+}
+async function refresh() {
+  if (state.loading || state.paused) return;
+  state.loading=true;
+  try {
+    const data=await api("live");
+    if(state.paused) return;
+    state.data=data;
+    const fresh=data.at-data.points.at(-1)?.at < 8;
+    $("live").textContent=fresh?"En direct":"En attente";
+    $("live").className="pill"+(fresh?"":" warn");
+    $("agent").textContent=fresh?"Agent connecté":"Collecte en attente";
+    $("agent").classList.toggle("offline",!fresh);
+    $("error").hidden=!Object.keys(data.warnings).length;
+    $("error").textContent=Object.entries(data.warnings).map(([k,v])=>appName(k)+" : "+v).join(" · ");
+    render();
+  } catch(err) {
+    $("live").textContent="Hors ligne";
+    $("live").className="pill error";
+    $("agent").textContent="Connexion interrompue";
+    $("agent").classList.add("offline");
+    $("error").hidden=false;
+    $("error").replaceChildren(el("span",errorText(err)),btn("Réessayer",refresh,"link"));
+    $("loading").hidden=true;
+    if (!(err instanceof TypeError)) console.error(err);
+  } finally {state.loading=false;}
+}
+$("appFilter").onchange=e=>navigate(state.page,e.target.value);
+$("search").oninput=$("level").onchange=()=>{state.logsLimit=60;drawView();};
+$("period").onchange=()=>{if(state.data) drawView();};
+$("add").onclick=register;
+$("closeDialog").onclick=()=>$("dialog").close();
+$("dialog").onclose=()=>{state.modal++;$("body").replaceChildren();};
+$("menuButton").onclick=()=>menu(true);
+$("hideNav").onclick=$("scrim").onclick=()=>{menu(false);$("menuButton").focus();};
+document.addEventListener("keydown",e=>{if(e.key==="Escape" && !$("dialog").open) menu(false);});
+$("navigation").onclick=()=>menu(false);
+$("pauseButton").onclick=()=>{
+  state.paused=!state.paused;
+  const b=$("pauseButton");
+  b.replaceChildren(icon(state.paused?"play":"pause"));
+  b.title=state.paused?"Reprendre l’affichage":"Suspendre l’affichage";
+  b.setAttribute("aria-label",b.title);
+  if(state.paused) {
+    $("live").textContent="En pause";
+    $("live").className="pill warn";
+  } else refresh();
+};
+window.addEventListener("hashchange",route);
+window.addEventListener("resize",()=>{if(state.data && ["host","home"].includes(state.page)) hostCharts();});
+navigation();
+route();
+refresh();
+setInterval(refresh,2000);
