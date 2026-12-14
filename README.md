@@ -6,6 +6,8 @@ With Python 3.13 and the root `requirements.txt` installed, run **`python -m ops
 
 [Live console guide](docs/live-monitoring.md) · [V9.1 operator workflows](docs/v91-operator.md) · [Investigation screenshot](docs/evidence/v91-investigation.png)
 
+**V9.1.3 · [Where incident guidance comes from](docs/v91-operator.md#v913--origine-des-explications).** Inspect the recorded measurements, original procedure, local diagnosis and proposed preventive option separately. Optional model suggestions and fallbacks are labelled. [Plan](docs/plans/v913-guidance.md).
+
 **V9.1.2 · [Incidents](http://127.0.0.1:8790/#incidents) and [model comparison](http://127.0.0.1:8790/#predictions//models).** Expand a row to follow detection through recovery. In Prévisions, compare the frozen V7 and V7.5 models on a common synthetic workload, separately from live signals and authenticated shop forecasts. [Plan](docs/plans/v912-incident-predictions.md) · [Screenshot](docs/evidence/v912-comparison.png).
 
 **[V9 · Adaptive prevention](docs/v9-prevention.md)** · [Protocol](docs/plans/v9-adaptive-prevention.md) · [Paired results](docs/evidence/v9-reserve01.json) · [Audit](docs/evidence/v9-audit.json). Open [Prévention](http://127.0.0.1:8790/#prevention) for read-only capacity estimates and [Laboratoire](http://127.0.0.1:8790/#lab) for qualification results. Run `python -m lab9.demo` for the [isolated FIFO lab](http://127.0.0.1:8793/#prevention), where an operator can authorize a temporary consumer, stop it and inspect reconciled outcomes. Operational execution is disabled.

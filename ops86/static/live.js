@@ -750,7 +750,7 @@ function preventionList(items,pending) {
     const basis=p.basis || item.investigation?.summary || `Projection : ${label(item.field)} à ${forecastMeasure(item,item.value)} · seuil ${forecastMeasure(item,item.threshold)}.`;
     const available=eligible(item) && state.online && !state.paused;
     const row=group("reportRow",group("toolbar",el("strong",targetName(item)),badge(pending&&!available?"Suspendu":label(p.state),pending?"warn":"neutral")),
-      el("small",`${item.field?"Prévision":"Incident"} · ${instant(p.created)}`),el("p",p.plan,"focus"));
+      el("small",`${item.field?"Prévision":"Incident"} · ${instant(p.created)}`),sourceTag("catalogue"),el("p",p.plan,"focus"));
     if(item.id===state.target) {
       row.classList.add("selectedPlan");
       row.tabIndex=-1;
@@ -762,7 +762,7 @@ function preventionList(items,pending) {
     }
     const freshness=item.review?.at?`Dernier signal concordant : ${instant(item.review.at)}`:"Aucun signal concordant récent.";
     row.append(el("p",available?freshness:freshness+" Approbation suspendue jusqu’à confirmation en direct.",available?"":"notice"),
-      el("p",basis),group("decision",pair("Objectif",p.benefit),pair("Risque",p.risk),pair("Vérification",p.verification)));
+      sourceTag("rules"),el("p",basis),group("decision",pair("Objectif envisagé",p.benefit),pair("Risque possible",p.risk),pair("Vérification",p.verification)));
     const actions=group("actions");
     if(item.investigation) actions.append(btn("Voir les preuves",()=>openCase(item.id),"link"));
     for (const [decision,text] of [["approved","Approuver le plan"],["declined","Refuser"]]) {
@@ -795,7 +795,7 @@ function evidenceLine(inquiry,ref,caption="") {
 }
 function caseFindings(c) {
   const inquiry=c.inquiry;
-  const box=group("findings",el("h3","Diagnostic croisé"),el("p",c.investigation.finding || c.investigation.summary),
+  const box=group("findings",el("h3","Diagnostic croisé"),sourceTag("rules"),el("p",c.investigation.finding || c.investigation.summary),
     el("h3","Hypothèses et contre-indices"));
   for (const h of inquiry.candidates) {
     const panel=el("details");
@@ -813,24 +813,18 @@ function caseFindings(c) {
   const agents=el("details");
   agents.append(el("summary",`Sources de l’enquête · ${Object.keys(inquiry.entries).length} éléments`));
   for (const [agent,refs] of Object.entries(inquiry.agents)) {
-    agents.append(el("h3",`${label(agent)} · ${refs.length}`));
+    const probe=agent==="documents" && c.provenance?.measurement==="probe";
+    agents.append(el("h3",`${probe?"Configuration de la sonde":label(agent)} · ${refs.length}`));
     if (!refs.length) agents.append(el("p","Aucun élément attribuable à la confirmation."));
     for (const ref of refs) {
       const entry=inquiry.entries[ref];
       const row=evidenceLine(inquiry,ref);
-      if (agent==="documents") row.append(el("pre",c.evidence.citations[entry.source].statement));
+      if (agent==="documents") row.append(el("pre",c.evidence.citations[entry.source]?.statement || "Passage non vérifiable."));
       agents.append(row);
     }
   }
-  box.append(agents,el("h3","Vérification prioritaire"),el("p",c.investigation.first));
-  for(const ref of inquiry.agents.documents) {
-    const entry=inquiry.entries[ref];
-    if(entry.signal!=="procedure") continue;
-    const quote=el("details");
-    quote.append(el("summary",`Procédure documentée · ${entry.service} [${ref}]`),
-      el("small",entry.text),el("pre",c.evidence.citations[entry.source].statement));
-    box.append(quote);
-  }
+  box.append(agents,el("h3","Vérification prioritaire"),adviceView(c));
+  for(const procedure of c.provenance?.procedures || []) box.append(procedureView(c,procedure));
   return box;
 }
 function evidenceChat(c) {
@@ -859,8 +853,16 @@ function evidenceChat(c) {
   clear.hidden=!turns.length;
   history.append(el("summary",`Échanges précédents · ${turns.length}`));
   for(const turn of turns) {
-    history.append(group("reply",el("strong",`${label(turn.topic)} · ${instant(turn.at)}`),
-      el("small",turn.status==="validated"?label(turn.provider)+(turn.elapsed_ms!=null?` · ${elapsed(turn.elapsed_ms)}`:""):"Règles locales"),el("div",turn.text)));
+    const row=group("reply",el("strong",`${label(turn.topic)} · ${instant(turn.at)}`),
+      sourceTag(turn.origins?.facts || "legacy"),el("div",turn.text));
+    for(const key of ["steps","interpretation","verification","recovery"]) {
+      if(turn[key]) row.append(sourceTag(turn.origins[key],turn.provider),
+        el("div",key==="steps"?turn.steps.join("\n"):turn[key]));
+    }
+    if(turn.origins && !["validated","local"].includes(turn.status))
+      row.append(el("small",`${label(turn.provider)} · repli local.`));
+    if(turn.elapsed_ms!=null) row.append(el("small","Délai du conseiller : "+elapsed(turn.elapsed_ms)));
+    history.append(row);
   }
   const examples=group("actions",...["Pourquoi cette alerte ?","Autres hypothèses ?","Contre-indices ?","Comment résoudre ?","Quel impact ?"].map(q=>
     btn(q,()=>ask(q))));
@@ -886,9 +888,10 @@ function evidenceChat(c) {
         clear.hidden=false;
         const response=group("reply",el("strong",a.topic==="impact"?"Impact mesuré":"Constat local"),el("div",a.facts || a.text));
         const generated=a.status==="validated";
+        for(const p of a.procedures || []) response.append(procedureView(c,p));
         if (a.interpretation && generated) {
           response.append(el("strong",`Impact possible · ${label(a.provider)} · ${elapsed(a.elapsed_ms)}`),
-            el("div",a.interpretation),el("strong","Pour vérifier l’impact réel"),el("div",a.verification));
+            el("div",a.interpretation),el("strong","Vérification proposée · "+label(a.provider)),el("div",a.verification));
         }
         if (!generated && a.status!=="local") {
           const reason=({missing_key:"clé absente",timeout:"délai dépassé",rejected:"réponse non conforme",
@@ -896,14 +899,14 @@ function evidenceChat(c) {
           response.append(el("small",`${label(a.provider)} : ${reason}. Réponse locale uniquement.`));
         } else if(a.topic==="impact" && !generated) response.append(el("small","Règles locales · sans inférence"));
         if (a.steps.length) {
-          const source=generated ? label(a.provider) : "Règles locales";
+          const source=generated ? label(a.provider)+(a.elapsed_ms!=null?` · ${elapsed(a.elapsed_ms)}`:"") : origins[a.origins?.steps] || "Règles locales";
           response.append(el("strong","Vérifications · "+source));
           if(a.anchor) response.append(evidenceLine(c.inquiry,a.anchor,"Point de départ"));
           const list=el("ol");
           for (const step of a.steps) list.append(el("li",step));
           response.append(list);
         }
-        if (a.recovery) response.append(el("strong","Suivi du rétablissement"),el("div",a.recovery));
+        if (a.recovery) response.append(el("strong","Suivi du rétablissement · règles locales"),el("div",a.recovery));
         if(a.references?.length) {
           const refs=el("details");
           refs.append(el("summary","Preuves · "+a.references.join(", ")));
@@ -911,8 +914,9 @@ function evidenceChat(c) {
           response.append(refs);
         }
         for (const doc of a.sources) {
+          if(a.procedures?.some(p=>p.key===doc.ref)) continue;
           const d=el("details");
-          d.append(el("summary",`${doc.file} · ${doc.locator}`),el("pre",doc.statement));
+          d.append(el("summary",`${origins[a.origins?.sources] || "Source"} · ${doc.file} · ${doc.locator}`),el("pre",doc.statement));
           response.append(d);
         }
         pending.replaceWith(response);
@@ -967,7 +971,8 @@ async function workspace(uid) {
     if (c.trace) parts.push(pair("Trace locale",c.trace));
     if (e.declared_path?.length) parts.push(pair("Chemin déclaré",e.declared_path.join(" → ")));
     parts.push(caseFindings(c));
-    if(c.proposal) parts.push(el("h3","Solution proposée"),el("p",c.proposal.plan));
+    if(c.proposal) parts.push(el("h3","Solution proposée · à vérifier"),planView(c));
+    if(c.resolved) parts.push(recoveryView(c));
     parts.push(incidentPrediction(c));
     const raw=el("details");
     raw.append(el("summary","Observations à la confirmation"));
@@ -980,7 +985,10 @@ async function workspace(uid) {
     }
     for(const edge of e.observed_links || []) raw.append(pair(`${edge.source} → ${edge.target}`,`${edge.count} trace(s) · contexte sur 5 min`));
     if (c.app==="host") raw.append(pair("Utilisation",percent(e.observed)),pair("Limite",percent(e.threshold)));
-    for(const [k,v] of Object.entries(e.latest_fields || {})) raw.append(pair(label(k),measure(k,v)));
+    for(const [k,v] of Object.entries(e.latest_fields || {})) {
+      if(k==="status" && item.detection?.probe_error) raw.append(pair("Erreur de la sonde",item.detection.probe_error));
+      else raw.append(pair(label(k),measure(k,v)));
+    }
     parts.push(raw);
     if (c.trace) {
       for (const related of state.data.incidents.filter(i=>i.id!==uid && i.app===c.app && i.trace===c.trace)) {
@@ -988,7 +996,7 @@ async function workspace(uid) {
       }
     }
     for(const v of Object.values(e.evidence || {})) {
-      raw.append(pair(`${v.service} · ${label(v.metric)}`,`${measure(v.metric,v.observed)} ${v.breach?v.comparator:"· limite"} ${measure(v.metric,v.threshold)}`));
+      raw.append(pair(`${v.service} · ${label(v.metric)}`,`${measure(v.metric,v.observed)} ${v.breach&&v.comparator?v.comparator:"· limite"} ${measure(v.metric,v.threshold)}`));
     }
     if (Object.keys(e.missing || {}).length) raw.append(el("p","Données manquantes : "+Object.values(e.missing).flat().join(", ")));
     const left=group("caseEvidence",panel("Diagnostic",group("pad",...parts)),panel("Chronologie",activityList(activity([item]),false)));

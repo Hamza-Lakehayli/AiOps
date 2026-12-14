@@ -22,6 +22,19 @@ Omettre `--shop` sans profil V7 et `--advisor nvidia` pour les analyses automati
 
 ## Explorer sans perdre le contexte
 
+### V9.1.3 · Origine des explications
+
+Dans [Incidents](http://127.0.0.1:8790/#incidents), déplier une ligne puis ouvrir **Preuves et questions**. Les étiquettes indiquent comment lire chaque passage :
+
+- **Mesure du poste**, **Configuration de la sonde** ou **Contrat de l’application** : comparer les observations de confirmation aux limites utilisées pour cet incident. Le fichier `http.md` est créé par la sonde ; il ne provient pas du client. Un échec de connexion ne constitue pas une réponse HTTP du serveur.
+- **Documentation importée** : **Lire le passage** ouvre l’extrait enregistré avec son fichier, son emplacement et sa référence. La console vérifie son empreinte. Pour proposer une procédure d’un autre service, il faut une dépendance établie sur la requête concernée. La citation atteste le contenu de la procédure, pas son efficacité.
+- **Règles locales** : le logiciel rapproche les faits et les hypothèses, y compris les contre-indices. **Catalogue local** : texte prédéfini choisi selon le signal. Dans **Solution proposée**, ouvrir **Pourquoi cette option ?** pour lire les éléments du dossier qui motivent son examen. Les critères de retour utilisent les comparateurs enregistrés : une alerte à `≥ 300 ms` exige un retour sous `300 ms` ; une alerte à `> 2 %` accepte `2 %`.
+- **Suggestion IA** : le conseiller peut sélectionner une priorité et formuler des contrôles distincts. Seule la partie produite par le modèle porte son nom. Le filtrage des réponses vérifie notamment le format, le vocabulaire et les références fournies ; il ne confirme ni la cause ni la solution. Si l’inférence échoue, le repli est indiqué. Les anciens échanges dont les parties ne sont pas identifiables restent signalés comme historiques.
+
+Exemple reproductible : lancer `python -m lab88.demo`, puis ouvrir le dossier **catalog** dans la [démo synthétique](http://127.0.0.1:8791/#incidents/catalog). Une requête de **455 ms** dépasse le seuil de **300 ms** ; l’attente de verrou de **245 ms** dépasse sa propre limite de **150 ms**. La procédure `catalog.md` invite à comparer ces durées. Le dossier ne désigne pas la transaction responsable. Une clôture ne démontre pas qu’un plan a été exécuté.
+
+Pour activer les suggestions automatiques locales sur les nouveaux incidents, démarrer Ollama avec `qwen3.5:4b` installé, puis lancer `python -m ops86.server --advisor local` (ajouter `--shop` si le profil est disponible). Sans `--advisor`, le diagnostic automatique utilise les règles locales. Le dialogue a son propre sélecteur.
+
 ### V9.1.2 · Incidents et comparaison des modèles
 
 Dans [Incidents](http://127.0.0.1:8790/#incidents), les alertes en cours précèdent les dossiers résolus. Filtrer par application ou par état. Cliquer sur une ligne, ou activer le bouton du signal avec Entrée ou Espace. Plusieurs dossiers peuvent rester dépliés pendant l’actualisation. La chronologie distingue l’heure de la première mesure défavorable de l’heure de confirmation et de la clôture. La durée de l’alerte n’est pas une mesure de l’indisponibilité client.

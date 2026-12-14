@@ -26,6 +26,7 @@ from ops88.reasoning import finding
 from ops9.shadow import Planner, pressure
 from .agent import Host, Inbox, endpoint, probe
 from .forecasts import Forecasts
+from .guidance import RECOVERY_COUNT, provenance
 from .investigate import analysis, observations
 from .operations import expire, prioritize, triage
 from .predictions import baseline, first_signal, incident_summary
@@ -191,8 +192,12 @@ class Monitor:
             public["detection"] = incident_summary(item)
             app = self.apps.get(item["app"])
             public["evidenceKind"] = "probe" if app and app.config["url"] else "event"
+            public["provenance"] = provenance(item,public["evidenceKind"]=="probe")
             last, streak = self.streaks.get((item["app"],item["service"]),(0,0))
-            public["healthy_streak"] = 3 if item["resolved"] else max(0,-streak) if 0<=now-last<=60 else 0
+            public["healthy_streak"] = (item.get("recovery",{}).get("consecutive") if item["resolved"]
+                                        else max(0,-streak) if 0<=now-last<=60 else 0)
+            if not item["resolved"]:
+                public["recovery_required"] = RECOVERY_COUNT
         return public
 
     def decide(self, uid, decision):
@@ -224,8 +229,12 @@ class Monitor:
                 raise ValueError("Conversation modifiée. Rouvrez le dossier.")
             turns = []
             if reply:
-                turn = {k:reply.get(k) for k in ("topic","subject","references","check","status","provider","elapsed_ms")}
-                turn.update(at=self.clock(),text=reply["text"][:3000])
+                turn = {k:reply.get(k) for k in ("topic","subject","references","check","status","provider","elapsed_ms","origins")}
+                # Retain section boundaries so local facts never inherit the model label.
+                turn.update(at=self.clock(),text=reply.get("facts",reply["text"])[:3000])
+                for field in ("steps","recovery","interpretation","verification"):
+                    if reply.get(field):
+                        turn[field] = reply[field]
                 turns = [*case.get("conversation",[])[-7:],turn]
             updated = dict(case,conversation=turns,revision=case.get("revision",0)+1)
             self.persist(updated)
@@ -306,6 +315,8 @@ class Monitor:
                         name=self.apps[app].config["name"] if app in self.apps else "Machine locale",
                          reason=reason, evidence=report, trace=log.get("trace"), authority=False)
             case["onset"] = self.onsets.pop(key,None)
+            if case["onset"]:
+                case["onset"]["recovery_required"] = RECOVERY_COUNT
             case["inquiry"] = coordinate(case,self.apps.get(app),span,self.host)
             case["evidence_at"] = self.clock()
             case["diagnostic"] = analysis(case)
@@ -323,7 +334,7 @@ class Monitor:
                 self.confirmations[case["id"]] = measured_at if measured_at is not None else report.get("at",now)
             else:
                 self.confirmations.pop(case["id"],None)
-            if streak <= -3:
+            if streak <= -RECOVERY_COUNT:
                 case["resolved"] = now
                 case["recovery"] = dict(at=at,observed=report.get("observed"),
                                         fields=report.get("latest_fields",{}),consecutive=-streak)

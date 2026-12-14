@@ -31,6 +31,7 @@ from ops87.onboard import compile_documents
 from ops87.otel import normalize
 from ops9.results import summary as prevention_summary
 from .agent import endpoint
+from .guidance import cited_case, provenance
 from .impact import evidence as impact_evidence
 from .investigate import analysis, answer, recommend
 from .monitor import Monitor, http_policy
@@ -281,11 +282,12 @@ def create_app(home=None, port=8790, *, profile=None, collect=True, advisor="off
     @app.get("/api/incidents/{uid}")
     def incident(uid: str):
         with monitor.lock:
-            item = case(uid)
+            item = cited_case(case(uid))
             source = monitor.apps.get(item["app"])
             probe = bool(source and source.config["url"])
             configured = bool(os.environ.get("NVIDIA_API_KEY","").strip())
             return dict(**item, analysis=analysis(item),
+                        provenance=provenance(item,probe),
                         impact_preview=impact_evidence(dict(item,probe=probe))[0],
                         chat_provider="local" if advisor=="local" or not configured else "nvidia",
                         nvidia_configured=configured,
@@ -308,7 +310,7 @@ def create_app(home=None, port=8790, *, profile=None, collect=True, advisor="off
     @app.post("/api/incidents/{uid}/ask")
     def ask(uid: str, data: Query):
         with monitor.lock:
-            item = dict(case(uid))
+            item = cited_case(case(uid))
             source = monitor.apps.get(item["app"])
             item["probe"] = bool(source and source.config["url"])
             if item["app"] == "host" and monitor.host.samples:

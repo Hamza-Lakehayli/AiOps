@@ -32,14 +32,15 @@ function activity(items) {
     }
     if(item.advisor_at) {
       const r=item.investigation;
-      add("advisor",item.advisor_at,label(r.provider),r.status==="validated"?"Vérifications validées":"Repli sur les règles locales");
+      add("advisor",item.advisor_at,label(r.provider),r.status==="validated"?"Suggestion retenue pour examen":
+        r.model_selected?"Priorité proposée par le modèle · vérification locale":"Repli sur les règles locales");
     }
     const p=item.proposal;
     if(p) {
-      add("plan",p.created,"Prévention","Plan proposé",planLink(item));
+      add("plan",p.created,"Prévention","Plan proposé · catalogue local",planLink(item));
       if(p.closed) add("plan",p.closed,"Prévention",label(p.state),planLink(item));
     }
-    add("recovery",item.resolved,"Rétablissement","Retour à la normale confirmé");
+    add("recovery",item.resolved,"Rétablissement",item.recovery?.consecutive?"Retour à la normale confirmé":"Clôture enregistrée");
   }
   return events.sort((a,b)=>b.at-a.at);
 }

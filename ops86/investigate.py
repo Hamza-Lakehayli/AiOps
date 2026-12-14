@@ -4,13 +4,16 @@ from datetime import datetime
 from difflib import get_close_matches
 import json
 import re
+from time import monotonic
 from unicodedata import normalize
 
 import httpx
 
-from ops8 import advisor, nvidia
+from ops8 import nvidia
 from ops88.agents import FOCUS
 from ops88.reasoning import comparison, finding, packet, recommend_local, references
+from . import advisor
+from .guidance import linked, procedures, verification
 from .impact import answer_impact
 
 CHECKS = {
@@ -166,7 +169,9 @@ def observations(case, topic):
             continue
         value = measurement(metric,item["observed"])
         limit = measurement(metric,item["threshold"])
-        lines.append(f"{item['service']} · {METRICS[metric]} : {value} (alerte si {item['comparator']} {limit}).")
+        comparator = item.get("comparator")
+        condition = f"alerte si {comparator} {limit}" if comparator else f"seuil : {limit}"
+        lines.append(f"{item['service']} · {METRICS[metric]} : {value} ({condition}).")
         refs.extend(item["documents"])
     db = facts.get("database")
     if db and db["lock_wait_ms"] is not None:
@@ -185,7 +190,7 @@ def observations(case, topic):
         lines.append("Ouverture : "+datetime.fromtimestamp(case["opened"]).strftime("%d/%m/%Y à %H:%M:%S")+".")
     if case.get("resolved") is not None:
         elapsed = round(case["resolved"]-case["opened"])
-        lines.append(f"Retour à la normale confirmé après {elapsed} s. Aucune correction précise n’est attestée par ce retour.")
+        lines.append(f"Alerte clôturée après {elapsed} s. Cette clôture ne prouve pas qu’une correction a été appliquée.")
     elif topic == "timeline":
         lines.append("Aucun retour à la normale confirmé.")
     if topic=="path":
@@ -201,7 +206,7 @@ def observations(case, topic):
                      "Les règles ne signalent pas de champ manquant. Cela ne valide pas la cause profonde.")
     if topic == "why" and not case.get("inquiry") and not (db and db["mechanism"]):
         lines.append("Ces observations ne suffisent pas à confirmer la cause profonde.")
-    refs.extend(s["document"] for s in facts.get("signatures",[]))
+    refs.extend(s["document"] for s in facts.get("signatures",[]) if s["service"]==service)
     citations = facts.get("citations",{})
     if topic == "docs":
         refs.extend(citations)
@@ -240,34 +245,27 @@ OBJECTS = {
 }
 
 
-def proposed_steps(provider, topic, focus, resolved, case=None):
+def proposed_steps(provider, topic, focus, resolved, case=None, subject=None):
     vocabulary = OBJECTS[focus]
     context = packet(case or {})
     eligible = []
     for h in context.get("hypotheses",[]):
-        if h["state"]=="unlinked":
+        if h["state"] not in ("supported","symptom"):
             continue
         if FOCUS[h["cause"]]==focus or (focus in ("cpu","ram","disk") and FOCUS[h["cause"]]=="host"):
-            eligible.extend(v["ref"] for v in h["support"]+h["contrary"])
+            eligible.extend(v["ref"] for v in h["support"] if not subject or
+                            case["inquiry"]["entries"][v["ref"]]["service"]==subject)
     prompt = (
-        'Tu es ingénieur de fiabilité. Propose deux contrôles précis en lecture seule pour le sujet indiqué. '
-        'Écris deux phrases courtes en français naturel et grammatical, avec articles et prépositions. '
-        'Exemple de style pour un autre sujet : {"steps":["Examiner les journaux du service pendant le pic.",'
-        '"Comparer la durée des appels avant et après le pic."]} '
-        'Réponds uniquement en JSON. Chaque phrase commence par un verbe à l’infinitif. '
-        'Une seule vérification par phrase, sans chiffre ni commande. Si le service est rétabli, '
-        'rechercher un risque de récidive. Ne pas affirmer de cause ni de mesure. '
-        'Utilise seulement le lexique fourni : un verbe initial, un ou deux termes du sujet et les mots '
-        'de liaison et de contexte utiles. Ne juxtapose jamais de mots clés. '
-        'Respecte la priorité fournie. Distingue indices et contre-indices des hypothèses fournies. '
-        'Ne suppose aucun changement de configuration ou déploiement.'
+        'Diagnostic en lecture seule. Réponds uniquement en JSON {"steps":["..."]}. '
+        'Un contrôle en français, douze mots maximum. Commence par Comparer, Vérifier ou Examiner. '
+        'Utilise les termes du sujet, sans chiffre ni commande. N’affirme aucune cause. '
+        'Si recovered, comparer avant et après le pic. Si ambiguous, distinguer les pistes.'
     )
     if eligible:
-        prompt += (' Ajoute une clé JSON "ref" à côté de "steps" avec un seul identifiant parmi '
-                   'les références admissibles. Choisis la mesure la plus utile pour distinguer les hypothèses.')
+        prompt += ' Ajoute une clé "ref" avec une seule référence admissible.'
     # No interpolation of case data, user text, document passages or client history.
     messages = [dict(role="system",content=prompt),dict(role="user",content=json.dumps(
-        dict(intent=topic, check=focus, recovered=resolved, verbes=VERBS, sujet=vocabulary, contexte=COMMON,
+        dict(intent=topic, check=focus, recovered=resolved, sujet=vocabulary,
              priorite={"cpu":"processus les plus consommateurs de CPU", "lock":"transaction bloquante",
                        "reachability":"port du serveur et réponse de la sonde"}.get(focus,focus),
              admissibles=eligible,**context),
@@ -298,26 +296,19 @@ def proposed_steps(provider, topic, focus, resolved, case=None):
 def recovery(case, focus):
     facts = case["evidence"]
     if case.get("resolved") is not None:
-        if case["app"] == "host" and case["service"] == "cpu":
-            return ("Cet épisode est clos. Pour limiter le risque de récidive, rapprocher l’heure du pic des tâches "
-                    "planifiées. Si plusieurs traitements se chevauchent, étudier leur décalage avec leur responsable.")
-        return "Pour prévenir une récidive, comparer la période de l’alerte à celle du retour à la normale avant d’envisager un changement."
-    if case["app"] == "host":
-        return f"Vérifier ensuite que {case['service'].upper()} reste sous {facts['threshold']:g} % pendant trois relevés consécutifs."
-    db = facts.get("database")
-    if focus == "lock" and db:
-        return (f"Si le blocage persiste, faire examiner la transaction bloquante par le responsable de la base. "
-                f"Vérifier ensuite une attente sous {db['limit_ms']:g} ms et trois requêtes consécutives dans les limites.")
-    criteria = []
-    for item in facts.get("evidence",{}).values():
-        if item["service"] == case["service"] and item["breach"]:
-            metric = item["metric"]
-            comparator = "<" if item["comparator"] == ">=" else "≤"
-            criteria.append(f"{METRICS[metric]} {comparator} {measurement(metric,item['threshold'])}")
-    if focus == "reachability":
-        criteria.append("réponse de la sonde HTTP sans erreur")
-    limits = " : "+", ".join(criteria) if criteria else " dans les limites du service"
-    return f"Pour confirmer le rétablissement, vérifier trois observations consécutives{limits}."
+        record = case.get("recovery",{})
+        opened = datetime.fromtimestamp(case["opened"]).strftime("%H:%M:%S")
+        closed = datetime.fromtimestamp(case["resolved"]).strftime("%H:%M:%S")
+        note = f"Pour étudier une récidive, comparer les relevés de {case['service']} à {opened} et à {closed}."
+        if record.get("observed") is not None and case["app"]=="host":
+            note += f" Dernière mesure à la clôture : {record['observed']:g} %."
+        return note
+    text = verification(case)
+    db = facts.get("database") or {}
+    if focus=="lock" and db.get("mechanism")=="relation_lock":
+        text += (f" Pour tester l’hypothèse du verrou, mesurer l’attente sur trois requêtes comparables "
+                 f"et la comparer au seuil de {db['limit_ms']:g} ms.")
+    return text
 
 
 def contextualize(case, question, topic):
@@ -355,8 +346,13 @@ def explain(case,topic,subject,selected):
             return "Référence absente de cette enquête.",[]
         return "\n".join(f"[{ref}] {entries[ref]['service']} · {entries[ref]['text']}" for ref in selected),selected
     if topic=="docs":
-        refs = [ref for ref in selected if ref in entries and entries[ref]["documents"]]
-        refs = refs or inquiry["agents"]["documents"]
+        citations = case["evidence"].get("citations",{})
+        def relevant(ref):
+            entry = entries.get(ref,{})
+            return ((not subject or entry.get("service")==subject)
+                    and any(key in citations for key in entry.get("documents",[])))
+        refs = [ref for ref in selected if relevant(ref)]
+        refs = refs or [ref for ref in inquiry["agents"]["documents"] if relevant(ref)]
         return ("Sources du dossier : "+", ".join(refs) if refs else "Aucun passage documentaire lié."),refs
     if topic in ("logs","infrastructure","path"):
         agent = "dependencies" if topic=="path" else topic
@@ -380,10 +376,7 @@ def explain(case,topic,subject,selected):
         if related:
             return comparison(inquiry,related)
     if topic in ("resolve","why","next"):
-        refs = [r for h in candidates[:3] for r in references(h)]
-        if topic in ("resolve","next"):
-            refs.extend(ref for ref,e in entries.items() if e["signal"]=="procedure" and
-                        (not subject or e["service"]==subject))
+        refs = [r for h in candidates[:3] if linked(case,h) for r in references(h)]
         lines = [finding(inquiry)]
         if candidates and candidates[0]["path"]:
             for ref in candidates[0]["path"]+candidates[0]["support"]:
@@ -396,7 +389,7 @@ def explain(case,topic,subject,selected):
     return "",[]
 
 
-def answer(case, question, provider="off", previous=None):
+def _answer(case, question, provider, previous):
     topic = intent(question)
     topic, subject, selected = contextualize(case,question,topic)
     if topic=="impact":
@@ -455,16 +448,45 @@ def answer(case, question, provider="off", previous=None):
         focus = case["service"]
     status, steps, citation = "local", [], None
     if provider != "off":
-        status, steps, citation = proposed_steps(provider,topic,focus,case.get("resolved") is not None,case)
+        started = monotonic()
+        status, steps, citation = proposed_steps(provider,topic,focus,case.get("resolved") is not None,case,
+                                                result["subject"])
+        result["elapsed_ms"] = round(1000*(monotonic()-started))
     if citation:
         result["references"] = list(dict.fromkeys([citation,*result["references"]]))
         result["anchor"] = citation
+    origin = "model"
     if not steps:
         specific = recommend_local(inquiry,check) if inquiry and (provider=="off" or check=="visibility") else None
         steps = [specific or CHECKS[check]]
-    result.update(check=check,status=status,steps=steps)
+        origin = "rules" if specific else "catalogue"
+    result.update(check=check,status=status,steps=steps,origins={"steps":origin})
     if topic in ("resolve","next"):
         result["recovery"] = recovery(case,focus)
     result["facts"] = text
     result["text"] = "\n".join([text,*steps,result.get("recovery","")]).strip()
     return result
+
+
+def answer(case, question, provider="off", previous=None):
+    reply = _answer(case,question,provider,previous)
+    origins = reply.setdefault("origins",{})
+    origins["facts"] = "rules"
+    if reply.get("interpretation"):
+        origins["interpretation"] = "model"
+        origins["verification"] = "model"
+    if reply.get("recovery"):
+        origins["recovery"] = "rules"
+    if reply["topic"] in ("resolve","next","docs"):
+        matches = procedures(case,reply.get("subject"))
+        if matches:
+            origins["procedures"] = "probe" if case.get("probe") else "document"
+            reply["procedures"] = matches
+            for match in matches:
+                if match["ref"] not in reply["references"]:
+                    reply["references"].append(match["ref"])
+                if not any(s["ref"]==match["key"] for s in reply["sources"]):
+                    reply["sources"].append(dict(ref=match["key"],**case["evidence"]["citations"][match["key"]]))
+    if reply["sources"]:
+        origins["sources"] = "probe" if case.get("probe") else "document"
+    return reply

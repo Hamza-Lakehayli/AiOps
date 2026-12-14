@@ -5,7 +5,7 @@ from .agent import covered
 
 
 def breaches(report, service):
-    return [{k:entry[k] for k in ("metric","observed","threshold","comparator","count")}
+    return [{k:entry.get(k) for k in ("metric","observed","threshold","comparator","count")}
             for entry in report.get("evidence",{}).values()
             if entry["service"]==service and entry["breach"]]
 
@@ -50,7 +50,8 @@ def incident_summary(item):
                       comparator=">=",count=1)]
     else:
         rules = breaches(report,item["service"])
-    return dict(rules=rules,code=next((s["code"] for s in report.get("signatures",[])
+    probe_error = item["reason"] if item["reason"] in ("Connexion impossible","Délai de connexion dépassé") else None
+    return dict(rules=rules,probe_error=probe_error,code=next((s["code"] for s in report.get("signatures",[])
                                      if s["service"]==item["service"]),None),
                 status=report.get("latest_fields",{}).get("status"))
 

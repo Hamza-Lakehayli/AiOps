@@ -5,10 +5,9 @@ import math
 import re
 from time import monotonic
 
-import httpx
-
 from ops88.agents import METRICS
 from ops88.reasoning import packet
+from .advisor import local as local_impact
 
 
 def number(value):
@@ -108,15 +107,6 @@ def validated(reply,scope):
     return reply["verification"].endswith("?") and bool(re.search(
         "journaux|requêtes|transactions|trafic|client|traces|utilisateur|sessions|logs|parcours",
         reply["verification"],re.I))
-
-
-def local_impact(messages):
-    body = dict(model="qwen3.5:4b",stream=False,think=False,format="json",messages=messages,
-                options=dict(temperature=0,num_predict=128))
-    with httpx.Client(trust_env=False,timeout=75) as client:
-        response = client.post("http://127.0.0.1:11434/api/chat",json=body)
-        response.raise_for_status()
-        return response.json()["message"]["content"]
 
 
 def answer_impact(case, provider, complete):

@@ -92,7 +92,9 @@ class ShopInvestigations:
                     return
             try:
                 report = run(self.home,uid,self.advisor)
-                result = dict(status="ready",markdown=render(report),check=report["follow_up"]["next_check"])
+                model = report.get("advisor",{})
+                result = dict(status="ready",markdown=render(report),check=report["follow_up"]["next_check"],
+                              ranking_status=model.get("status"),provider=model.get("provider"))
             except Exception:
                 result = dict(status="unavailable")
             with self.lock:

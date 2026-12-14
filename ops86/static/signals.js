@@ -160,13 +160,74 @@ function incidentPrediction(c) {
     for(const f of c.onset.projections) {
       box.append(el("p",`Projection linéaire · ${stamp(f.at)} · ${label(f.field)} : ${forecastMeasure({...f,app:c.app},f.value)} → ${forecastMeasure({...f,app:c.app},f.threshold)} en ${number(f.eta_s)} s.`));
     }
-    if(!c.onset.projections.length) box.append(el("p","Aucune projection linéaire active pour le signal observé."));
+    if(!c.onset.projections.length) box.append(el("p","Aucune projection linéaire concordante enregistrée avant ce signal."));
     for(const b of c.onset.baseline?.bands || []) {
       const key=b.field==="status"?"error_rate":b.field;
       box.append(el("p",`V8.5 · ${label(key)} : ${measure(key,b.value)} · limite apprise ${measure(key,b.upper)}.`));
     }
   }
-  box.append(el("small","Pas de score ML pour cette source. Les modèles de la boutique évaluent les retards de sa file."));
+  box.append(el("small","Aucun score de la boutique associé à ce dossier. Ces modèles ciblent les retards de la file de traitement."));
+  return box;
+}
+const origins={
+  host:"Mesure du poste",probe:"Configuration de la sonde",event:"Contrat de l’application",
+  document:"Documentation importée",rules:"Règles locales",catalogue:"Catalogue local",
+  legacy:"Rapport historique · attribution partielle",model:"Suggestion IA"
+};
+function sourceTag(origin,provider) {
+  const text=origin==="model"?`${origins.model} · ${label(provider)}`:origins[origin] || "Origine non enregistrée";
+  return el("small",text,"sourceTag "+(origin==="model"?"aiSource":""));
+}
+function adviceView(c) {
+  const report=c.investigation;
+  const box=group("adviceView");
+  const advice=c.provenance?.advice || [{origin:"legacy",text:report.first}];
+  for(const a of advice) {
+    box.append(sourceTag(a.origin,a.provider),el("p",(a.ref?`[${a.ref}] `:"")+a.text));
+  }
+  if(report.status==="pending") box.append(el("small","Analyse du conseiller en cours…"));
+  else if(report.status!=="local" && report.status!=="validated")
+    box.append(el("small",`${label(report.provider)} · ${report.status==="rejected"?"réponse rejetée":"conseil indisponible"} · repli local.`));
+  if(report.model_selected) box.append(el("small",`Ordre des contrôles proposé par ${label(report.provider)}.`));
+  return box;
+}
+function procedureView(c,procedure) {
+  const doc=c.evidence?.citations?.[procedure.key];
+  const origin=c.provenance.measurement==="probe"?"probe":"document";
+  const box=group("procedureView",sourceTag(origin),
+    el("small",`${procedure.service} · ${procedure.file} · ${procedure.locator} [${procedure.ref}]`));
+  if(doc) box.append(el("blockquote",doc.statement));
+  else box.append(link("Lire le passage",`incidents/${c.app}/${c.id}`));
+  return box;
+}
+function planView(c) {
+  const plan=c.proposal;
+  if(!plan) return el("p",c.investigation.verdict==="ambiguous"?
+    "Plusieurs pistes restent possibles. Aucune correction retenue.":"Aucune correction proposée pour ce signal.");
+  const box=group("planOption",sourceTag(c.provenance?.plan),el("p",plan.plan,"focus"));
+  if(plan.basis) {
+    const basis=el("details");
+    basis.append(el("summary","Pourquoi cette option ?"),sourceTag("rules"),el("p",plan.basis));
+    box.append(basis);
+  }
+  if(c.provenance?.criteria.length) box.append(el("p","Retour attendu · "+c.provenance.criteria.join(" ; ")));
+  box.append(el("small",`Plan : ${plan.state==="pending"&&!eligible(c)?"suspendu":label(plan.state)} · aucune exécution automatique.`));
+  return box;
+}
+function recoveryView(c) {
+  const box=group("incidentBlock",el("h3","Retour à la normale"));
+  if(c.resolved) {
+    const record=c.recovery;
+    if(record?.consecutive) box.append(sourceTag("rules"),el("p",`${countText(record.consecutive,"observation saine","observations saines")} consécutives à la clôture.`));
+    else box.append(el("p","Clôture enregistrée. Le détail des relevés de rétablissement n’a pas été conservé."));
+    if(record?.observed!=null) box.append(el("p",`Dernier relevé : ${percent(record.observed)}`));
+    if(record?.fields) box.append(el("p",Object.entries(record.fields).map(([k,v])=>`${label(k)} : ${measure(k,v)}`).join(" · ")));
+    box.append(el("small","Aucune correction n’est démontrée par la clôture seule."));
+  } else {
+    const required=c.recovery_required || c.onset?.recovery_required;
+    box.append(el("p",required?`${c.healthy_streak ?? 0}/${required} observations saines consécutives.`:"Rétablissement non confirmé."),
+      el("small","Une absence de données ne clôture pas l’incident."));
+  }
   return box;
 }
 function timeline(c,first,detected,resolved) {
@@ -178,35 +239,30 @@ function timeline(c,first,detected,resolved) {
 function incidentDetails(c) {
   const r=c.investigation,p=c.proposal,det=c.detection;
   const why=group("incidentBlock",el("h3","Comment et pourquoi ?"));
-  const limit=c.onset?.required || (c.app==="host"?3:2);
-  const source=c.app==="host"?"Agent du poste":c.evidenceKind==="probe"?"Sonde HTTP":"Règles documentées";
-  why.append(el("p",`${source} · ${limit} observations défavorables consécutives.`, "focus"));
+  const limit=c.onset?.required;
+  why.append(sourceTag(c.provenance?.measurement),
+    el("p",limit?`${limit} observations défavorables consécutives.`:"Nombre de signaux de confirmation non conservé.", "focus"));
   if(c.onset) {
     const delay=c.opened-c.onset.at;
     if(delay>=0) why.append(el("p",`Délai entre le premier signal et la détection : ${delay<1?"moins d’une seconde":elapsedTime(delay)}.`));
     if(c.onset.reason!==c.reason) why.append(el("p","Signal initial : "+label(c.onset.reason)));
   }
   if(det?.code) why.append(el("p","Code documenté : "+det.code));
-  if(det?.status!=null) why.append(el("p",`Dernier statut à la confirmation : HTTP ${det.status}.`));
+  if(det?.status!=null && !det.probe_error) why.append(el("p",`Dernier statut à la confirmation : HTTP ${det.status}.`));
+  if(det?.probe_error) why.append(el("p",`${det.probe_error} · aucune réponse HTTP reçue.`));
   for(const rule of det?.rules || []) {
     const format=v=>c.app==="host"?percent(v):rule.metric==="oldest_age"?`${number(v)} s`:measure(rule.metric,v);
-    why.append(el("p",`${label(rule.metric)} : ${format(rule.observed)} ${rule.comparator===">="?"≥":rule.comparator} ${format(rule.threshold)}${rule.count>1?` · ${countText(rule.count,"mesure")}`:""}`));
+    const comparator=rule.comparator===">="?"≥":rule.comparator || "· limite";
+    why.append(el("p",`${label(rule.metric)} : ${format(rule.observed)} ${comparator} ${format(rule.threshold)}${rule.count>1?` · ${countText(rule.count,"mesure")}`:""}`));
   }
-  why.append(el("p",r.finding || r.summary));
-  const action=group("incidentBlock",el("h3","Solution proposée"),
-    el("p",p?.plan || (r.verdict==="ambiguous"?"Aucune correction retenue : plusieurs pistes restent possibles.":"Aucune correction validée pour ce signal."),"focus"),
-    el("p",r.first),el("small",r.status==="validated"?`Conseiller : ${label(r.provider)}`:
-      r.status==="pending"?"Priorisation en cours…":r.status==="local"?"Règles locales":"Repli sur les règles locales"));
-  if(p) action.append(el("p",`Plan : ${p.state==="pending"&&!eligible(c)?"suspendu":label(p.state)} · aucune exécution automatique.`));
-  const recovery=group("incidentBlock",el("h3","Retour à la normale"));
-  recovery.append(el("p",c.resolved?"Trois observations saines consécutives ont clôturé l’alerte. La cause du retour à la normale n’est pas établie.":
-    `${c.healthy_streak || 0}/3 observations saines consécutives. Une absence de données ne clôture pas l’incident.`));
-  if(c.recovery?.observed!=null) recovery.append(el("p",`Dernier relevé : ${percent(c.recovery.observed)}`));
-  if(c.recovery?.fields) recovery.append(el("p",Object.entries(c.recovery.fields).map(([k,v])=>`${label(k)} : ${measure(k,v)}`).join(" · ")));
+  why.append(sourceTag("rules"),el("p",r.finding || r.summary));
+  const action=group("incidentBlock",el("h3","Vérification prioritaire"),adviceView(c));
+  for(const procedure of c.provenance?.procedures || []) action.append(procedureView(c,procedure));
+  action.append(el("h3","Solution proposée · à vérifier"),planView(c));
   const actions=group("actions",link("Preuves et questions",`incidents/${c.app}/${c.id}`),
     link("Logs associés",`logs/${c.app}/${c.trace || c.service}`),link("Prévisions de la source","predictions/"+c.app));
   if(p) actions.append(link(p.state==="pending"?(eligible(c)?"Examiner le plan":"Plan suspendu"):"Décision du plan",planLink(c)));
-  return group("incidentBody",timeline(c,c.onset?.at,c.opened,c.resolved),group("incidentGrid",why,action,incidentPrediction(c),recovery),actions);
+  return group("incidentBody",timeline(c,c.onset?.at,c.opened,c.resolved),group("incidentGrid",why,action,incidentPrediction(c),recoveryView(c)),actions);
 }
 function shopDetails(c) {
   const d=c.detection,report=c.report;
@@ -215,12 +271,17 @@ function shopDetails(c) {
     const latency=c.family==="checkout_latency";
     const value=latency?duration(d.value):pct(d.value);
     const limit=latency?"1 000 ms":c.family==="checkout_errors"?"2 %":"5 %";
-    box.append(el("h3","Détection V7"),el("p",`${c.name} : ${value} · seuil ${limit} · ${d.count} observations.`),
-      el("p",`Dépassement continu pendant ${c.family==="fulfilment_delay"?60:30} s. Le rétablissement exige 120 s sous le seuil.`));
+    box.append(el("h3","Détection V7"),sourceTag("rules"),el("p",`${c.name} : ${value} · seuil ${limit} · ${d.count} observations.`),
+      el("p",`Confirmation après ${c.family==="fulfilment_delay"?60:30} s de dépassement continu. Rétablissement après 120 s au seuil ou en dessous.`));
   }
   box.append(el("h3","Prévision à 5–10 minutes"),el("p",c.family==="fulfilment_delay"?recordedScore(c.forecast):
-    "La prévision de retard de file ne s’applique pas à ce type d’incident."),el("h3","Vérification proposée"),
-    el("p",report?.check || (report?.status==="pending"?"Analyse en cours…":"Aucune procédure disponible.")));
+    "La prévision de retard de file ne s’applique pas à ce type d’incident."),el("h3","Vérification proposée"));
+  if(report?.check) {
+    box.append(sourceTag("catalogue"),el("p",report.check));
+    if(report.ranking_status==="validated") box.append(el("small",`Classement des pistes : ${label(report.provider)}.`));
+    else if(report.ranking_status && report.ranking_status!=="disabled")
+      box.append(el("small",`${label(report.provider)} · repli sur le classement local.`));
+  } else box.append(el("p",report?.status==="pending"?"Analyse en cours…":"Aucune procédure disponible."));
   if(report?.status==="ready") box.append(btn("Lire le rapport",()=>modal(c.name,el("pre",report.markdown))));
   if(c.comparison) box.append(el("h3","Scores publiés à "+instant(c.comparison.published)),scoreTable(c.comparison.models));
   return box;

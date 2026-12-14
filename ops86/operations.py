@@ -1,6 +1,7 @@
 """Local incident triage and prevention review. Nothing here executes a plan."""
 
 from ops88.reasoning import diagnostic_plan, finding, recommend_local
+from .guidance import verification
 from .investigate import CHECKS, analysis, observations, proposed_steps, recommend
 
 
@@ -34,7 +35,7 @@ def proposal(kind, now, verification):
         return None
     plan, benefit, risk = PLANS[kind]
     return dict(kind=kind, plan=plan, benefit=benefit, risk=risk, verification=verification,
-                created=now, state="pending", authority=False)
+                origin="catalogue",created=now, state="pending", authority=False)
 
 
 def expire(item, now):
@@ -44,17 +45,19 @@ def expire(item, now):
 
 
 def triage(case, provider):
-    """Compute the report immediately; the optional advisor only reorders checks."""
+    """Compute the report and proposal before any optional model suggestion."""
     inquiry = case["inquiry"]
     checks = analysis(case)["choices"]
     supported = [h for h in inquiry["candidates"] if h["state"] in ("supported","symptom")]
     ranking = [dict(service=h["service"],cause=h["cause"]) for h in supported]
     report, _ = observations(case,"why")
     active = case["resolved"] is None
+    specific = recommend_local(inquiry,checks[0])
+    first = specific or CHECKS[checks[0]]
     case["investigation"] = dict(summary=report, ranking=ranking, checks=checks,
                                  specialists={k:len(v) for k,v in inquiry["agents"].items()},
                                  finding=finding(inquiry),verdict=inquiry["verdict"],
-                                 first=recommend_local(inquiry,checks[0]) or CHECKS[checks[0]],
+                                 first=first,advice=[dict(origin="rules" if specific else "catalogue",text=first)],
                                  provider=provider, status="pending" if active and provider!="off"
                                  else "local", authority=False)
     if active and inquiry["verdict"] not in ("ambiguous","insufficient"):
@@ -65,9 +68,7 @@ def triage(case, provider):
             kind = "latency" if "latency" in checks else None
         if kind == "host":
             kind = "cpu"
-        target = ("Trois relevés sous le seuil du poste." if case["app"]=="host" else
-                  "Trois observations consécutives dans les limites du service.")
-        case["proposal"] = proposal(kind,case["opened"],target)
+        case["proposal"] = proposal(kind,case["opened"],verification(case))
         if case["proposal"]:
             case["proposal"]["basis"] = diagnostic_plan(inquiry)
 
@@ -89,12 +90,12 @@ def prioritize(case):
         if focus == "host" and case["app"]=="host" and case["service"] in ("cpu","ram","disk"):
             focus = case["service"]
         status, steps, ref = proposed_steps(provider,"resolve",focus,False,case)
-        first = " ".join(steps) or recommend_local(case["inquiry"],checks[0]) or CHECKS[checks[0]]
-        if steps and report["verdict"]=="ambiguous":
-            first = report["first"]+" "+first
-        if ref:
-            first = f"[{ref}] {first}"
-        return dict(report,checks=checks,first=first,status=status)
+        specific = recommend_local(case["inquiry"],checks[0])
+        advice = [dict(origin="rules" if specific else "catalogue",text=specific or CHECKS[checks[0]])]
+        if steps:
+            advice.append(dict(origin="model",provider=provider,ref=ref,text=" ".join(steps)))
+        first = " ".join((f"[{a['ref']}] " if a.get("ref") else "")+a["text"] for a in advice)
+        return dict(report,checks=checks,first=first,advice=advice,status=status,model_selected=len(checks)>1)
     except Exception:
         # A disconnected advisor must not take down the collector or retry forever.
         return dict(report,status="unavailable")

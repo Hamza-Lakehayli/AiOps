@@ -444,6 +444,14 @@ dialog{overscroll-behavior:contain}
 .incidentBlock{padding-bottom:12px;border-bottom:1px solid var(--line)}
 .incidentBlock p,.incidentBlock small,.incidentBody>p{display:block;margin:6px 0;white-space:pre-line}
 .incidentBlock .focus{color:var(--ink);font-weight:600}
+.sourceTag,.incidentBlock .sourceTag{display:block;width:fit-content;margin:8px 0 4px;padding:3px 8px;font-size:.78rem;font-weight:600;
+  background:var(--soft);color:var(--muted);border-radius:6px}
+.sourceTag.aiSource{background:var(--mint);color:var(--teal)}
+.procedureView{border-left:3px solid var(--blue);padding-left:12px;margin:12px 0;overflow-wrap:anywhere}
+.procedureView small{display:block}
+.procedureView blockquote{margin:5px 0;white-space:pre-wrap;font-size:.9rem}
+.procedureView a{margin-top:6px}
+.adviceView p,.planOption p{margin:6px 0;color:var(--ink);overflow-wrap:anywhere}
 .incidentBody a{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;
   background:var(--soft);color:var(--blue);border-radius:8px}
 .incidentBody a:first-child{background:var(--blue);color:var(--paper)}
