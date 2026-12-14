@@ -245,7 +245,12 @@ OBJECTS = {
 }
 
 
-def proposed_steps(provider, topic, focus, resolved, case=None, subject=None):
+def proposed_steps(provider, topic, focus, resolved, case=None, subject=None, audit=None):
+    audit = audit if audit is not None else {}
+    def reject(reason):
+        audit["rejection"] = reason
+        return "rejected",[],None
+
     vocabulary = OBJECTS[focus]
     context = packet(case or {})
     eligible = []
@@ -270,25 +275,40 @@ def proposed_steps(provider, topic, focus, resolved, case=None, subject=None):
                        "reachability":"port du serveur et réponse de la sonde"}.get(focus,focus),
              admissibles=eligible,**context),
         ensure_ascii=False))]
+    if provider=="nvidia":
+        if not eligible:
+            audit.update(ranking_status="skipped",wording_status="local")
+            return "local",[],None
+        messages = [dict(role="system",content='Choose one supporting observation for the check. '
+                         'Return only JSON {"check":"exact check","ref":"eligible alias"}.'),
+                    dict(role="user",content=json.dumps(dict(check=focus,eligible=eligible,**context)))]
     status, reply = completion(provider, messages)
     if status != "connected":
+        audit["rejection"] = status if status in ("timeout","missing_key") else "transport"
         return status, [], None
+    if provider=="nvidia" and isinstance(reply,dict) and set(reply)=={"check","ref"}:
+        if reply["check"]!=focus or reply["ref"] not in eligible:
+            return reject("reference")
+        audit.update(ranking_status="validated",wording_status="local",model_selected=True)
+        return "validated",[],reply["ref"]
     if (not isinstance(reply,dict) or set(reply) not in ({"steps"},{"steps","ref"})
-            or not isinstance(reply["steps"],list) or "ref" in reply and reply["ref"] not in eligible):
-        return "rejected", [], None
+            or not isinstance(reply["steps"],list)):
+        return reject("shape")
     steps = reply["steps"]
     if not 1 <= len(steps) <= 2:
-        return "rejected", [], None
+        return reject("count")
+    if ("ref" in reply or provider=="nvidia" and eligible) and reply.get("ref") not in eligible:
+        return reject("reference")
     anchors = set(vocabulary.casefold().split())
     allowed = anchors.union(COMMON.split())
     validated = []
     for step in steps:
         if not isinstance(step,str) or not re.fullmatch(r"[A-Za-zÀ-ÿœŒ’' ,\-]{8,160}\.?",step):
-            return "rejected", [], None
+            return reject("shape")
         words = re.findall(r"[a-zà-ÿœ]+",step.casefold())
         if (len(words) < 3 or words[0] not in VERBS.casefold().split()
                 or not anchors.intersection(words) or not allowed.issuperset(words[1:])):
-            return "rejected", [], None
+            return reject("vocabulary")
         validated.append(step.rstrip(". ")+".")
     return "validated", list(dict.fromkeys(validated)), reply.get("ref")
 
@@ -450,14 +470,16 @@ def _answer(case, question, provider, previous):
     if provider != "off":
         started = monotonic()
         status, steps, citation = proposed_steps(provider,topic,focus,case.get("resolved") is not None,case,
-                                                result["subject"])
+                                                result["subject"],result)
         result["elapsed_ms"] = round(1000*(monotonic()-started))
+        result.setdefault("ranking_status",status if provider=="nvidia" and not steps else "skipped")
+        result.setdefault("wording_status","validated" if steps else "local")
     if citation:
         result["references"] = list(dict.fromkeys([citation,*result["references"]]))
         result["anchor"] = citation
     origin = "model"
     if not steps:
-        specific = recommend_local(inquiry,check) if inquiry and (provider=="off" or check=="visibility") else None
+        specific = recommend_local(inquiry,check) if inquiry and (status in ("local","validated") or check=="visibility") else None
         steps = [specific or CHECKS[check]]
         origin = "rules" if specific else "catalogue"
     result.update(check=check,status=status,steps=steps,origins={"steps":origin})

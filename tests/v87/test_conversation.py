@@ -20,7 +20,8 @@ def conversation(tmp_path):
 def test_typo_uses_selected_advisor_and_keeps_all_private_evidence_local(conversation,monkeypatch):
     client,path,case = conversation
     steps = ["Identifier les transactions bloquantes.", "Comparer la durée des attentes de verrou."]
-    model = Mock(return_value=("connected",json.dumps({"steps":steps})))
+    ref = next(k for k,e in case["inquiry"]["entries"].items() if e["signal"]=="relation_lock")
+    model = Mock(return_value=("connected",json.dumps({"steps":steps,"ref":ref})))
     monkeypatch.setattr(investigate.nvidia,"chat",model)
     question = "comment resourdre ?"
     result = client.post(path+"/ask",json=dict(question=question,provider="nvidia",previous="private-note")).json()
