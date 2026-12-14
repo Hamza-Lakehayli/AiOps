@@ -3,6 +3,7 @@ from copy import deepcopy
 import pytest
 
 from lab86 import score, study
+from lab86.inspect_trial import replay
 
 
 def fixture():
@@ -54,3 +55,16 @@ def test_rank_in_detector_time_and_keep_false_controls():
     summary = score.summary([row, score.classify(observed,"db_short",5.2)])
     assert summary["combined"]["false_windows"] == 1
     assert summary["combined"]["false_service_minutes"] == 3
+
+
+def test_inspector_separates_slow_sql_from_an_unproven_root_cause():
+    policy = study.compile_policy([study.DOC], study.NAMESPACE)
+    window = fixture()[1]
+    window["samples"][2]["metrics"]["db"]["duration_ms"] = 650
+    report = replay(policy, window["samples"], window["start"])
+    assert set(report["alerts"]) == {"db"}
+    db = report["alerts"]["db"]
+    assert db["mechanism"] is None
+    assert db["checks"][0]["threshold"] == 350
+    assert db["checks"][0]["sources"][0]["statement"] == "Request timeout: 350 ms"
+    assert not report["authority"]
