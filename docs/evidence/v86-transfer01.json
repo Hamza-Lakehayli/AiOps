@@ -1,0 +1,439 @@
+{
+  "accepted": 547,
+  "all_services": {
+    "cold": {
+      "abstained": 0,
+      "delays_s": [
+        0.7042,
+        2.5081,
+        0.777,
+        0.7278
+      ],
+      "false_service_minutes": 0,
+      "false_windows": 0,
+      "top1": 4,
+      "top3": 4
+    },
+    "combined": {
+      "abstained": 0,
+      "delays_s": [
+        0.7042,
+        2.5081,
+        0.777,
+        0.7278
+      ],
+      "false_service_minutes": 4,
+      "false_windows": 3,
+      "top1": 4,
+      "top3": 4
+    },
+    "control_service_minutes": 24,
+    "controls": 4,
+    "positive": 4
+  },
+  "application": "dockersamples/example-voting-app",
+  "application_windows": {
+    "cold": {
+      "abstained": 0,
+      "delays_s": [
+        0.7042,
+        2.5081,
+        0.7278
+      ],
+      "false_service_minutes": 0,
+      "false_windows": 0,
+      "top1": 3,
+      "top3": 3
+    },
+    "combined": {
+      "abstained": 0,
+      "delays_s": [
+        0.7042,
+        2.5081,
+        0.7278
+      ],
+      "false_service_minutes": 3,
+      "false_windows": 2,
+      "top1": 3,
+      "top3": 3
+    },
+    "control_service_minutes": 18,
+    "controls": 3,
+    "positive": 3
+  },
+  "authority": false,
+  "cache_hits": 288,
+  "cache_windows": {
+    "cold": {
+      "abstained": 0,
+      "delays_s": [
+        0.777
+      ],
+      "false_service_minutes": 0,
+      "false_windows": 0,
+      "top1": 1,
+      "top3": 1
+    },
+    "combined": {
+      "abstained": 0,
+      "delays_s": [
+        0.777
+      ],
+      "false_service_minutes": 1,
+      "false_windows": 1,
+      "top1": 1,
+      "top3": 1
+    },
+    "control_service_minutes": 6,
+    "controls": 1,
+    "positive": 1
+  },
+  "citations": 3138,
+  "collection": "a1541e8918341803b599602938c242e2964ddb37d66d071911a0c7a1e411f3ec",
+  "cost": {
+    "kind": "cost",
+    "probe_cpu_s": 3.187,
+    "probe_peak_kib": 47168
+  },
+  "decision": "hold",
+  "elapsed_s": 1136.45,
+  "events": 2592,
+  "initial": {
+    "auxiliary": false,
+    "cold": {
+      "delay_s": 0.7065,
+      "first": true,
+      "order": [
+        "db"
+      ],
+      "top3": true
+    },
+    "combined": {
+      "delay_s": 0.7065,
+      "first": true,
+      "order": [
+        "db"
+      ],
+      "top3": true
+    },
+    "control": false,
+    "learned_only": [],
+    "mechanisms": [],
+    "references": 177,
+    "support": {
+      "cache": 0,
+      "db": 0,
+      "redis": 0,
+      "result": 0,
+      "vote": 0,
+      "worker": 0
+    },
+    "target": "db",
+    "treatment": "db_long"
+  },
+  "measured_minutes": 18,
+  "prior_events": 0,
+  "protocol": "dba9c556c6e3d660fbbeecccd170b832bd3bd52d22cf74977af34b243d1395af",
+  "reasons": [
+    "limited_exposure",
+    "application_specific_adapter",
+    "no_distributed_trace_or_causal_labels",
+    "higher_false_alarm_cost",
+    "no_top1_gain"
+  ],
+  "reconciled": 547,
+  "replay_s": 3.0603,
+  "reviewed": {
+    "cache": 9,
+    "db": 9,
+    "redis": 9,
+    "result": 9,
+    "vote": 9,
+    "worker": 9
+  },
+  "revision": "1df1971b6b289f9686d14df900d28b141b495ba6",
+  "samples": 432,
+  "test": [
+    {
+      "auxiliary": false,
+      "cold": {
+        "delay_s": null,
+        "first": false,
+        "order": [],
+        "top3": false
+      },
+      "combined": {
+        "delay_s": 54.7998,
+        "first": true,
+        "order": [
+          "redis",
+          "vote"
+        ],
+        "top3": true
+      },
+      "control": true,
+      "learned_only": [
+        "redis",
+        "vote"
+      ],
+      "mechanisms": [],
+      "references": 173,
+      "support": {
+        "cache": 9,
+        "db": 9,
+        "redis": 9,
+        "result": 9,
+        "vote": 9,
+        "worker": 9
+      },
+      "target": "redis",
+      "treatment": "queue_short"
+    },
+    {
+      "auxiliary": false,
+      "cold": {
+        "delay_s": 0.7042,
+        "first": true,
+        "order": [
+          "db"
+        ],
+        "top3": true
+      },
+      "combined": {
+        "delay_s": 0.7042,
+        "first": true,
+        "order": [
+          "db"
+        ],
+        "top3": true
+      },
+      "control": false,
+      "learned_only": [
+        "db"
+      ],
+      "mechanisms": [],
+      "references": 177,
+      "support": {
+        "cache": 9,
+        "db": 9,
+        "redis": 9,
+        "result": 9,
+        "vote": 9,
+        "worker": 9
+      },
+      "target": "db",
+      "treatment": "db_long"
+    },
+    {
+      "auxiliary": true,
+      "cold": {
+        "delay_s": null,
+        "first": false,
+        "order": [],
+        "top3": false
+      },
+      "combined": {
+        "delay_s": 54.7998,
+        "first": true,
+        "order": [
+          "cache"
+        ],
+        "top3": true
+      },
+      "control": true,
+      "learned_only": [
+        "cache"
+      ],
+      "mechanisms": [],
+      "references": 173,
+      "support": {
+        "cache": 9,
+        "db": 9,
+        "redis": 9,
+        "result": 9,
+        "vote": 9,
+        "worker": 9
+      },
+      "target": "cache",
+      "treatment": "cache_short"
+    },
+    {
+      "auxiliary": false,
+      "cold": {
+        "delay_s": 2.5081,
+        "first": true,
+        "order": [
+          "worker"
+        ],
+        "top3": true
+      },
+      "combined": {
+        "delay_s": 2.5081,
+        "first": true,
+        "order": [
+          "worker"
+        ],
+        "top3": true
+      },
+      "control": false,
+      "learned_only": [
+        "worker"
+      ],
+      "mechanisms": [
+        "backlog"
+      ],
+      "references": 177,
+      "support": {
+        "cache": 9,
+        "db": 9,
+        "redis": 9,
+        "result": 9,
+        "vote": 9,
+        "worker": 9
+      },
+      "target": "worker",
+      "treatment": "burst_long"
+    },
+    {
+      "auxiliary": false,
+      "cold": {
+        "delay_s": null,
+        "first": false,
+        "order": [],
+        "top3": false
+      },
+      "combined": {
+        "delay_s": 54.7993,
+        "first": true,
+        "order": [
+          "db"
+        ],
+        "top3": true
+      },
+      "control": true,
+      "learned_only": [
+        "db"
+      ],
+      "mechanisms": [],
+      "references": 173,
+      "support": {
+        "cache": 9,
+        "db": 9,
+        "redis": 9,
+        "result": 9,
+        "vote": 9,
+        "worker": 9
+      },
+      "target": "db",
+      "treatment": "db_short"
+    },
+    {
+      "auxiliary": true,
+      "cold": {
+        "delay_s": 0.777,
+        "first": true,
+        "order": [
+          "cache"
+        ],
+        "top3": true
+      },
+      "combined": {
+        "delay_s": 0.777,
+        "first": true,
+        "order": [
+          "cache"
+        ],
+        "top3": true
+      },
+      "control": false,
+      "learned_only": [
+        "cache"
+      ],
+      "mechanisms": [],
+      "references": 177,
+      "support": {
+        "cache": 9,
+        "db": 9,
+        "redis": 9,
+        "result": 9,
+        "vote": 9,
+        "worker": 9
+      },
+      "target": "cache",
+      "treatment": "cache_long"
+    },
+    {
+      "auxiliary": false,
+      "cold": {
+        "delay_s": null,
+        "first": false,
+        "order": [],
+        "top3": false
+      },
+      "combined": {
+        "delay_s": null,
+        "first": false,
+        "order": [],
+        "top3": false
+      },
+      "control": true,
+      "learned_only": [],
+      "mechanisms": [],
+      "references": 173,
+      "support": {
+        "cache": 9,
+        "db": 9,
+        "redis": 9,
+        "result": 9,
+        "vote": 9,
+        "worker": 9
+      },
+      "target": "worker",
+      "treatment": "burst_short"
+    },
+    {
+      "auxiliary": false,
+      "cold": {
+        "delay_s": 0.7278,
+        "first": true,
+        "order": [
+          "redis",
+          "vote"
+        ],
+        "top3": true
+      },
+      "combined": {
+        "delay_s": 0.7278,
+        "first": true,
+        "order": [
+          "redis",
+          "vote"
+        ],
+        "top3": true
+      },
+      "control": false,
+      "learned_only": [
+        "redis",
+        "vote"
+      ],
+      "mechanisms": [],
+      "references": 181,
+      "support": {
+        "cache": 9,
+        "db": 9,
+        "redis": 9,
+        "result": 9,
+        "vote": 9,
+        "worker": 9
+      },
+      "target": "redis",
+      "treatment": "queue_long"
+    }
+  ],
+  "versions": {
+    "cache": "7.4.12",
+    "external_route": false,
+    "postgres": "17.12",
+    "redis": "7.4.12"
+  }
+}

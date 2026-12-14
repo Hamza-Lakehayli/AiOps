@@ -2,6 +2,31 @@
 
 [Protocole fixé avant collecte](plans/v86-transfer.md) · [Démarrage à froid](v84-zero-history.md) · [Apprentissage local](v85-learning.md) · [Feuille de route](ROADMAP.md)
 
+**Décision `transfer01` : `hold`.** Sans historique de l’application, V8.4 a signalé la bonne interface en premier lors des trois perturbations longues de l’application et du test de cache auxiliaire. L’ajout de V8.5 n’a amélioré ni le premier rang ni le délai. Il a signalé trois des quatre contrôles brefs. Conserver l’apprentissage en observation seule. [Bilan agrégé vérifié](evidence/v86-transfer01.json).
+
+## Résultats mesurés
+
+**Première minute, zéro historique.** Avant tout apprentissage, la lecture PostgreSQL a dépassé le délai documentaire de 350 ms. Le premier signal concernait `db` à 0,7065 s du début de la perturbation. La lecture lente constitue un symptôme ; le verrou exclusif n’est connu que du contrôleur. Ce premier essai est distinct des huit minutes de comparaison suivantes.
+
+**Apprentissage.** Chacune des six interfaces a fourni neuf fenêtres saines admissibles, soit 54 validations temporaires. Les huit fenêtres suivantes sont restées hors apprentissage. Les décisions documentaires de V8.4 ont été comparées événement par événement à celles restituées par V8.5. Les deux parcours sont identiques avant ajout des indications comportementales.
+
+| Perturbation longue | Premier signal dans les deux bras | Délai reconstitué | Contrôle bref : signaux V8.4 → avec V8.5 |
+|---|---|---:|---|
+| Verrou PostgreSQL | `db` | 0,7042 s | aucun → `db` |
+| Afflux de 110 votes supplémentaires | `worker` | 2,5081 s | aucun → aucun |
+| Pause du courtier Redis | `redis` puis `vote` | 0,7278 s | aucun → `redis`, `vote` |
+| Pause du cache auxiliaire | `cache` | 0,7770 s | aucun → `cache` |
+
+Sur les trois perturbations de l’application, la cible figure au premier rang et donc dans les trois premiers dans **3/3** cas pour chaque bras, sans abstention. Le cache auxiliaire ajoute séparément **1/1**. Le premier signal Redis précède le signal HTTP d’environ 1,5 ms seulement : ce classement temporel est sensible à l’ordonnancement. Il ne permet pas à lui seul de prouver la propagation d’une panne.
+
+Le seul mécanisme proposé par le moteur est l’accumulation de tâches (`backlog`). Au premier dépassement conjoint, la file comptait 88 votes et la tête attendait depuis 2,48 s. Le contrôleur avait injecté un afflux de demandes ; l’alerte ne démontre pas que le processus .NET était défaillant. Les trois autres signaux sont des dépassements de durée. Le banc n’a pas fourni de traces distribuées de bout en bout, de journaux applicatifs ni d’attentes SQL au moteur.
+
+**Coût des faux signaux.** Sur les contrôles propres à l’application, le système combiné a signalé 2/3 minutes contre 0/3 pour la référence ; sur le cache, 1/1 contre 0/1. Le total représente quatre couples service-minute signalés sur 24 sous contrôle, contre zéro à froid. Ces pauses brèves ont bien ralenti les sondes ; le protocole les classe comme contrôles qui ne justifient pas une alerte. Une seule répétition par couple ne mesure pas un taux de fausses alertes en entreprise.
+
+**Intégrité et coût.** Les 432 votes réguliers et 115 votes supplémentaires ont tous été retrouvés avec le bon choix, soit **547/547**. Les 18 minutes ont fourni 2 592 observations, 3 138 références documentaires vérifiées et 288 lectures en cache sur 432. La collecte complète avec préparation et arrêt a pris 1 136,45 s ; le rejeu initial a pris 3,06 s. La sonde a utilisé 3,187 s de CPU et atteint 47 168 Kio de mémoire résidente. PostgreSQL 17.12 et les deux Redis 7.4.12 étaient isolés du réseau externe pendant l’essai. Aucune action de remédiation n’a été exécutée.
+
+Le second rejeu et l’inspection indépendante des alertes ont confirmé l’ordre des services et les délais, sans dépassement antérieur aux injections. Sceau du bilan : `23d9e966d7282084b8c22b28ac356c33227df4ef8b0bf911d9b0dbee6408a77a`. SHA-256 du [fichier publié](evidence/v86-transfer01.json) : `e0551722b43b658e2c2f5e5252fd99f8ae73fcd9e46133c6b2809d107daab2b7`.
+
 ## Question de l’essai
 
 Les moteurs V8.4 et V8.5 peuvent-ils signaler une perturbation sur une application développée ailleurs, sans historique préalable et sans modifier leurs règles ? Le test porte sur la **localisation d’un symptôme**. Il ne qualifie ni l’origine exacte d’une panne ni l’efficacité d’une intervention.

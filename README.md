@@ -2,7 +2,7 @@
 
 **[Product roadmap: V7 → V10](docs/ROADMAP.md)** · Start with documentation, diagnose current telemetry locally, learn from verified experience, then qualify individual responses.
 
-**[V8.6 independent infrastructure lab](docs/v86-transfer.md)** · [Protocol](docs/plans/v86-transfer.md). With Docker Desktop running Linux containers, `python -m lab86.stack` exercises one real vote through the unmodified Docker Samples voting app, Redis, a .NET worker and PostgreSQL. The full study compares the frozen V8.4 and V8.5 monitors on matched observations. No hosted inference or historical log dataset is needed.
+**[V8.6 independent infrastructure lab](docs/v86-transfer.md)** · [Protocol](docs/plans/v86-transfer.md) · [Evidence](docs/evidence/v86-transfer01.json). All 547 votes reconciled. Cold monitoring flagged the target first in three application tests and one auxiliary cache test. Learning added false signals in three of four brief controls without improving localization. **Shadow only.** With Docker Desktop running Linux containers, `python -m lab86.stack` exercises one real vote through the unmodified Docker Samples app, Redis, a .NET worker and PostgreSQL.
 
 **[V8.5 continuous local learning](docs/v85-learning.md)** · [Plan](docs/plans/v85-continuous-learning.md) · [Evidence](docs/evidence/v85-learning01.json). Run `python -m lab85.demo` to watch a fresh monitor learn reviewed healthy ranges, flag a slowdown below a documented limit, match reviewed incidents and undo a label. **Shadow only:** the eight-hour contamination test passed, but benign drift and new log patterns produced too many false advisories. V8.4 remains the reference.
 
