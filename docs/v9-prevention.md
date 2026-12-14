@@ -42,7 +42,7 @@ L’estimation avant démarrage était de 38 retards sans intervention. Le chron
 python -m ops86.server --shop --advisor nvidia
 ```
 
-Dans [Prévention](http://127.0.0.1:8790/#prevention), la console présente les propositions existantes, les comparaisons de capacité admissibles et les résultats de qualification. Sans profil V7, omettre `--shop`. Une décision sur ce port ne crée ni consommateur ni permis. Les autres actions restent des recommandations à étudier.
+Dans [Prévention](http://127.0.0.1:8790/#prevention), la console présente les propositions existantes et les comparaisons de capacité admissibles. Les résultats de qualification sont dans [Laboratoire](http://127.0.0.1:8790/#lab). Sans profil V7, omettre `--shop`. Une décision sur ce port ne crée ni consommateur ni permis. Les autres actions restent des recommandations à étudier.
 
 Exemple de source : inscrire [renderer.md](../knowledge/cold-start/renderer.md) avec `studio/lab/export/renderer`. Envoyer les relevés courants à `POST /api/apps/renderer/events` avec les en-têtes `Content-Type: application/json` et `X-AiOps: live`, ou dans le fichier JSONL de l’application. Illustration de structure Python pour un consommateur supervisé :
 

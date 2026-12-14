@@ -4,9 +4,9 @@
 
 With Python 3.13 and the root `requirements.txt` installed, run **`python -m ops86.server`** and open **[http://127.0.0.1:8790/](http://127.0.0.1:8790/)**. The first screen shows actual CPU, memory, disk, network and local probe metrics. Use **Ajouter une application** to monitor a running HTTP server or upload documentation and connect logs. For authenticated V7 shop integration start with `--shop`.
 
-[Live console guide](docs/live-monitoring.md) · [Screenshot](docs/evidence/v866-live.png) · [V8.6.1–6 implementation plan](docs/plans/v86-live-product.md)
+[Live console guide](docs/live-monitoring.md) · [V9.1 operator workflows](docs/v91-operator.md) · [Investigation screenshot](docs/evidence/v91-investigation.png)
 
-**[V9 · Adaptive prevention](docs/v9-prevention.md)** · [Protocol](docs/plans/v9-adaptive-prevention.md) · [Paired results](docs/evidence/v9-reserve01.json) · [Audit](docs/evidence/v9-audit.json). Open [Prévention](http://127.0.0.1:8790/#prevention) for read-only capacity estimates and qualification results. Run `python -m lab9.demo` for the [isolated FIFO lab](http://127.0.0.1:8793/#prevention), where an operator can authorize a temporary consumer, stop it and inspect reconciled outcomes. Operational execution is disabled.
+**[V9 · Adaptive prevention](docs/v9-prevention.md)** · [Protocol](docs/plans/v9-adaptive-prevention.md) · [Paired results](docs/evidence/v9-reserve01.json) · [Audit](docs/evidence/v9-audit.json). Open [Prévention](http://127.0.0.1:8790/#prevention) for read-only capacity estimates and [Laboratoire](http://127.0.0.1:8790/#lab) for qualification results. Run `python -m lab9.demo` for the [isolated FIFO lab](http://127.0.0.1:8793/#prevention), where an operator can authorize a temporary consumer, stop it and inspect reconciled outcomes. Operational execution is disabled.
 
 **[V8.8 · Autonomous investigation](docs/v88-investigation.md)** · [Plan](docs/plans/v88-autonomous-investigation.md) · [Replay](docs/evidence/v88-generalize02-replay.json). Inspect supporting and contrary evidence from five local specialists. Run `python -m lab88.demo --advisor nvidia` for [nested calls](http://127.0.0.1:8791/#incidents/catalog) and [competing explanations](http://127.0.0.1:8791/#incidents/processing). Omit the advisor flag for offline automatic investigation.
 

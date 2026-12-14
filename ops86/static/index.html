@@ -6,6 +6,7 @@
   <title>AiOps · Supervision en direct</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="/static/live.css">
+  <script defer src="/static/operator.js"></script>
   <script defer src="/static/live.js"></script>
 </head>
 <body>
@@ -34,6 +35,9 @@
     <symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l14-8z"/></symbol>
     <symbol id="box" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M8 5l9 5"/></symbol>
     <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.8 14.4A9 9 0 0 1 9.6 3.2 9 9 0 1 0 20.8 14.4Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></symbol>
+    <symbol id="activity" viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h14"/><circle cx="8" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></symbol>
   </svg>
   <aside id="rail">
     <div class="logo"><svg aria-hidden="true"><use href="#pulse"/></svg>AiOps<button id="hideNav" aria-label="Fermer la navigation"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
@@ -49,6 +53,7 @@
       <div class="liveTools">
         <span id="live" class="pill neutral">Connexion</span>
         <time id="clock"></time>
+        <button id="themeButton" aria-label="Activer le mode sombre"><svg aria-hidden="true"><use href="#moon"/></svg></button>
         <button id="pauseButton" title="Suspendre l’affichage" aria-label="Suspendre l’affichage"><svg aria-hidden="true"><use href="#pause"/></svg></button>
       </div>
     </header>
@@ -64,7 +69,14 @@
       </div>
       <div id="error" role="alert" hidden></div>
       <section id="overview">
+        <div id="summary" class="cards"></div>
         <div id="attention"></div>
+        <section class="panel" id="overviewApps">
+          <div class="panelHead"><h2>Applications surveillées <span id="appCount" class="badge"></span></h2>
+            <a href="#apps">Tout voir <svg aria-hidden="true"><use href="#right"/></svg></a></div>
+          <div id="appTable"></div>
+        </section>
+        <div class="sectionTitle" id="infrastructureTitle"><h2>Infrastructure locale</h2></div>
         <div id="cards" class="cards"></div>
         <div class="charts">
           <section class="panel">
@@ -80,21 +92,29 @@
           <summary>Infrastructure · machine et processus</summary>
           <div id="machineReport"></div>
         </details>
-        <section class="panel" id="overviewApps">
-          <div class="panelHead"><h2>Applications surveillées <span id="appCount" class="badge"></span></h2>
-            <a href="#apps">Tout voir <svg aria-hidden="true"><use href="#right"/></svg></a></div>
-          <div id="appTable"></div>
-        </section>
         <section id="overviewLogs" class="panel"><div class="panelHead"><h2>Derniers événements</h2><a href="#logs">Explorer les logs <svg aria-hidden="true"><use href="#right"/></svg></a></div><div id="logPreview"></div></section>
       </section>
       <div id="filters" hidden>
         <select id="appFilter" aria-label="Application"></select>
         <input id="search" type="search" maxlength="100" placeholder="Message, trace ou service…" aria-label="Rechercher dans les logs">
+        <select id="logTime" aria-label="Période des logs" hidden>
+          <option value="0">Tous les logs récents</option><option value="60">1 minute</option><option value="300">5 minutes</option><option value="900">15 minutes</option>
+        </select>
+        <select id="outcome" aria-label="Issue de la prévision" hidden>
+          <option value="">Toutes les issues</option><option value="stable">Stabilisé</option>
+          <option value="eased">Baisse non confirmée</option><option value="crossed">Seuil atteint</option>
+          <option value="withdrawn">Projection retirée</option><option value="gap">Données insuffisantes</option>
+          <option value="restart">Collecte redémarrée</option>
+        </select>
+        <select id="activityType" aria-label="Étape de l’enquête" hidden>
+          <option value="">Toutes les étapes</option><option value="detection">Détection</option><option value="evidence">Analyse des preuves</option>
+          <option value="advisor">Conseiller</option><option value="plan">Prévention</option><option value="recovery">Rétablissement</option>
+        </select>
         <select id="level" aria-label="Niveau"><option value="">Tous niveaux</option><option value="info">Info</option><option value="warn">Attention</option><option value="error">Erreur</option></select>
       </div>
       <section id="view" hidden></section>
       <div id="loading" role="status">Lecture des mesures…</div>
-      <footer>AiOps · Observation locale <span>V9</span></footer>
+      <footer>AiOps · Observation locale <span>V9.1</span></footer>
     </main>
   </div>
   <dialog id="dialog" aria-labelledby="dialogTitle">

@@ -41,20 +41,23 @@ const labels = {
 };
 const label = key => labels[key] || key;
 const pages = {
-  home:["Vue d’ensemble","grid","Ressources de la machine et disponibilité des applications"],
+  home:["Vue d’ensemble","grid","Santé des applications, incidents et décisions en attente"],
   apps:["Applications","layers","Sondes locales et applications connectées par télémétrie"],
   live:["Suivi en direct","pulse","Latence mesurée et activité par application"],
   logs:["Logs en direct","logs","Événements récents, messages masqués et références de trace"],
-  map:["Carte des services","map","Architecture déclarée et appels observés sur les cinq dernières minutes"],
+  map:["Topologie","map","Architecture déclarée et appels observés sur les cinq dernières minutes"],
   incidents:["Incidents","incident","Diagnostic automatique, pistes classées et retours à la normale"],
   predictions:["Prévisions","trend","Projections expérimentales à trois minutes · observation seule"],
   prevention:["Prévention","spark","Décisions humaines sur les plans proposés · aucune exécution automatique"],
+  activity:["Activité des agents","activity","Étapes enregistrées pour chaque incident"],
   knowledge:["Connaissances","book","Services, objectifs documentés et signaux manquants"],
   learning:["Apprentissage","learn","Références locales et fenêtres en quarantaine · mode observation"],
-  shop:["Boutique V7","box","Mesures et enquêtes du profil V7 · accès authentifié"]
+  shop:["Boutique V7","box","Mesures et enquêtes du profil V7 · accès authentifié"],
+  lab:["Laboratoire","server","Exercices isolés et qualification des stratégies de prévention"]
 };
-const state = {data:null, paused:false, page:"home", loading:false, selected:"", logsLimit:60, shopToken:"",
-  modal:0, details:null, lastDetail:0, pageRevision:0, shop:null, detailsBusy:false};
+const state = {data:null, paused:false, page:"home", loading:false, selected:"", shopToken:"",
+  modal:0, details:null, lastDetail:0, pageRevision:0, shop:null, detailsBusy:false,
+  pageIndex:0, target:"", received:0, online:false};
 const el = (tag,text,cls) => {
   const item = document.createElement(tag);
   if (text != null) item.textContent = text;
@@ -121,6 +124,8 @@ function rows(title,heads,data) {
   scroll.setAttribute("role","region");
   scroll.setAttribute("aria-label",title);
   const table = el("table");
+  if (["Applications","Événements","Projections","Processus","Comparaison des trajectoires simulées"].includes(title)) table.className="responsiveRows";
+  if(title==="Événements") table.classList.add("logRows");
   const tr = table.createTHead().insertRow();
   heads.forEach(text => {
     const th = el("th",text);
@@ -132,6 +137,7 @@ function rows(title,heads,data) {
     const row = body.insertRow();
     for (const value of record) {
       const cell = row.insertCell();
+      cell.dataset.label=heads[cell.cellIndex];
       cell.append(value instanceof Node ? value : document.createTextNode(value ?? "—"));
     }
   }
@@ -201,28 +207,42 @@ function navigate(page,key="") {
 }
 function route() {
   if(location.hash==="#main") { $("main").focus();return; }
-  const [page,key] = location.hash.slice(1).split("/");
+  const [page,key,target] = location.hash.slice(1).split("/");
   state.page = page==="ai" ? "incidents" : Object.hasOwn(pages,page) ? page : "home";
   state.selected = key || "";
+  state.target=target || "";
+  state.pageIndex=0;
+  state.focusTarget=true;
+  state.workspace=null;
+  state.modal++;
+  if ($("dialog").open) $("dialog").close();
   state.details = null;
   state.pageRevision++;
-  state.logsLimit = 60;
-  $("search").value = $("level").value = "";
+  $("search").value = $("level").value = $("activityType").value = $("outcome").value = "";
+  $("logTime").value="0";
+  if(page==="logs" && target) $("search").value=target;
   $("title").textContent = $("page").textContent = pages[state.page][0];
   $("description").textContent = pages[state.page][2];
   $("overview").hidden = $("view").hidden = $("filters").hidden = true;
   $("loading").hidden = false;
   $("view").replaceChildren();
   $("period").hidden = !["home","live"].includes(state.page);
+  if(state.page==="home") $("infrastructureTitle").append($("period"));
+  else document.querySelector(".controls").prepend($("period"));
   if (page==="host") $("machineDetails").open=true;
-  $("search").hidden = $("level").hidden = state.page!=="logs";
+  $("search").hidden = !["logs","knowledge"].includes(state.page);
+  $("search").placeholder=state.page==="knowledge"?"Service, document ou règle…":"Message, trace ou service…";
+  $("search").setAttribute("aria-label",state.page==="knowledge"?"Rechercher dans les connaissances":"Rechercher dans les logs");
+  $("level").hidden = $("logTime").hidden = state.page!=="logs";
+  $("activityType").hidden=state.page!=="activity";
+  $("outcome").hidden=state.page!=="predictions";
   menu(false);
   window.scrollTo(0,0);
   if (state.data) render();
 }
 function navigation() {
   for (const [key,[name,id]] of Object.entries(pages)) {
-    const heading = {home:"Supervision",incidents:"Analyse",knowledge:"Intelligence",shop:"Connecteurs"}[key];
+    const heading = {home:"Supervision",incidents:"Opérations",knowledge:"Intelligence",shop:"Connecteurs",lab:"Développement"}[key];
     if (heading) $("navigation").append(el("h2",heading));
     const a = link(name,key);
     a.id = "nav-"+key;
@@ -231,10 +251,13 @@ function navigation() {
   }
 }
 function menu(open) {
+  const wasOpen=$("rail").classList.contains("open");
   $("rail").classList.toggle("open",open);
   $("scrim").hidden = !open;
   $("menuButton").setAttribute("aria-expanded",String(open));
   if (open) $("hideNav").focus();
+  document.querySelector(".work").inert=open;
+  if (!open && wasOpen) $("menuButton").focus();
 }
 function recent(points) {
   return points.filter(p => p.at > state.data.at-Number($("period").value));
@@ -266,7 +289,7 @@ function cards() {
       spark(history,cls==="rx"?"incoming":cls,cls));
   }));
 }
-function plot(root, points, fields, unit, floor=0) {
+function plot(root, points, fields, unit, floor=0, markers=[]) {
   const data = recent(points).filter(p=>fields.some(([key])=>p[key]!=null));
   if (!data.length) return root.replaceChildren(empty("En attente des premières mesures."));
   const w = Math.max(220,root.clientWidth), h = root.clientHeight || 220;
@@ -274,7 +297,7 @@ function plot(root, points, fields, unit, floor=0) {
   const max = Math.max(floor,...data.flatMap(p=>fields.map(([key])=>p[key]||0)));
   const scale = unit==="%" ? 100 : Math.max(1,Math.ceil(max*1.1));
   const end = state.data.at;
-  const begin = Math.min(end-10,Math.max(end-Number($("period").value),data[0].at));
+  const begin = end-Number($("period").value);
   const x = t=>left+(right-left)*(t-begin)/(end-begin);
   const y = n=>bottom-(bottom-top)*n/scale;
   const svg = svgEl("svg",{viewBox:`0 0 ${w} ${h}`,role:"img","aria-label":fields.map(([k])=>`${label(k)} : ${number(data.at(-1)[k])} ${unit}`).join(", ")});
@@ -314,6 +337,12 @@ function plot(root, points, fields, unit, floor=0) {
       svg.append(svgEl("circle",{cx:x(last.at),cy:y(last[key]),r:3.5,class:`dot ${cls}`}));
     }
   }
+  for (const c of markers) {
+    if(c.opened<begin || c.opened>end) continue;
+    const line=svgEl("line",{x1:x(c.opened),x2:x(c.opened),y1:top,y2:bottom,class:"incidentMark"});
+    const title=svgEl("title");title.textContent=`${stamp(c.opened)} · ${label(c.reason)}`;
+    line.append(title);svg.append(line);
+  }
   const tip = el("div",null,"tip");
   tip.hidden=true;
   root.replaceChildren(svg,tip);
@@ -351,14 +380,14 @@ function appsTable(apps) {
         btn("Détails",()=>openApp(a.key))];
     }));
 }
-function logTable(logs) {
+function logTable(logs,query="") {
   if (!logs.length) return empty("Aucun événement correspondant. Vérifiez les filtres ou la collecte.");
   return rows("Événements",["Heure","Niveau","Application","Service","Message","Durée",""],
     logs.map(r=>{
       const b=btn("Ouvrir",()=>openLog(r));
       b.dataset.key=r.id;
       return [el("span",stamp(r.at),"mono"),el("span",r.level==="error"?"ERREUR":label(r.level),"level "+r.level),
-        appName(r.app),r.service,el("span",r.message,"logLine"),duration(r.fields?.duration_ms),b];
+        appName(r.app),r.service,highlight(r.message,query),duration(r.fields?.duration_ms),b];
     }));
 }
 function openLog(r) {
@@ -574,7 +603,7 @@ function incidentTable(items) {
     const b=btn("Preuves et questions",()=>openCase(c.id));
     b.dataset.key=c.id;
     const actions=group("actions",b);
-    if(c.proposal?.state==="pending") actions.append(link("Examiner le plan","prevention/"+c.app));
+    if(c.proposal?.state==="pending") actions.append(link(eligible(c)?"Examiner le plan":"Plan suspendu",planLink(c)));
     const ranking=r.ranking.map(h=>`${label(h.cause)} · ${h.service}`).join("  /  ");
     const source=r.status==="pending"?"Priorisation en cours":r.status==="validated"?`Priorité · ${label(r.provider)}`:
       r.status==="local"?"Priorité locale":"Repli sur les règles locales";
@@ -728,13 +757,21 @@ function preventionList(items,pending) {
   return group("",...items.map(item=>{
     const p=item.proposal;
     const basis=p.basis || item.investigation?.summary || `Projection : ${label(item.field)} à ${forecastMeasure(item,item.value)} · seuil ${forecastMeasure(item,item.threshold)}.`;
-    const row=group("reportRow",group("toolbar",el("strong",targetName(item)),badge(label(p.state),pending?"warn":"neutral")),
+    const available=eligible(item) && state.online && !state.paused;
+    const row=group("reportRow",group("toolbar",el("strong",targetName(item)),badge(pending&&!available?"Suspendu":label(p.state),pending?"warn":"neutral")),
       el("small",`${item.field?"Prévision":"Incident"} · ${instant(p.created)}`),el("p",p.plan,"focus"));
+    if(item.id===state.target) {
+      row.classList.add("selectedPlan");
+      row.tabIndex=-1;
+      row.setAttribute("aria-label","Plan sélectionné : "+targetName(item));
+    }
     if (!pending) {
       row.append(el("small",`Clôture : ${instant(p.closed)} · aucune exécution`));
       return row;
     }
-    row.append(el("p",basis),group("decision",pair("Objectif",p.benefit),pair("Risque",p.risk),pair("Vérification",p.verification)));
+    const freshness=item.review?.at?`Dernier signal concordant : ${instant(item.review.at)}`:"Aucun signal concordant récent.";
+    row.append(el("p",available?freshness:freshness+" Approbation suspendue jusqu’à confirmation en direct.",available?"":"notice"),
+      el("p",basis),group("decision",pair("Objectif",p.benefit),pair("Risque",p.risk),pair("Vérification",p.verification)));
     const actions=group("actions");
     if(item.investigation) actions.append(btn("Voir les preuves",()=>openCase(item.id),"link"));
     for (const [decision,text] of [["approved","Approuver le plan"],["declined","Refuser"]]) {
@@ -748,9 +785,12 @@ function preventionList(items,pending) {
           render();
           await refresh();
         }),"primary");
-        modal(text,el("strong",targetName(item)),el("p",p.plan),el("p","Décision enregistrée sur ce poste. Aucune modification du service."),
+        modal(text,el("strong",targetName(item)),el("p",p.plan),el("p",freshness),el("p","La décision sera enregistrée sur ce poste. Le service ne sera pas modifié."),
           group("actions",confirm,btn("Annuler",()=>$("dialog").close())));
+        if (decision==="approved") confirm.dataset.approval=item.id;
       },decision==="approved"?"primary":"");
+      control.disabled=decision==="approved" && !available;
+      if(decision==="approved") control.classList.add("approval");
       control.dataset.key=item.id+decision;
       actions.append(control);
     }
@@ -884,14 +924,33 @@ function evidenceChat(c) {
     el("p","Seuls les thèmes, réponses et références des huit derniers échanges restent dans ce dossier. Le conseiller reçoit des catégories anonymisées."),
     ...(turns.length?[history]:[]),examples,chat,form,clear);
 }
-async function openCase(uid) {
-  const token=modal("Enquête",el("p","Lecture des preuves…"));
+function openCase(uid) {
+  const item=state.data.incidents.find(c=>c.id===uid);
+  if (!item) return modal("Incident",el("p","Ce dossier n’est plus disponible."));
+  location.hash=`incidents/${item.app}/${uid}`;
+}
+async function workspace(uid) {
+  const out=$("view"),revision=state.pageRevision;
+  const item=state.data.incidents.find(c=>c.id===uid && c.app===state.selected);
+  if(!item || !/^[a-f0-9]{32}$/.test(uid)) {
+    replace(out,empty("Ce dossier n’est plus disponible.",link("Tous les incidents","incidents")));
+    return;
+  }
+  const version=[uid,item.resolved,item.investigation.status,item.proposal?.state].join(":");
+  if(state.workspace===version) return;
+  state.workspace=version;
+  const previousChat=out.querySelector(".evidenceChat");
+  if(!previousChat) replace(out,empty("Lecture des preuves…"));
   try {
     const c=await api(`incidents/${uid}`);
-    if (state.modal!==token) return;
+    if (revision!==state.pageRevision || state.workspace!==version) return;
     const e=c.evidence;
-    const parts=[group("actions",status(c.resolved?"resolved":"open"),el("strong",`${c.name} / ${c.service}`)),
-      el("h3",label(c.reason)),pair("Confirmation",instant(c.opened))];
+    $("title").textContent=`${c.name} · ${c.service}`;
+    $("description").textContent="Dossier d’incident · "+label(c.reason);
+    const actions=group("toolbar",link("← Incidents","incidents/"+c.app),status(c.resolved?"resolved":"open"),
+      link("Logs associés","logs/"+c.app+"/"+(c.trace || c.service)));
+    if(c.proposal) actions.append(link("Plan de prévention",planLink(c)));
+    const parts=[pair("Confirmation",instant(c.opened))];
     if (c.resolved) parts.push(pair("Retour à la normale",instant(c.resolved)));
     if (c.trace) parts.push(pair("Trace locale",c.trace));
     if (e.declared_path?.length) parts.push(pair("Chemin déclaré",e.declared_path.join(" → ")));
@@ -918,9 +977,16 @@ async function openCase(uid) {
       raw.append(pair(`${v.service} · ${label(v.metric)}`,`${measure(v.metric,v.observed)} ${v.breach?v.comparator:"· limite"} ${measure(v.metric,v.threshold)}`));
     }
     if (Object.keys(e.missing || {}).length) raw.append(el("p","Données manquantes : "+Object.values(e.missing).flat().join(", ")));
-    parts.push(evidenceChat(c));
-    $("body").replaceChildren(...parts);
-  } catch(err) { if (state.modal===token) $("dialogError").textContent=errorText(err); }
+    const left=group("caseEvidence",panel("Diagnostic",group("pad",...parts)),panel("Chronologie",activityList(activity([item]),false)));
+    if(previousChat) {
+      out.querySelector(".caseEvidence").replaceWith(left);
+      out.querySelector(".toolbar").replaceWith(actions);
+    } else {
+      replace(out,actions,group("caseWorkspace",left,group("panel chatPane",evidenceChat(c))));
+    }
+  } catch(err) {
+    if (revision===state.pageRevision) replace(out,empty(errorText(err),btn("Réessayer",()=>{state.workspace=null;workspace(uid);})));
+  }
 }
 function liveCharts(details) {
   const charts=[];
@@ -929,13 +995,19 @@ function liveCharts(details) {
       const samples=app.samples.filter(s=>s.service===name);
       const service=state.data.apps.find(a=>a.key===app.key)?.services.find(s=>s.name===name);
       const values=Object.entries(service?.fields || {}).map(([k,v])=>pair(label(k),measure(k,v)));
-      const box=group("pad",el("p",app.url || name),...values);
-      const key=["duration_ms","queue_depth","cpu_ratio","db_wait_ms","db_used","oldest_age_s","status"].find(k=>samples.some(s=>s[k]!=null));
-      if(key) {
-        const plotEl=el("div",null,"plot");plotEl.id="plot-"+app.key+"-"+name;
-        box.append(el("h3",label(key)),plotEl);
-        requestAnimationFrame(()=>{if (plotEl.isConnected) plot(plotEl,samples,[[key,"cpu"]],key.endsWith("_ms")?"ms":"");});
-      } else box.append(empty("En attente de valeurs mesurées."));
+      const box=group("pad",group("toolbar",status(service?.status || "waiting"),
+        el("small",service?.at?`Dernier signal : ${instant(service.at)}`:"Aucun signal reçu")),...values);
+      const keys=["duration_ms","queue_depth","cpu_ratio","db_wait_ms","db_used","oldest_age_s","status"].filter(k=>samples.some(s=>s[k]!=null));
+      const markers=recent(state.data.incidents.filter(c=>c.app===app.key && c.service===name).map(c=>({...c,at:c.opened})));
+      for (const key of keys) {
+        const plotEl=el("div",null,"plot");plotEl.id=`plot-${app.key}-${name}-${key}`;
+        const series=key==="cpu_ratio"?samples.map(s=>s[key]==null?s:{...s,[key]:100*s[key]}):samples;
+        const unit=key.endsWith("_ms")?"ms":key==="cpu_ratio"?"%":key==="oldest_age_s"?"s":"";
+        box.append(el("h3",key==="cpu_ratio"?"CPU (%)":label(key)),plotEl);
+        requestAnimationFrame(()=>{if (plotEl.isConnected) plot(plotEl,series,[[key,"cpu"]],unit,0,markers);});
+      }
+      if(!keys.length) box.append(empty("En attente de valeurs mesurées."));
+      for(const c of markers) box.append(btn(`${stamp(c.opened)} · ${label(c.reason)}`,()=>openCase(c.id),"link"));
       box.append(btn("Explorer les logs",()=>navigate("logs",app.key)));
       charts.push(panel(app.name+" · "+name,box));
     }
@@ -950,7 +1022,7 @@ function learning(items) {
     for(const item of details.recent.slice(0,6)) {
       const w=item.window,comparison=item.comparison;
       const waiting=details.review_queue.find(x=>x.ref===item.ref);
-      const title=`${w.service} · ${stamp(w.start)} · ${comparison.support} références`;
+      const title=`${w.service} · ${stamp(w.start)} · ${comparison.support<8?`${comparison.support}/8 références`:countText(comparison.support,"référence")}`;
       const control=btn(title,()=>{
         const content=[pair("Service",w.service),pair("Mesures",w.count),pair("Régime",w.group),
           pair("Révision observée",item.revision),pair("Support",comparison.support),
@@ -1057,13 +1129,10 @@ function drawView() {
   const d=state.data,page=state.page,out=$("view");
   if (page==="home") {
     cards();hostCharts();
-    const decisions=proposals(d).filter(i=>i.proposal.state==="pending").length;
-    const open=d.incidents.filter(i=>!i.resolved);
-    replace($("attention"),...(open.length || decisions ? [group("attention",
-      link(`${open.length} incident(s) en cours · diagnostics automatiques`,"incidents"),
-      link(`${decisions} plan(s) à examiner`,"prevention"))]:[]));
+    overview(d);
     $("appCount").textContent=d.apps.length;
-    replace($("appTable"),appsTable(d.apps.slice(0,5)));
+    const order=["error","stale","partial","waiting","ok"];
+    replace($("appTable"),appsTable([...d.apps].sort((a,b)=>order.indexOf(appStatus(a))-order.indexOf(appStatus(b))).slice(0,5)));
     replace($("logPreview"),logTable(d.logs.slice(0,6)));
     replace($("machineReport"),group("columns",panel("Machine locale",group("pad",pair("Système",d.host.system),pair("Machine",d.host.name),
         pair("Depuis le démarrage",range(d.at-d.host.boot)),pair("Collecte active depuis",range(d.at-d.started)))),
@@ -1075,10 +1144,10 @@ function drawView() {
         group("actions",btn("Ajouter une application",register),link("Voir la carte","map")))));
   } else if (page==="logs") {
     const q=$("search").value.toLowerCase();
-    const filtered=d.logs.filter(r=>(!state.selected || state.selected===r.app) && (!$("level").value || $("level").value===r.level)
+    const seconds=Number($("logTime").value);
+    const filtered=d.logs.filter(r=>(!seconds || d.at-r.at<=seconds) && (!state.selected || state.selected===r.app) && (!$("level").value || $("level").value===r.level)
       && `${r.service} ${r.message} ${r.trace || ""} ${appName(r.app)}`.toLowerCase().includes(q));
-    const list=panel(`Événements · ${filtered.length}`,logTable(filtered.slice(0,state.logsLimit)));
-    if (filtered.length>state.logsLimit) list.append(group("pad",btn("Afficher la suite",()=>{state.logsLimit+=60;drawView();})));
+    const list=panel(`Événements · ${filtered.length}`,pager(filtered,items=>logTable(items,q),innerWidth<=860?10:25));
     replace(out,list);
   } else if (page==="predictions") {
     const risks=d.forecasts.filter(f=>!state.selected || state.selected===f.app);
@@ -1086,27 +1155,45 @@ function drawView() {
     replace(out,panel("Franchissements possibles",risks.length?rows("Projections",["Application","Indicateur","Actuel","Seuil","Horizon","Estimation"],
       risks.map(f=>[targetName(f),label(f.field),forecastMeasure(f,f.value),forecastMeasure(f,f.threshold),badge(label(f.band),"warn"),number(f.eta_s)+" s"])):
       empty("Aucun franchissement projeté avec les mesures disponibles.",link("Examiner les courbes","live"))),
-      panel("Historique des prévisions · "+history.length,forecastHistory(history)),
+      forecastPanel(history),
       panel("Interprétation",group("pad",el("p","Projection linéaire locale des mesures instantanées, sur la dernière minute. Six points récents, une hausse en deux étapes et au moins la moitié du seuil sont requis. Une lacune interrompt le calcul. Cette estimation ne déclenche aucune action."),
         pair("Limites du poste","CPU 90 % · RAM 90 % · disque 95 %"),link("Prévision dédiée de la boutique","shop"))));
+  } else if (page==="activity") {
+    const events=activity(d.incidents.filter(c=>!state.selected || c.app===state.selected))
+      .filter(e=>!$("activityType").value || e.kind===$("activityType").value);
+    replace(out,panel(`Chronologie · ${events.length}`,pager(events,items=>activityList(items),15)));
+  } else if(page==="lab") {
+    const results=d.qualification?[studyView(d.qualification)]:[empty("Aucun résultat de qualification disponible.")];
+    replace(out,d.sandbox?labView(d.sandbox):labEntry(),...results);
   } else if (page==="prevention") {
     const all=proposals(d).filter(i=>!state.selected||i.app===state.selected);
-    const plans=d.reserve_estimates.filter(i=>!state.selected||i.app===state.selected);
+    const plans=(d.reserve_estimates || []).filter(i=>!state.selected||i.app===state.selected);
     const pending=all.filter(i=>i.proposal.state==="pending"),history=all.filter(i=>i.proposal.state!=="pending");
-    const qualification=d.qualification?[studyView(d.qualification)]:[];
     if(d.sandbox) {
-      replace(out,labView(d.sandbox),...qualification);
+      replace(out,labView(d.sandbox));
     } else {
-      replace(out,...(plans.length?[reserveView(plans)]:[]),
-        panel("Décisions attendues · "+pending.length,preventionList(pending,true)),
-        ...qualification,labEntry(),
-        panel("Historique des décisions · "+history.length,preventionList(history,false)),
+      const selected=state.target && all.find(i=>i.id===state.target);
+      const archive=history.filter(i=>i!==selected);
+      const focused=state.target?[panel("Plan sélectionné",selected?preventionList([selected],selected.proposal.state==="pending"):
+        empty("Ce plan n’est plus disponible."),group("pad",link("Toutes les décisions","prevention/"+state.selected)))]:[];
+      const active=pending.filter(i=>i!==selected && eligible(i));
+      const suspended=pending.filter(i=>i!==selected && !eligible(i));
+      replace(out,...focused,...(plans.length?[reserveView(plans)]:[]),
+        ...(!state.target || active.length?[panel("Décisions attendues · "+active.length,preventionList(active,true))]:[]),
+        ...(suspended.length?[panel("Approbations suspendues · "+suspended.length,preventionList(suspended,true))]:[]),
+        panel("Historique des décisions · "+archive.length,pager(archive,items=>preventionList(items,false),6)),
       );
+      if(state.focusTarget && selected) {
+        state.focusTarget=false;
+        out.querySelector(".selectedPlan").focus({preventScroll:true});
+        out.querySelector(".selectedPlan").scrollIntoView({block:"nearest"});
+      }
     }
   } else if (page==="incidents") {
+    if(state.target) {workspace(state.target);return;}
     const all=d.incidents.filter(c=>!state.selected||c.app===state.selected);
     const open=all.filter(c=>!c.resolved),resolved=all.filter(c=>c.resolved);
-    replace(out,panel("En cours · "+open.length,incidentTable(open)),panel("Résolus · "+resolved.length,incidentTable(resolved)));
+    replace(out,panel("En cours · "+open.length,incidentTable(open)),panel("Résolus · "+resolved.length,pager(resolved,incidentTable,6)));
   } else if(page==="shop") {
     if (!state.shopToken && $("view").querySelector("form")) return;
     replace(out,shopView());
@@ -1114,12 +1201,19 @@ function drawView() {
     replace(out,empty("Lecture des données locales…"));
   } else if(page==="live") {
     replace(out,liveCharts(state.details));
+  } else if(page==="map") {
+    replace(out,group("grid topology",...state.details.map(serviceMap)));
   } else if(page==="learning"){
     replace(out,group("notice","Référence après 8 minutes saines validées par régime. Deux minutes consécutives sur la même mesure sont nécessaires pour un écart persistant. Aucune alerte automatique."),
       learning(state.details));
   } else {
-    replace(out,group("grid",...state.details.map(a=>panel(a.name,group("pad",
-      ...(page==="map"?appMap(a.policy,a.topology):contractView(a.policy)),group("actions",btn("Fiche de l’application",()=>openApp(a.key))))))));
+    const q=$("search").value.trim().toLocaleLowerCase("fr");
+    const documents=state.details.flatMap(a=>{
+      const entries=contractView(a.policy);
+      const matches=a.name.toLocaleLowerCase("fr").includes(q)?entries:entries.filter(node=>node.textContent.toLocaleLowerCase("fr").includes(q));
+      return matches.length?[panel(a.name,group("pad",...matches,group("actions",btn("Fiche de l’application",()=>openApp(a.key)))))]:[];
+    });
+    replace(out,documents.length?group("grid",...documents):empty("Aucun document ou contrôle correspondant."));
   }
 }
 function render() {
@@ -1133,59 +1227,82 @@ function render() {
     if (k===page) $("nav-"+k).setAttribute("aria-current","page");
     else $("nav-"+k).removeAttribute("aria-current");
   }
-  for(const [name,total] of [["incidents",count],["prevention",proposals(d).filter(i=>i.proposal.state==="pending").length]]) {
+  const decisionCount=d.sandbox?Number(d.sandbox.current?.state==="pending"):proposals(d).filter(eligible).length;
+  for(const [name,total] of [["incidents",count],["prevention",decisionCount]]) {
     const marker=$("nav-"+name);
     marker.querySelector(".badge")?.remove();
     if(total) marker.append(el("span",total,"badge"));
   }
   $("overview").hidden=page!=="home";
   $("view").hidden=page==="home";
-  $("filters").hidden=["home","apps","shop"].includes(page);
+  $("filters").hidden=["home","apps","shop","lab"].includes(page) || (page==="incidents" && Boolean(state.target));
   if(d.sandbox && page==="prevention") {
     $("filters").hidden=true;
     $("description").textContent="Essais isolés sur des tâches synthétiques · accord humain obligatoire";
   }
-  $("add").hidden=Boolean(d.sandbox && page==="prevention");
+  $("add").hidden=!["home","apps"].includes(page);
   const filter=$("appFilter");
   const options=[["","Toutes les applications"],...d.apps.map(a=>[a.key,a.name])];
-  if (["logs","incidents","prevention","predictions"].includes(page)) options.push(["host","Machine locale"]);
+  if (["logs","incidents","prevention","predictions","activity"].includes(page)) options.push(["host","Machine locale"]);
   if (!options.some(([k])=>k===state.selected)) state.selected="";
   if (filter.dataset.options!==JSON.stringify(options)){
     filter.replaceChildren(...options.map(([k,n])=>new Option(n,k)));
     filter.dataset.options=JSON.stringify(options);
   }
   filter.value=state.selected;
+  const confirm=$("dialog").querySelector("[data-approval]");
+  if(confirm) {
+    const item=proposals(d).find(i=>i.id===confirm.dataset.approval);
+    if(!item || !eligible(item) || state.paused || !state.online) {
+      confirm.disabled=true;
+      $("dialogError").textContent="La situation a changé. Fermez cette fenêtre et vérifiez les dernières mesures.";
+    }
+  }
   drawView();
   if (["map","knowledge","live","learning"].includes(page) || page==="shop" && state.shopToken && Date.now()-state.lastDetail>=5000) loadDetails();
 }
 async function refresh() {
   if (state.loading || state.paused) return;
   state.loading=true;
+  let received=false;
   try {
     const data=await api("live");
     if(state.paused) return;
+    received=true;
+    if (typeof overview!=="function" || !data || !["apps","incidents","points","forecasts","forecast_history","logs"].every(key=>Array.isArray(data[key]))) {
+      throw new Error("Version du serveur incompatible. Redémarrez le serveur puis actualisez la page.");
+    }
+    state.online=true;
+    state.received=Date.now();
     state.data=data;
     const fresh=data.at-data.points.at(-1)?.at < 8;
     $("live").textContent=fresh?"En direct":"En attente";
     $("live").className="pill"+(fresh?"":" warn");
     $("agent").textContent=fresh?"Agent connecté":"Collecte en attente";
     $("agent").classList.toggle("offline",!fresh);
-    $("error").hidden=!Object.keys(data.warnings).length;
-    $("error").textContent=Object.entries(data.warnings).map(([k,v])=>appName(k)+" : "+v).join(" · ");
+    const warnings=Object.entries(data.warnings).map(([k,v])=>appName(k)+" : "+v);
+    if(!Array.isArray(data.reserve_estimates)) warnings.push("Serveur antérieur à V9 : fonctions de prévention limitées. Redémarrez la console.");
+    $("error").hidden=!warnings.length;
+    $("error").textContent=warnings.join(" · ");
     render();
   } catch(err) {
-    $("live").textContent="Hors ligne";
+    state.online=false;
+    const network=!received && (err instanceof TypeError || err.name==="TimeoutError");
+    $("live").textContent=network?"Hors ligne":"Vue indisponible";
     $("live").className="pill error";
-    $("agent").textContent="Connexion interrompue";
+    $("agent").textContent=network?"Connexion interrompue":"Données incompatibles";
     $("agent").classList.add("offline");
     $("error").hidden=false;
-    $("error").replaceChildren(el("span",errorText(err)),btn("Réessayer",refresh,"link"));
+    const msg=received && err instanceof TypeError?"Erreur d’affichage. Vérifiez la version de la console.":errorText(err);
+    $("error").replaceChildren(el("span",msg),btn("Réessayer",refresh,"link"));
+    document.querySelectorAll("[data-approval],.approval").forEach(b=>b.disabled=true);
     $("loading").hidden=true;
-    if (!(err instanceof TypeError)) console.error(err);
+    if (received) console.error(err);
   } finally {state.loading=false;}
 }
 $("appFilter").onchange=e=>navigate(state.page,e.target.value);
-$("search").oninput=$("level").onchange=()=>{state.logsLimit=60;drawView();};
+$("search").oninput=$("level").onchange=$("logTime").onchange=()=>{state.pageIndex=0;if(state.data) drawView();};
+$("outcome").onchange=$("activityType").onchange=()=>{state.pageIndex=0;if(state.data) drawView();};
 $("period").onchange=()=>{if(state.data) drawView();};
 $("add").onclick=register;
 $("closeDialog").onclick=()=>$("dialog").close();
@@ -1203,10 +1320,29 @@ $("pauseButton").onclick=()=>{
   if(state.paused) {
     $("live").textContent="En pause";
     $("live").className="pill warn";
+    if(state.data) render();
   } else refresh();
 };
+function theme(dark) {
+  document.documentElement.dataset.theme=dark?"dark":"light";
+  const b=$("themeButton");
+  b.title=dark?"Activer le mode clair":"Activer le mode sombre";
+  b.setAttribute("aria-label",b.title);
+  b.replaceChildren(icon(dark?"sun":"moon"));
+}
+try {theme(localStorage.getItem("aiops-theme")==="dark");} catch {theme(false);}
+$("themeButton").onclick=()=>{
+  theme(document.documentElement.dataset.theme!=="dark");
+  try {localStorage.setItem("aiops-theme",document.documentElement.dataset.theme);} catch {}
+  if(state.data) drawView();
+};
 window.addEventListener("hashchange",route);
-window.addEventListener("resize",()=>{if(state.data && state.page==="home") hostCharts();});
+window.addEventListener("resize",()=>{
+  if(innerWidth>860 && $("rail").classList.contains("open")) menu(false);
+  if(!state.data) return;
+  if(state.page==="home") hostCharts();
+  if(["live","logs"].includes(state.page)) drawView();
+});
 navigation();
 route();
 refresh();

@@ -174,7 +174,7 @@ def create_app(home=None, port=8790, *, profile=None, collect=True, advisor="off
 
     @app.get("/static/{name}")
     def asset(name: str):
-        if name not in ("live.css","live.js"):
+        if name not in ("live.css","live.js","operator.js"):
             raise HTTPException(404)
         return FileResponse(STATIC/name)
 
@@ -279,8 +279,10 @@ def create_app(home=None, port=8790, *, profile=None, collect=True, advisor="off
 
     @app.get("/api/incidents/{uid}")
     def incident(uid: str):
-        item = case(uid)
-        return dict(**item, analysis=analysis(item))
+        with monitor.lock:
+            item = case(uid)
+            return dict(**item, analysis=analysis(item),
+                        review=monitor.review_state(item,monitor.clock()) if item.get("proposal") else None)
 
     @app.post("/api/prevention/{uid}")
     def decide(uid: str, data: Decision):

@@ -52,6 +52,7 @@ def triage(case, provider):
     report, _ = observations(case,"why")
     active = case["resolved"] is None
     case["investigation"] = dict(summary=report, ranking=ranking, checks=checks,
+                                 specialists={k:len(v) for k,v in inquiry["agents"].items()},
                                  finding=finding(inquiry),verdict=inquiry["verdict"],
                                  first=recommend_local(inquiry,checks[0]) or CHECKS[checks[0]],
                                  provider=provider, status="pending" if active and provider!="off"

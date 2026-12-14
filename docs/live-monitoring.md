@@ -1,4 +1,6 @@
-# V8.6.1–6 — Console de supervision en direct
+# Console de supervision en direct
+
+[V9.1 — Vue d’ensemble, activité et décisions](v91-operator.md) · [Plan de l’interface](plans/v91-operator-experience.md)
 
 [Plan](plans/v86-live-product.md) · [Feuille de route](ROADMAP.md) · [Contrat documentaire](v84-zero-history.md) · [Apprentissage local](v85-learning.md)
 
@@ -15,7 +17,7 @@ python -m ops86.server
 
 Ouvrir **[http://127.0.0.1:8790/](http://127.0.0.1:8790/)**. Après quelques secondes, les courbes montrent le poste courant et la table contient la sonde de santé de la console. Il n’est pas nécessaire de démarrer Kafka, la boutique, un modèle ou une base historique. Les autres lignes de la capture ont été ajoutées sur un poste où ces services étaient actifs.
 
-![Vue d’ensemble réelle du poste et de trois services HTTP](evidence/v866-live.png)
+[Capture de la première console de supervision V8.6.6](evidence/v866-live.png)
 
 La collecte fonctionne tant que le processus Python tourne, même si le navigateur est fermé. Le bouton pause suspend seulement l’affichage. `Ctrl+C` arrête la collecte. Les inscriptions, les incidents et les revues s’ouvrent à nouveau au démarrage. Les courbes et les événements récents repartent à vide. Les entrées **En attente**, **Données partielles** et **Sans signal** ne prouvent pas une bonne santé.
 
@@ -25,12 +27,14 @@ La collecte fonctionne tant que le processus Python tourne, même si le navigate
 |---|---|
 | Vue d’ensemble | Alertes et décisions attendues, CPU, RAM, disque, réseau, état des applications et dernières observations. Déplier **Infrastructure · machine et processus** pour le détail du poste et les 15 processus principaux par mémoire résidente. |
 | Applications | Source, dernier signal, mesures par minute, P95 et part des réponses 5xx reçues sur la dernière minute |
-| Suivi en direct | Derniers champs par service et courbe du premier indicateur disponible, avec sélection de l’application |
-| Logs en direct | Événements filtrables par niveau, application, service, motif et alias de trace ; lien vers le dossier associé |
-| Carte des services et connaissances | Versions, liens déclarés, limites, codes, procédures et passages d’origine du contrat importé |
+| Suivi en direct | Courbes des mesures disponibles, fenêtre commune, marqueurs d’incident et heure du dernier signal |
+| Logs en direct | Événements paginés, filtrables par période, niveau, application, service, motif et alias de trace ; lien vers le dossier associé |
+| Topologie et connaissances | Composants interactifs, versions, liens déclarés, limites, codes, procédures et passages d’origine du contrat importé |
 | Incidents | Diagnostic automatique à la confirmation, pistes classées, contrôles proposés, preuves, questions et rétablissements |
 | Prévisions | Tendances à trois minutes puis historique des épisodes et motif de clôture |
 | Prévention | Plans à approuver ou refuser, bénéfice attendu, risque, critère de vérification et décisions passées |
+| Activité des agents | Étapes enregistrées de la détection au rétablissement, filtrables par application et étape |
+| Laboratoire | Résultats expérimentaux et accès aux essais synthétiques isolés |
 | Apprentissage | Minutes récentes, admissibilité, révision, motifs masqués, écarts et références par régime |
 | Boutique V7 | Connecteur facultatif authentifié vers les mesures V7, prévisions V7.5.4 et enquêtes V8.2 du profil actif |
 

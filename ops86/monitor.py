@@ -117,6 +117,7 @@ class Monitor:
         self.logs = deque(maxlen=1500)
         self.incidents = {}
         self.active = {}
+        self.confirmations = {}
         self.streaks = {}
         self.warnings = {}
         self.started = self.clock()
@@ -161,11 +162,30 @@ class Monitor:
             with self.lock:
                 if not self.stop.is_set() and self.active.get((case["app"],case["service"])) is case:
                     case["investigation"] = report
+                    case["advisor_at"] = self.clock()
                     try:
                         self.persist(case)
                         self.warnings.pop("investigation",None)
                     except sqlite3.Error:
                         self.warnings["investigation"] = "Rapport disponible en mémoire, enregistrement impossible."
+
+    def review_state(self, item, now):
+        """Freshness of the supporting signal, not the console heartbeat."""
+        if "field" in item:
+            at, limit = item["at"], 10
+        else:
+            at = self.confirmations.get(item["id"])
+            app = self.apps.get(item["app"])
+            limit = 10 if not app or app.config["url"] else 60
+        valid = at is not None and 0 <= now-at <= limit
+        return dict(at=at,limit=limit,eligible=valid and item["proposal"]["state"]=="pending"
+                    and not item.get("resolved") and not item.get("outcome"))
+
+    def present(self, item, now):
+        public = {k:v for k,v in item.items() if k not in ("evidence","diagnostic","inquiry","conversation","revision")}
+        if item.get("proposal"):
+            public["review"] = self.review_state(item,now)
+        return public
 
     def decide(self, uid, decision):
         with self.lock:
@@ -176,8 +196,10 @@ class Monitor:
             review = item and item.get("proposal")
             if not review or review["state"] != "pending" or item.get("resolved") is not None:
                 raise ValueError("Proposition indisponible ou déjà traitée.")
-            if "field" in item and not 0 <= now-item["at"] <= 10:
-                raise ValueError("Prévision périmée.")
+            if decision not in ("approved","declined"):
+                raise ValueError("Décision inconnue.")
+            if decision=="approved" and not self.review_state(item,now)["eligible"]:
+                raise ValueError("Approbation suspendue : il manque un signal récent confirmant ce plan.")
             updated = dict(item,proposal=dict(review,state=decision,closed=now))
             if "field" in item:
                 self.forecasts.save([updated])
@@ -229,6 +251,9 @@ class Monitor:
                 db.execute("DELETE FROM forecasts WHERE app=?", (key,))
                 db.executemany("DELETE FROM cases WHERE id=?", [(i,) for i,c in self.incidents.items() if c["app"] == key])
             removed = self.apps.pop(key)
+            for i,c in self.incidents.items():
+                if c["app"]==key:
+                    self.confirmations.pop(i,None)
             self.logs = deque((r for r in self.logs if r["app"] != key), maxlen=1500)
             self.incidents = {i:c for i,c in self.incidents.items() if c["app"] != key}
             self.streaks = {k:v for k,v in self.streaks.items() if k[0] != key}
@@ -252,7 +277,7 @@ class Monitor:
                     db.execute("DELETE FROM cases WHERE id=?", (old,))
                     del self.incidents[old]
 
-    def detect(self, app, service, bad, reason, report, log, limit=2, span=None):
+    def detect(self, app, service, bad, reason, report, log, limit=2, span=None, measured_at=None):
         key = app, service
         now = self.clock()
         last, streak = self.streaks.get(key, (0, 0))
@@ -266,6 +291,7 @@ class Monitor:
                         name=self.apps[app].config["name"] if app in self.apps else "Machine locale",
                         reason=reason, evidence=report, trace=log.get("trace"), authority=False)
             case["inquiry"] = coordinate(case,self.apps.get(app),span,self.host)
+            case["evidence_at"] = self.clock()
             case["diagnostic"] = analysis(case)
             triage(case,self.advisor)
             self.active[key] = self.incidents[case["id"]] = case
@@ -274,6 +300,13 @@ class Monitor:
                 self.ready.set()
         if case:
             log["incident"] = case["id"]
+            # A new symptom, missing data or a healthy sample must not refresh an
+            # unrelated plan. Restart starts with no positive confirmations.
+            if (bad and reason==case["reason"] and
+                    report.get("database",{}).get("mechanism")==case["evidence"].get("database",{}).get("mechanism")):
+                self.confirmations[case["id"]] = measured_at if measured_at is not None else report.get("at",now)
+            else:
+                self.confirmations.pop(case["id"],None)
             if streak <= -3:
                 case["resolved"] = now
                 expire(case,now)
@@ -355,7 +388,8 @@ class Monitor:
                 topology = app.graph.snapshot(app.policy, self.clock())
                 snapshot["observed_links"] = [edge for edge in topology["links"]
                                               if service in (edge["source"], edge["target"])]
-            self.detect(app.key,service,True if bad else False if fresh else None, reason, snapshot, log,span=span)
+            self.detect(app.key,service,True if bad else False if fresh else None, reason, snapshot, log,
+                        span=span,measured_at=safe["at"])
             return cold
 
     def sample_host(self):
@@ -425,11 +459,10 @@ class Monitor:
             now = self.clock()
             return dict(at=now, started=self.started, host=self.host.info, points=list(self.host.samples),
                          processes=self.host.processes, warnings=dict(self.warnings), advisor=self.advisor,
-                         forecasts=[dict(f) for f in self.forecasts.active.values()],
+                         forecasts=[self.present(f,now) for f in self.forecasts.active.values()],
                          forecast_history=list(self.forecasts.history),
                          reserve_estimates=[dict(v,app=a.key) for a in self.apps.values()
                             for v in a.planner.visible(now) if (a.key,v["service"]) not in self.active],
                         apps=[a.describe(now) for a in self.apps.values()],
-                         incidents=[{k:v for k,v in item.items() if k not in ("evidence","diagnostic","inquiry","conversation","revision")}
-                                   for item in reversed(self.incidents.values())],
+                         incidents=[self.present(item,now) for item in reversed(self.incidents.values())],
                         logs=list(self.logs)[:300], authority=False)
