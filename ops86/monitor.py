@@ -36,6 +36,18 @@ DEFAULTS = {"cpu":90, "ram":90, "disk":95}
 MAX_APPS = 16
 
 
+def signal_family(reason, report):
+    if reason in ("Connexion impossible","Délai de connexion dépassé"):
+        return "transport"
+    if reason.startswith("HTTP "):
+        return "http_"+reason[5]+"xx"
+    if "observed" in report:
+        return "host"
+    if report.get("database",{}).get("mechanism"):
+        return "relation_lock"
+    return reason
+
+
 def http_policy(key, threshold):
     with TemporaryDirectory() as tmp:
         doc = Path(tmp)/"http.md"
@@ -178,11 +190,14 @@ class Monitor:
             at, limit = item["at"], 10
         else:
             at = self.confirmations.get(item["id"])
-            app = self.apps.get(item["app"])
-            limit = 10 if not app or app.config["url"] else 60
+            limit = self.freshness(item["app"])
         valid = at is not None and 0 <= now-at <= limit
         return dict(at=at,limit=limit,eligible=valid and item["proposal"]["state"]=="pending"
                     and not item.get("resolved") and not item.get("outcome"))
+
+    def freshness(self, key):
+        app = self.apps.get(key)
+        return 10 if not app or app.config["url"] else 60
 
     def present(self, item, now):
         public = {k:v for k,v in item.items() if k not in ("evidence","diagnostic","inquiry","conversation","revision")}
@@ -193,9 +208,10 @@ class Monitor:
             app = self.apps.get(item["app"])
             public["evidenceKind"] = "probe" if app and app.config["url"] else "event"
             public["provenance"] = provenance(item,public["evidenceKind"]=="probe")
-            last, streak = self.streaks.get((item["app"],item["service"]),(0,0))
+            last, at, _, streak = self.streaks.get((item["app"],item["service"]),(0,0,None,0))
+            fresh = 0<=now-last<=self.freshness(item["app"]) and 0<=now-at<=self.freshness(item["app"])
             public["healthy_streak"] = (item.get("recovery",{}).get("consecutive") if item["resolved"]
-                                        else max(0,-streak) if 0<=now-last<=60 else 0)
+                                        else max(0,-streak) if fresh else 0)
             if not item["resolved"]:
                 public["recovery_required"] = RECOVERY_COUNT
         return public
@@ -298,13 +314,17 @@ class Monitor:
     def detect(self, app, service, bad, reason, report, log, limit=2, span=None, measured_at=None):
         key = app, service
         now = self.clock()
-        last, streak = self.streaks.get(key, (0, 0))
-        if now-last > 60 or bad is None:
+        at = measured_at if measured_at is not None else report.get("at",now)
+        gap = self.freshness(app)
+        last, previous_at, previous, streak = self.streaks.get(key,(now,at,None,0))
+        if not 0<=now-at<=gap:
+            bad = None
+        family = signal_family(reason,report) if bad else None
+        if not 0<=now-last<=gap or not 0<=at-previous_at<=gap or family!=previous:
             streak = 0
         streak = 0 if bad is None else max(0,streak)+1 if bad else min(0,streak)-1
-        self.streaks[key] = now, streak
+        self.streaks[key] = now,at,family,streak
         case = self.active.get(key)
-        at = measured_at if measured_at is not None else report.get("at",now)
         if not case and streak==1:
             self.onsets[key] = first_signal(self.apps.get(app),service,at,now,reason,report,
                                              self.forecasts.active.values(),limit)
@@ -387,14 +407,16 @@ class Monitor:
             current = [v for v in cold["evidence"].values() if v["service"] == service
                        and FIELDS[v["metric"]] in fields and v["last"] == safe["at"]]
             breaches = [v for v in current if v["breach"]]
-            relevant = bool(breaches) if trigger else bool(current or status is not None)
-            direct = failed or bool(safe["code"] or app.config["url"]) or relevant
-            bad = failed or (direct and trigger)
+            relevant = any(FIELDS[metric] in fields for owner,metric in app.learner.base.rules if owner==service)
+            direct = failed or bool(safe["code"] or app.config["url"]) or relevant or status is not None
+            bad = failed or (trigger and bool(breaches or safe["code"]))
             reason = probe_error or (f"HTTP {status}" if failed else None)
             if not reason and bad:
-                reason = cold["possible_mechanism"] or safe["code"] or next(
+                mechanism = cold["possible_mechanism"] if cold["location"]==service else None
+                reason = mechanism or safe["code"] or next(
                     (v["metric"] for v in breaches), "Signal contradictoire")
-            fresh = direct and bool(fields) and (bool(app.config["url"]) or cold["status"] == "within_observed_limits")
+            fresh = (status is not None and "duration_ms" in fields if app.config["url"] else
+                     direct and bool(fields) and cold["status"] == "within_observed_limits")
             state = "error" if bad else "ok" if fresh else "partial"
             point = dict(at=safe["at"], service=service, fields=fields, state=state, **fields)
             if direct or service not in app.last or app.last[service]["state"] == "partial":
@@ -430,9 +452,8 @@ class Monitor:
                     line = self.log("host",field,"warn" if value >= limit else "info",f"{field.upper()} · {value} %")
                     self.detect("host", field, value >= limit, f"{field.upper()} ≥ {limit} %",
                                 dict(observed=value, threshold=limit, at=point["at"]), line, 3)
-                elif value is not None:
-                    self.streaks["host",field] = point["at"], 0
-                    self.onsets.pop(("host",field),None)
+                else:
+                    self.detect("host",field,None if value is None else False,None,dict(at=point["at"]),{},3)
             return list(self.apps.values())
 
     def sample_app(self, app):
