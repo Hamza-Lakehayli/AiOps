@@ -94,3 +94,31 @@ def test_change_preserves_original_case_and_suspends_review_across_restart(tmp_p
     for _ in range(3):
         restored.send()
     assert item["resolved"] and "current_signal" not in item and len(restored.monitor.incidents)==1
+
+
+def test_probe_denominators_distinguish_transport_and_missing_status(tmp_path):
+    p = Probe(tmp_path)
+    p.send(404)
+    p.send(404)
+    row = p.app.describe(p.now)
+    assert (row["probe_failures"],row["probe_count"],row["server_errors"],row["responses"])==(2,2,0,2)
+    p.send(503,error="Connexion impossible")
+    assert "status" not in p.app.samples[-1]["fields"]
+    p.send(None)
+    row = p.app.describe(p.now)
+    assert row["transports"]==1 and row["contract_errors"]==1 and row["server_errors"]==0
+    assert row["probe_count"]==row["probe_failures"]==3 and row["responses"]==2
+    assert p.app.describe(p.now+61)["error_rate"] is None
+
+
+def test_two_rolling_breaches_can_confirm_on_a_successful_request(tmp_path):
+    p = Probe(tmp_path)
+    for _ in range(29):
+        p.send()
+    p.send(503)
+    assert not p.monitor.active
+    p.send()
+    item, = p.monitor.snapshot()["incidents"]
+    rule, = item["detection"]["rules"]
+    assert item["reason"]==item["onset"]["reason"]=="error_rate" and item["detection"]["status"]==200
+    assert rule["observed"]==1/30 and rule["count"]==30 and rule["threshold"]==.02

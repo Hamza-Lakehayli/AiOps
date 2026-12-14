@@ -91,6 +91,7 @@ class Application:
             for row in db.execute("SELECT ref,body,phase FROM windows ORDER BY end DESC,rowid DESC LIMIT 12"):
                 self.recent.append(dict(**json.loads(row["body"]),ref=row["ref"],phase=row["phase"]))
         self.last = {}
+        self.rate_onsets = {}
         self.errors = 0
         self.graph = TraceMap()
         self.planner = Planner()
@@ -119,7 +120,10 @@ class Application:
         config = self.config
         last = self.samples[-1] if self.samples else None
         recent = [s for s in self.samples if s["at"] > now-60]
-        statuses = [s["status"] for s in recent if "status" in s]
+        statuses = [s["status"] for s in recent if s.get("status") is not None]
+        checks = [s for s in recent if s.get("probe_failed") is not None]
+        contract = [s for s in recent if s.get("contract_status") is not None]
+        failures = sum(s>=500 for s in statuses)
         services = []
         for name, node in self.policy["nodes"].items():
             if node["kind"] not in ("service", "worker"):
@@ -132,7 +136,11 @@ class Application:
         return dict(key=self.key, name=config["name"], url=config["url"], namespace=self.policy["namespace"],
                     at=last["at"] if last else None, services=services, count=len(recent), rejected=self.errors,
                     p95=percentile([s["duration_ms"] for s in recent if "duration_ms" in s]),
-                    error_rate=sum(s >= 500 for s in statuses)/len(statuses) if statuses else None,
+                    error_rate=failures/len(statuses) if statuses else None,
+                    server_errors=failures,responses=len(statuses),
+                    probe_failures=sum(s["probe_failed"] for s in checks),probe_count=len(checks),
+                    contract_errors=sum(s["contract_status"]>=500 for s in contract),contract_count=len(contract),
+                    transports=sum(bool(s.get("probe_error")) for s in checks),
                     checks=len(self.policy["checks"]), gaps=len(self.policy["gaps"]))
 
 
@@ -448,7 +456,11 @@ class Monitor:
             fresh = (status is not None and "duration_ms" in fields if app.config["url"] else
                      direct and bool(fields) and cold["status"] == "within_observed_limits")
             state = "error" if bad else "ok" if fresh else "partial"
-            point = dict(at=safe["at"], service=service, fields=fields, state=state, **fields)
+            public_fields = {k:v for k,v in fields.items() if not (probe_error and k=="status")}
+            point = dict(at=safe["at"], service=service, fields=public_fields, state=state, **public_fields)
+            if app.config["url"]:
+                point.update(probe_error=probe_error,contract_status=status,
+                             probe_failed=failed if status is not None or probe_error else None)
             if direct or service not in app.last or app.last[service]["state"] == "partial":
                 app.last[service] = point
             app.samples.append(point)
@@ -456,7 +468,7 @@ class Monitor:
             if app.config["url"]:
                 message = probe_error or f"GET · HTTP {status}"
             log = self.log(app.key,service,"error" if bad else "info" if fresh or not direct else "warn",
-                           message or reason or "Mesure reçue", fields=fields,
+                            message or reason or "Mesure reçue", fields=public_fields,
                            trace=safe["trace"][:12] if safe["trace"] else None, event=cold["trigger"])
             if not direct:
                 return cold
@@ -469,6 +481,17 @@ class Monitor:
                 topology = app.graph.snapshot(app.policy, self.clock())
                 snapshot["observed_links"] = [edge for edge in topology["links"]
                                               if service in (edge["source"], edge["target"])]
+            # A real 5xx may also be the first breached rolling window. Keep
+            # this second observation separate from a streak of failed requests.
+            prior = app.rate_onsets.pop(service,None)
+            if app.config["url"] and any(v["metric"]=="error_rate" for v in breaches):
+                key = app.key,service
+                if reason=="error_rate" and prior and key not in self.active:
+                    self.streaks[key] = prior["received"],prior["at"],"error_rate",1
+                    self.onsets[key] = prior
+                elif failed and key not in self.active and 0<=self.clock()-safe["at"]<=10:
+                    app.rate_onsets[service] = first_signal(app,service,safe["at"],self.clock(),
+                                                            "error_rate",snapshot,[],2)
             self.detect(app.key,service,True if bad else False if fresh else None, reason, snapshot, log,
                         span=span,measured_at=safe["at"])
             return cold

@@ -377,16 +377,21 @@ function hostCharts() {
   plot($("netChart"),points,[["incoming","rx"],["outgoing","tx"]],unit);
 }
 function appsTable(apps) {
-  return rows("Applications",["Application","État","Mesures / min","P95 · 1 min","Erreurs · 1 min","Dernier signal",""],
+  return rows("Applications",["Application","État","Mesures / min","P95 · 1 min","Échecs · 1 min","Dernier signal",""],
     apps.map(a=>{
       const title=btn(null,()=>openApp(a.key),"identity");
       title.dataset.key=a.key;
       const text=el("span",a.name);
       text.append(el("small",a.url || a.namespace));
       title.append(glyph(a.url?"pulse":"box"),text);
-      return [title,status(appStatus(a)),a.count,duration(a.p95),pct(a.error_rate),stamp(a.at),
+      const errors=el("span",a.url?`Échecs sonde : ${ratio(a.probe_failures,a.probe_count)}`:`5xx : ${ratio(a.server_errors,a.responses)}`);
+      if(a.url) errors.append(el("small",`HTTP 5xx : ${ratio(a.server_errors,a.responses)} · Transport : ${a.transports}`));
+      return [title,status(appStatus(a)),a.count,duration(a.p95),errors,stamp(a.at),
         btn("Détails",()=>openApp(a.key))];
     }));
+}
+function ratio(count,total) {
+  return total?`${count}/${total} (${pct(count/total)})`:"—";
 }
 function logTable(logs,query="") {
   if (!logs.length) return empty("Aucun événement correspondant. Vérifiez les filtres ou la collecte.");
@@ -1015,10 +1020,19 @@ function liveCharts(details) {
   for(const app of details) {
     for (const name of Object.keys(app.policy.required)) {
       const samples=app.samples.filter(s=>s.service===name);
-      const service=state.data.apps.find(a=>a.key===app.key)?.services.find(s=>s.name===name);
+      const summary=state.data.apps.find(a=>a.key===app.key);
+      const service=summary?.services.find(s=>s.name===name);
       const values=Object.entries(service?.fields || {}).map(([k,v])=>pair(label(k),measure(k,v)));
       const box=group("pad",group("toolbar",status(service?.status || "waiting"),
         el("small",service?.at?`Dernier signal : ${instant(service.at)}`:"Aucun signal reçu")),...values);
+      if(summary?.url) {
+        const rule=app.policy.checks.find(r=>r.metric==="error_rate");
+        box.append(pair("Échecs sonde · 1 min",ratio(summary.probe_failures,summary.probe_count)),
+          pair("HTTP 5xx reçus",ratio(summary.server_errors,summary.responses)),
+          pair("Échecs de transport",summary.transports));
+        if(rule) box.append(pair("Taux glissant du contrat",ratio(summary.contract_errors,summary.contract_count)),
+          el("p",`Seuil : ${pct(rule.threshold)} sur au moins ${rule.minimum} contrôles. Le contrat compte les erreurs de transport comme des échecs. Deux fenêtres en dépassement peuvent confirmer une alerte même après un HTTP 200.`));
+      }
       const keys=["duration_ms","queue_depth","cpu_ratio","db_wait_ms","db_used","oldest_age_s","status"].filter(k=>samples.some(s=>s[k]!=null));
       const markers=recent(state.data.incidents.filter(c=>c.app===app.key && c.service===name).map(c=>({...c,at:c.opened})));
       for (const key of keys) {
