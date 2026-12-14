@@ -41,8 +41,9 @@
     <symbol id="activity" viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h14"/><circle cx="8" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></symbol>
   </svg>
   <aside id="rail">
-    <div class="logo"><svg aria-hidden="true"><use href="#pulse"/></svg>AiOps<button id="hideNav" aria-label="Fermer la navigation"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+    <div class="logo"><svg aria-hidden="true"><use href="#pulse"/></svg><span>AiOps</span><button id="hideNav" aria-label="Fermer la navigation"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
     <nav id="navigation" aria-label="Navigation principale"></nav>
+    <button id="railToggle" aria-controls="navigation"><svg aria-hidden="true"><use href="#right"/></svg><span>Réduire</span></button>
     <div class="nodeInfo"><div class="machine"><svg aria-hidden="true"><use href="#server"/></svg><div><strong id="hostname">Machine locale</strong><small id="os"></small></div></div>
       <div id="agent" role="status">Connexion…</div></div>
   </aside>
@@ -60,7 +61,7 @@
     </header>
     <main id="main" tabindex="-1">
       <div class="heading">
-        <div><h1 id="title">Vue d’ensemble</h1><p id="description">Supervision de la machine et des services locaux</p></div>
+        <div><h1 id="title">Vue d’ensemble</h1><p id="description">Supervision de la machine et des services locaux</p><div id="related" class="actions"></div></div>
         <div class="controls">
           <select id="period" aria-label="Période des graphiques">
             <option value="60">1 minute</option><option value="300" selected>5 minutes</option><option value="900">15 minutes</option>

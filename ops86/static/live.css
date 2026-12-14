@@ -68,6 +68,28 @@ nav a .badge{margin-left:auto;color:var(--paper);background:var(--red)}
 #agent::before,.pill::before,.legend span::before{display:inline-block;content:"";border-radius:50%;width:7px;height:7px;background:currentColor;margin-right:7px;vertical-align:middle}
 #agent.offline{color:oklch(86% .1 70)}
 .work{margin-left:var(--rail)}
+#related{gap:6px 16px;margin-top:10px;font-size:.875rem}
+#more,#more summary,#railToggle{border:0;background:none;color:var(--navtext);padding:0;margin:0}
+#more summary,#railToggle{display:flex;gap:12px;align-items:center;padding:10px 13px;min-height:44px;
+  border-radius:8px;cursor:pointer;font-size:.9rem;font-weight:500}
+#more summary:hover,#railToggle:hover{background:var(--nav2)}
+#more[open] summary svg{transform:rotate(45deg)}
+#railToggle svg{transform:rotate(180deg)}
+#railToggle{margin-bottom:16px}
+@media(min-width:861px){
+  :root.compact{--rail:64px}
+  .compact #rail{padding:0 8px}
+  .compact #rail :is(.logo,nav a,#more summary,#railToggle){justify-content:center;padding-inline:0}
+  .compact #rail :is(.logo span,.nodeInfo,h2,#railToggle span){display:none}
+  .compact #railToggle svg{transform:none}
+  .compact nav .badge{position:absolute;right:3px;padding:2px 5px;transform:translateY(-12px)}
+  .compact .navName{display:none}
+  .compact nav :is(a,summary):is(:hover,:focus-visible) .navName,
+  .compact #railToggle:is(:hover,:focus-visible)::after{display:block;position:fixed;left:68px;
+    background:var(--nav);color:var(--navtext);padding:7px 12px;border-radius:6px;z-index:6}
+  .compact #railToggle::after{content:attr(aria-label);display:none}
+}
+@media(max-width:860px){#railToggle{display:none}}
 header{height:64px;border-bottom:1px solid var(--line);background:var(--paper);gap:14px;
   padding:0 clamp(20px,2.5vw,48px);color:var(--muted);font-size:.855rem}
 header strong{color:var(--ink);font-weight:600}

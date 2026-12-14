@@ -225,6 +225,10 @@ function route() {
   if(page==="logs" && target) $("search").value=target;
   $("title").textContent = $("page").textContent = pages[state.page][0];
   $("description").textContent = pages[state.page][2];
+  const children=secondary[state.page] || [];
+  $("related").replaceChildren(...children.map(k=>link(pages[k][0],k)));
+  $("related").hidden=!children.length;
+  if($("more").contains($("nav-"+state.page))) $("more").open=true;
   $("overview").hidden = $("view").hidden = $("filters").hidden = true;
   $("loading").hidden = false;
   $("view").replaceChildren();
@@ -248,15 +252,44 @@ function route() {
   window.scrollTo(0,0);
   if (state.data) render();
 }
+const secondary={apps:["live","logs","map","knowledge","learning"],incidents:["activity"],
+  prevention:["predictions"],tools:["shop","lab"]};
+let railPreference;
+function updateRail() {
+  const compact=innerWidth>860 && (railPreference??innerWidth<1200);
+  document.documentElement.classList.toggle("compact",compact);
+  const toggle=$("railToggle");
+  toggle.title=compact?"Développer la navigation":"Réduire la navigation";
+  toggle.setAttribute("aria-label",toggle.title);
+  toggle.setAttribute("aria-expanded",String(!compact));
+}
 function navigation() {
-  for (const [key,[name,id]] of Object.entries(pages)) {
-    const heading = {home:"Supervision",incidents:"Opérations",knowledge:"Intelligence",shop:"Connecteurs",lab:"Développement"}[key];
-    if (heading) $("navigation").append(el("h2",heading));
-    const a = link(name,key);
+  function entry(key) {
+    const [name,id]=pages[key],a=link(null,key);
     a.id = "nav-"+key;
-    a.prepend(icon(id));
-    $("navigation").append(a);
+    a.setAttribute("aria-label",name);
+    a.append(icon(id),el("span",name,"navName"));
+    return a;
   }
+  const more=el("details"),summary=el("summary");
+  more.id="more";
+  summary.append(icon("plus"),el("span","Plus","navName"));
+  summary.setAttribute("aria-label","Plus");
+  more.append(summary);
+  for(const [parent,keys] of Object.entries(secondary))
+    more.append(el("h2",pages[parent]?.[0] || "Outils"),...keys.map(entry));
+  $("navigation").append(...["home","apps","incidents","prevention"].map(entry),more);
+  try {
+    const stored=localStorage.getItem("aiops-rail");
+    if(stored) railPreference=stored==="compact";
+  } catch {}
+  $("railToggle").onclick=()=>{
+    railPreference=!document.documentElement.classList.contains("compact");
+    try {localStorage.setItem("aiops-rail",railPreference?"compact":"wide");} catch {}
+    updateRail();
+    if(state.data && state.page==="home") hostCharts();
+  };
+  updateRail();
 }
 function menu(open) {
   const wasOpen=$("rail").classList.contains("open");
@@ -1350,7 +1383,7 @@ $("dialog").onclose=()=>{state.modal++;$("body").replaceChildren();};
 $("menuButton").onclick=()=>menu(true);
 $("hideNav").onclick=$("scrim").onclick=()=>{menu(false);$("menuButton").focus();};
 document.addEventListener("keydown",e=>{if(e.key==="Escape" && !$("dialog").open) menu(false);});
-$("navigation").onclick=()=>menu(false);
+$("navigation").onclick=e=>{if(e.target.closest("a")) menu(false);};
 $("pauseButton").onclick=()=>{
   state.paused=!state.paused;
   const b=$("pauseButton");
@@ -1378,6 +1411,7 @@ $("themeButton").onclick=()=>{
 };
 window.addEventListener("hashchange",route);
 window.addEventListener("resize",()=>{
+  updateRail();
   if(innerWidth>860 && $("rail").classList.contains("open")) menu(false);
   if(!state.data) return;
   if(state.page==="home") hostCharts();
