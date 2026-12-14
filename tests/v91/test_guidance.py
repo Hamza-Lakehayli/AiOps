@@ -97,29 +97,38 @@ def test_old_closure_does_not_invent_recovery_samples(demo):
     assert "clôturée après 60 s" in result["text"] and "trois observations" not in result["text"]
 
 
-def test_mixed_advice_separates_generated_content_from_fixed_templates(demo,monkeypatch):
+def test_mixed_advice_separates_generated_content_from_fixed_templates(demo):
     case = deepcopy(demo.state.monitor.active["processing","livraison"])
-    case["investigation"].update(provider="nvidia",status="pending")
-    model=Mock(side_effect=[("connected",'{"check":"pool"}'),
-                            ("connected",'{"steps":["Comparer les attentes du pool."]}')])
-    monkeypatch.setattr(investigate.nvidia,"chat",model)
-    case["investigation"]=prioritize(case)
+    case["investigation"].update(provider="nvidia",status="validated",model_selected=True)
+    case["investigation"]["advice"].append(dict(origin="model",provider="nvidia",text="Comparer les attentes du pool."))
     guide=provenance(case)
     assert [a["origin"] for a in guide["advice"]]==["rules","model"]
     assert "Comparer le début" in guide["advice"][0]["text"]
     assert guide["advice"][1]["text"]=="Comparer les attentes du pool."
     assert not guide["plan"] and "CPU ≤ 90 %" in guide["criteria"]
+
+
+@pytest.mark.parametrize("choice,status",[("pool","validated"),("restart","rejected")])
+def test_nemotron_only_selects_admissible_checks(demo,monkeypatch,choice,status):
+    case = deepcopy(demo.state.monitor.active["processing","livraison"])
+    case["investigation"].update(provider="nvidia",status="pending")
+    model = Mock(return_value=("connected",'{"check":"'+choice+'"}'))
+    monkeypatch.setattr(investigate.nvidia,"chat",model)
+    result = prioritize(case)
+    model.assert_called_once()
+    assert result["ranking_status"]==result["status"]==status
+    assert result["model_selected"]==(status=="validated") and result["elapsed_ms"]>=0
+    assert result["wording_status"]=="local" and result["advice"][0]["origin"]=="rules"
+    case["investigation"]["checks"]=["pool"]
+    assert prioritize(case)["ranking_status"]=="skipped" and model.call_count==1
     assert "livraison" not in str(model.call_args_list)
     assert "processing.md" not in str(model.call_args_list)
     assert "1540" not in str(model.call_args_list)
 
 
-def test_rejection_and_legacy_attribution_cannot_claim_model_authorship(demo,monkeypatch):
+def test_rejection_and_legacy_attribution_cannot_claim_model_authorship(demo):
     case = deepcopy(demo.state.monitor.active["catalog","catalog"])
-    case["investigation"].update(provider="nvidia",status="pending")
-    monkeypatch.setattr(investigate.nvidia,"chat",Mock(side_effect=[
-        ("connected",'{"check":"lock"}'),("connected",'{"steps":["Redémarrer la base."]}')]))
-    case["investigation"]=prioritize(case)
+    case["investigation"].update(provider="nvidia",model_selected=True,status="rejected")
     assert case["investigation"]["model_selected"] and case["investigation"]["status"]=="rejected"
     assert provenance(case)["advice"][0]["origin"]=="rules"
     case["investigation"].pop("advice")

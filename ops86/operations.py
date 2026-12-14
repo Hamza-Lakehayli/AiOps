@@ -1,5 +1,7 @@
 """Local incident triage and prevention review. Nothing here executes a plan."""
 
+from time import monotonic
+
 from ops88.reasoning import diagnostic_plan, finding, recommend_local
 from .guidance import verification
 from .investigate import CHECKS, analysis, observations, proposed_steps, recommend
@@ -75,27 +77,34 @@ def triage(case, provider):
 
 def prioritize(case):
     report = case["investigation"]
+    started = monotonic()
+    checks = list(report["checks"])
+    provider = report["provider"]
+    ranking = "skipped"
+    wording = "local"
+    steps, ref = [], None
     try:
-        checks = list(report["checks"])
-        provider = report["provider"]
-        if provider == "off":
-            return dict(report,status="local")
-        if len(checks)>1:
+        if provider!="off" and len(checks)>1:
             choice = recommend(case,provider)
-            if choice["status"] != "validated":
-                return dict(report,status=choice["status"])
-            checks.remove(choice["choice"])
-            checks.insert(0,choice["choice"])
-        focus = checks[0]
-        if focus == "host" and case["app"]=="host" and case["service"] in ("cpu","ram","disk"):
-            focus = case["service"]
-        status, steps, ref = proposed_steps(provider,"resolve",focus,False,case)
-        specific = recommend_local(case["inquiry"],checks[0])
-        advice = [dict(origin="rules" if specific else "catalogue",text=specific or CHECKS[checks[0]])]
-        if steps:
-            advice.append(dict(origin="model",provider=provider,ref=ref,text=" ".join(steps)))
-        first = " ".join((f"[{a['ref']}] " if a.get("ref") else "")+a["text"] for a in advice)
-        return dict(report,checks=checks,first=first,advice=advice,status=status,model_selected=len(checks)>1)
+            ranking = choice["status"]
+            if ranking=="validated":
+                checks.remove(choice["choice"])
+                checks.insert(0,choice["choice"])
+        if provider=="local" and ranking in ("skipped","validated"):
+            focus = case["service"] if checks[0]=="host" and case["app"]=="host" else checks[0]
+            wording, steps, ref = proposed_steps(provider,"resolve",focus,False,case)
     except Exception:
         # A disconnected advisor must not take down the collector or retry forever.
-        return dict(report,status="unavailable")
+        if ranking=="skipped" and len(checks)>1:
+            ranking = "unavailable"
+        else:
+            wording = "unavailable"
+    specific = recommend_local(case["inquiry"],checks[0])
+    advice = [dict(origin="rules" if specific else "catalogue",text=specific or CHECKS[checks[0]])]
+    if steps:
+        advice.append(dict(origin="model",provider=provider,ref=ref,text=" ".join(steps)))
+    first = " ".join((f"[{a['ref']}] " if a.get("ref") else "")+a["text"] for a in advice)
+    status = ranking if wording=="local" and ranking!="skipped" else wording
+    return dict(report,checks=checks,first=first,advice=advice,status=status,
+                ranking_status=ranking,wording_status=wording,model_selected=ranking=="validated",
+                elapsed_ms=round(1000*(monotonic()-started)),authority=False)

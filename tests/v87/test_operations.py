@@ -56,9 +56,8 @@ def test_automatic_advisor_runs_without_browser_or_collection_lock(tmp_path,monk
         assert "catalog" not in str(messages)
         called.set()
         assert release.wait(4)
-        if "available_checks" in messages[1]["content"]:
-            return "connected",'{"check":"lock"}'
-        return "connected",'{"steps":["Identifier les transactions bloquantes."]}'
+        assert "available_checks" in messages[1]["content"]
+        return "connected",'{"check":"lock"}'
     model = Mock(side_effect=chat)
     monkeypatch.setattr(investigate.nvidia,"chat",model)
     app = workspace(tmp_path,8791,advisor="nvidia",collect=False)
@@ -79,8 +78,10 @@ def test_automatic_advisor_runs_without_browser_or_collection_lock(tmp_path,monk
             case, = [c for c in client.get("/api/live").json()["incidents"] if c["service"]=="catalog"]
             report = case["investigation"]
             assert report["ranking"][0]["cause"] == "relation_lock"
-            assert report["status"] == "validated" and "transactions bloquantes" in report["first"]
+            assert report["status"] == "validated" and "245 ms" in report["first"]
+            assert report["wording_status"]=="local" and report["ranking_status"]=="validated"
             assert not report["authority"]
+    assert model.call_count==len([c for c in monitor.incidents.values() if len(c["investigation"]["checks"])>1])
     restored = create_app(tmp_path,8791,collect=False,advisor="nvidia")
     assert restored.state.monitor.active["catalog","catalog"]["investigation"] == report
 
