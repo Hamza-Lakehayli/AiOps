@@ -6,10 +6,45 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import sqlite3
+import time
 
 from .scenario import DEFAULT_ARTIFACTS, _utc
 
 FIELDS = ("event_id","ts","location","level","component","message")
+
+
+class Pacer:
+    """Monotonic per-segment cap. Do not catch up by flooding after a stall."""
+    def __init__(self,rate,clock=time.monotonic):
+        if rate not in (50,200,500):
+            raise ValueError("Unsupported replay rate")
+        self.clock,self.rate = clock,rate
+        self.due = clock()
+        self.previous = None
+        self.consumed = -1
+        self.peak_lag = 0
+
+    def wait(self,envelope,stop,poll):
+        while envelope["seq"]-self.consumed>2048:
+            if stop.is_set():
+                return False
+            poll(.01)
+        self.peak_lag = max(self.peak_lag,envelope["seq"]-self.consumed)
+        if envelope["kind"]=="log":
+            now = self.clock()
+            if self.previous is not None:
+                self.due = max(self.due,now+min(2,(envelope["ts"]-self.previous)/3600))
+            self.previous = envelope["ts"]
+            if stop.wait(max(0,self.due-now)):
+                return False
+            self.due = self.clock()+1/self.rate
+        return not stop.is_set()
+
+
+def segment(root,source,rate=200,last_tick=None,last_key=None):
+    """Private run data, never populated by the client."""
+    return dict(source,pacer=Pacer(rate),last_tick=last_tick,last_key=last_key,
+                expected=lambda:iter_range(root,after=last_key))
 
 
 def _bounds(root):

@@ -36,6 +36,9 @@ def _replay_segments(scenario: dict[str, Any], speed_multiplier: float):
 
 
 def replay_duration_seconds(scenario: dict[str, Any], speed_multiplier: float) -> float:
+    if scenario.get("continuous"):
+        return scenario["logs_total"]/scenario["pacer"].rate+(scenario["visible_end_epoch_exclusive"]-
+                scenario["visible_start_epoch"])/3600
     _, offsets = _replay_segments(scenario, speed_multiplier)
     log_times = scenario.get("visible_log_timestamps")
     log_count = len(log_times) if log_times is not None else scenario.get("logs_total", 0)
@@ -60,14 +63,20 @@ def iter_envelopes(
     visible_end = int(scenario["visible_end_epoch_exclusive"])
     step = int(scenario.get("step_seconds", 60))
     location = scenario["location"]
-    if step != 60 or any(ts % step for ts in (warmup_start, visible_start, visible_end)):
+    continuous = scenario.get("continuous",False)
+    if step != 60 or warmup_start%step or visible_start%step or not continuous and visible_end%step:
         raise ValueError("Scenario timestamps must be aligned to the 60-second replay step")
-    if not warmup_start < visible_start < visible_end:
+    if not (warmup_start==visible_start<visible_end if continuous else warmup_start<visible_start<visible_end):
         raise ValueError("Invalid replay scenario time bounds")
 
     sequence = 0
     next_tick = warmup_start
     previous_log: tuple[int, str] | None = None
+    if continuous:
+        if scenario.get("last_tick") is not None:
+            next_tick = scenario["last_tick"]+step
+        if scenario.get("last_key"):
+            previous_log = tuple(scenario["last_key"])
 
     def envelope(kind: str, ts: int, event: dict[str, Any] | None = None) -> dict[str, Any]:
         nonlocal sequence
@@ -88,7 +97,7 @@ def iter_envelopes(
         event_id = str(row["event_id"])
         if not warmup_start <= ts < visible_end:
             raise ValueError(f"Log {event_id} is outside the selected replay interval")
-        if row["location"] != location:
+        if not continuous and row["location"] != location:
             raise ValueError(f"Log {event_id} is outside the selected scenario location")
         key = (ts, event_id)
         if previous_log is not None and key <= previous_log:
@@ -109,7 +118,7 @@ def iter_envelopes(
             next_tick += step
         yield envelope("log", ts, event)
 
-    while next_tick <= visible_end:
+    while next_tick < visible_end or not continuous and next_tick == visible_end:
         yield envelope("tick", next_tick)
         next_tick += step
     yield envelope("end", visible_end)
@@ -206,7 +215,11 @@ def publish_run(
         if stop_event.is_set():
             break
         ts = int(envelope["ts"])
-        if ts >= visible_start:
+        if scenario.get("continuous"):
+            if not scenario["pacer"].wait(envelope,stop_event,producer.poll):
+                break
+            deadline = time.monotonic()+timeout
+        elif ts >= visible_start:
             if wall_origin is None:
                 wall_origin = time.monotonic()
             segment = min(bisect_right(anchors, ts) - 1, len(anchors) - 2)
@@ -269,6 +282,7 @@ class EnvelopeValidator:
         location: str,
         warmup_start: int,
         visible_end: int,
+        *, continuous=None,
     ) -> None:
         topic_for_run(run_id)
         self.run_id = run_id
@@ -282,6 +296,14 @@ class EnvelopeValidator:
         self.ended = False
         self.log_count = 0
         self.tick_count = 0
+        self.expected = None
+        if continuous is not None:
+            # Compare every field with an independent read of the ordered
+            # source, stronger than accepting a chunk checksum alone.
+            self.expected = iter(continuous["expected"]())
+            self.last_tick = continuous.get("last_tick")
+            if continuous.get("last_key"):
+                self.last_log_key = tuple(continuous["last_key"])
 
     def accept(self, payload: bytes | str) -> dict[str, Any]:
         if self.ended:
@@ -318,7 +340,7 @@ class EnvelopeValidator:
                     raise ValueError("Replay must start with the warm-up tick")
             elif ts != self.last_tick + 60:
                 raise ValueError("Replay tick sequence has a gap or duplicate")
-            if ts > self.visible_end:
+            if ts > self.visible_end or self.expected is not None and ts==self.visible_end:
                 raise ValueError("Tick is after the visible end")
             self.last_tick = ts
             self.tick_count += 1
@@ -328,7 +350,10 @@ class EnvelopeValidator:
                 raise ValueError("Log envelope contains unexpected fields")
             if not all(isinstance(event[key], str) for key in EVENT_KEYS):
                 raise ValueError("Log envelope fields must be strings")
-            if event["location"] != self.location:
+            if self.expected is not None:
+                if next(self.expected,None)!={"ts":ts,**event}:
+                    raise ValueError("Continuous BGL source mismatch")
+            elif event["location"] != self.location:
                 raise ValueError("Log envelope is outside the selected location")
             if not self.warmup_start <= ts < self.visible_end:
                 raise ValueError("Log envelope is outside the replay interval")
@@ -340,7 +365,10 @@ class EnvelopeValidator:
             self.last_log_key = key
             self.log_count += 1
         else:
-            if ts != self.visible_end or self.last_tick != self.visible_end:
+            final = self.visible_end if self.expected is None else (self.visible_end-1)//60*60
+            if self.expected is not None and next(self.expected,None) is not None:
+                raise ValueError("Incomplete continuous source")
+            if ts != self.visible_end or self.last_tick != final:
                 raise ValueError("End must follow the final visible-end tick")
             self.ended = True
 
@@ -393,6 +421,7 @@ def consume_run(
         scenario["location"],
         scenario["warmup_start_epoch"],
         scenario["visible_end_epoch_exclusive"],
+        continuous=scenario if scenario.get("continuous") else None,
     )
     deadline = time.monotonic() + timeout
     try:
@@ -410,6 +439,9 @@ def consume_run(
             envelope = validator.accept(message.value())
             if on_envelope is not None:
                 on_envelope(envelope)
+            if scenario.get("continuous"):
+                scenario["pacer"].consumed = envelope["seq"]
+                deadline = time.monotonic()+timeout
             if envelope["kind"] == "end":
                 return validator.summary()
         if stop_event.is_set():
