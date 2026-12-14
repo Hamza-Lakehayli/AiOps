@@ -11,6 +11,7 @@ import httpx
 from ops8 import advisor, nvidia
 from ops88.agents import FOCUS
 from ops88.reasoning import comparison, finding, packet, recommend_local, references
+from .impact import answer_impact
 
 CHECKS = {
     "lock":"Attente de verrou mesurée pendant une requête lente. Comparer les transactions bloquantes, sans conclure à une fuite de connexions.",
@@ -62,20 +63,22 @@ def analysis(case):
     return dict(choices=choices, checks=[CHECKS[c] for c in choices], authority=False)
 
 
-def completion(provider, messages):
+def completion(provider, messages, *, local=None):
     try:
         if provider == "nvidia":
             status, content = nvidia.chat(messages)
             if status != "connected":
                 return status, None
         elif provider == "local":
-            content = advisor.local(messages)
+            content = (local or advisor.local)(messages)
         else:
             return "local", None
         if not isinstance(content, str) or len(content) > 1500:
             return "rejected", None
         return "connected", json.loads(content)
-    except (httpx.HTTPError, TimeoutError):
+    except (httpx.TimeoutException, TimeoutError):
+        return "timeout", None
+    except httpx.HTTPError:
         return "unavailable", None
     except (ValueError, KeyError, IndexError, TypeError, RecursionError):
         return "rejected", None
@@ -105,7 +108,7 @@ TOPICS = {
     "next": "ensuite apres verifie verifier controle procedure prochaine suite piste check next tester",
     "missing": "manque manquent manquant manquantes absent lacune incertitude missing",
     "timeline": "quand depuis combien temps duree heure resolu termine when duration maintenant encore actuellement retabli",
-    "impact": "impact affecte affectes touche touches clients client consequences customer impactes risque risques utilisateurs",
+    "impact": "impact impacts affecte affectes touche touches clients client consequences consequence customer impactes risque risques utilisateurs usagers",
     "path": "dependance dependances appel appels trace traces parcours chemin path",
     "docs": "documentation source sources document documents preuve preuves reference seuil guide runbook",
     "lock": "verrou verrous blocage lock contention",
@@ -123,6 +126,8 @@ def intent(question):
         return "action"
     if "pourquoi" in words and "pas" in words:
         return "contradictions"
+    if words.intersection({"impact","impacts","consequences","consequence"}):
+        return "impact"
     if words.intersection({"combien","nombre"}) and words.intersection({"clients","personnes","utilisateurs"}):
         return "impact"
     # Tolerate transpositions and insertions such as "resourdre", without
@@ -183,7 +188,7 @@ def observations(case, topic):
         lines.append(f"Retour à la normale confirmé après {elapsed} s. Aucune correction précise n’est attestée par ce retour.")
     elif topic == "timeline":
         lines.append("Aucun retour à la normale confirmé.")
-    if topic in ("impact","path"):
+    if topic=="path":
         upstream = [s for s in facts.get("potential_impact",{}) if s != service]
         if upstream:
             lines.append("Services potentiellement concernés : "+", ".join(upstream)+".")
@@ -374,7 +379,7 @@ def explain(case,topic,subject,selected):
         related = [h for h in candidates if h["cause"] in DATABASE_TOPICS[topic]]
         if related:
             return comparison(inquiry,related)
-    if topic in ("resolve","why","next","impact"):
+    if topic in ("resolve","why","next"):
         refs = [r for h in candidates[:3] for r in references(h)]
         if topic in ("resolve","next"):
             refs.extend(ref for ref,e in entries.items() if e["signal"]=="procedure" and
@@ -394,6 +399,8 @@ def explain(case,topic,subject,selected):
 def answer(case, question, provider="off", previous=None):
     topic = intent(question)
     topic, subject, selected = contextualize(case,question,topic)
+    if topic=="impact":
+        return answer_impact(case,provider,completion)
     turns = case.get("conversation",[])
     if turns:
         previous = next((t["check"] for t in reversed(turns) if t.get("check")),None)
@@ -410,7 +417,7 @@ def answer(case, question, provider="off", previous=None):
         detail, refs = explain(case,topic,subject,selected)
         result["references"] = refs
         if detail:
-            if topic in ("resolve","why","next","impact") and not (topic=="why" and subject):
+            if topic in ("resolve","why","next") and not (topic=="why" and subject):
                 text += "\n"+detail
             else:
                 text = detail

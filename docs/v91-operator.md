@@ -22,6 +22,14 @@ Omettre `--shop` sans profil V7 et `--advisor nvidia` pour les analyses automati
 
 ## Explorer sans perdre le contexte
 
+### V9.1.1 · « Quel impact ? »
+
+La réponse distingue la mesure à la confirmation, l’effet possible sur les personnes et la donnée métier à vérifier. Pour une sonde, le taux porte sur des contrôles HTTP, pas sur les utilisateurs. Un dernier contrôle réussi peut coexister avec un taux d’erreur élevé sur la fenêtre précédente. Le délai de clôture de l’alerte ne prouve pas une indisponibilité de même durée.
+
+Le sélecteur de conversation privilégie NVIDIA si la clé est configurée, sinon Ollama. `--advisor local` donne la priorité à Ollama. Pour utiliser le modèle local déjà installé `qwen3.5:4b`, démarrer le service Ollama sur le poste, par exemple avec `ollama serve` dans un autre terminal. Les mesures apparaissent immédiatement. Si le modèle répond et que sa sortie est acceptée, **Impact possible** affiche son nom et le temps de génération. Le modèle reçoit la catégorie de source, les catégories de signaux et des états qualitatifs, jamais la question, le nom du service, les chiffres, les identifiants ou les documents.
+
+Si le modèle est indisponible ou sa réponse rejetée, le constat reste affiché et l’interface signale le repli. **Règles locales** choisit volontairement une réponse sans inférence. Le choix du conseiller de conversation est indépendant de l’analyse automatique en arrière-plan.
+
 - **Prévisions** : six épisodes par page, groupés par jour, avec filtre par issue. Une interruption de collecte n’est ni une stabilisation ni une prédiction réussie. Ces comptes ne mesurent pas la précision du modèle.
 - **Topologie** : sélectionner un composant pour voir sa version, ses dernières mesures, ses liens documentés et ses incidents. Les appels observés concernent les cinq dernières minutes.
 - **Suivi en direct** : les graphiques partagent le même intervalle de temps. Les traits verticaux signalent l’ouverture d’un incident ; les liens sous les courbes ouvrent les preuves.

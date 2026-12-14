@@ -216,7 +216,7 @@ class Monitor:
                 raise ValueError("Conversation modifiée. Rouvrez le dossier.")
             turns = []
             if reply:
-                turn = {k:reply.get(k) for k in ("topic","subject","references","check","status","provider")}
+                turn = {k:reply.get(k) for k in ("topic","subject","references","check","status","provider","elapsed_ms")}
                 turn.update(at=self.clock(),text=reply["text"][:3000])
                 turns = [*case.get("conversation",[])[-7:],turn]
             updated = dict(case,conversation=turns,revision=case.get("revision",0)+1)

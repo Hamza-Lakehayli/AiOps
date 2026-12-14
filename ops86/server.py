@@ -31,6 +31,7 @@ from ops87.onboard import compile_documents
 from ops87.otel import normalize
 from ops9.results import summary as prevention_summary
 from .agent import endpoint
+from .impact import evidence as impact_evidence
 from .investigate import analysis, answer, recommend
 from .monitor import Monitor, http_policy
 from .shop import ShopForecast, ShopInvestigations
@@ -281,7 +282,13 @@ def create_app(home=None, port=8790, *, profile=None, collect=True, advisor="off
     def incident(uid: str):
         with monitor.lock:
             item = case(uid)
+            source = monitor.apps.get(item["app"])
+            probe = bool(source and source.config["url"])
+            configured = bool(os.environ.get("NVIDIA_API_KEY","").strip())
             return dict(**item, analysis=analysis(item),
+                        impact_preview=impact_evidence(dict(item,probe=probe))[0],
+                        chat_provider="local" if advisor=="local" or not configured else "nvidia",
+                        nvidia_configured=configured,
                         review=monitor.review_state(item,monitor.clock()) if item.get("proposal") else None)
 
     @app.post("/api/prevention/{uid}")
@@ -302,6 +309,8 @@ def create_app(home=None, port=8790, *, profile=None, collect=True, advisor="off
     def ask(uid: str, data: Query):
         with monitor.lock:
             item = dict(case(uid))
+            source = monitor.apps.get(item["app"])
+            item["probe"] = bool(source and source.config["url"])
             if item["app"] == "host" and monitor.host.samples:
                 latest = monitor.host.samples[-1]
                 if 0 <= monitor.clock()-latest["at"] <= 10:

@@ -164,7 +164,8 @@ async function api(path, data, method, token) {
   if (data) headers["Content-Type"] = "application/json";
   if (token) headers.Authorization = "Bearer "+token;
   const res = await fetch("/api/"+path,{method:method || (data ? "POST":"GET"),headers,cache:"no-store",
-    body:data ? JSON.stringify(data) : undefined,signal:AbortSignal.timeout(path.includes("ask") || path.startsWith("shop/") ? 30000 : 10000)});
+    body:data ? JSON.stringify(data) : undefined,signal:AbortSignal.timeout(
+      path.endsWith("/ask") && data?.provider==="local"?85000:path.includes("ask") || path.startsWith("shop/") ? 30000 : 10000)});
   if (!res.ok) {
     const error = await res.json().catch(()=>({}));
     throw new Error(res.status===401 ? "Clé de lecture V7 requise." : error.detail || "Requête refusée.");
@@ -844,7 +845,13 @@ function caseFindings(c) {
 }
 function evidenceChat(c) {
   const uid=c.id;
+  const elapsed=ms=>ms>=1000?`${number(ms/1000)} s`:duration(ms);
   const engine=select(["nvidia","local","off"].map(k=>[k,label(k)]));
+  if(c.nvidia_configured===false) {
+    engine.options[0].disabled=true;
+    engine.options[0].textContent="NVIDIA · clé absente";
+  }
+  engine.value=c.chat_provider || "off";
   engine.setAttribute("aria-label","Conseiller");
   const chat=el("div"),form=el("form",null,"askForm"),input=el("input"),send=el("button","Envoyer","primary");
   chat.setAttribute("role","log");
@@ -863,14 +870,22 @@ function evidenceChat(c) {
   history.append(el("summary",`Échanges précédents · ${turns.length}`));
   for(const turn of turns) {
     history.append(group("reply",el("strong",`${label(turn.topic)} · ${instant(turn.at)}`),
-      el("small",turn.status==="validated"?label(turn.provider):"Règles locales"),el("div",turn.text)));
+      el("small",turn.status==="validated"?label(turn.provider)+(turn.elapsed_ms!=null?` · ${elapsed(turn.elapsed_ms)}`:""):"Règles locales"),el("div",turn.text)));
   }
   const examples=group("actions",...["Pourquoi cette alerte ?","Autres hypothèses ?","Contre-indices ?","Comment résoudre ?","Quel impact ?"].map(q=>
     btn(q,()=>ask(q))));
   function ask(question) {
     if (send.disabled || !question.trim()) return;
     const provider=engine.value;
-    const pending=el("div","Analyse des preuves…","reply");
+    const pending=el("div",null,"reply");
+    if (c.impact_preview && /\b(impacts?|conséquences?)\b/i.test(question))
+      pending.append(el("strong","Impact mesuré"),el("div",c.impact_preview));
+    const progress=el("small",provider==="off"?"Lecture des preuves…":`Analyse des preuves avec ${label(provider)}…`);
+    pending.append(progress);
+    const started=performance.now();
+    const timer=provider==="off"?null:setInterval(()=>{
+      progress.textContent=`${label(provider)} · analyse en cours depuis ${Math.floor((performance.now()-started)/1000)} s`;
+    },5000);
     chat.append(el("div",question,"reply mine"),pending);
     input.value="";clear.disabled=true;
     send.scrollIntoView({block:"nearest"});
@@ -879,17 +894,21 @@ function evidenceChat(c) {
         const a=await api(`incidents/${uid}/ask`,{question,provider});
         if (current!==state.modal) return;
         clear.hidden=false;
-        const response=group("reply",el("strong","Constat local"),el("div",a.facts || a.text));
+        const response=group("reply",el("strong",a.topic==="impact"?"Impact mesuré":"Constat local"),el("div",a.facts || a.text));
+        const generated=a.status==="validated";
+        if (a.interpretation && generated) {
+          response.append(el("strong",`Impact possible · ${label(a.provider)} · ${elapsed(a.elapsed_ms)}`),
+            el("div",a.interpretation),el("strong","Pour vérifier l’impact réel"),el("div",a.verification));
+        }
+        if (!generated && a.status!=="local") {
+          const reason=({missing_key:"clé absente",timeout:"délai dépassé",rejected:"réponse non conforme",
+            rate_limited:"limite atteinte",unauthorized:"accès refusé"})[a.status] || "indisponible";
+          response.append(el("small",`${label(a.provider)} : ${reason}. Réponse locale uniquement.`));
+        } else if(a.topic==="impact" && !generated) response.append(el("small","Règles locales · sans inférence"));
         if (a.steps.length) {
-          const generated=a.status==="validated";
           const source=generated ? label(a.provider) : "Règles locales";
           response.append(el("strong","Vérifications · "+source));
           if(a.anchor) response.append(evidenceLine(c.inquiry,a.anchor,"Point de départ"));
-          if (!generated && a.status!=="local") {
-            const reason=({missing_key:"clé absente",timeout:"délai dépassé",rejected:"réponse non conforme",
-              rate_limited:"limite atteinte",unauthorized:"accès refusé"})[a.status] || "indisponible";
-            response.append(el("small",`${label(a.provider)} : ${reason}. Repli local.`));
-          }
           const list=el("ol");
           for (const step of a.steps) list.append(el("li",step));
           response.append(list);
@@ -910,9 +929,10 @@ function evidenceChat(c) {
         input.focus({preventScroll:true});
         send.scrollIntoView({block:"nearest"});
       } catch(err) {
-        pending.textContent=errorText(err);
+        progress.textContent=errorText(err);
         if (!input.value) input.value=question;
       } finally {
+        clearInterval(timer);
         clear.disabled=false;
         for (const b of examples.children) b.disabled=false;
       }
