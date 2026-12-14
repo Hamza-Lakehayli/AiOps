@@ -1,0 +1,4236 @@
+{
+  "authority": false,
+  "combined_ci": [
+    73.467,
+    100.0
+  ],
+  "groups": [
+    {
+      "candidate": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 12960,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      },
+      "delay": 0,
+      "feedback": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 12960,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      },
+      "impaired": false,
+      "passive": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 12960,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      },
+      "profile": "normal",
+      "reactive": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 12960,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      }
+    },
+    {
+      "candidate": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 12960,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      },
+      "delay": 15,
+      "feedback": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 12960,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      },
+      "impaired": false,
+      "passive": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 12960,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      },
+      "profile": "normal",
+      "reactive": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 12960,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      }
+    },
+    {
+      "candidate": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 12960,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      },
+      "delay": 45,
+      "feedback": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 12960,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      },
+      "impaired": false,
+      "passive": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 12960,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      },
+      "profile": "normal",
+      "reactive": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 12960,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      }
+    },
+    {
+      "candidate": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 12960,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      },
+      "delay": 0,
+      "feedback": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 12960,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      },
+      "impaired": true,
+      "passive": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 12960,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      },
+      "profile": "normal",
+      "reactive": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 12960,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      }
+    },
+    {
+      "candidate": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 12960,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      },
+      "delay": 15,
+      "feedback": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 12960,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      },
+      "impaired": true,
+      "passive": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 12960,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      },
+      "profile": "normal",
+      "reactive": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 12960,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      }
+    },
+    {
+      "candidate": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 12960,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      },
+      "delay": 45,
+      "feedback": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 12960,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      },
+      "impaired": true,
+      "passive": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 12960,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      },
+      "profile": "normal",
+      "reactive": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 12960,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      }
+    },
+    {
+      "candidate": {
+        "activation_s": 220,
+        "added": 0,
+        "approval_s": 175.0,
+        "completed": 20160,
+        "cost_s": 1335,
+        "detection_s": 370,
+        "episodes": 27,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": 359.555,
+        "late": 6148,
+        "lead_after_setup_s": 154.548,
+        "n": 30,
+        "nonstarts": 27,
+        "offer_s": 175.0,
+        "prevented": 3,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          53.067
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "contradicted": 27,
+          "drained": 3
+        }
+      },
+      "delay": 0,
+      "feedback": {
+        "activation_s": 165.0,
+        "added": 0,
+        "approval_s": 135.0,
+        "completed": 20160,
+        "cost_s": 2850,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": 194.554,
+        "n": 30,
+        "nonstarts": 0,
+        "offer_s": 135.0,
+        "prevented": 30,
+        "recurrences": 0,
+        "saved_ci": [
+          227.533,
+          227.867
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "drained": 30
+        }
+      },
+      "impaired": false,
+      "passive": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 20160,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 30,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": 359.554,
+        "late": 6831,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      },
+      "profile": "sustained",
+      "reactive": {
+        "activation_s": 390.0,
+        "added": 0,
+        "approval_s": 360.0,
+        "completed": 20160,
+        "cost_s": 2550,
+        "detection_s": null,
+        "episodes": 30,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": 359.554,
+        "late": 3775,
+        "lead_after_setup_s": -30.446,
+        "n": 30,
+        "nonstarts": 0,
+        "offer_s": 360.0,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          101.667,
+          102.067
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "healthy": 30
+        }
+      }
+    },
+    {
+      "candidate": {
+        "activation_s": 235,
+        "added": 0,
+        "approval_s": 205,
+        "completed": 20160,
+        "cost_s": 510,
+        "detection_s": 370,
+        "episodes": 27,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": 359.555,
+        "late": 6148,
+        "lead_after_setup_s": 124.548,
+        "n": 30,
+        "nonstarts": 27,
+        "offer_s": 175.0,
+        "prevented": 3,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          53.067
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "contradicted": 27,
+          "drained": 3
+        }
+      },
+      "delay": 15,
+      "feedback": {
+        "activation_s": 180.0,
+        "added": 0,
+        "approval_s": 150.0,
+        "completed": 20160,
+        "cost_s": 3600,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": 179.554,
+        "n": 30,
+        "nonstarts": 0,
+        "offer_s": 135.0,
+        "prevented": 30,
+        "recurrences": 0,
+        "saved_ci": [
+          227.533,
+          227.867
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "drained": 30
+        }
+      },
+      "impaired": false,
+      "passive": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 20160,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 30,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": 359.554,
+        "late": 6831,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      },
+      "profile": "sustained",
+      "reactive": {
+        "activation_s": 405.0,
+        "added": 0,
+        "approval_s": 375.0,
+        "completed": 20160,
+        "cost_s": 2850,
+        "detection_s": null,
+        "episodes": 30,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": 359.554,
+        "late": 4500,
+        "lead_after_setup_s": -45.446,
+        "n": 30,
+        "nonstarts": 0,
+        "offer_s": 360.0,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          77.533,
+          77.867
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "healthy": 30
+        }
+      }
+    },
+    {
+      "candidate": {
+        "activation_s": 265,
+        "added": 0,
+        "approval_s": 235,
+        "completed": 20160,
+        "cost_s": 420,
+        "detection_s": 370,
+        "episodes": 27,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": 359.555,
+        "late": 6148,
+        "lead_after_setup_s": 94.548,
+        "n": 30,
+        "nonstarts": 27,
+        "offer_s": 175.0,
+        "prevented": 3,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          53.067
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "contradicted": 27,
+          "healthy": 3
+        }
+      },
+      "delay": 45,
+      "feedback": {
+        "activation_s": 210.0,
+        "added": 0,
+        "approval_s": 180.0,
+        "completed": 20160,
+        "cost_s": 4950,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": 149.554,
+        "n": 30,
+        "nonstarts": 0,
+        "offer_s": 135.0,
+        "prevented": 30,
+        "recurrences": 0,
+        "saved_ci": [
+          227.533,
+          227.867
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "drained": 30
+        }
+      },
+      "impaired": false,
+      "passive": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 20160,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 30,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": 359.554,
+        "late": 6831,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      },
+      "profile": "sustained",
+      "reactive": {
+        "activation_s": 435.0,
+        "added": 0,
+        "approval_s": 405.0,
+        "completed": 20160,
+        "cost_s": 2550,
+        "detection_s": null,
+        "episodes": 30,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": 359.554,
+        "late": 4881,
+        "lead_after_setup_s": -75.446,
+        "n": 30,
+        "nonstarts": 0,
+        "offer_s": 360.0,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          64.833,
+          65.2
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "healthy": 30
+        }
+      }
+    },
+    {
+      "candidate": {
+        "activation_s": 255.0,
+        "added": 0,
+        "approval_s": 225.0,
+        "completed": 20160,
+        "cost_s": 4500,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": 104.554,
+        "n": 30,
+        "nonstarts": 0,
+        "offer_s": 225.0,
+        "prevented": 30,
+        "recurrences": 0,
+        "saved_ci": [
+          227.533,
+          227.867
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "healthy": 30
+        }
+      },
+      "delay": 0,
+      "feedback": {
+        "activation_s": 165.0,
+        "added": 0,
+        "approval_s": 135.0,
+        "completed": 20160,
+        "cost_s": 1200,
+        "detection_s": null,
+        "episodes": 30,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": 377.578,
+        "late": 5463,
+        "lead_after_setup_s": 194.554,
+        "n": 30,
+        "nonstarts": 0,
+        "offer_s": 135.0,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          45.333,
+          45.9
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "gap": 30
+        }
+      },
+      "impaired": true,
+      "passive": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 20160,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 30,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": 359.554,
+        "late": 6831,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      },
+      "profile": "sustained",
+      "reactive": {
+        "activation_s": 390.0,
+        "added": 0,
+        "approval_s": 360.0,
+        "completed": 20160,
+        "cost_s": 2550,
+        "detection_s": null,
+        "episodes": 30,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": 359.554,
+        "late": 3775,
+        "lead_after_setup_s": -30.446,
+        "n": 30,
+        "nonstarts": 0,
+        "offer_s": 360.0,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          101.667,
+          102.067
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "healthy": 30
+        }
+      }
+    },
+    {
+      "candidate": {
+        "activation_s": 270.0,
+        "added": 0,
+        "approval_s": 240.0,
+        "completed": 20160,
+        "cost_s": 4050,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": 89.554,
+        "n": 30,
+        "nonstarts": 0,
+        "offer_s": 225.0,
+        "prevented": 30,
+        "recurrences": 0,
+        "saved_ci": [
+          227.533,
+          227.867
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "healthy": 30
+        }
+      },
+      "delay": 15,
+      "feedback": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": 150.0,
+        "completed": 20160,
+        "cost_s": 900,
+        "detection_s": null,
+        "episodes": 30,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": 359.554,
+        "late": 6831,
+        "lead_after_setup_s": 179.554,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": 135.0,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "gap": 30
+        }
+      },
+      "impaired": true,
+      "passive": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 20160,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 30,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": 359.554,
+        "late": 6831,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      },
+      "profile": "sustained",
+      "reactive": {
+        "activation_s": 405.0,
+        "added": 0,
+        "approval_s": 375.0,
+        "completed": 20160,
+        "cost_s": 2850,
+        "detection_s": null,
+        "episodes": 30,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": 359.554,
+        "late": 4500,
+        "lead_after_setup_s": -45.446,
+        "n": 30,
+        "nonstarts": 0,
+        "offer_s": 360.0,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          77.533,
+          77.867
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "healthy": 30
+        }
+      }
+    },
+    {
+      "candidate": {
+        "activation_s": 300.0,
+        "added": 0,
+        "approval_s": 270.0,
+        "completed": 20160,
+        "cost_s": 3150,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": 59.554,
+        "n": 30,
+        "nonstarts": 0,
+        "offer_s": 225.0,
+        "prevented": 30,
+        "recurrences": 0,
+        "saved_ci": [
+          227.533,
+          227.867
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "healthy": 30
+        }
+      },
+      "delay": 45,
+      "feedback": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 20160,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 30,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": 359.554,
+        "late": 6831,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": 135.0,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "gap": 30
+        }
+      },
+      "impaired": true,
+      "passive": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 20160,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 30,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": 359.554,
+        "late": 6831,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      },
+      "profile": "sustained",
+      "reactive": {
+        "activation_s": 435.0,
+        "added": 0,
+        "approval_s": 405.0,
+        "completed": 20160,
+        "cost_s": 2550,
+        "detection_s": null,
+        "episodes": 30,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": 359.554,
+        "late": 4881,
+        "lead_after_setup_s": -75.446,
+        "n": 30,
+        "nonstarts": 0,
+        "offer_s": 360.0,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          64.833,
+          65.2
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "healthy": 30
+        }
+      }
+    },
+    {
+      "candidate": {
+        "activation_s": 285.0,
+        "added": 0,
+        "approval_s": 255.0,
+        "completed": 19410,
+        "cost_s": 3670,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": 116.599,
+        "n": 30,
+        "nonstarts": 0,
+        "offer_s": 255.0,
+        "prevented": 30,
+        "recurrences": 0,
+        "saved_ci": [
+          146.833,
+          147.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "healthy": 30
+        }
+      },
+      "delay": 0,
+      "feedback": {
+        "activation_s": 220.0,
+        "added": 0,
+        "approval_s": 190.0,
+        "completed": 19410,
+        "cost_s": 3150,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": 181.58,
+        "n": 30,
+        "nonstarts": 0,
+        "offer_s": 190.0,
+        "prevented": 30,
+        "recurrences": 0,
+        "saved_ci": [
+          146.833,
+          147.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "drained": 30
+        }
+      },
+      "impaired": false,
+      "passive": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 19410,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 30,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": 401.58,
+        "late": 4408,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      },
+      "profile": "ramp",
+      "reactive": {
+        "activation_s": 435.0,
+        "added": 0,
+        "approval_s": 405.0,
+        "completed": 19410,
+        "cost_s": 2250,
+        "detection_s": null,
+        "episodes": 30,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": 401.58,
+        "late": 2966,
+        "lead_after_setup_s": -33.42,
+        "n": 30,
+        "nonstarts": 0,
+        "offer_s": 405.0,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          47.933,
+          48.2
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "healthy": 30
+        }
+      }
+    },
+    {
+      "candidate": {
+        "activation_s": 300.0,
+        "added": 0,
+        "approval_s": 270.0,
+        "completed": 19410,
+        "cost_s": 3220,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": 101.599,
+        "n": 30,
+        "nonstarts": 0,
+        "offer_s": 255.0,
+        "prevented": 30,
+        "recurrences": 0,
+        "saved_ci": [
+          146.833,
+          147.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "healthy": 30
+        }
+      },
+      "delay": 15,
+      "feedback": {
+        "activation_s": 235.0,
+        "added": 0,
+        "approval_s": 205.0,
+        "completed": 19410,
+        "cost_s": 4800,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": 166.58,
+        "n": 30,
+        "nonstarts": 0,
+        "offer_s": 190.0,
+        "prevented": 30,
+        "recurrences": 0,
+        "saved_ci": [
+          146.833,
+          147.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "drained": 30
+        }
+      },
+      "impaired": false,
+      "passive": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 19410,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 30,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": 401.58,
+        "late": 4408,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      },
+      "profile": "ramp",
+      "reactive": {
+        "activation_s": 450.0,
+        "added": 0,
+        "approval_s": 420.0,
+        "completed": 19410,
+        "cost_s": 2100,
+        "detection_s": null,
+        "episodes": 30,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": 401.58,
+        "late": 3150,
+        "lead_after_setup_s": -48.42,
+        "n": 30,
+        "nonstarts": 0,
+        "offer_s": 405.0,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          41.833,
+          42.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "healthy": 30
+        }
+      }
+    },
+    {
+      "candidate": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": 300.0,
+        "completed": 19410,
+        "cost_s": 900,
+        "detection_s": 410.0,
+        "episodes": 30,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": 401.58,
+        "late": 4408,
+        "lead_after_setup_s": 71.599,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": 255.0,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "contradicted": 30
+        }
+      },
+      "delay": 45,
+      "feedback": {
+        "activation_s": 265.0,
+        "added": 0,
+        "approval_s": 235.0,
+        "completed": 19410,
+        "cost_s": 4200,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": 136.58,
+        "n": 30,
+        "nonstarts": 0,
+        "offer_s": 190.0,
+        "prevented": 30,
+        "recurrences": 0,
+        "saved_ci": [
+          146.833,
+          147.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "healthy": 30
+        }
+      },
+      "impaired": false,
+      "passive": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 19410,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 30,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": 401.58,
+        "late": 4408,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      },
+      "profile": "ramp",
+      "reactive": {
+        "activation_s": 480.0,
+        "added": 0,
+        "approval_s": 450.0,
+        "completed": 19410,
+        "cost_s": 1800,
+        "detection_s": null,
+        "episodes": 30,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": 401.58,
+        "late": 3536,
+        "lead_after_setup_s": -78.42,
+        "n": 30,
+        "nonstarts": 0,
+        "offer_s": 405.0,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          28.9,
+          29.233
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "healthy": 30
+        }
+      }
+    },
+    {
+      "candidate": {
+        "activation_s": 285.0,
+        "added": 0,
+        "approval_s": 255.0,
+        "completed": 19410,
+        "cost_s": 3670,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": 116.599,
+        "n": 30,
+        "nonstarts": 0,
+        "offer_s": 255.0,
+        "prevented": 30,
+        "recurrences": 0,
+        "saved_ci": [
+          146.833,
+          147.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "healthy": 30
+        }
+      },
+      "delay": 0,
+      "feedback": {
+        "activation_s": 255.0,
+        "added": 0,
+        "approval_s": 225.0,
+        "completed": 19410,
+        "cost_s": 4500,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": 146.58,
+        "n": 30,
+        "nonstarts": 0,
+        "offer_s": 225.0,
+        "prevented": 30,
+        "recurrences": 0,
+        "saved_ci": [
+          146.833,
+          147.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "healthy": 30
+        }
+      },
+      "impaired": true,
+      "passive": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 19410,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 30,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": 401.58,
+        "late": 4408,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      },
+      "profile": "ramp",
+      "reactive": {
+        "activation_s": 435.0,
+        "added": 0,
+        "approval_s": 405.0,
+        "completed": 19410,
+        "cost_s": 2250,
+        "detection_s": null,
+        "episodes": 30,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": 401.58,
+        "late": 2966,
+        "lead_after_setup_s": -33.42,
+        "n": 30,
+        "nonstarts": 0,
+        "offer_s": 405.0,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          47.933,
+          48.2
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "healthy": 30
+        }
+      }
+    },
+    {
+      "candidate": {
+        "activation_s": 300.0,
+        "added": 0,
+        "approval_s": 270.0,
+        "completed": 19410,
+        "cost_s": 3220,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": 101.599,
+        "n": 30,
+        "nonstarts": 0,
+        "offer_s": 255.0,
+        "prevented": 30,
+        "recurrences": 0,
+        "saved_ci": [
+          146.833,
+          147.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "healthy": 30
+        }
+      },
+      "delay": 15,
+      "feedback": {
+        "activation_s": 270.0,
+        "added": 0,
+        "approval_s": 240.0,
+        "completed": 19410,
+        "cost_s": 4050,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": 131.58,
+        "n": 30,
+        "nonstarts": 0,
+        "offer_s": 225.0,
+        "prevented": 30,
+        "recurrences": 0,
+        "saved_ci": [
+          146.833,
+          147.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "healthy": 30
+        }
+      },
+      "impaired": true,
+      "passive": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 19410,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 30,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": 401.58,
+        "late": 4408,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      },
+      "profile": "ramp",
+      "reactive": {
+        "activation_s": 450.0,
+        "added": 0,
+        "approval_s": 420.0,
+        "completed": 19410,
+        "cost_s": 2100,
+        "detection_s": null,
+        "episodes": 30,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": 401.58,
+        "late": 3150,
+        "lead_after_setup_s": -48.42,
+        "n": 30,
+        "nonstarts": 0,
+        "offer_s": 405.0,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          41.833,
+          42.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "healthy": 30
+        }
+      }
+    },
+    {
+      "candidate": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": 300.0,
+        "completed": 19410,
+        "cost_s": 900,
+        "detection_s": 410.0,
+        "episodes": 30,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": 401.58,
+        "late": 4408,
+        "lead_after_setup_s": 71.599,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": 255.0,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "contradicted": 30
+        }
+      },
+      "delay": 45,
+      "feedback": {
+        "activation_s": 300.0,
+        "added": 0,
+        "approval_s": 270.0,
+        "completed": 19410,
+        "cost_s": 3150,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": 101.58,
+        "n": 30,
+        "nonstarts": 0,
+        "offer_s": 225.0,
+        "prevented": 30,
+        "recurrences": 0,
+        "saved_ci": [
+          146.833,
+          147.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "healthy": 30
+        }
+      },
+      "impaired": true,
+      "passive": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 19410,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 30,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": 401.58,
+        "late": 4408,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      },
+      "profile": "ramp",
+      "reactive": {
+        "activation_s": 480.0,
+        "added": 0,
+        "approval_s": 450.0,
+        "completed": 19410,
+        "cost_s": 1800,
+        "detection_s": null,
+        "episodes": 30,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": 401.58,
+        "late": 3536,
+        "lead_after_setup_s": -78.42,
+        "n": 30,
+        "nonstarts": 0,
+        "offer_s": 405.0,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          28.9,
+          29.233
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "healthy": 30
+        }
+      }
+    },
+    {
+      "candidate": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": 140,
+        "completed": 13680,
+        "cost_s": 330,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": 140,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "contradicted": 11,
+          "shutdown": 19
+        }
+      },
+      "delay": 0,
+      "feedback": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": 135.0,
+        "completed": 13680,
+        "cost_s": 900,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": 135.0,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "contradicted": 30
+        }
+      },
+      "impaired": false,
+      "passive": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 13680,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      },
+      "profile": "burst",
+      "reactive": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 13680,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      }
+    },
+    {
+      "candidate": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 13680,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": 140,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "contradicted": 11,
+          "shutdown": 19
+        }
+      },
+      "delay": 15,
+      "feedback": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 13680,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": 135.0,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "contradicted": 30
+        }
+      },
+      "impaired": false,
+      "passive": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 13680,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      },
+      "profile": "burst",
+      "reactive": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 13680,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      }
+    },
+    {
+      "candidate": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 13680,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": 140,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "contradicted": 11,
+          "shutdown": 19
+        }
+      },
+      "delay": 45,
+      "feedback": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 13680,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": 135.0,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "contradicted": 30
+        }
+      },
+      "impaired": false,
+      "passive": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 13680,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      },
+      "profile": "burst",
+      "reactive": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 13680,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      }
+    },
+    {
+      "candidate": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": 140,
+        "completed": 13680,
+        "cost_s": 330,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": 140,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "contradicted": 11,
+          "shutdown": 19
+        }
+      },
+      "delay": 0,
+      "feedback": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": 135.0,
+        "completed": 13680,
+        "cost_s": 900,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": 135.0,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "contradicted": 30
+        }
+      },
+      "impaired": true,
+      "passive": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 13680,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      },
+      "profile": "burst",
+      "reactive": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 13680,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      }
+    },
+    {
+      "candidate": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 13680,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": 140,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "contradicted": 11,
+          "shutdown": 19
+        }
+      },
+      "delay": 15,
+      "feedback": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 13680,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": 135.0,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "contradicted": 30
+        }
+      },
+      "impaired": true,
+      "passive": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 13680,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      },
+      "profile": "burst",
+      "reactive": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 13680,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      }
+    },
+    {
+      "candidate": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 13680,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": 140,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "contradicted": 11,
+          "shutdown": 19
+        }
+      },
+      "delay": 45,
+      "feedback": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 13680,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": 135.0,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "contradicted": 30
+        }
+      },
+      "impaired": true,
+      "passive": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 13680,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      },
+      "profile": "burst",
+      "reactive": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 13680,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      }
+    },
+    {
+      "candidate": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 15120,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      },
+      "delay": 0,
+      "feedback": {
+        "activation_s": 165.0,
+        "added": 0,
+        "approval_s": 135.0,
+        "completed": 15120,
+        "cost_s": 1800,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 0,
+        "offer_s": 135.0,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 30,
+        "withdrawals": {
+          "drained": 30
+        }
+      },
+      "impaired": false,
+      "passive": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 15120,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      },
+      "profile": "clearing",
+      "reactive": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 15120,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      }
+    },
+    {
+      "candidate": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 15120,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      },
+      "delay": 15,
+      "feedback": {
+        "activation_s": 180.0,
+        "added": 0,
+        "approval_s": 150.0,
+        "completed": 15120,
+        "cost_s": 1950,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 0,
+        "offer_s": 135.0,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 30,
+        "withdrawals": {
+          "drained": 30
+        }
+      },
+      "impaired": false,
+      "passive": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 15120,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      },
+      "profile": "clearing",
+      "reactive": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 15120,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      }
+    },
+    {
+      "candidate": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 15120,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      },
+      "delay": 45,
+      "feedback": {
+        "activation_s": 210.0,
+        "added": 0,
+        "approval_s": 180.0,
+        "completed": 15120,
+        "cost_s": 1350,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 0,
+        "offer_s": 135.0,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 30,
+        "withdrawals": {
+          "healthy": 30
+        }
+      },
+      "impaired": false,
+      "passive": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 15120,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      },
+      "profile": "clearing",
+      "reactive": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 15120,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      }
+    },
+    {
+      "candidate": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 15120,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      },
+      "delay": 0,
+      "feedback": {
+        "activation_s": 165.0,
+        "added": 0,
+        "approval_s": 135.0,
+        "completed": 15120,
+        "cost_s": 1200,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 0,
+        "offer_s": 135.0,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 30,
+        "withdrawals": {
+          "gap": 30
+        }
+      },
+      "impaired": true,
+      "passive": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 15120,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      },
+      "profile": "clearing",
+      "reactive": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 15120,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      }
+    },
+    {
+      "candidate": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 15120,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      },
+      "delay": 15,
+      "feedback": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": 150.0,
+        "completed": 15120,
+        "cost_s": 900,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": 135.0,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "gap": 30
+        }
+      },
+      "impaired": true,
+      "passive": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 15120,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      },
+      "profile": "clearing",
+      "reactive": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 15120,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      }
+    },
+    {
+      "candidate": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 15120,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      },
+      "delay": 45,
+      "feedback": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 15120,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": 135.0,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "gap": 30
+        }
+      },
+      "impaired": true,
+      "passive": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 15120,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      },
+      "profile": "clearing",
+      "reactive": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 15120,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 0,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": null,
+        "late": 0,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      }
+    },
+    {
+      "candidate": {
+        "activation_s": 220,
+        "added": 0,
+        "approval_s": 175.0,
+        "completed": 20160,
+        "cost_s": 930,
+        "detection_s": 370.0,
+        "episodes": 30,
+        "extra_late": 0,
+        "failed": 3,
+        "first_late_s": 359.554,
+        "late": 6831,
+        "lead_after_setup_s": 154.548,
+        "n": 30,
+        "nonstarts": 27,
+        "offer_s": 175.0,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "contradicted": 27,
+          "no_progress": 3
+        }
+      },
+      "delay": 0,
+      "feedback": {
+        "activation_s": 165.0,
+        "added": 0,
+        "approval_s": 135.0,
+        "completed": 20160,
+        "cost_s": 1200,
+        "detection_s": null,
+        "episodes": 30,
+        "extra_late": 0,
+        "failed": 30,
+        "first_late_s": 359.554,
+        "late": 6831,
+        "lead_after_setup_s": 194.554,
+        "n": 30,
+        "nonstarts": 0,
+        "offer_s": 135.0,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "no_progress": 30
+        }
+      },
+      "impaired": false,
+      "passive": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 20160,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 30,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": 359.554,
+        "late": 6831,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      },
+      "profile": "stall",
+      "reactive": {
+        "activation_s": 390.0,
+        "added": 0,
+        "approval_s": 360.0,
+        "completed": 20160,
+        "cost_s": 1200,
+        "detection_s": null,
+        "episodes": 30,
+        "extra_late": 0,
+        "failed": 30,
+        "first_late_s": 359.554,
+        "late": 6831,
+        "lead_after_setup_s": -30.446,
+        "n": 30,
+        "nonstarts": 0,
+        "offer_s": 360.0,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "no_progress": 30
+        }
+      }
+    },
+    {
+      "candidate": {
+        "activation_s": 235,
+        "added": 0,
+        "approval_s": 205,
+        "completed": 20160,
+        "cost_s": 120,
+        "detection_s": 370.0,
+        "episodes": 30,
+        "extra_late": 0,
+        "failed": 3,
+        "first_late_s": 359.554,
+        "late": 6831,
+        "lead_after_setup_s": 124.548,
+        "n": 30,
+        "nonstarts": 27,
+        "offer_s": 175.0,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "contradicted": 27,
+          "no_progress": 3
+        }
+      },
+      "delay": 15,
+      "feedback": {
+        "activation_s": 180.0,
+        "added": 0,
+        "approval_s": 150.0,
+        "completed": 20160,
+        "cost_s": 1200,
+        "detection_s": null,
+        "episodes": 30,
+        "extra_late": 0,
+        "failed": 30,
+        "first_late_s": 359.554,
+        "late": 6831,
+        "lead_after_setup_s": 179.554,
+        "n": 30,
+        "nonstarts": 0,
+        "offer_s": 135.0,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "no_progress": 30
+        }
+      },
+      "impaired": false,
+      "passive": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 20160,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 30,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": 359.554,
+        "late": 6831,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      },
+      "profile": "stall",
+      "reactive": {
+        "activation_s": 405.0,
+        "added": 0,
+        "approval_s": 375.0,
+        "completed": 20160,
+        "cost_s": 1200,
+        "detection_s": null,
+        "episodes": 30,
+        "extra_late": 0,
+        "failed": 30,
+        "first_late_s": 359.554,
+        "late": 6831,
+        "lead_after_setup_s": -45.446,
+        "n": 30,
+        "nonstarts": 0,
+        "offer_s": 360.0,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "no_progress": 30
+        }
+      }
+    },
+    {
+      "candidate": {
+        "activation_s": 265,
+        "added": 0,
+        "approval_s": 235,
+        "completed": 20160,
+        "cost_s": 120,
+        "detection_s": 370.0,
+        "episodes": 30,
+        "extra_late": 0,
+        "failed": 3,
+        "first_late_s": 359.554,
+        "late": 6831,
+        "lead_after_setup_s": 94.548,
+        "n": 30,
+        "nonstarts": 27,
+        "offer_s": 175.0,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "contradicted": 27,
+          "no_progress": 3
+        }
+      },
+      "delay": 45,
+      "feedback": {
+        "activation_s": 210.0,
+        "added": 0,
+        "approval_s": 180.0,
+        "completed": 20160,
+        "cost_s": 1200,
+        "detection_s": null,
+        "episodes": 30,
+        "extra_late": 0,
+        "failed": 30,
+        "first_late_s": 359.554,
+        "late": 6831,
+        "lead_after_setup_s": 149.554,
+        "n": 30,
+        "nonstarts": 0,
+        "offer_s": 135.0,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "no_progress": 30
+        }
+      },
+      "impaired": false,
+      "passive": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 20160,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 30,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": 359.554,
+        "late": 6831,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      },
+      "profile": "stall",
+      "reactive": {
+        "activation_s": 435.0,
+        "added": 0,
+        "approval_s": 405.0,
+        "completed": 20160,
+        "cost_s": 1200,
+        "detection_s": null,
+        "episodes": 30,
+        "extra_late": 0,
+        "failed": 30,
+        "first_late_s": 359.554,
+        "late": 6831,
+        "lead_after_setup_s": -75.446,
+        "n": 30,
+        "nonstarts": 0,
+        "offer_s": 360.0,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "no_progress": 30
+        }
+      }
+    },
+    {
+      "candidate": {
+        "activation_s": 255.0,
+        "added": 0,
+        "approval_s": 225.0,
+        "completed": 20160,
+        "cost_s": 1200,
+        "detection_s": 370.0,
+        "episodes": 30,
+        "extra_late": 0,
+        "failed": 30,
+        "first_late_s": 359.554,
+        "late": 6831,
+        "lead_after_setup_s": 104.554,
+        "n": 30,
+        "nonstarts": 0,
+        "offer_s": 225.0,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "no_progress": 30
+        }
+      },
+      "delay": 0,
+      "feedback": {
+        "activation_s": 165.0,
+        "added": 0,
+        "approval_s": 135.0,
+        "completed": 20160,
+        "cost_s": 1200,
+        "detection_s": null,
+        "episodes": 30,
+        "extra_late": 0,
+        "failed": 30,
+        "first_late_s": 359.554,
+        "late": 6831,
+        "lead_after_setup_s": 194.554,
+        "n": 30,
+        "nonstarts": 0,
+        "offer_s": 135.0,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "gap": 30
+        }
+      },
+      "impaired": true,
+      "passive": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 20160,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 30,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": 359.554,
+        "late": 6831,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      },
+      "profile": "stall",
+      "reactive": {
+        "activation_s": 390.0,
+        "added": 0,
+        "approval_s": 360.0,
+        "completed": 20160,
+        "cost_s": 1200,
+        "detection_s": null,
+        "episodes": 30,
+        "extra_late": 0,
+        "failed": 30,
+        "first_late_s": 359.554,
+        "late": 6831,
+        "lead_after_setup_s": -30.446,
+        "n": 30,
+        "nonstarts": 0,
+        "offer_s": 360.0,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "no_progress": 30
+        }
+      }
+    },
+    {
+      "candidate": {
+        "activation_s": 270.0,
+        "added": 0,
+        "approval_s": 240.0,
+        "completed": 20160,
+        "cost_s": 1200,
+        "detection_s": 370.0,
+        "episodes": 30,
+        "extra_late": 0,
+        "failed": 30,
+        "first_late_s": 359.554,
+        "late": 6831,
+        "lead_after_setup_s": 89.554,
+        "n": 30,
+        "nonstarts": 0,
+        "offer_s": 225.0,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "no_progress": 30
+        }
+      },
+      "delay": 15,
+      "feedback": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": 150.0,
+        "completed": 20160,
+        "cost_s": 900,
+        "detection_s": null,
+        "episodes": 30,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": 359.554,
+        "late": 6831,
+        "lead_after_setup_s": 179.554,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": 135.0,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "gap": 30
+        }
+      },
+      "impaired": true,
+      "passive": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 20160,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 30,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": 359.554,
+        "late": 6831,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      },
+      "profile": "stall",
+      "reactive": {
+        "activation_s": 405.0,
+        "added": 0,
+        "approval_s": 375.0,
+        "completed": 20160,
+        "cost_s": 1200,
+        "detection_s": null,
+        "episodes": 30,
+        "extra_late": 0,
+        "failed": 30,
+        "first_late_s": 359.554,
+        "late": 6831,
+        "lead_after_setup_s": -45.446,
+        "n": 30,
+        "nonstarts": 0,
+        "offer_s": 360.0,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "no_progress": 30
+        }
+      }
+    },
+    {
+      "candidate": {
+        "activation_s": 300.0,
+        "added": 0,
+        "approval_s": 270.0,
+        "completed": 20160,
+        "cost_s": 1200,
+        "detection_s": 370.0,
+        "episodes": 30,
+        "extra_late": 0,
+        "failed": 30,
+        "first_late_s": 359.554,
+        "late": 6831,
+        "lead_after_setup_s": 59.554,
+        "n": 30,
+        "nonstarts": 0,
+        "offer_s": 225.0,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "no_progress": 30
+        }
+      },
+      "delay": 45,
+      "feedback": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 20160,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 30,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": 359.554,
+        "late": 6831,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": 135.0,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "gap": 30
+        }
+      },
+      "impaired": true,
+      "passive": {
+        "activation_s": null,
+        "added": 0,
+        "approval_s": null,
+        "completed": 20160,
+        "cost_s": 0,
+        "detection_s": null,
+        "episodes": 30,
+        "extra_late": 0,
+        "failed": 0,
+        "first_late_s": 359.554,
+        "late": 6831,
+        "lead_after_setup_s": null,
+        "n": 30,
+        "nonstarts": 30,
+        "offer_s": null,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "shutdown": 30
+        }
+      },
+      "profile": "stall",
+      "reactive": {
+        "activation_s": 435.0,
+        "added": 0,
+        "approval_s": 405.0,
+        "completed": 20160,
+        "cost_s": 1200,
+        "detection_s": null,
+        "episodes": 30,
+        "extra_late": 0,
+        "failed": 30,
+        "first_late_s": 359.554,
+        "late": 6831,
+        "lead_after_setup_s": -75.446,
+        "n": 30,
+        "nonstarts": 0,
+        "offer_s": 360.0,
+        "prevented": 0,
+        "recurrences": 0,
+        "saved_ci": [
+          0.0,
+          0.0
+        ],
+        "unauthorized": 0,
+        "unnecessary": 0,
+        "withdrawals": {
+          "no_progress": 30
+        }
+      }
+    }
+  ],
+  "inputs": "8231465dbd9b57009523bae741727e2ac9d70ad9508fb430eb5c612e1334ab28",
+  "protocol": "FIFO-1",
+  "verdict": "hold"
+}
