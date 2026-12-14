@@ -157,6 +157,7 @@ class Monitor:
         self.incidents = {}
         self.active = {}
         self.confirmations = {}
+        self.pending_fields = set()
         self.streaks = {}
         self.onsets = {}
         self.warnings = {}
@@ -213,6 +214,9 @@ class Monitor:
         """Freshness of the supporting signal, not the console heartbeat."""
         if "field" in item:
             at, limit = item["at"], 10
+            if ((item["app"],item["service"],item["field"]) in self.pending_fields
+                    or item["band"]!="imminent"):
+                at = None
         else:
             at = self.confirmations.get(item["id"])
             limit = self.freshness(item["app"])
@@ -247,6 +251,11 @@ class Monitor:
             item = self.incidents.get(uid)
             if item is None:
                 item = next((f for f in self.forecasts.active.values() if f["id"]==uid),None)
+                if item and decision=="approved" and 0<=now-item["at"]<=10:
+                    # Ingest, publication and decision share this lock. Do not
+                    # transfer a decision to a replacement episode after a crossing.
+                    self.update_predictions()
+                    item = next((f for f in self.forecasts.active.values() if f["id"]==uid),None)
             review = item and item.get("proposal")
             if not review or review["state"] != "pending" or item.get("resolved") is not None:
                 raise ValueError("Proposition indisponible ou déjà traitée.")
@@ -317,6 +326,7 @@ class Monitor:
             self.streaks = {k:v for k,v in self.streaks.items() if k[0] != key}
             self.onsets = {k:v for k,v in self.onsets.items() if k[0] != key}
             self.forecasts.remove(key)
+            self.pending_fields = {k for k in self.pending_fields if k[0]!=key}
             self.warnings.pop(key,None)
         removed.close()
 
@@ -464,6 +474,7 @@ class Monitor:
             if direct or service not in app.last or app.last[service]["state"] == "partial":
                 app.last[service] = point
             app.samples.append(point)
+            self.pending_fields.update((app.key,service,k) for k in fields)
             message = probe_error or safe["code"] or template(event.get("message", ""))
             if app.config["url"]:
                 message = probe_error or f"GET · HTTP {status}"
@@ -499,6 +510,7 @@ class Monitor:
     def sample_host(self):
         with self.lock:
             point = self.host.sample()
+            self.pending_fields.update(("host","machine",field) for field in DEFAULTS)
             for field, limit in DEFAULTS.items():
                 value = point[field]
                 if value is not None and (value >= limit or ("host",field) in self.active):
@@ -534,7 +546,9 @@ class Monitor:
                     if rule["minimum"] == 1:
                         points = (s for s in app.samples if s["service"] == rule["service"])
                         yield app.key,rule["service"],points,rule["field"],rule["threshold"],rule["breach"]
-        self.forecasts.update(streams(),self.clock())
+        with self.lock:
+            self.forecasts.update(streams(),self.clock())
+            self.pending_fields.clear()
 
     def run(self):
         with ThreadPoolExecutor(max_workers=6) as pool:
