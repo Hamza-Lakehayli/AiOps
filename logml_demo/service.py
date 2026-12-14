@@ -25,6 +25,7 @@ from .scoring import LiveScorer, MODEL_NAMES, RuleScorer
 from .emitter import SCENARIOS, DEFAULT_SCENARIO as DEFAULT_SYNTHETIC, build_scenario
 from .lakehouse_source import load_export
 from .warning_timing import summarize
+from .continuous_scoring import ContinuousScorer
 
 
 ACTIVE_STATES = {"starting", "warming_up", "running", "draining"}
@@ -465,6 +466,8 @@ class RunService:
         }
 
     def _load_scorer(self, run: RunRecord) -> Any:
+        if run.source=="bgl-continuous":
+            return ContinuousScorer.load(self.artifacts,run.scenario)
         if run.mode == "monitor":
             return RuleScorer.load(self.artifacts, location=run.scenario["location"])
         with self._lock:
@@ -595,6 +598,21 @@ class RunService:
 
     def _on_consumed(self, run: RunRecord, scorer: Any, envelope: dict[str, Any]) -> None:
         kind, timestamp = envelope["kind"], int(envelope["ts"])
+        if run.source=="bgl-continuous":
+            scorer.accept(envelope)
+            with self._lock:
+                run.cursor_epoch = timestamp
+                run.ticks_consumed = scorer.cohort.ticks
+                run.decisions = scorer.cohort.decisions
+                if kind=="log":
+                    event = envelope["event"]
+                    severity = LOG_SEVERITY.get(event["level"].upper(),"unknown")
+                    run.severity_counts[severity] += 1
+                    run.logs_consumed = scorer.cohort.total
+                    row = dict(event,timestamp=timestamp,severity=severity,score_state="unscored")
+                    run.logs.append(row)
+                    self._append(run,"log",row)
+            return
         if kind == "log":
             event = {"ts": timestamp, **envelope["event"]}
             scorer.push_log(event)
