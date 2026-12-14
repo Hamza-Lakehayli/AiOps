@@ -37,8 +37,7 @@ def client():
         config = json.loads(input())
         origin = config["origin"]
         start = time.monotonic()+origin-time.time()
-        for job in schedule(config["seed"],config["times"]):
-            time.sleep(max(0,start+job.at-time.monotonic()))
+        def submit(job):
             sent = time.monotonic()-start
             try:
                 response = http.post("/checkout",json=job.body(),headers=auth)
@@ -46,8 +45,16 @@ def client():
                 uid = response.json()["order_id"] if code==201 else None
             except httpx.HTTPError:
                 code,uid = 0,None
-            print(json.dumps(dict(key=job.key,digest=job.digest(),sent=sent,at=time.monotonic()-start,
-                                  status=code,order_id=uid)),flush=True)
+            return dict(key=job.key,digest=job.digest(),sent=sent,at=time.monotonic()-start,
+                        status=code,order_id=uid)
+        # A slow response must not shift the following scheduled offers.
+        with ThreadPoolExecutor(8) as pool:
+            pending = []
+            for job in schedule(config["seed"],config["times"]):
+                time.sleep(max(0,start+job.at-time.monotonic()))
+                pending.append(pool.submit(submit,job))
+            for future in pending:
+                print(json.dumps(future.result()),flush=True)
         input()
         after = 0
         while True:
@@ -64,6 +71,12 @@ def observer():
     print("ready",flush=True)
     for text in sys.stdin:
         message = json.loads(text)
+        if isinstance(message,dict) and set(message)=={"request","tag"}:
+            tmp = STORE.with_suffix(".writing")
+            tmp.write_bytes(canonical(message))
+            tmp.replace(STORE.with_suffix(".mailbox"))
+            print("queued",flush=True)
+            continue
         with transaction(STORE,write=False) as db:
             if message=="reports":
                 reports = db.execute("SELECT request_key,r.digest,r.preview,r.pages FROM reports r JOIN orders o ON o.id=r.id").fetchall()

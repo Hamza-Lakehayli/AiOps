@@ -1,10 +1,12 @@
 """Experimental preview renderer for isolated, quota-checked shops only."""
 
 from hashlib import sha256
+import hmac
 import json
 import os
 from pathlib import Path
 import time
+from threading import Event,Thread
 
 from shop.common import canonical,transaction
 from shop.worker import claim_next,complete_once,renew
@@ -83,18 +85,93 @@ def sample(renderer):
                 streaming=renderer.streaming)
 
 
+class Mailbox:
+    """A short renewable heartbeat, one action and a non-renewable hard limit."""
+    def __init__(self,renderer,store,token,target):
+        self.renderer,self.store = renderer,store
+        self.token,self.target = token,target
+        self.action = self.run = self.changed = self.restored = None
+        self.last = self.until = self.hard = 0
+        self.stop = Event()
+        self.extra = None
+        self.processed = 0
+
+    def restore(self,now):
+        self.stop.set()
+        self.renderer.streaming = False
+        self.restored = now
+
+    def consume(self,envelope,now):
+        data = envelope["request"]
+        if (self.restored is not None or not self.token or not self.target
+                or not hmac.compare_digest(hmac.digest(self.token.encode(),canonical(data),"sha256").hex(),envelope["tag"])
+                or data["target"]!=self.target or data["family"]!=self.renderer.mode
+                or not self.last<data["sent"]<=now+.5 or now-data["sent"]>5):
+            return False
+        if self.action:
+            if (self.action,self.run)!=(data["action"],data["run"]) or now>=self.until:
+                return False
+            if data["op"]=="restore":
+                self.restore(now)
+                return True
+            if data["op"]!="heartbeat":
+                return False
+        else:
+            if data["op"]!="apply" or data["family"] not in ("memory","scratch","queue"):
+                return False
+            self.action,self.run = data["action"],data["run"]
+            self.hard = now+min(180,data["lease"])
+            if self.renderer.mode=="queue":
+                self.extra = Thread(target=self.reserve,daemon=True)
+            else:
+                self.renderer.stream()
+            self.changed = now
+        self.last = data["sent"]
+        self.until = min(self.hard,now+8)
+        if self.extra and self.extra.ident is None:
+            self.extra.start()
+        return True
+
+    def reserve(self):
+        while not self.stop.is_set() and time.time()<self.until:
+            if self.renderer.work(self.store,"reserve"):
+                self.processed += 1
+            else:
+                self.stop.wait(.05)
+
+    def read(self,now):
+        if self.action and not self.restored and now>=self.until:
+            self.restore(now)
+        path = self.store.with_suffix(".mailbox")
+        if path.exists():
+            current = path.with_suffix(".reading")
+            path.replace(current)
+            try:
+                self.consume(json.loads(current.read_bytes()),now)
+            except (ValueError,KeyError,TypeError):
+                pass
+            finally:
+                current.unlink()
+
+    def status(self):
+        return dict(action=self.action,changed=self.changed,restored=self.restored,
+                    reserve=bool(self.extra and self.extra.is_alive()),reserve_done=self.processed)
+
+
 def run(store,mode):
     renderer = Renderer(mode,SCRATCH)
     limits = sample(renderer)
     if (limits["memory_limit"],limits["scratch_limit"])!=(256*2**20,64*2**20) or store!=Path("/store/orders.sqlite"):
         raise RuntimeError("Mandatory trial limits absent")
+    mailbox = Mailbox(renderer,store,os.environ["TRIAL_TOKEN"],os.environ["TRIAL_SCOPE"])
     with transaction(store) as db:
         db.execute("CREATE TABLE reports(id TEXT PRIMARY KEY,digest TEXT,preview TEXT,pages INTEGER)")
     last = 0
     while True:
+        mailbox.read(time.time())
         if time.monotonic()-last>=.4:
             tmp = store.with_suffix(".new")
-            tmp.write_text(json.dumps(sample(renderer)))
+            tmp.write_text(json.dumps(dict(sample(renderer),**mailbox.status())))
             tmp.replace(store.with_suffix(".json"))
             last = time.monotonic()
         if not renderer.work(store):

@@ -156,7 +156,7 @@ def pair(mode="ordinary"):
         command(["docker","build","-f","infra/Dockerfile.thesis","-t",image,"."],tmp,timeout=300)
         try:
             for arm in arms:
-                arm.env.update(RENDER_MODE=mode,TRIAL_TOKEN=token_hex(32))
+                arm.env.update(RENDER_MODE=mode,TRIAL_TOKEN=token_hex(32),TRIAL_SCOPE=arm.name)
                 if arm.compose("ps","-aq"):
                     raise RuntimeError("Project collision")
                 owned.append(arm)

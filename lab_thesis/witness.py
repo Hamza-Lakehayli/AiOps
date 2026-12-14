@@ -121,10 +121,40 @@ def verdict(run,control,protected,keys,family):
     if not a["failure"]:
         return "inconclusive"
     action = protected.get("action")
-    if (not action or family not in ("memory","scratch") or a["failure"]!=family
+    if (not action or action.get("cancelled") or family not in ("memory","scratch") or a["failure"]!=family
             or action["run"]!=run.uid or action["identity"]!=protected["identity"] or action["family"]!=family
+            or action.get("effective") is None
             or not 0<=action["warning"]<action["requested"]<=action["effective"]<a["exit_at"]
             or not action["relief"] or not action["restored"] or b["completed"]!=b["offered"]
             or b["completed_at"]<=a["exit_at"] or protected["observed_until"]-b["completed_at"]<60):
         return "unproven"
+    if "frames" in protected:
+        if any(f.get("action") for f in control["frames"]):
+            raise ValueError("unexpected action in control")
+        active = [f for f in protected["frames"] if f.get("action")==action["id"] and f["streaming"]
+                  and action["requested"]<=f["elapsed"] and 0<=f["elapsed"]-f["measured"]<=5]
+        initial = [f for f in protected["frames"] if f["elapsed"]<=action["requested"]]
+        if not active or not initial or active[0]["elapsed"]>=a["exit_at"]:
+            return "unproven"
+        base = initial[-1]
+        if (action["requested"]-base["measured"]>5 or not base[family+"_limit"]
+                or not 0.5<=base[family]/base[family+"_limit"]<.9):
+            return "unproven"
+        plateau = None
+        relief = False
+        for f in active:
+            if f[family+"_limit"]!=base[family+"_limit"]:
+                return "unproven"
+            if f[family]<.9*base[family+"_limit"] and f["completed"]>base["completed"]:
+                if plateau is None:
+                    plateau = f
+                if (f[family]<=.8*base[family] or
+                        f["elapsed"]-plateau["elapsed"]>=30 and f["completed"]>plateau["completed"]):
+                    relief = True
+            else:
+                plateau = None
+        last = protected["frames"][-1]
+        if (not relief or not last.get("restored") or last["streaming"] or last.get("reserve")
+                or last["elapsed"]-last["measured"]>5):
+            return "unproven"
     return "prevented"
