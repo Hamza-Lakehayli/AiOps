@@ -706,7 +706,7 @@ function labButton(text,body,uid,style="") {
 }
 function labView(lab) {
   const item=lab.current;
-  const box=group("pad",el("p","Deux files locales identiques, un seul renfort temporaire. Cet essai utilise des tâches synthétiques dans un espace isolé."));
+  const box=group("pad",el("p","Lots fixes · deux files locales identiques et un renfort temporaire. Cet essai isolé est distinct de la simulation FIFO-1 sur télémétrie."));
   if(item) {
     const pending=item.state==="pending",running=["preparing","active"].includes(item.state);
     const title=labNames[item.scenario];
@@ -731,6 +731,8 @@ function labView(lab) {
       box.append(lanes,el("p",`Réserve : ${item.reserve_done} tâche(s) terminée(s) · coût ${number(item.cost_s)} s-consommateur.`));
       if(running) box.append(group("actions labButtons",labButton("Arrêter la réserve",{decision:"stop"},item.id,"danger")));
       if(item.outcome?.verified) box.append(el("strong",`Reçus rapprochés · écart de retards (témoin − essai) : ${item.outcome.saved}.`));
+      if(item.rollback) box.append(el("p",`Réserve retirée : ${labNames[item.rollback] || item.rollback}. `+
+        (item.outcome?.verified && item.outcome.saved>0?"Moins de retards sur ce lot.":"Aucune amélioration vérifiée.")));
     }
     box.append(el("h3","Chronologie de l’essai"));
     for(const event of item.timeline) box.append(group("trialEvent",el("time",stamp(event.at)),el("strong",labNames[event.state]),el("span",labNames[event.reason])));
@@ -788,7 +790,7 @@ function studyView(study) {
   }
   detail.append(el("h3","Sélection sur les paires de développement"));
   for(const [key,r] of Object.entries(study.model)) detail.append(pair(`Pression ${titles[key].toLowerCase()} · ${r.pairs} paires`,titles[r.choice]));
-  return panel("Qualification de la réserve FIFO",group("pad",
+  return panel("Qualification simulée V9 · étude reserve01",group("pad",
     badge(study.decision==="hold"?"Critères non atteints":"Revue indépendante requise","warn"),
     el("p",`Simulations appariées · observation seule. Le gain de durée inclut les épisodes évités. La stratégie apprise entraîne plus de retards que le retrait sur mesure seul dans ${worse} régime(s) sur ${records.length}.`),detail));
 }
@@ -799,14 +801,14 @@ function preventionList(items,pending) {
     const basis=p.basis || item.investigation?.summary || `Projection : ${label(item.field)} à ${forecastMeasure(item,item.value)} · seuil ${forecastMeasure(item,item.threshold)}.`;
     const available=eligible(item) && state.online && !state.paused;
     const row=group("reportRow",group("toolbar",el("strong",targetName(item)),badge(pending&&!available?"Suspendu":label(p.state),pending?"warn":"neutral")),
-      el("small",`${item.field?"Prévision":"Incident"} · ${instant(p.created)}`),sourceTag("catalogue"),el("p",p.plan,"focus"));
+      el("small",`${item.field?"Prévision":"Incident"} · ${instant(p.created)}`),el("h3","Prévention à étudier"),sourceTag("catalogue"),el("p",p.plan,"focus"));
     if(item.id===state.target) {
       row.classList.add("selectedPlan");
       row.tabIndex=-1;
       row.setAttribute("aria-label","Plan sélectionné : "+targetName(item));
     }
     if (!pending) {
-      row.append(el("small",`Clôture : ${instant(p.closed)} · aucune exécution`));
+      row.append(el("small",`${p.state==="expired"?"Plan expiré sans décision":"Décision enregistrée · non exécutée"} · ${instant(p.closed)}`));
       return row;
     }
     const freshness=item.review?.at?`Dernier signal concordant : ${instant(item.review.at)}`:"Aucun signal concordant récent.";

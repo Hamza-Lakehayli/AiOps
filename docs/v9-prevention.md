@@ -4,6 +4,33 @@
 
 **Décision : `review_only`.** Le candidat satisfait les critères simulés prédéfinis pour une file FIFO. La politique plus simple de retrait sur mesure produit toutefois moins de tâches tardives dans les quatre régimes. De nombreux renforts auraient démarré sur des charges qui auraient récupéré seules. Le poste opérationnel reste en observation ; seule la file jetable du laboratoire peut recevoir un consommateur temporaire.
 
+## FIFO-1 · essai distinct à partir des estimations du moniteur
+
+Le [protocole](fifo-readiness-protocol.md) et les [agrégats](evidence/fifo-readiness.json)
+comparent quatre bras sur 180 charges de test par délai et visibilité.
+`python -m lab_readiness.trial --verify` recalcule les 36 groupes. **Décision :
+`hold`**. À 15 s de délai, en visibilité complète, 18 070 tâches tardives sans
+intervention, 14 481 en réaction, 6 831 avec le simple retour sur débit et
+12 979 avec le moniteur sur 101 490 tâches par bras. Le moniteur évite 33
+épisodes contre 60 avec la règle simple, mais sans les 30 départs inutiles
+de cette dernière. Le gain médian n’est pas le critère : l’intervalle à 95 %
+de la réduction moyenne face au passif (soutenu + rampe) est positif
+[73,467 ; 100], mais le critère face à la règle simple échoue.
+
+Avec la lacune imposée et 15 s de délai : 6 831 retards pour le moniteur,
+13 662 pour la règle simple. La lacune change l’instant de la première
+offre et donc l’unique occasion de démarrage ; ces répétitions appariées
+ne démontrent pas que perdre de la télémétrie améliore le système.
+Un refus, une contradiction ou un signal périmé ne permet pas de démarrer.
+L’horloge et les accords sont simulés. Les décisions de la console ne lancent rien.
+
+`python -m lab_readiness.trial --smoke` teste séparément les threads réels
+du laboratoire à lots fixes : abstention sur le témoin bénin, 41 → 0 retards
+sous pression, 41 → 41 avec renfort bloqué, retiré après 1,646 s sans progrès.
+Les deux bras ont rendu leurs 100 reçus dans chaque essai lancé. Ces durées
+dépendent du poste. Une validation sur application indépendante et des
+observations d’effet restent nécessaires avant toute utilisation opérationnelle.
+
 ## Essayer la prévention sur son poste
 
 Depuis la racine du dépôt, dans Windows CMD avec les dépendances du fichier `requirements.txt` installées :

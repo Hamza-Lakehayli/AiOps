@@ -214,10 +214,11 @@ function planView(c) {
   }
   if(c.provenance?.criteria.length) box.append(el("p","Retour attendu · "+c.provenance.criteria.join(" ; ")));
   box.append(el("small",`Plan : ${plan.state==="pending"&&!eligible(c)?"suspendu":label(plan.state)} · aucune exécution automatique.`));
+  if(["approved","declined"].includes(plan.state)) box.append(el("p","Décision enregistrée · non exécutée"));
   return box;
 }
 function recoveryView(c) {
-  const box=group("incidentBlock",el("h3","Retour à la normale"));
+  const box=group("incidentBlock",el("h3",c.recovery?.consecutive?"Rétablissement observé":"Retour à la normale"));
   if(c.resolved) {
     const record=c.recovery;
     if(record?.consecutive) box.append(sourceTag("rules"),el("p",`${countText(record.consecutive,"observation saine","observations saines")} consécutives à la clôture.`));
@@ -267,9 +268,9 @@ function incidentDetails(c) {
     why.append(el("p",`${label(rule.metric)} : ${format(rule.observed)} ${comparator} ${format(rule.threshold)}${rule.count>1?` · ${countText(rule.count,"mesure")}`:""}`));
   }
   why.append(sourceTag("rules"),el("p",r.finding || r.summary));
-  const action=group("incidentBlock",el("h3",c.contradicted?"Vérification initiale":"Vérification prioritaire"),adviceView(c));
+  const action=group("incidentBlock",el("h3",c.contradicted || c.resolved?"Vérification initiale":"Vérification immédiate"),adviceView(c));
   for(const procedure of c.provenance?.procedures || []) action.append(procedureView(entry.data || c,procedure));
-  action.append(el("h3","Solution proposée · à vérifier"),planView(c));
+  action.append(el("h3","Prévention à étudier"),planView(c));
   const actions=group("actions",link("Logs associés",`logs/${c.app}/${c.trace || c.service}`),link("Prévisions de la source","predictions/"+c.app));
   if(p) actions.append(link(p.state==="pending"?(eligible(c)?"Examiner le plan":"Plan suspendu"):"Décision du plan",planLink(c)));
   const body=group("incidentBody",timeline(c,c.onset?.at,c.opened,c.resolved),group("incidentGrid",why,action,incidentPrediction(c),recoveryView(c)),inlineEvidence(c,entry),actions);
