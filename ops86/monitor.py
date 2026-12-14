@@ -48,6 +48,23 @@ def signal_family(reason, report):
     return reason
 
 
+def signal_change(service, family, reason, report, at):
+    fields = report.get("latest_fields",{})
+    signal = dict(category=family,reason=reason,at=at,field=None,value=None,threshold=None)
+    if family.startswith("http_"):
+        signal.update(field="status",value=fields.get("status"))
+    elif family=="relation_lock":
+        db = report["database"]
+        signal.update(field="lock_wait_ms",value=db["lock_wait_ms"],threshold=db["limit_ms"])
+    elif family!="transport":
+        rules = [v for v in report.get("evidence",{}).values() if v["service"]==service and v["breach"]]
+        rule = next((v for v in rules if v["metric"]==reason),rules[0] if rules else None)
+        if rule:
+            signal.update(field=FIELDS[rule["metric"]],value=rule["observed"],threshold=rule["threshold"],
+                          comparator=rule["comparator"])
+    return signal
+
+
 def http_policy(key, threshold):
     with TemporaryDirectory() as tmp:
         doc = Path(tmp)/"http.md"
@@ -191,7 +208,7 @@ class Monitor:
         else:
             at = self.confirmations.get(item["id"])
             limit = self.freshness(item["app"])
-        valid = at is not None and 0 <= now-at <= limit
+        valid = at is not None and 0 <= now-at <= limit and not item.get("contradicted")
         return dict(at=at,limit=limit,eligible=valid and item["proposal"]["state"]=="pending"
                     and not item.get("resolved") and not item.get("outcome"))
 
@@ -349,13 +366,26 @@ class Monitor:
             log["incident"] = case["id"]
             # A new symptom, missing data or a healthy sample must not refresh an
             # unrelated plan. Restart starts with no positive confirmations.
-            if (bad and reason==case["reason"] and
-                    report.get("database",{}).get("mechanism")==case["evidence"].get("database",{}).get("mechanism")):
-                self.confirmations[case["id"]] = measured_at if measured_at is not None else report.get("at",now)
+            matches = bad and family==signal_family(case["reason"],case["evidence"])
+            if matches and (not case.get("contradicted") or streak>=limit):
+                if case.pop("contradicted",False):
+                    case.pop("current_signal",None)
+                    self.persist(case)
+                self.confirmations[case["id"]] = at
             else:
                 self.confirmations.pop(case["id"],None)
+                if not matches:
+                    changed = not case.get("contradicted")
+                    case["contradicted"] = True
+                    if bad and streak>=limit:
+                        case["current_signal"] = signal_change(service,family,reason,report,at)
+                        changed = True
+                    if changed:
+                        self.persist(case)
             if streak <= -RECOVERY_COUNT:
                 case["resolved"] = now
+                case.pop("current_signal",None)
+                case.pop("contradicted",None)
                 case["recovery"] = dict(at=at,observed=report.get("observed"),
                                         fields=report.get("latest_fields",{}),consecutive=-streak)
                 expire(case,now)

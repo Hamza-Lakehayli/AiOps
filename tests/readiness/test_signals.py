@@ -65,3 +65,32 @@ def test_host_unknown_and_gap_restart_confirmation(tmp_path):
                          dict(at=p.now,observed=value,threshold=90),{},3)
     case, = p.monitor.active.values()
     assert case["onset"]["at"]==p.now-2 and case["opened"]==p.now
+
+
+def test_change_preserves_original_case_and_suspends_review_across_restart(tmp_path):
+    p = Probe(tmp_path)
+    p.send(duration=700)
+    p.send(duration=700)
+    case, = p.monitor.active.values()
+    original = deepcopy(case)
+    p.send(503)
+    assert not p.monitor.review_state(case,p.now)["eligible"] and "current_signal" not in case
+    for _ in range(3):
+        p.send(503)
+    assert case["current_signal"]["category"]=="http_5xx"
+    assert case["current_signal"]["value"]==503 and case["current_signal"]["at"]==p.now
+    assert all(case[k]==original[k] for k in ("id","proposal","evidence","onset","inquiry"))
+    restored = Probe(tmp_path)
+    restored.now = p.now
+    item, = restored.monitor.incidents.values()
+    assert item["current_signal"]==case["current_signal"]
+    restored.send(duration=700)
+    assert not restored.monitor.review_state(item,restored.now)["eligible"]
+    restored.send(duration=750)
+    assert restored.monitor.review_state(item,restored.now)["eligible"]
+    assert "current_signal" not in item
+    restored.send(502)
+    restored.send(503)
+    for _ in range(3):
+        restored.send()
+    assert item["resolved"] and "current_signal" not in item and len(restored.monitor.incidents)==1

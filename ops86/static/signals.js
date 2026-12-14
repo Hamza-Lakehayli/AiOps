@@ -202,6 +202,7 @@ function procedureView(c,procedure) {
 }
 function planView(c) {
   const plan=c.proposal;
+  if(c.contradicted && plan) return el("p","Proposition initiale suspendue : le signal d’origine doit être confirmé de nouveau.","notice");
   if(!plan) return el("p",c.investigation.verdict==="ambiguous"?
     "Plusieurs pistes restent possibles. Aucune correction retenue.":"Aucune correction proposée pour ce signal.");
   const box=group("planOption",sourceTag(c.provenance?.plan),el("p",plan.plan,"focus"));
@@ -239,6 +240,14 @@ function timeline(c,first,detected,resolved) {
 function incidentDetails(c) {
   const r=c.investigation,p=c.proposal,det=c.detection;
   const why=group("incidentBlock",el("h3","Comment et pourquoi ?"));
+  const change=c.current_signal;
+  if(change) {
+    const value=v=>change.field==="status"?`HTTP ${v}`:measure(change.field,v);
+    const detail=change.value==null || change.field==="status"?"":` · ${value(change.value)}`;
+    const limit=change.threshold==null?"":` · limite ${value(change.threshold)}`;
+    why.append(el("h3","Signal actuel"),el("p",`${label(change.reason)}${detail}${limit} · ${instant(change.at)}`,"notice"));
+  }
+  why.append(el("h3","À la confirmation"));
   const limit=c.onset?.required;
   why.append(sourceTag(c.provenance?.measurement),
     el("p",limit?`${limit} observations défavorables consécutives.`:"Nombre de signaux de confirmation non conservé.", "focus"));
@@ -256,7 +265,7 @@ function incidentDetails(c) {
     why.append(el("p",`${label(rule.metric)} : ${format(rule.observed)} ${comparator} ${format(rule.threshold)}${rule.count>1?` · ${countText(rule.count,"mesure")}`:""}`));
   }
   why.append(sourceTag("rules"),el("p",r.finding || r.summary));
-  const action=group("incidentBlock",el("h3","Vérification prioritaire"),adviceView(c));
+  const action=group("incidentBlock",el("h3",c.contradicted?"Vérification initiale":"Vérification prioritaire"),adviceView(c));
   for(const procedure of c.provenance?.procedures || []) action.append(procedureView(c,procedure));
   action.append(el("h3","Solution proposée · à vérifier"),planView(c));
   const actions=group("actions",link("Preuves et questions",`incidents/${c.app}/${c.id}`),
