@@ -19,6 +19,8 @@ from ops84.extract import fingerprint
 from ops84.policy import compile_policy
 from ops85.patterns import template
 from ops85.stream import Learner
+from ops87.otel import TraceMap
+from ops87.signals import diagnose, persistence
 from .agent import Host, Inbox, endpoint, forecast, probe
 from .investigate import analysis
 
@@ -54,6 +56,7 @@ class Application:
                 self.recent.append(dict(**json.loads(row["body"]),ref=row["ref"],phase=row["phase"]))
         self.last = {}
         self.errors = 0
+        self.graph = TraceMap()
         self.transport = Lock()
         self.client = None
 
@@ -65,6 +68,15 @@ class Application:
 
     def closed(self, summaries):
         self.recent.extendleft(summaries)
+
+    def learning(self):
+        items = list(self.recent)
+        result = []
+        for i,item in enumerate(items):
+            service = item["window"]["service"]
+            previous = next((p for p in items[i+1:] if p["window"]["service"] == service), None)
+            result.append(dict(**item, persistence=persistence(item, previous)))
+        return result
 
     def describe(self, now):
         config = self.config
@@ -190,7 +202,7 @@ class Monitor:
                 self.persist(case)
                 self.log(app,service,"info","Retour à la normale confirmé",incident=case["id"])
 
-    def ingest(self, app, event, *, probe_error=None):
+    def ingest(self, app, event, *, probe_error=None, span=None, lock_wait=None):
         with self.lock:
             if self.apps.get(app.key) is not app:
                 raise ValueError("Application supprimée.")
@@ -203,6 +215,9 @@ class Monitor:
                 return cold
             safe = next(reversed(app.learner.base.events.values()))
             fields, service = safe["fields"], safe["service"]
+            if span:
+                app.graph.add(span, self.clock())
+            measured = diagnose(app.policy, event, cold, lock_wait)
             status = fields.get("status")
             failed = bool(probe_error or status is not None and status >= (400 if app.config["url"] else 500))
             trigger = cold["status"] in ("symptom","suspected","conflicting")
@@ -223,6 +238,14 @@ class Monitor:
                            message or reason or "Mesure reçue", fields=fields,
                            trace=safe["trace"][:12] if safe["trace"] else None, event=cold["trigger"])
             snapshot = dict(cold, latest_fields=fields)
+            if measured:
+                snapshot["database"] = measured
+                ref = measured["document"]
+                snapshot["citations"] = {**cold["citations"], ref:app.policy["references"][ref]}
+            if bad:
+                topology = app.graph.snapshot(app.policy, self.clock())
+                snapshot["observed_links"] = [edge for edge in topology["links"]
+                                              if service in (edge["source"], edge["target"])]
             self.detect(app.key,service,True if bad else False if fresh else None, reason, snapshot, log)
             return cold
 

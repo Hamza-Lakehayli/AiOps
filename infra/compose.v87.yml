@@ -1,0 +1,37 @@
+networks:
+  default:
+    internal: true
+
+services:
+  db:
+    image: postgres:17-alpine@sha256:a77aa70e641402a21411b92b721c58d10f23b50ae5fdd2333efd22d166e1e5f7
+    environment:
+      POSTGRES_PASSWORD: isolated_lab
+    volumes:
+      - ./catalog-v87.sql:/docker-entrypoint-initdb.d/catalog.sql:ro
+    tmpfs:
+      - /var/lib/postgresql/data:size=256m
+    mem_limit: 384m
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+  api:
+    image: postgrest/postgrest:v14.1@sha256:e9490aa503a5fb07d8e8c80da46e5c0c193894e583b59ed9077e74c4101ffae2
+    environment:
+      PGRST_DB_URI: postgres://reader:isolated_reader@db:5432/postgres
+      PGRST_DB_ANON_ROLE: visitor
+      PGRST_DB_SCHEMAS: api
+      PGRST_DB_POOL: "3"
+    depends_on:
+      db: {condition: service_healthy}
+    mem_limit: 256m
+  probe:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile.v87
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 192m

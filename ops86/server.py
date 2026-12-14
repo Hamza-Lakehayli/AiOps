@@ -27,6 +27,8 @@ from ops82.investigate import run
 from ops82.report import render
 from ops83.server import cases
 from ops84.policy import compile_policy
+from ops87.onboard import compile_documents
+from ops87.otel import normalize
 from .agent import endpoint
 from .investigate import analysis, answer, recommend
 from .monitor import Monitor, http_policy
@@ -42,6 +44,7 @@ class Registration(Strict):
     threshold: int = Field(default=500,ge=10,le=60000)
     namespace: str | None = None
     documents: dict[str,str] | None = None
+    discover: bool = False
 
 
 class Review(Strict):
@@ -70,6 +73,8 @@ def compile_registration(data):
                 raise ValueError("Nom réservé ou en double.")
             path.write_bytes(base64.b64decode(encoded, validate=True))
             paths.append(path)
+        if data.discover:
+            return compile_documents(paths, data.namespace)
         return compile_policy(paths, data.namespace)
 
 
@@ -107,6 +112,8 @@ def create_app(home=None, port=8790, *, profile=None, collect=True):
             if request.method == "POST":
                 size = request.headers.get("content-length", "")
                 limit = 12*1024*1024 if request.url.path in ("/api/apps","/api/preview") else 16384
+                if "/v1/" in request.url.path:
+                    limit = 512*1024
                 if not size.isdigit() or len(size)>9 or int(size)>limit:
                     return JSONResponse({"detail":"Requête trop grande."},status_code=413)
                 if request.headers.get("content-type","").split(";")[0] != "application/json":
@@ -171,6 +178,7 @@ def create_app(home=None, port=8790, *, profile=None, collect=True):
         with monitor.lock:
             item = application(key)
             return dict(**item.config, samples=list(item.samples)[-450:], inbox=f"inbox/{key}.jsonl",
+                        topology=item.graph.snapshot(item.policy,monitor.clock()),
                         contract=item.learner.base.ref)
 
     @app.delete("/api/apps/{key}")
@@ -191,11 +199,32 @@ def create_app(home=None, port=8790, *, profile=None, collect=True):
             raise HTTPException(422,result["reason"])
         return dict(status=result["status"],event=result["trigger"],authority=False)
 
+    @app.post("/api/apps/{key}/v1/{kind}")
+    def otlp(key: str, kind: Literal["traces","logs","metrics"], payload: dict):
+        item = application(key)
+        if item.config["url"]:
+            raise HTTPException(409,"Cette application utilise une sonde HTTP.")
+        try:
+            now = monitor.clock()
+            batch = normalize(item.policy,kind,payload,now)
+            with monitor.lock:
+                item.graph.check([span for _,span,_ in batch if span],now)
+                refused = 0
+                for event,span,wait in batch:
+                    result = monitor.ingest(item,event,span=span,lock_wait=wait)
+                    refused += result["status"] == "rejected"
+        except (ValueError, KeyError, TypeError, OverflowError, AttributeError):
+            raise HTTPException(422,"Lot OTLP incompatible : périmètre, version, mesure ou horodatage.") from None
+        if refused:
+            field = {"traces":"rejectedSpans","logs":"rejectedLogRecords","metrics":"rejectedDataPoints"}[kind]
+            return {"partialSuccess":{field:str(refused), "errorMessage":"Duplicate or rejected observations"}}
+        return {}
+
     @app.get("/api/apps/{key}/learning")
     def learning(key: str):
         item = application(key)
         with monitor.lock:
-            recent = list(item.recent)
+            recent = item.learning()
             return dict(**item.learner.journal.inspect(), recent=recent)
 
     @app.post("/api/apps/{key}/review")

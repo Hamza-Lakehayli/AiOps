@@ -9,6 +9,7 @@ import httpx
 from ops8 import advisor, nvidia
 
 CHECKS = {
+    "lock":"Attente de verrou mesurée pendant une requête lente. Comparer les transactions bloquantes, sans conclure à une fuite de connexions.",
     "reachability":"Vérifier que le serveur écoute sur le port configuré et que la route de santé répond.",
     "latency":"Comparer la durée de la requête avec les temps des dépendances sur la même trace.",
     "errors":"Comparer les erreurs serveur avec les changements récents et les requêtes réussies.",
@@ -31,6 +32,8 @@ def analysis(case):
     if case["app"] == "host":
         choices = ["host", "visibility"]
     else:
+        if facts.get("database", {}).get("mechanism") == "relation_lock":
+            choices.append("lock")
         if case["reason"] in ("Connexion impossible", "Délai de connexion dépassé"):
             choices.append("reachability")
         if case["reason"].startswith("HTTP "):
@@ -77,6 +80,12 @@ def answer(case, question):
     evidence = case["evidence"]
     if re.search(r"redemarre|supprime|execute|restart|delete|modifie", text):
         return "Aucune action n’est disponible dans cette console."
+    if re.search(r"sql|verrou|attente|lock|database",text):
+        db = evidence.get("database")
+        if not db or db["lock_wait_ms"] is None:
+            return "Aucune attente de verrou SQL mesurée pour cette requête. Sa lenteur seule ne prouve pas une contention."
+        return (f"Attente de verrou observée : {db['lock_wait_ms']:.1f} ms, limite documentaire "
+                f"{db['limit_ms']:g} ms. Le déclencheur sous-jacent reste à vérifier.")
     if re.search(r"manqu|missing|incertain|lacune",text):
         missing = [f"{k} : {', '.join(v)}" for k,v in evidence.get("missing", {}).items()]
         return "Mesures absentes : "+" ; ".join(missing) if missing else "Aucune lacune identifiée par les règles. La cause profonde reste à confirmer."
