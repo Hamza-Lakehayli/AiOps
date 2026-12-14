@@ -15,6 +15,18 @@ call .venv\Scripts\activate.bat
 python -m ops86.server
 ```
 
+Pour activer le classement assisté au lieu du mode hors ligne :
+
+```cmd
+python -m ops86.server --advisor nvidia
+```
+
+Un serveur démarré avec `--advisor local` conserve ce choix jusqu’à son
+redémarrage par son propriétaire. Le sélecteur de l’agent, dans **Incidents**,
+concerne la conversation. **Priorité : NVIDIA** indique une sélection
+acceptée ; la formulation peut rester locale. Un repli ou une clé présente
+ne prouve pas que le modèle a contribué. Voir le [bilan](operator-readiness-results.md).
+
 Ouvrir **[http://127.0.0.1:8790/](http://127.0.0.1:8790/)**. Après quelques secondes, les courbes montrent le poste courant et la table contient la sonde de santé de la console. Il n’est pas nécessaire de démarrer Kafka, la boutique, un modèle ou une base historique. Les autres lignes de la capture ont été ajoutées sur un poste où ces services étaient actifs.
 
 [Capture de la première console de supervision V8.6.6](evidence/v866-live.png)
@@ -43,7 +55,7 @@ La collecte fonctionne tant que le processus Python tourne, même si le navigate
 1. Cliquer sur **Ajouter une application**. Donner un nom et un identifiant stable, par exemple `api-commandes`.
 2. Choisir **Sonde HTTP locale** et une route GET de santé sans effet de bord, par exemple `http://127.0.0.1:8000/health`. Définir un délai maximal en millisecondes.
 3. Cliquer sur **Vérifier les règles**, puis **Démarrer la surveillance**. Vérifier la ligne dans **Applications** et la courbe dans **Suivi en direct**.
-4. En laboratoire, arrêter puis redémarrer uniquement le serveur de test. Consulter le diagnostic déjà calculé dans **Incidents**. **Preuves et questions** permet d’approfondir. La clôture exige un retour durable sous les limites.
+4. En laboratoire, arrêter puis redémarrer uniquement le serveur de test. Consulter le diagnostic déjà calculé dans **Incidents**. Déplier **Preuves et chronologie** et cocher le dossier pour poser une question. La clôture exige un retour durable dans les limites.
 
 L’agent interroge les cibles inscrites environ toutes les deux secondes. Il n’explore pas les ports de la machine. Seuls `localhost` et `127.0.0.1` en HTTP avec port explicite sont admis, sans identifiants, paramètres, redirection ou proxy. L’attente réseau est limitée à 1,5 s par opération. La durée s’arrête à réception des en-têtes. Un échec de connexion ou une expiration produit un code local 503 ou 504, distingué d’une réponse du serveur dans le message.
 
@@ -76,7 +88,7 @@ Les champs suivent le [format V8.4](v84-zero-history.md) et les exclusions [V8.5
 
 ## 3. Distinguer alerte, prédiction et enquête
 
-Depuis [V8.8](v88-investigation.md), les hypothèses, les preuves contraires, les liens parent-enfant et les procédures se trouvent dans **Preuves et questions**. Les huit derniers échanges exploitables sont mémorisés par incident sur le poste, sans la formulation des questions.
+Dans **Incidents**, les hypothèses, les preuves contraires, les liens parent-enfant et les procédures se trouvent dans la ligne dépliée. Les huit derniers échanges exploitables sont mémorisés par incident sur le poste, sans la formulation des questions. Une sélection de deux à cinq dossiers donne une comparaison éphémère ; changer de sélection ouvre un nouveau dialogue.
 
 ### Enquête automatique · V8.7.2
 
@@ -90,7 +102,7 @@ La collecte confirme les incidents sans navigateur ouvert. Le moteur local corr�
 
 Voir [l’origine des explications](v91-operator.md#v913--origine-des-explications) : les procédures citées, les vérifications proposées par le conseiller et les plans prédéfinis portent des étiquettes distinctes. Les seuils et les heures sont issus du dossier. Un nombre de relevés manquant dans un ancien dossier n’est pas reconstitué.
 
-- Deux signaux défavorables consécutifs du même composant ouvrent un dossier ; trois observations exploitables redevenues normales le clôturent. Un intervalle de plus de 60 s interrompt la série. Les seuils agrégés sur une minute, dont le taux d’erreur de 2 % de la sonde HTTP, peuvent maintenir un incident après le retour du serveur. Un signal absent ne ferme pas un incident.
+- Deux signaux défavorables consécutifs de même famille sur le même composant ouvrent un dossier ; trois observations exploitables redevenues normales le clôturent. Un intervalle de plus de 10 s pour les sondes et le poste, ou 60 s pour les flux, interrompt la série. Une contradiction suspend le plan initial. Les échecs de sonde incluent les 4xx, 5xx et erreurs de transport. Le taux du contrat (2 %, au moins 20 contrôles) compte les 5xx et les échecs de transport encodés comme tels. Une fenêtre peut rester en dépassement après une réponse 200. Un signal absent ne ferme pas un incident.
 - Sur le poste, les limites de laboratoire sont 90 % de CPU, 90 % de RAM et 95 % d’espace disque occupé, avec trois observations consécutives. Elles décrivent la machine entière, pas la consommation imputable à une application.
 - Les projections génériques utilisent jusqu’à une minute de mesures, au moins six points sur dix secondes, une hausse en deux étapes et une valeur déjà supérieure à la moitié de la limite. Une lacune de plus de dix secondes invalide la projection. Seuls les franchissements estimés dans les trois prochaines minutes sont actifs. Cette extrapolation linéaire est expérimentale.
 - **Questions sur les preuves** interprète localement la demande, même « comment resourdre ? ». Les faits, la chronologie et les sources viennent du dossier. NVIDIA Nemotron ou Ollama peuvent formuler des vérifications en français à partir de catégories prédéfinies et de l’état de rétablissement. Les questions, identifiants, mesures et documents restent sur le poste. Le vocabulaire et la portée sont contrôlés ; la réponse indique son origine et tout repli sur les règles locales. Choisir **Règles locales** pour interroger sans modèle. « Et après ? » explore un autre contrôle disponible. Aucune commande corrective n’est exécutée.

@@ -168,7 +168,7 @@ if __name__=="__main__":
     else:
         report = evaluate()
         if args.publish:
-            with REPORT.open("x",encoding="utf8") as stream:
+            with REPORT.open("x",encoding="utf8",newline="\n") as stream:
                 json.dump(report,stream,indent=2,sort_keys=True)
                 stream.write("\n")
         else:

@@ -6,6 +6,8 @@ With Python 3.13 and the root `requirements.txt` installed, run **`python -m ops
 
 [Live console guide](docs/live-monitoring.md) · [V9.1 operator workflows](docs/v91-operator.md) · [Investigation screenshot](docs/evidence/v91-investigation.png)
 
+**[Operator readiness](docs/operator-readiness-results.md)** · [Roadmap](docs/ROADMAP.md). Start offline with `python -m ops86.server` or use `python -m ops86.server --advisor nvidia` for assisted investigation. In **Incidents**, check up to five cases and ask « Ces incidents sont-ils liés ? ». Expansion and selection are independent. The latest paired FIFO qualification is **hold**; operational decisions never execute changes.
+
 For optional NVIDIA inference, put `NVIDIA_API_KEY=` followed by your key in the Git-ignored `.env` beside `requirements.txt`. A non-empty process variable takes priority. Run `python -m ops8.nvidia check` for a local check or `python -m ops8.nvidia probe` to test connectivity. [Windows setup](docs/v8-investigation.md).
 
 **V9.1.3 · [Where incident guidance comes from](docs/v91-operator.md#v913--origine-des-explications).** Inspect the recorded measurements, original procedure, local diagnosis and proposed preventive option separately. Optional model suggestions and fallbacks are labelled. [Plan](docs/plans/v913-guidance.md).
