@@ -37,6 +37,7 @@ services:
   worker:
     <<: *service
     command: ["worker"]
+    environment: [RENDER_MODE, TRIAL_TOKEN]
     volumes: ["orders:/store"]
     tmpfs: ["/scratch:size=64m,mode=0700,uid=65534,gid=65534"]
     healthcheck: {disable: true}

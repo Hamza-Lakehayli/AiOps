@@ -27,6 +27,10 @@ STORE = Path("/store/orders.sqlite")
 def serve(role):
     env = os.environ
     if role=="worker":
+        if env.get("RENDER_MODE","ordinary")!="ordinary":
+            from .renderer import run
+            run(STORE,env["RENDER_MODE"])
+            return
         worker.primary(STORE,Event())
         return
     if role=="observer":
@@ -81,7 +85,7 @@ def command(args,cwd,env=None,timeout=150):
 def build_context(tmp):
     for name in ("requirements.txt","infra/Dockerfile.thesis","infra/compose.thesis.yml",
                  "shop/common.py","shop/payments.py","shop/orders.py","shop/gateway.py","shop/worker.py",
-                 "lab_thesis/stack.py","lab_thesis/witness.py"):
+                 "lab_thesis/stack.py","lab_thesis/witness.py","lab_thesis/renderer.py","lab_thesis/workload.py"):
         dest = tmp/name
         dest.parent.mkdir(parents=True,exist_ok=True)
         shutil.copyfile(ROOT/name,dest)
@@ -138,7 +142,9 @@ class Arm:
 
 
 @contextmanager
-def pair():
+def pair(mode="ordinary"):
+    if mode not in ("ordinary","memory","scratch","queue","healthy"):
+        raise ValueError("Unknown rendering mode")
     if command(["docker","info","--format","{{.OSType}}"],ROOT,timeout=60)!="linux":
         raise RuntimeError("Linux engine required")
     with TemporaryDirectory() as directory:
@@ -150,6 +156,7 @@ def pair():
         command(["docker","build","-f","infra/Dockerfile.thesis","-t",image,"."],tmp,timeout=300)
         try:
             for arm in arms:
+                arm.env.update(RENDER_MODE=mode,TRIAL_TOKEN=token_hex(32))
                 if arm.compose("ps","-aq"):
                     raise RuntimeError("Project collision")
                 owned.append(arm)

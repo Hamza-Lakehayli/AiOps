@@ -55,3 +55,27 @@ Seuil de répétition : ≥8/10 succès attestés dans **chaque** famille de
 crash, aucun crash uniquement sous traitement, zéro reçu corrompu ou en
 double, aucune action sur témoin sain ou hors cible. Sinon `hold`. La
 qualification locale n’autorise aucune intervention en exploitation.
+
+## Paramètres figés après développement · avant essai réservé
+
+Version `renderer-1`, boutique de `9ce1ddf`, environnement Linux local
+Docker Desktop, limites du tableau ci-dessus vérifiées par inspection et dans
+le conteneur. Cache mémoire : 20 pages distinctes de 65 536 octets par
+commande ; stockage : six pages de même taille par commande sur `/scratch`.
+240 offres à 2/s pendant 120 s puis 65 s d’observation. Aucun programme
+d’application ne connaît son bras. Les sorties finales sont les empreintes
+du document et des pages recalculées indépendamment ; le cache intermédiaire
+est régénérable. Pour la file : une seconde de service par tâche, 210 offres
+à 2/s, 238 s maximum. Témoins sans pression : une page sans rétention.
+
+- 4100 mémoire : deux arrêts inattendus, code 1 après 22,59 et 27,56 s
+  (41 et 47 rapports). Pas d’indice OOM : **non classés**, conservés.
+- 4101 stockage : deux sorties 1 avec ENOSPC et perte de progression
+  vers 85,22 s, 170 rapports sur 240 offres dans chaque copie.
+- 4102 témoin : 20 achats et 20 rapports valides par copie, aucun arrêt.
+- 4103 mémoire : deux sorties 137 corroborées par `OOMKilled` et perte
+  de progression, à 90,32 et 89,65 s ; 179 et 178 rapports, 240 commandes
+  acceptées par copie. Aucun changement des paramètres de charge de 4100.
+
+Ces essais sont sans protection. Les échecs inattendus de 4100 montrent
+pourquoi il faut contrôler le motif réel de chaque arrêt.
