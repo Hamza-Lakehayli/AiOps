@@ -1,5 +1,11 @@
 # AiOps — incident detection and controlled prevention
 
+## Start here — live monitoring
+
+With Python 3.13 and the root `requirements.txt` installed, run **`python -m ops86.server`** and open **[http://127.0.0.1:8790/](http://127.0.0.1:8790/)**. The first screen shows actual CPU, memory, disk, network and local probe metrics. Use **Ajouter une application** to monitor a running HTTP server or upload documentation and connect logs. For authenticated V7 shop integration start with `--shop`.
+
+[Live console guide](docs/live-monitoring.md) · [Screenshot](docs/evidence/v866-live.png) · [V8.6.1–6 implementation plan](docs/plans/v86-live-product.md)
+
 **[Product roadmap: V7 → V10](docs/ROADMAP.md)** · Start with documentation, diagnose current telemetry locally, learn from verified experience, then qualify individual responses.
 
 **[V8.6 independent infrastructure lab](docs/v86-transfer.md)** · [Protocol](docs/plans/v86-transfer.md) · [Evidence](docs/evidence/v86-transfer01.json). All 547 votes reconciled. Cold monitoring flagged the target first in three application tests and one auxiliary cache test. Learning added false signals in three of four brief controls without improving localization. **Shadow only.** With Docker Desktop running Linux containers, `python -m lab86.stack` exercises one real vote through the unmodified Docker Samples app, Redis, a .NET worker and PostgreSQL.
