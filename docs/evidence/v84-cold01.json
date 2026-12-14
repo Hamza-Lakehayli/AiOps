@@ -1,0 +1,70 @@
+{
+  "applications": {
+    "dispatch": 50,
+    "renderer": 70
+  },
+  "authority": false,
+  "code": {
+    "lab7.evidence": "8ccfbd0a08897abf1da1dd2e3d6bdf4de3e044799a744d4ef4194605adfff038",
+    "lab84.demo": "eb57bfe1e440936c4f87cdd6566c28e376b0b6666cd78b43a9204013f1eac176",
+    "lab84.evaluate": "c814ef106cdbcfc0e2e5bcdf90b7525f12c04bd093f476a263089bf91af3865c",
+    "ops811.sources": "cbbcb4c12183aafc8ecc4369071266981419f77bf83ee6bb876188a00a63553d",
+    "ops812.graph": "6677bae689d8af979925090f7f3c93cc05561544a77ef41f9e8b1ab9c6ad8a65",
+    "ops84.__main__": "ff3920e74b6f4abf91f5a3124d6494e417b75223f0af269c650c1b7c380ffa68",
+    "ops84.extract": "94fda2b12361ce7c78b89a0e73aafcba7120e1f604c0fe60537f0683b6cd7236",
+    "ops84.policy": "7543b66b088f3c88243178acdd56331136f8ccebc56338151bc4e70077a850c7",
+    "ops84.stream": "1890a36829b47337d3e0169503dd423e0718fd005a196b69ff6b0a0a504cb376"
+  },
+  "decision": "local_pilot_only",
+  "documents": {
+    "dispatch": "e3c63e4967fda517733ad181a108d1dd3048ea29e25c682147f5e07dd063c791",
+    "renderer": "e53b34714d6cdd5c9bdcc2c3dc257e19ba5362c22a246218d15d7421b83105ef"
+  },
+  "first_seed": 8400000,
+  "measurements": 1360,
+  "plan_sha256": "89896fa46479eceb4da9dbd727afd9463b5e8a08846750ea5dee3f8feea9b7c4",
+  "prior_events": 0,
+  "processing_p95_ms": 0.4177,
+  "references_checked": 4340,
+  "scores": {
+    "backlog": {
+      "expected_finding": 20,
+      "final_location": 20,
+      "first_location": 20,
+      "runs": 20
+    },
+    "conflict": {
+      "control_status": 20,
+      "no_diagnosis": 20,
+      "runs": 20,
+      "unsupported_alerts": 0
+    },
+    "dependency": {
+      "expected_finding": 20,
+      "final_location": 20,
+      "first_location": 20,
+      "runs": 20
+    },
+    "healthy": {
+      "control_status": 20,
+      "no_diagnosis": 20,
+      "runs": 20,
+      "unsupported_alerts": 0
+    },
+    "insufficient": {
+      "control_status": 20,
+      "no_diagnosis": 20,
+      "runs": 20,
+      "unsupported_alerts": 0
+    },
+    "pressure": {
+      "expected_finding": 20,
+      "final_location": 20,
+      "first_location": 20,
+      "runs": 20
+    }
+  },
+  "source": "controlled_stream_fixtures",
+  "training": false,
+  "trials": 120
+}

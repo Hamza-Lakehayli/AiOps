@@ -1,6 +1,8 @@
 # AiOps — incident detection and controlled prevention
 
-**[Product roadmap: V7 → V10](docs/ROADMAP.md)** · Detection reliability, evidence-backed investigation, adaptive prevention and a staged company pilot.
+**[Product roadmap: V7 → V10](docs/ROADMAP.md)** · Start with documentation, diagnose current telemetry locally, learn from verified experience, then qualify individual responses.
+
+**[V8.4 zero-history pilot](docs/v84-zero-history.md)** · [Plan](docs/plans/v84-zero-history.md) · [Results](docs/evidence/v84-cold01.json) · [Learning and transfer](docs/plans/v85-learning-and-v86-transfer.md). Run `python -m lab84.demo` from the repository root. It starts with an empty workspace, compiles [service documentation](knowledge/cold-start/dispatch.md), then diagnoses a fresh local resource wait. No historical logs, training, prebuilt service map, Kafka, API key or network inference required. This separate CLI supports documented English/French patterns and normalized live JSON lines. Continuous learning is planned for V8.5.
 
 **[V8.3 investigation dashboard](docs/v83-dashboard.md)** · [Plan](docs/plans/v83-dashboard.md) · [Screenshot](docs/evidence/v83-demo.png). Run `python -m ops83.server` and open [127.0.0.1:8785](http://127.0.0.1:8785/) to explore 12 synthetic incidents. Inspect citations, ask evidence-based questions, record a review or export Markdown. Use `--profile` for authenticated V7 shop records. Analysis starts locally; **Analyser** requests the selected advisor, NVIDIA by default.
 
