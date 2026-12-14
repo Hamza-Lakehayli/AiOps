@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AiOps · Enquêtes</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/workspace.css">
+  <script defer src="/static/workspace.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Aller à l’enquête</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="pulse" viewBox="0 0 24 24"><path d="M2 12h5l3-9 4 18 3-9h5"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="queue" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+    <symbol id="alert" viewBox="0 0 24 24"><path d="M12 3 1 21h22zM12 10v4m0 3v.1"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+    <symbol id="spark" viewBox="0 0 24 24"><path d="m10 3 2 7 7 2-7 2-2 7-2-7-7-2 7-2zM19 2v6m-3-3h6"/></symbol>
+    <symbol id="file" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h5"/></symbol>
+    <symbol id="edit" viewBox="0 0 24 24"><path d="m4 16 13-13 4 4-13 13H4zM14 6l4 4M13 20h8"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="refresh" viewBox="0 0 24 24"><path d="M20 5v6h-6m6 0a8 8 0 1 0-1 6"/></symbol>
+    <symbol id="branch" viewBox="0 0 24 24"><rect x="2" y="9" width="6" height="6" rx="1"/><rect x="16" y="2" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M8 12h4V5h4m-4 7v7h4"/></symbol>
+  </svg>
+  <header>
+    <div class="brand"><svg aria-hidden="true"><use href="#pulse"/></svg>AiOps</div>
+    <span class="section">Enquêtes</span>
+    <span id="mode">Accès local</span>
+    <button id="logout" hidden>Déconnexion</button>
+    <button id="export" aria-label="Exporter le rapport" disabled><svg aria-hidden="true"><use href="#download"/></svg>Exporter<span> le rapport</span></button>
+  </header>
+  <form id="login" hidden>
+    <h1>Accès aux enquêtes</h1>
+    <label for="token">Clé locale du profil V7</label>
+    <input id="token" type="password" required maxlength="160" autocomplete="off">
+    <p>La clé reste en mémoire jusqu’à la déconnexion ou au rechargement.</p>
+    <button class="primary">Ouvrir les dossiers</button>
+  </form>
+  <div id="error" role="alert" hidden><span></span><button id="retry">Réessayer</button></div>
+  <div class="layout" id="workspace" hidden>
+    <nav id="sidebar" aria-label="Dossiers d’incident">
+      <div class="sideTitle"><h2>Incidents <span id="count"></span></h2><button id="reload" aria-label="Actualiser les incidents"><svg aria-hidden="true"><use href="#refresh"/></svg></button></div>
+      <label class="search"><svg aria-hidden="true"><use href="#search"/></svg><input id="filter" type="search" placeholder="Rechercher…" aria-label="Rechercher un incident"></label>
+      <div id="cases"></div>
+    </nav>
+    <main id="main" tabindex="-1">
+      <div id="loading" role="status">Ouverture de l’enquête…<div class="skeleton"></div></div>
+      <div id="empty" hidden><h1>Aucun incident enregistré</h1><p>Vérifiez le profil actif ou actualisez la liste après la première confirmation.</p></div>
+      <div id="report" hidden>
+        <div class="row meta"><span id="identifier"></span><span id="stamp"></span></div>
+        <h1 id="title"></h1>
+        <div class="row" id="subtitle"></div>
+        <a class="jump" href="#assistant"><svg aria-hidden="true"><use href="#spark"/></svg>Questionner l’assistant</a>
+        <section class="diagnosis">
+          <div class="row"><div class="eyebrow" id="certainty"></div><button id="correct"><svg aria-hidden="true"><use href="#edit"/></svg>Réviser</button></div>
+          <h2 id="cause"></h2><p id="explanation"></p><div class="refs" id="primaryRefs"></div>
+          <button id="reviews" hidden></button>
+        </section>
+        <div class="tabs" aria-label="Sections de l’enquête">
+          <button data-view="summary" aria-pressed="true">Analyse</button>
+          <button data-view="evidence" aria-pressed="false">Preuves</button>
+          <button data-view="events" aria-pressed="false">Chronologie</button>
+          <button data-view="docs" aria-pressed="false">Sources</button>
+        </div>
+        <div id="content"></div>
+      </div>
+    </main>
+    <aside id="assistant" tabindex="-1" aria-label="Assistant d’enquête">
+      <div class="agentTitle"><svg aria-hidden="true"><use href="#spark"/></svg><h2>Assistant d’enquête</h2></div>
+      <div class="inference">
+        <select id="provider" aria-label="Moteur de l’analyse">
+          <option value="nvidia">NVIDIA Nemotron</option><option value="local">Ollama · Qwen</option><option value="off">Règles locales</option>
+        </select>
+        <button id="analyze" class="primary" disabled>Analyser</button>
+      </div>
+      <label id="retro" hidden><input type="checkbox" id="current"> Consulter les guides actuels</label>
+      <p id="providerStatus" role="status"></p>
+      <div id="thread" role="log" tabindex="0" aria-label="Conversation du dossier"></div>
+      <div id="suggestions"></div>
+      <form id="ask">
+        <label class="composer">
+          <textarea id="message" rows="2" aria-label="Question sur ce dossier" placeholder="Posez une question sur ce dossier…" maxlength="400" required></textarea>
+          <button class="primary" id="send" aria-label="Envoyer la question" disabled><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        </label>
+        <p>Réponses locales fondées sur les preuves du dossier.</p>
+      </form>
+      <a class="jump" href="#main">Retour à l’enquête</a>
+    </aside>
+  </div>
+  <dialog id="detail" aria-labelledby="detailTitle">
+    <div class="row"><h2 id="detailTitle"></h2><button class="dismiss" aria-label="Fermer"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+    <div id="detailBody"></div>
+  </dialog>
+  <dialog id="review" aria-labelledby="reviewTitle">
+    <div class="row"><h2 id="reviewTitle">Revue du diagnostic</h2><button class="dismiss" aria-label="Fermer"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+    <form id="correction">
+      <label for="conclusion">Conclusion de l’opérateur</label><select id="conclusion"></select>
+      <label for="note">Justification</label><textarea id="note" rows="4" required minlength="4" maxlength="500" placeholder="Quelle observation motive cette conclusion ?"></textarea>
+      <p>La revue est conservée localement. Le diagnostic d’origine reste inchangé.</p>
+      <p id="reviewError" role="alert"></p>
+      <button class="primary" id="save">Enregistrer la revue</button>
+    </form>
+  </dialog>
+</body>
+</html>
