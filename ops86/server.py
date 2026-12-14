@@ -55,6 +55,7 @@ class Review(Strict):
 class Query(Strict):
     provider: Literal["off","local","nvidia"] = "off"
     question: str = Field(default="",max_length=400)
+    previous: str | None = Field(default=None,max_length=32)
 
 
 def compile_registration(data):
@@ -243,12 +244,19 @@ def create_app(home=None, port=8790, *, profile=None, collect=True):
 
     @app.post("/api/incidents/{uid}/ask")
     def ask(uid: str, data: Query):
-        item = case(uid)
-        if data.question:
-            return dict(text=answer(item,data.question),provider="off",authority=False)
+        with monitor.lock:
+            item = dict(case(uid))
+            if item["app"] == "host" and monitor.host.samples:
+                latest = monitor.host.samples[-1]
+                if 0 <= monitor.clock()-latest["at"] <= 10:
+                    item["current"] = latest.get(item["service"])
+        if data.question and data.provider == "off":
+            return answer(item,data.question,previous=data.previous)
         if not capacity.acquire(blocking=False):
             raise HTTPException(429,"Analyse en cours. Réessayez.")
         try:
+            if data.question:
+                return answer(item,data.question,data.provider,data.previous)
             return recommend(item,data.provider)
         finally:
             capacity.release()

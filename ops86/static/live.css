@@ -178,7 +178,17 @@ dialog h2,dialog p,.pad{overflow-wrap:anywhere}
 #error,#dialogError{background:var(--rose);color:var(--red);padding:12px 16px;border-radius:9px;margin-bottom:12px}
 #dialogError:empty{display:none}
 #dialogError{margin:0 18px 18px}
-.reply{background:var(--soft);padding:13px;border-radius:9px;white-space:pre-line;font-size:.9rem;margin:10px 0}
+.evidenceChat p,.evidenceChat .actions{margin:10px 0}
+.evidenceChat button,.evidenceChat select{min-height:44px}
+.evidenceChat .actions{flex-wrap:wrap}
+.askForm{display:flex;gap:8px;flex-wrap:wrap}
+.askForm input{flex:1 1 200px}
+#body .askForm .primary{margin:0}
+.reply{background:var(--soft);padding:13px;border-radius:9px;white-space:pre-line;font-size:.9rem;margin:10px 0;overflow-wrap:anywhere}
+.reply strong{display:block;margin:12px 0 4px;color:var(--blue)}
+.reply strong:first-child{margin-top:0}
+.reply ol{padding-left:20px}
+.reply details{margin-top:10px;padding-bottom:0}
 .reply.mine{background:var(--mint);margin-left:25px}
 .notice{padding:13px;background:var(--yellow);color:var(--amber);border-radius:10px;font-size:.875rem;margin:8px 0 18px}
 @media(max-height:980px) {

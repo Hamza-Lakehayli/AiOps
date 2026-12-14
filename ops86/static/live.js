@@ -569,6 +569,68 @@ function incidentTable(items) {
       range((c.resolved || state.data.at)-c.opened),b];
   }));
 }
+function evidenceChat(uid) {
+  const engine=select(["nvidia","local","off"].map(k=>[k,label(k)]));
+  engine.setAttribute("aria-label","Conseiller");
+  const chat=el("div"),form=el("form",null,"askForm"),input=el("input"),send=el("button","Envoyer","primary");
+  chat.setAttribute("role","log");
+  chat.setAttribute("aria-label","Échanges sur cet incident");
+  input.placeholder="Votre question sur cet incident…";
+  input.setAttribute("aria-label","Question sur les mesures");
+  input.required=true;input.maxLength=400;input.autocomplete="off";
+  form.append(input,send);
+  let previous=null;
+  const examples=group("actions",...["Pourquoi cette alerte ?","Comment résoudre ?","Quel impact ?"].map(q=>
+    btn(q,()=>ask(q))));
+  function ask(question) {
+    if (send.disabled || !question.trim()) return;
+    const provider=engine.value;
+    const pending=el("div","Analyse des preuves…","reply");
+    chat.append(el("div",question,"reply mine"),pending);
+    input.value="";
+    send.scrollIntoView({block:"nearest"});
+    guarded(send,async current=>{
+      try {
+        const a=await api(`incidents/${uid}/ask`,{question,provider,previous});
+        if (current!==state.modal) return;
+        previous=a.check || previous;
+        const response=group("reply",el("strong","Constat local"),el("div",a.facts || a.text));
+        if (a.steps.length) {
+          const generated=a.status==="validated";
+          const source=generated ? label(a.provider) : "Règles locales";
+          response.append(el("strong","Vérifications · "+source));
+          if (!generated && a.status!=="local") {
+            const reason=({missing_key:"clé absente",timeout:"délai dépassé",rejected:"réponse non conforme",
+              rate_limited:"limite atteinte",unauthorized:"accès refusé"})[a.status] || "indisponible";
+            response.append(el("small",`${label(a.provider)} : ${reason}. Repli local.`));
+          }
+          const list=el("ol");
+          for (const step of a.steps) list.append(el("li",step));
+          response.append(list);
+        }
+        if (a.recovery) response.append(el("strong","Suivi du rétablissement"),el("div",a.recovery));
+        for (const doc of a.sources) {
+          const d=el("details");
+          d.append(el("summary",`${doc.file} · ${doc.locator}`),el("pre",doc.statement));
+          response.append(d);
+        }
+        pending.replaceWith(response);
+        input.focus({preventScroll:true});
+        send.scrollIntoView({block:"nearest"});
+      } catch(err) {
+        pending.textContent=errorText(err);
+        if (!input.value) input.value=question;
+      } finally {
+        for (const b of examples.children) b.disabled=false;
+      }
+    });
+    for (const b of examples.children) b.disabled=true;
+  }
+  form.onsubmit=ev=>{ev.preventDefault();ask(input.value.trim());};
+  return group("evidenceChat",el("h3","Questions sur les preuves"),engine,
+    el("p","Question et mesures conservées sur ce poste. Le conseiller reçoit uniquement des catégories pour formuler des vérifications. Aucune action automatique."),
+    examples,chat,form);
+}
 async function openCase(uid) {
   const token=modal("Enquête",el("p","Lecture des preuves…"));
   try {
@@ -604,35 +666,9 @@ async function openCase(uid) {
     for(const doc of Object.values(e.citations || {})){
       const d=el("details");d.append(el("summary",`${doc.file} · ${doc.locator}`),el("pre",doc.statement));parts.push(d);
     }
-    parts.push(el("h3","Vérifications proposées"),...c.analysis.checks.map(x=>el("p",x)));
-    const engine=select(["nvidia","local","off"].map(k=>[k,label(k)]));
-    engine.setAttribute("aria-label","Conseiller");
-    const ai=btn("Analyser",()=>guarded(ai,async current=>{
-      reply.textContent="Sélection d’une vérification…";
-      const a=await api(`incidents/${uid}/ask`,{provider:engine.value});
-      if (current===state.modal) reply.textContent=(a.status==="validated"?`${label(a.provider)} · `:
-        a.status==="local"?"Règles locales · ":`Repli local (${a.status}) · `)+a.check;
-    }),"primary");
-    const reply=el("p");reply.setAttribute("role","status");
-    parts.push(group("toolbar",engine,ai),reply,el("h3","Questions sur les preuves"));
-    const chat=el("div");chat.setAttribute("role","log");
-    const form=el("form"),input=el("input"),send=el("button","Envoyer","primary");
-    input.placeholder="Pourquoi ce signal ? Quel impact ?";
-    input.setAttribute("aria-label","Question sur les mesures");
-    input.required=true;input.maxLength=400;
-    form.append(input,send);
-    form.onsubmit=ev=>{
-      ev.preventDefault();
-      if (send.disabled || !input.value.trim()) return;
-      const question=input.value;input.value="";
-      guarded(send,async current=>{
-        const a=await api(`incidents/${uid}/ask`,{question});
-        if (current!==state.modal) return;
-        chat.append(el("div",question,"reply mine"),el("div",a.text,"reply"));
-        input.focus();send.scrollIntoView({block:"nearest"});
-      });
-    };
-    parts.push(chat,form,el("p","Réponses locales · aucune remédiation automatique."));
+    const checks=el("details");
+    checks.append(el("summary","Vérifications des règles locales"),...c.analysis.checks.map(x=>el("p",x)));
+    parts.push(checks,evidenceChat(uid));
     $("body").replaceChildren(...parts);
   } catch(err) { if (state.modal===token) $("dialogError").textContent=errorText(err); }
 }
