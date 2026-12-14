@@ -17,7 +17,7 @@ Omettre `--shop` sans profil V7 et `--advisor nvidia` pour les analyses automati
 
 1. Dans [Vue d’ensemble](http://127.0.0.1:8790/#home), les quatre compteurs ouvrent les applications, incidents, prévisions et décisions. **À votre attention** montre les priorités. Les mesures du poste et les processus se trouvent sous les applications. Le badge **En direct** décrit la collecte du poste ; chaque service possède son propre état.
 2. Dans [Activité des agents](http://127.0.0.1:8790/#activity), filtrer par application et étape. Les dates proviennent des dossiers enregistrés. Les spécialistes sont synthétisés au moment où le registre de preuves est produit. Les anciens dossiers ne reçoivent pas de dates estimées pour les étapes manquantes.
-3. Dans **Incidents**, déplier le nom du signal pour lire le diagnostic et le rétablissement sur la même ligne. **Preuves et questions** ouvre la page d’enquête détaillée. Les mesures et le dialogue restent visibles ensemble sur grand écran. Les liens mènent aux logs, aux dossiers de la même trace ou au plan exact.
+3. Dans **Incidents**, déplier le signal pour lire **Preuves et chronologie**. Cocher de un à cinq dossiers pour poser une question à l’agent à côté de la liste. Sur petit écran, ouvrir **Agent (n)**. Les filtres conservent la sélection, y compris les dossiers masqués. Quitter la page la réinitialise. Les outils secondaires se trouvent dans **Plus**.
 4. Dans [Prévention](http://127.0.0.1:8790/#prevention), le signal concordant doit dater d’au plus 10 s pour le poste, les sondes HTTP et les prévisions, ou 60 s pour les flux documentés. Un changement de signal, un premier relevé normal ou un redémarrage suspend l’approbation de l’incident jusqu’à une nouvelle observation concordante. Le serveur contrôle de nouveau la fraîcheur à la confirmation. Le refus reste disponible sur les plans en attente. Aucune décision sur 8790 ne déclenche de commande.
 
 ![Dossier synthétique du catalogue, preuves et dialogue en mode sombre](evidence/v91-investigation.png)
@@ -26,10 +26,10 @@ Omettre `--shop` sans profil V7 et `--advisor nvidia` pour les analyses automati
 
 ### V9.1.3 · Origine des explications
 
-Dans [Incidents](http://127.0.0.1:8790/#incidents), déplier une ligne puis ouvrir **Preuves et questions**. Les étiquettes indiquent comment lire chaque passage :
+Dans [Incidents](http://127.0.0.1:8790/#incidents), déplier une ligne puis ouvrir **Preuves et chronologie**. Les étiquettes indiquent comment lire chaque passage :
 
 - **Mesure du poste**, **Configuration de la sonde** ou **Contrat de l’application** : comparer les observations de confirmation aux limites utilisées pour cet incident. Le fichier `http.md` est créé par la sonde ; il ne provient pas du client. Un échec de connexion ne constitue pas une réponse HTTP du serveur.
-- **Documentation importée** : **Lire le passage** ouvre l’extrait enregistré avec son fichier, son emplacement et sa référence. La console vérifie son empreinte. Pour proposer une procédure d’un autre service, il faut une dépendance établie sur la requête concernée. La citation atteste le contenu de la procédure, pas son efficacité.
+- **Documentation importée** : la ligne dépliée présente l’extrait enregistré avec son fichier, son emplacement et sa référence. La console vérifie son empreinte. Pour proposer une procédure d’un autre service, il faut une dépendance établie sur la requête concernée. La citation atteste le contenu de la procédure, pas son efficacité.
 - **Règles locales** : le logiciel rapproche les faits et les hypothèses, y compris les contre-indices. **Catalogue local** : texte prédéfini choisi selon le signal. Dans **Solution proposée**, ouvrir **Pourquoi cette option ?** pour lire les éléments du dossier qui motivent son examen. Les critères de retour utilisent les comparateurs enregistrés : une alerte à `≥ 300 ms` exige un retour sous `300 ms` ; une alerte à `> 2 %` accepte `2 %`.
 - **Suggestion IA** : le conseiller peut sélectionner une priorité et formuler des contrôles distincts. Seule la partie produite par le modèle porte son nom. Le filtrage des réponses vérifie notamment le format, le vocabulaire et les références fournies ; il ne confirme ni la cause ni la solution. Si l’inférence échoue, le repli est indiqué. Les anciens échanges dont les parties ne sont pas identifiables restent signalés comme historiques.
 
@@ -68,7 +68,7 @@ Si le modèle est indisponible ou sa réponse rejetée, le constat reste affich�
 - **Connaissances** : rechercher un service, un document ou un seuil dans les contrats. **Apprentissage** affiche la progression vers les huit références du régime.
 - **Développement → Laboratoire** : consulter les comparaisons simulées et ouvrir le laboratoire isolé. Les dossiers d’exploitation ne servent pas à lancer ces essais.
 
-Pour tester sur des exemples, lancer `python -m lab88.demo` dans un autre terminal, puis ouvrir [les incidents du catalogue](http://127.0.0.1:8791/#incidents/catalog). Les événements synthétiques ne sont envoyés qu’au démarrage ; la suspension des approbations après une minute est donc attendue.
+Pour tester sur des exemples, lancer `python -m lab88.demo` dans un autre terminal, puis ouvrir [les incidents du catalogue](http://127.0.0.1:8791/#incidents/catalog). Cocher `storefront` puis `catalog`, demander « Ces incidents sont-ils liés ? ». L’appel de 455 ms est inclus dans celui de 520 ms. Cliquer sur `B · E4` pour retrouver l’attente de verrou dans le second dossier. Remplacer `catalog` par `facturation` : aucun lien direct n’est établi. Une comparaison reste temporaire. Un dossier seul conserve les huit derniers échanges. Les événements synthétiques ne sont envoyés qu’au démarrage ; la suspension des approbations après une minute est donc attendue.
 
 ## Validation
 
