@@ -1,6 +1,23 @@
 # AiOps product roadmap
 
-**Product goal:** give an operator a defensible answer to four questions: what happened to customers, where did it originate, why do we think so, and what should we verify next? A team should be able to onboard an application by providing its telemetry, service map, deployment versions, documentation and reviewed incident history. The investigator follows evidence through the application instead of requiring a hand-written fault rule for each new service. Intervene only when a measured response improves customer outcomes. The first journey is checkout → payment → accepted order → fulfilment.
+**Product goal:** a company starts with documentation, connects current telemetry and gets a cited investigation without uploading a historical log dataset, labeling past incidents or training a customer-specific model. Answer four questions: what happened to customers, where did it originate, why do we think so, and what should we verify next? Configuration, deployment manifests, traces and verified incident history can improve the answer; none is a prerequisite for importing documentation. Intervene only when a measured response improves customer outcomes.
+
+## Onboarding contract: zero history
+
+The product must distinguish documented expectations from live observations, learned baselines and verified outcomes. Documentation alone can describe a system and propose checks. It cannot establish that a failure is happening. Missing evidence must be explicit. The BGL dataset, historical shop studies, learned predictors and hosted model keys are optional research or advisory resources, never startup requirements.
+
+| Maturity | What the operator gets | Minimum evidence |
+|---|---|---|
+| 0 · Documented | Cited application inventory, dependencies, limits, objectives and instrumentation gaps | Local documentation; optional deployment configuration |
+| 1 · Cold start | Current breaches, ranked immediate explanations and unknowns | Fresh telemetry linked to the documented application and version |
+| 2 · Behavioural | Novelty signals and adaptive baselines | Sufficient verified healthy windows by version and traffic regime |
+| 3 · Experience | Similar cases with a distinction between suspected cause, confirmed cause and verified remedy | Reviewed outcomes and corrections |
+| 4 · Predictive | Validated application-specific forecasts | Diverse chronological holdouts with enough incidents and exposure |
+| 5 · Qualified response | Bounded intervention, verification and rollback | Independent action-specific benefit and safety evidence |
+
+Maturity follows evidence, not days since installation. The zero-history path must work fully locally, with no network model calls, cloud export, or customer data shared across scopes. Keep explicit optional hosted and customer-managed inference separate from this path. Synthetic cases may exercise extraction, generate test scenarios and identify instrumentation gaps; they are neither healthy training history nor evidence of field accuracy. Preserve NVIDIA, Ollama and offline investigation options in V8.3.
+
+**Transfer acceptance test:** start on an unseen application with an empty workspace. Import only its documentation, optionally deployment metadata, then connect new events. Inject faults and benign controls without passing the schedule, labels or future events to the agent. Score the very first incident, time to useful diagnosis, citation fidelity, unknowns, false alarms and coverage. After learning from verified local observations, repeat on fresh incidents against the frozen cold-start version. Require a separately developed application and real infrastructure before claiming transfer. [Learning and transfer plans](plans/v85-learning-and-v86-transfer.md).
 
 ## The investigation every release must support
 
@@ -19,7 +36,7 @@ Test this workflow on matched injected faults and benign controls with hidden la
 
 **Current decision — V7.5.4: hold, shadow only.** In the [paired study](v754-results.md), non-useful short warnings fell from 307 to 56 across 4,800 observations, with five additional misses under impaired shocks. All four regimes met the initial short-warning targets. The best staged recovery gain was 24.45% against a 30% target; the predictive policy had one extra episode. Impaired gateway recall and live support remain insufficient. Automatic intervention stays disabled.
 
-**Investigation track:** [V8.2 investigation](v82-investigation.md) ranks competing explanations. The [V8.3 dashboard](v83-dashboard.md) brings evidence navigation, bounded follow-up questions and attributed corrections to the operator. Generalization, underlying trigger accuracy and time saved by operators remain unqualified. Next: V8.4 independent infrastructure trials.
+**Investigation track:** [V8.2 investigation](v82-investigation.md) and the [V8.3 dashboard](v83-dashboard.md) are the shop-specific reference. [V8.4](plans/v84-zero-history.md) removes dependence on prior application data. Continuous learning follows in V8.5; independent infrastructure trials move to V8.6.
 
 ## Release sequence
 
@@ -37,7 +54,15 @@ Test this workflow on matched injected faults and benign controls with hidden la
 | **V8.1.2 · application topology** | Follow declared and observed dependencies, explain missing edges and identify potentially affected callers. | Validated on shop replay and isolated graph fixtures. [Plan](plans/v812-topology.md) · [Evidence](evidence/v812-context01.json). |
 | **V8.2 · root cause investigation** | Ask bounded diagnostic questions, rank alternatives and separate the immediate failure from an underlying cause. | Lab study complete, advisory only. [Plan](plans/v82-investigation.md) · [Results](v82-investigation.md) · [Evidence](evidence/v82-diagnosis01.json). |
 | **V8.3 · operator experience** | Inspect the path and citations, ask follow-ups and correct the investigation. | Local workspace available. [Plan](plans/v83-dashboard.md) · [Usage and validation](v83-dashboard.md). Measure operator outcomes separately. |
-| **V8.4 · infrastructure and transfer** | Diagnose real dependency bottlenecks outside the shop simulator. | Controlled containerized PostgreSQL, cache, messaging, resource pressure and distributed tracing trials; repeat onboarding on an external application without rewriting the diagnosis engine. |
+| **V8.4 · documentation-first onboarding** | Start from an empty local workspace without historical telemetry. | [Plan](plans/v84-zero-history.md). Demonstrate no training, no external data transfer, and a first live diagnosis. |
+| **V8.4.1 · knowledge extraction** | Infer a versioned application model from documentation and optional configuration. | Source locations, conflict detection, missing information and operator inspection. |
+| **V8.4.2 · monitoring generation** | Derive checks and telemetry requirements from documented objectives. | Reject ambiguous units and thresholds. No invented baselines or executable document content. |
+| **V8.4.3 · cold-start investigation** | Diagnose fresh logs and measurements using the documented model. | Separate observations, hypotheses, counter-evidence and missing context. Test withheld failures and lookalikes. |
+| **V8.5 · continuous local learning** | Improve after onboarding while retaining the cold-start fallback. | [Plan](plans/v85-learning-and-v86-transfer.md). Compare frozen and learning systems on fresh workloads. |
+| **V8.5.1 · patterns** | Discover log templates and unusual sequences locally. | Test novelty, redaction, drift, bounded memory and event-order gaps. |
+| **V8.5.2 · adaptive baselines** | Learn normal ranges by version, traffic and season. | Quarantine incidents, maintenance and uncertain windows; detect baseline contamination. |
+| **V8.5.3 · verified feedback** | Learn from confirmed causes and checked outcomes. | Evaluate challengers in shadow mode; retain rollback and export/deletion controls. |
+| **V8.6 · infrastructure and independent transfer** | Diagnose real dependency bottlenecks outside the shop simulator. | Controlled PostgreSQL, cache, messaging, resource pressure and distributed tracing trials; repeat onboarding on an external application without rewriting the diagnosis engine. |
 | **V9 · adaptive prevention** | Decide whether, when and for how long to intervene. See verification, cost and rollback in one timeline. | Qualify each action separately on fresh paired workloads. Demonstrate lower customer harm than passive and simpler controls. A failed study leaves execution disabled. |
 | **V10 · company pilot and deployment** | Onboard one external team with agreed reliability, access and operating costs. | Named service owner, approved data boundaries, authenticated encrypted transport, independent audit, least privilege, disaster recovery and capacity tests. At least 30 days of read-only shadow operation and sufficient local incident evidence before a separate change review. |
 
