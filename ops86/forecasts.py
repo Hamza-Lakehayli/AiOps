@@ -8,7 +8,7 @@ from uuid import uuid4
 
 from .agent import covered, projection
 from .operations import expire, proposal
-from .predictions import outlook
+from .predictions import breached, outlook
 
 LIMIT = 200
 
@@ -59,18 +59,19 @@ class Forecasts:
     def update(self, streams, now):
         changes = []
         current = []
-        for app,service,points,field,limit in streams:
-            key = app,service,field,limit
+        for stream in streams:
+            app,service,points,field,limit,comparator = (*stream,">=") if len(stream)==5 else stream
+            key = app,service,field,limit,comparator
             values = sorted((p["at"],p[field]) for p in points
                             if now-60 <= p["at"] <= now and p.get(field) is not None)
             risk = projection(values,field,limit,now)
-            current.append(outlook(app,service,field,limit,values,now,risk))
+            current.append(outlook(app,service,field,limit,values,now,risk,comparator))
             # A single dip ends the projection, but only fresh, sustained
             # observations can later confirm that this metric settled.
             settling = self.settling.get(key)
             if settling:
                 recent = [(t,v) for t,v in values if t >= settling["final_at"]]
-                if risk or not covered(values,now) or now-settling["ended"]>30 or any(v>=limit for _,v in recent):
+                if risk or not covered(values,now) or now-settling["ended"]>30 or any(breached(v,limit,comparator) for _,v in recent):
                     del self.settling[key]
                 elif len({t for t,v in recent}) >= 3 and recent[-1][1] < settling["value"]:
                     settling.update(stable_at=recent[-1][0],stable_value=recent[-1][1])
@@ -79,7 +80,7 @@ class Forecasts:
             old = self.active.get(key)
             if old:
                 # A breach between collection cycles still ends the episode.
-                crossed = next((v for t,v in values if t > old["at"] and v >= limit),None)
+                crossed = next((v for t,v in values if t > old["at"] and breached(v,limit,comparator)),None)
                 if crossed is not None or not risk:
                     if crossed is not None:
                         outcome, final = "crossed", crossed
@@ -99,7 +100,7 @@ class Forecasts:
                 continue
             if old is None:
                 old = dict(id=uuid4().hex,app=app,service=service,started=now,initial=risk["value"],
-                           initial_band=risk["band"],initial_eta=risk["eta_s"], **risk)
+                           initial_band=risk["band"],initial_eta=risk["eta_s"],comparator=comparator, **risk)
                 self.active[key] = old
             elif old["at"] == risk["at"] and old["band"] == risk["band"]:
                 continue

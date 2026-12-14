@@ -533,7 +533,7 @@ class Monitor:
                 for rule in app.policy["checks"]:
                     if rule["minimum"] == 1:
                         points = (s for s in app.samples if s["service"] == rule["service"])
-                        yield app.key,rule["service"],points,rule["field"],rule["threshold"]
+                        yield app.key,rule["service"],points,rule["field"],rule["threshold"],rule["breach"]
         self.forecasts.update(streams(),self.clock())
 
     def run(self):
