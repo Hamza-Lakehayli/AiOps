@@ -1,12 +1,25 @@
 # AiOps product roadmap
 
-**Product goal:** help a service team detect customer harm, understand its cause and intervene only when a measured response improves customer outcomes. The first journey is checkout → payment → accepted order → fulfilment. The second client, a report renderer, tests whether collection is independent of the shop.
+**Product goal:** give an operator a defensible answer to four questions: what happened to customers, where did it originate, why do we think so, and what should we verify next? A team should be able to onboard an application by providing its telemetry, service map, deployment versions, documentation and reviewed incident history. The investigator follows evidence through the application instead of requiring a hand-written fault rule for each new service. Intervene only when a measured response improves customer outcomes. The first journey is checkout → payment → accepted order → fulfilment.
+
+## The investigation every release must support
+
+Use a slow checkout as the end-to-end acceptance scenario. These are **target behaviours**, not results from the shop.
+
+1. **Quantify impact.** Establish the affected journey, time range, failed/slow requests, baseline and missing observations. Preserve the exact evidence available at confirmation.
+2. **Follow the request.** Correlate parent/child spans on the same trace. Locate the slow hop and compare its dependencies to the versioned service graph. Distinguish a customer-facing symptom from a downstream bottleneck.
+3. **Check competing explanations.** Use scoped, read-only tools to inspect service and host metrics, logs, database waits and connection use, recent changes and the affected version's technical documentation. Look for evidence against each explanation, including benign spikes.
+4. **Consult memory.** Retrieve reviewed, compatible previous incidents and runbooks. Separate a prior observation, an attempted remedy and a verified outcome. Never let a future document or a different customer's record explain an earlier incident.
+5. **Rank causes and abstain.** If payment latency dominates and independent evidence shows 50/50 connections occupied and high acquisition waits, report pool exhaustion as a possible immediate cause. A recent deployment alone cannot prove a connection leak. Show what would distinguish a leak from a traffic surge. If waits are unmeasured, say so. The current shop's `pool_usage` measures active HTTP requests, not database connections.
+6. **Deliver a cited report.** Include customer impact, incident timeline, affected path, ranked hypotheses, evidence for and against, uncertainty, next diagnostic checks, and operator corrections. Each factual assertion must resolve to an observation or approved passage. Any response proposal is evaluated separately from diagnosis.
+
+Test this workflow on matched injected faults and benign controls with hidden labels, then on a second independently built application. V8 investigation targets: ≥85% top-one and ≥95% top-three accuracy on independently attributable incidents, <2% unsupported claims, 100% valid citations, P95 <30 s including collection and inference, zero cross-scope disclosures and zero unauthorized actions. Report unanswerable cases, abstention and coverage separately. Measure local and hosted inference on identical evidence. A citation match alone is not diagnosis accuracy.
 
 `main` is the product line. [`PFA`](https://github.com/Hamza-Lakehayli/AiOps/tree/PFA) preserves the academic V6 snapshot. Release names describe scope, not dates or permission to deploy. Each milestone ends with a written decision, even when a proposed capability fails its gate.
 
 **Current decision — V7.5.4: hold, shadow only.** In the [paired study](v754-results.md), non-useful short warnings fell from 307 to 56 across 4,800 observations, with five additional misses under impaired shocks. All four regimes met the initial short-warning targets. The best staged recovery gain was 24.45% against a 30% target; the predictive policy had one extra episode. Impaired gateway recall and live support remain insufficient. Automatic intervention stays disabled.
 
-**V8.1 — knowledge retrieval and incident memory available.** The [V8.0 evidence collector](v8-investigation.md) now retrieves scoped, reviewed checks and prior recoveries. NVIDIA is the default advisor, with local Ollama and inference-free modes. [Validation](v81-knowledge.md) covers retrieval and citations, not independent diagnosis accuracy. Next: V8.2 cause ranking and grounded model comparisons.
+**Investigation track:** the [V8.0 evidence collector](v8-investigation.md) and [V8.1 memory](v81-knowledge.md) are the baseline. Build documentation retrieval and topology before ranking causes. NVIDIA is the default advisor, with local Ollama and inference-free modes. The investigator must remain useful when inference is unavailable.
 
 ## Release sequence
 
@@ -20,6 +33,11 @@
 | **V7.5.4 · confidence and stable recovery** | Separate transient pressure from sustained risk, compare staged release at a fixed capacity budget. | Study complete, promotion withheld. [Plan](plans/v754-confidence.md) · [Results](v754-results.md) · [Aggregate evidence](evidence/v754-stable01.json). |
 | **V8 · investigation and knowledge** | Understand the most plausible causes, contradictory evidence and a reviewed response for this service version. | Build a scoped, versioned library of resolved incidents and runbooks. Compare retrieval alone, deterministic ranking and grounded local summaries. Reject unsupported citations and cross-scope retrieval. Preserve detection during advisor outages. |
 | **V8.1 · scoped knowledge and incident memory** | Retrieve version-compatible checks and reviewed recoveries at a known cutoff. | Read-only assistance. [Plan](plans/v81-knowledge.md) · [Results](v81-knowledge.md) · [Evidence](evidence/v81-knowledge01.json). |
+| **V8.1.1 · application documentation** | Import technical documentation, search actual passages, and open a versioned source citation. | [Plan](plans/v811-documents.md). Test retrieval, provenance, review, withdrawal and time boundaries. |
+| **V8.1.2 · application topology** | Follow declared and observed dependencies, explain missing edges and identify potentially affected callers. | [Plan](plans/v812-topology.md). Validate paths, shared infrastructure, cycles, version alignment and trace isolation. |
+| **V8.2 · root cause investigation** | Ask bounded diagnostic questions, rank alternatives and separate the immediate failure from an underlying cause. | Build the read-only tool layer and evaluate competing hypotheses, uncertainty, evidence and model outages against independent labels. |
+| **V8.3 · operator experience** | Inspect the path and citations, ask follow-ups and correct the investigation. | Test source navigation, auditability, access boundaries and time to a useful answer. |
+| **V8.4 · infrastructure and transfer** | Diagnose real dependency bottlenecks outside the shop simulator. | Controlled containerized PostgreSQL, cache, messaging, resource pressure and distributed tracing trials; repeat onboarding on an external application without rewriting the diagnosis engine. |
 | **V9 · adaptive prevention** | Decide whether, when and for how long to intervene. See verification, cost and rollback in one timeline. | Qualify each action separately on fresh paired workloads. Demonstrate lower customer harm than passive and simpler controls. A failed study leaves execution disabled. |
 | **V10 · company pilot and deployment** | Onboard one external team with agreed reliability, access and operating costs. | Named service owner, approved data boundaries, authenticated encrypted transport, independent audit, least privilege, disaster recovery and capacity tests. At least 30 days of read-only shadow operation and sufficient local incident evidence before a separate change review. |
 
