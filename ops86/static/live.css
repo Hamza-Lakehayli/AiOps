@@ -462,7 +462,16 @@ dialog{overscroll-behavior:contain}
 .incidentTable .incidentTrigger{color:var(--ink);text-align:left;min-height:44px;padding:0;justify-content:start;
   font-weight:650;background:transparent;max-width:100%;border:none}
 .incidentTrigger span{min-width:0;overflow-wrap:anywhere}
-.incidentTrigger::after{content:"";position:absolute;inset:0}
+.incidentTable:not(.liveCases) .incidentTrigger::after{content:"";position:absolute;inset:0}
+.caseControls,.caseCheck,.agentScope{display:flex;align-items:center}
+.caseCheck{justify-content:center;min-width:44px;min-height:44px;cursor:pointer}
+.caseCheck input{width:18px;height:18px;min-height:0;padding:0;accent-color:var(--blue)}
+.agentScope{flex-wrap:wrap;gap:5px}
+.caseChip{background:var(--sky);color:var(--blue);white-space:normal;overflow-wrap:anywhere;text-align:left;
+  font-size:.8rem;min-height:44px;padding:6px 10px}
+.selectionNotice:not(:empty){margin:10px 0;color:var(--amber)}
+.agentBody>p{margin:16px 0}
+.chatPane>h2{margin:18px 0 12px}
 .incidentTrigger svg{color:var(--blue);width:17px}
 .incidentTrigger[aria-expanded="true"] svg{transform:rotate(90deg)}
 .incidentTable tbody tr:nth-child(2) td{padding:0;background:var(--paper);text-align:left}

@@ -299,7 +299,7 @@ function shopDetails(c) {
 
 function incidentTable(items,shop=false) {
   if(!items.length) return empty("Aucun incident pour cette sélection.",shop?null:link("Consulter les logs","logs"));
-  const table=el("table",null,"incidentTable");
+  const table=el("table",null,shop?"incidentTable":"incidentTable liveCases");
   const header=table.createTHead().insertRow();
   const columns=["Incident","Composant","Détection","État","Durée"];
   for(const name of columns) {
@@ -313,7 +313,7 @@ function incidentTable(items,shop=false) {
       if(state.expanded.has(key)) state.expanded.delete(key);
       else state.expanded.add(key);
       if(shop) update();
-      else {state.focusedCase=c.id;drawView();}
+      else drawView();
     },"incidentTrigger");
     trigger.dataset.key=key;
     trigger.setAttribute("aria-controls",content.id);
@@ -322,7 +322,20 @@ function incidentTable(items,shop=false) {
     const component=shop?c.service:c.app==="host"?"Machine locale":`${c.name} · ${c.service}`;
     const stateLabel=shop?c.state:c.resolved?"resolved":"open";
     const durationText=stateLabel==="resolved" && !c.resolved?"—":elapsedTime((c.resolved || state.data.at)-c.opened);
-    const cells=[trigger,el("span",component),el("time",instant(c.opened)),status(stateLabel),el("span",durationText)];
+    let control=trigger;
+    if(!shop) {
+      const check=el("input");
+      check.type="checkbox";
+      check.dataset.key="check-"+c.id;
+      check.checked=state.checked.has(c.id);
+      check.disabled=!check.checked && state.checked.size>=5;
+      check.setAttribute("aria-label",`Sélectionner ${component} · ${label(c.reason)} · ${instant(c.opened)}`);
+      check.onchange=()=>changeSelection(c.id);
+      const hit=el("label",null,"caseCheck");
+      hit.append(check);
+      control=group("caseControls",hit,trigger);
+    }
+    const cells=[control,el("span",component),el("time",instant(c.opened)),status(stateLabel),el("span",durationText)];
     cells.forEach((v,i)=>{const td=summary.insertCell();td.dataset.label=columns[i];td.append(v);});
     function update() {
       const open=state.expanded.has(key);

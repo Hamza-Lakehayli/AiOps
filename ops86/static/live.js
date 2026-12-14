@@ -218,7 +218,9 @@ function route() {
   const keepQueue=state.page==="incidents" && !!$("incidentQueue");
   if(!keepQueue) {
     state.caseCache=new Map();
-    state.focusedCase=null;
+    state.checked=new Set();
+    state.agentGeneration=(state.agentGeneration || 0)+1;
+    state.agentNotice="";
     state.expanded.clear();
   }
   state.modal++;
@@ -1037,6 +1039,49 @@ function inlineEvidence(item,entry) {
     detail.append(...parts);
     return detail;
 }
+function changeSelection(id) {
+  if(!id) state.checked.clear();
+  else if(state.checked.has(id)) state.checked.delete(id);
+  else if(state.checked.size<5) state.checked.add(id);
+  state.agentGeneration++;
+  state.agentNotice="";
+  drawView();
+}
+function selectionView(agent,all) {
+  const ids=[...state.checked],size=ids.length;
+  const hidden=ids.filter(id=>!all.some(c=>c.id===id)).length;
+  const items=ids.map(id=>state.data.incidents.find(c=>c.id===id));
+  const key=ids.join(":");
+  if(!agent.querySelector(".agentScope")) {
+    const notice=el("p",null,"selectionNotice");
+    notice.setAttribute("role","status");
+    agent.append(el("h2","Agent"),group("agentScope"),notice,group("agentBody"));
+  }
+  const scope=agent.querySelector(".agentScope"),body=agent.querySelector(".agentBody");
+  if(agent.dataset.scope!==key) {
+    agent.dataset.scope=key;
+    scope.replaceChildren(...items.map((c,i)=>{
+      const text=`${"ABCDE"[i]} · ${c.service} · ${instant(c.opened)}`;
+      const b=btn(text+" ×",()=>changeSelection(c.id),"caseChip");
+      b.setAttribute("aria-label","Retirer "+text);
+      return b;
+    }));
+    if(size) scope.append(btn("Tout désélectionner",()=>changeSelection(),"link"));
+  }
+  agent.querySelector(".selectionNotice").textContent=[state.agentNotice,hidden?`${hidden} hors filtre`:"",
+    size===5?"Limite de 5 incidents atteinte. Décochez un dossier pour en ajouter un.":""].filter(Boolean).join(" · ");
+  const single=size===1?caseDetail(items[0]):null;
+  const version=[key,single?.data?.id,single?.error].join("|");
+  if(body.dataset.version===version) return;
+  body.dataset.version=version;
+  if(single?.data) body.replaceChildren(evidenceChat(single.data));
+  else if(single) body.replaceChildren(inlineEvidence(items[0],single));
+  else {
+    const disabled=btn("Envoyer",()=>{},"primary");
+    disabled.disabled=true;
+    body.replaceChildren(el("p",size?`${size} incidents sélectionnés`:"Cochez un incident pour poser une question"),disabled);
+  }
+}
 function workspace(all) {
   if(!$("incidentQueue")) {
     const queue=el("div"),agent=el("aside",null,"panel chatPane");
@@ -1055,12 +1100,19 @@ function workspace(all) {
     if(index>=0) {
       state.pageIndex=Math.floor(index/10);
       state.expanded.add("live-"+target);
-      state.focusedCase=target;
     }
   }
   state.focusTarget=false;
+  for(const id of state.checked) {
+    if(!state.data.incidents.some(i=>i.id===id)) {
+      state.checked.delete(id);
+      state.agentNotice="Un dossier supprimé a été retiré de la sélection.";
+      state.agentGeneration++;
+    }
+  }
   for(const uid of state.caseCache.keys()) {
-    if(!state.expanded.has("live-"+uid) || !state.data.incidents.some(i=>i.id===uid)) state.caseCache.delete(uid);
+    if((!state.expanded.has("live-"+uid) && !state.checked.has(uid)) ||
+       !state.data.incidents.some(i=>i.id===uid)) state.caseCache.delete(uid);
   }
   const open=all.filter(c=>!c.resolved).length;
   const list=panel("Incidents · "+all.length,pager(all,items=>incidentTable(items),10));
@@ -1078,11 +1130,7 @@ function workspace(all) {
     const trigger=document.getElementById("detail-live-"+target).closest("tbody").querySelector(".incidentTrigger");
     trigger.focus({preventScroll:true});trigger.scrollIntoView({block:"nearest"});
   }
-  const current=state.caseCache.get(state.focusedCase)?.data;
-  if(agent.dataset.id!==(current?.id || "empty")) {
-    agent.dataset.id=current?.id || "empty";
-    agent.replaceChildren(el("h2","Agent"),current?evidenceChat(current):el("p","Dépliez un dossier pour lire ses preuves."));
-  }
+  selectionView(agent,all);
 }
 function liveCharts(details) {
   const charts=[];
