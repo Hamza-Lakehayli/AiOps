@@ -50,11 +50,11 @@ def receipt(row,secret):
     return row["receipt"]
 
 
-def inspect_arm(run,arm,secret):
+def inspect_arm(run,arm,secret,*,interrupted=False):
     """Client attempt times are relative; signed shop times use the arm's UTC origin."""
     offers = {o.key:o for o in run.offers}
     if (not offers or len(offers)!=len(run.offers) or arm["run"]!=run.uid or not arm["identity"]
-            or arm["operator_stop"] or arm["restart_count"] or arm["identity"]!=arm["final_identity"]):
+            or arm["operator_stop"]!=interrupted or arm["restart_count"] or arm["identity"]!=arm["final_identity"]):
         raise ValueError("invalid run or process continuity")
     end = arm["observed_until"]
     if not isfinite(end) or not 0<end<=240:
@@ -103,10 +103,10 @@ def inspect_arm(run,arm,secret):
     exit_at = arm["exit_at"]
     failure = None
     if exit_at is not None:
-        if (not 0<exit_at<=end or not arm["exit_code"] or not arm["lost_progress"]
+        if (not 0<exit_at<=end or not interrupted and not arm["exit_code"] or not arm["lost_progress"]
                 or any(t>exit_at for t in done.values()) or not any(t<=exit_at for t in times.values())):
             raise ValueError("uncorroborated process failure")
-        failure = "memory" if arm["oom"] else "scratch" if arm["enospc"] else "unclassified"
+        failure = "interruption" if interrupted else "memory" if arm["oom"] else "scratch" if arm["enospc"] else "unclassified"
     elif len(done)!=len(accepted) or arm["lost_progress"] or arm["exit_code"] is not None:
         raise ValueError("missing completion or inconsistent liveness")
     return dict(**counts,failure=failure,exit_at=exit_at,completed_at=max(done.values(),default=None))
