@@ -83,6 +83,11 @@ class GroupQuery(Strict):
     provider: Literal["off","local","nvidia"]
 
 
+class Forwarded(Strict):
+    event: dict
+    cursor: dict
+
+
 def compile_registration(data):
     if data.url and not data.documents:
         endpoint(data.url)
@@ -104,16 +109,18 @@ def compile_registration(data):
         return compile_policy(paths, data.namespace)
 
 
-def create_app(home=None, port=8790, *, profile=None, collect=True, advisor="off",sandbox=None,prometheus=()):
+def create_app(home=None, port=8790, *, profile=None, collect=True, advisor="off",sandbox=None,prometheus=(),transport="direct"):
     if sandbox is not None and (profile is not None or home is None):
         raise ValueError("Le laboratoire exige un espace isolé sans boutique.")
-    monitor = Monitor(home or ROOT/"artifacts/live", port, advisor=advisor)
+    monitor = Monitor(home or ROOT/"artifacts/live",port,advisor=advisor,transport=transport)
 
     @asynccontextmanager
     async def lifespan(_app):
         thread = Thread(target=monitor.run, daemon=True)
         worker = Thread(target=monitor.investigate, daemon=True)
         worker.start()
+        if monitor.stream:
+            monitor.stream.start()
         if collect:
             thread.start()
         try:
@@ -123,6 +130,8 @@ def create_app(home=None, port=8790, *, profile=None, collect=True, advisor="off
             if sandbox is not None:
                 sandbox.close()
             monitor.ready.set()
+            if monitor.stream:
+                monitor.stream.join()
             worker.join(1)
             if collect:
                 thread.join(6)
@@ -252,7 +261,7 @@ def create_app(home=None, port=8790, *, profile=None, collect=True, advisor="off
     def app_detail(key: str):
         with monitor.lock:
             item = application(key)
-            return dict(**item.config, samples=list(item.samples)[-450:], inbox=f"inbox/{key}.jsonl",
+            return dict(**item.config, transport=transport, samples=list(item.samples)[-450:], inbox=f"inbox/{key}.jsonl",
                         topology=item.graph.snapshot(item.policy,monitor.clock()),
                         contract=item.learner.base.ref)
 
@@ -266,11 +275,22 @@ def create_app(home=None, port=8790, *, profile=None, collect=True, advisor="off
 
     @app.post("/api/apps/{key}/events")
     def ingest(key: str, event: dict):
+        return submit(key,event)
+
+    @app.post("/api/apps/{key}/forward")
+    def forwarded(key: str, body: Forwarded):
+        if not monitor.stream:
+            raise HTTPException(409,"Transport Kafka requis.")
+        return submit(key,body.event,body.cursor)
+
+    def submit(key,event,cursor=None):
         item = application(key)
         if item.config["url"]:
             raise HTTPException(409,"Ce service est réservé aux sondes HTTP.")
-        result = monitor.ingest(item,event)
+        result = monitor.ingest(item,event,cursor=cursor)
         if result["status"] == "rejected":
+            if result["reason"]=="spool_full":
+                raise HTTPException(503,"File locale pleine.")
             raise HTTPException(422,result["reason"])
         return dict(status=result["status"],event=result["trigger"],authority=False)
 
@@ -437,7 +457,8 @@ if __name__ == "__main__":
     parser.add_argument("--advisor", choices=["off","nvidia","local"], default="off",
                         help="Optional automatic check prioritization for new incidents")
     parser.add_argument("--prometheus-app",action="append",default=[],help="Application autorisée à importer un vecteur local")
+    parser.add_argument("--transport",choices=["direct","kafka"],default="direct")
     args = parser.parse_args()
     uvicorn.run(create_app(port=args.port, profile=load_profile() if args.shop else None,advisor=args.advisor,
-                           prometheus=args.prometheus_app),
+                           prometheus=args.prometheus_app,transport=args.transport),
                 host="127.0.0.1", port=args.port, access_log=False)

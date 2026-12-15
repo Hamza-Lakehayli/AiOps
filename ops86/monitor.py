@@ -2,7 +2,7 @@
 
 from collections import deque
 from concurrent.futures import ThreadPoolExecutor
-from contextlib import closing
+from contextlib import closing,nullcontext
 import json
 from math import ceil
 from pathlib import Path
@@ -149,7 +149,11 @@ class Application:
 
 
 class Monitor:
-    def __init__(self, home, port, clock=time.time, advisor="off", *, legacy_fifo=False):
+    def __init__(self, home, port, clock=time.time, advisor="off", *, legacy_fifo=False,transport="direct"):
+        if transport not in ("direct","kafka"):
+            raise ValueError("Unknown transport")
+        self.stream = self.projection_db = None
+        self.transport = transport
         self.home, self.clock = home, clock
         self.legacy_fifo = legacy_fifo
         self.advisor = advisor
@@ -195,6 +199,9 @@ class Monitor:
                         item["investigation"]["provider"] = advisor
                         self.ready.set()
         self.forecasts = Forecasts(self.db,self.clock())
+        if transport=="kafka":
+            from ops92.stream import Stream
+            self.stream = Stream(self)
 
     def investigate(self):
         """A pending case is the queue entry; no raw telemetry is copied to a broker."""
@@ -347,7 +354,9 @@ class Monitor:
         return row
 
     def persist(self, case):
-        with closing(sqlite3.connect(self.db)) as db, db:
+        connection = self.projection_db
+        with (nullcontext(connection) if connection else closing(sqlite3.connect(self.db))) as db, \
+                (nullcontext() if connection else db):
             db.execute("INSERT INTO cases VALUES(?,?) ON CONFLICT(id) DO UPDATE SET body=excluded.body",
                        (case["id"], json.dumps(case, allow_nan=False)))
             if len(self.incidents) > 300:
@@ -426,7 +435,7 @@ class Monitor:
                 self.persist(case)
                 self.log(app,service,"info","Retour à la normale confirmé",incident=case["id"])
 
-    def ingest(self, app, event, *, probe_error=None, span=None, lock_wait=None):
+    def ingest(self, app, event, *, probe_error=None, span=None, lock_wait=None,cursor=None):
         started = time.monotonic()
         with self.lock:
             if self.apps.get(app.key) is not app:
@@ -437,11 +446,11 @@ class Monitor:
                 app.errors += 1
                 reason = str(exc) if re.fullmatch("[a-z_]{1,40}",str(exc)) else "invalid_measurement"
                 self.log(app.key,"agent","warn","Événement refusé : "+reason)
-                self.metrics.note("invalid","rejected",time.monotonic()-started)
+                self.metrics.note("invalid","rejected",time.monotonic()-started,transport=self.transport)
                 return app.learner.base.reject(reason)
-            result = self.project(app,data)
+            result = self.stream.submit(app,data,cursor) if self.stream else self.project(app,data)
             status = "duplicate" if result.get("reason")=="duplicate" else result["status"]
-            self.metrics.note(data["kind"],status,time.monotonic()-started,data["received_at"]-data["at"])
+            self.metrics.note(data["kind"],status,time.monotonic()-started,data["received_at"]-data["at"],self.transport)
             return result
 
     def project(self,app,data):
@@ -628,6 +637,7 @@ class Monitor:
         with self.lock:
             now = self.clock()
             return dict(at=now, started=self.started, host=self.host.info, points=list(self.host.samples),
+                        transport=self.transport,delivery=self.stream.box.status() if self.stream else None,
                          processes=self.host.processes, warnings=dict(self.warnings), advisor=self.advisor,
                          forecasts=[self.present(f,now) for f in self.forecasts.active.values()],
                          outlooks=self.forecasts.outlooks,
