@@ -66,9 +66,11 @@ def baseline(points,limit):
     return None
 
 
-def observe(rows, home):
+def observe(rows, home, *, repeat_filter=False):
     now = START
     m = Monitor(home,18790,lambda:now)
+    # Preserve the historical experiment. New comparisons opt in explicitly.
+    m.forecasts.repeat_filter = repeat_filter
     app = m.apps["aiops"]
     app.learner.clock = app.learner.journal.clock = m.clock
     found = {stage:[] for stage in ("baseline","watch","proposal","detection")}

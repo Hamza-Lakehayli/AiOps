@@ -13,7 +13,9 @@ class ResourceWatch:
     def __init__(self,path,identity,limits,now=0):
         self.path,self.identity,self.limits = path,identity,dict(limits)
         self.points = deque(maxlen=32)
-        self.forecasts = Forecasts(path,now)
+        # This read-only detector needs every projection, even when operator
+        # notifications would be grouped on the same resource.
+        self.forecasts = Forecasts(path,now,repeat_filter=False)
         self.pending = {}
         self.confirmed = {}
         self.first = {}

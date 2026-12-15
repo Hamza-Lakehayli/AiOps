@@ -11,15 +11,18 @@ from .operations import expire, proposal
 from .predictions import breached, outlook
 
 LIMIT = 200
+QUIET_SECONDS = 60
 
 
 class Forecasts:
-    def __init__(self, path, now):
+    def __init__(self, path, now, *, repeat_filter=True):
         self.path = path
         self.active = {}
         self.outlooks = []
         self.history = deque(maxlen=LIMIT)
         self.settling = {}
+        self.repeat_filter = repeat_filter
+        self.quiet = {}
         with closing(sqlite3.connect(path)) as db, db:
             db.execute("CREATE TABLE IF NOT EXISTS forecasts(id TEXT PRIMARY KEY, app TEXT, ended REAL, body TEXT)")
             rows = db.execute("SELECT body FROM forecasts ORDER BY ended IS NULL,ended,rowid").fetchall()
@@ -46,6 +49,7 @@ class Forecasts:
         self.outlooks = [r for r in self.outlooks if r["app"]!=app]
         self.active = {k:f for k,f in self.active.items() if f["app"] != app}
         self.settling = {k:f for k,f in self.settling.items() if f["app"] != app}
+        self.quiet = {k:f for k,f in self.quiet.items() if f["app"] != app}
         self.history = deque((f for f in self.history if f["app"] != app),maxlen=LIMIT)
 
     def finish(self, item, now, outcome, final):
@@ -67,13 +71,29 @@ class Forecasts:
             risk = projection(values,field,limit,now)
             if risk and any(t==risk["at"] and breached(v,limit,comparator) for t,v in raw):
                 risk = None
-            current.append(outlook(app,service,field,limit,values,now,risk,comparator))
+            view = outlook(app,service,field,limit,values,now,risk,comparator)
+            current.append(view)
+            previous = self.quiet.get(key)
+            if previous:
+                # Never suppress a new climb after a real breach or lost coverage.
+                if (not covered(values,now) or values[0][0]>previous["ended"]+10
+                        or now-previous["ended"]>=QUIET_SECONDS or
+                        any(t>=previous["ended"] and breached(v,limit,comparator) for t,v in raw)):
+                    del self.quiet[key]
+                elif risk:
+                    escalated = (risk["band"]=="imminent" and previous["band"]=="near"
+                                 or risk["value"]>=previous["value"]+.08*limit)
+                    if escalated:
+                        del self.quiet[key]
+                    else:
+                        view.update(state="quiet",eta_s=None,prior_id=previous["id"])
+                        risk = None
             # A single dip ends the projection, but only fresh, sustained
             # observations can later confirm that this metric settled.
             settling = self.settling.get(key)
             if settling:
                 recent = [(t,v) for t,v in values if t >= settling["final_at"]]
-                if (risk or not covered(values,now) or now-settling["ended"]>30 or
+                if (risk or view["state"]=="quiet" or not covered(values,now) or now-settling["ended"]>30 or
                         any(breached(v,limit,comparator) for t,v in raw if t>=settling["final_at"])):
                     del self.settling[key]
                 elif len({t for t,v in recent}) >= 3 and recent[-1][1] < settling["value"]:
@@ -96,6 +116,8 @@ class Forecasts:
                             old["final_at"] = values[-1][0]
                             self.settling[key] = old
                     self.finish(old,now,outcome,final)
+                    if self.repeat_filter and outcome in ("eased","withdrawn"):
+                        self.quiet[key] = old
                     changes.append(old)
                     del self.active[key]
                     old = None
