@@ -25,6 +25,7 @@ from ops88.agents import coordinate
 from ops88.reasoning import finding
 from ops9.shadow import Planner, pressure
 from ops92.envelope import as_record,prepare
+from ops92.metrics import Metrics
 from .agent import Host, Inbox, endpoint, probe
 from .forecasts import Forecasts
 from .guidance import RECOVERY_COUNT, provenance
@@ -152,6 +153,7 @@ class Monitor:
         self.home, self.clock = home, clock
         self.legacy_fifo = legacy_fifo
         self.advisor = advisor
+        self.metrics = Metrics()
         self.ready = Event()
         self.host = Host()
         self.lock = RLock()
@@ -205,7 +207,7 @@ class Monitor:
                     self.ready.clear()
                     continue
                 snapshot = dict(case)
-            report = prioritize(snapshot)
+            report = self.metrics.advisor(prioritize(snapshot))
             with self.lock:
                 if not self.stop.is_set() and self.active.get((case["app"],case["service"])) is case:
                     case["investigation"] = report
@@ -425,6 +427,7 @@ class Monitor:
                 self.log(app,service,"info","Retour à la normale confirmé",incident=case["id"])
 
     def ingest(self, app, event, *, probe_error=None, span=None, lock_wait=None):
+        started = time.monotonic()
         with self.lock:
             if self.apps.get(app.key) is not app:
                 raise ValueError("Application supprimée.")
@@ -434,8 +437,12 @@ class Monitor:
                 app.errors += 1
                 reason = str(exc) if re.fullmatch("[a-z_]{1,40}",str(exc)) else "invalid_measurement"
                 self.log(app.key,"agent","warn","Événement refusé : "+reason)
+                self.metrics.note("invalid","rejected",time.monotonic()-started)
                 return app.learner.base.reject(reason)
-            return self.project(app,data)
+            result = self.project(app,data)
+            status = "duplicate" if result.get("reason")=="duplicate" else result["status"]
+            self.metrics.note(data["kind"],status,time.monotonic()-started,data["received_at"]-data["at"])
+            return result
 
     def project(self,app,data):
         with self.lock:

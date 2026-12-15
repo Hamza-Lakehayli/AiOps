@@ -16,7 +16,7 @@ from typing import Literal
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse
 from pydantic import Field
 import uvicorn
 
@@ -32,6 +32,7 @@ from ops84.policy import compile_policy
 from ops87.onboard import compile_documents
 from ops87.otel import normalize
 from ops9.results import summary as prevention_summary
+from ops92.metrics import vector
 from .agent import endpoint
 from .compare import assist, compare
 from .guidance import cited_case, provenance
@@ -103,7 +104,7 @@ def compile_registration(data):
         return compile_policy(paths, data.namespace)
 
 
-def create_app(home=None, port=8790, *, profile=None, collect=True, advisor="off",sandbox=None):
+def create_app(home=None, port=8790, *, profile=None, collect=True, advisor="off",sandbox=None,prometheus=()):
     if sandbox is not None and (profile is not None or home is None):
         raise ValueError("Le laboratoire exige un espace isolé sans boutique.")
     monitor = Monitor(home or ROOT/"artifacts/live", port, advisor=advisor)
@@ -193,6 +194,23 @@ def create_app(home=None, port=8790, *, profile=None, collect=True, advisor="off
     def health():
         return dict(live=True)
 
+    @app.get("/metrics")
+    def metrics():
+        return PlainTextResponse(monitor.metrics.render(),media_type="text/plain; version=0.0.4")
+
+    @app.post("/api/apps/{key}/prometheus")
+    def prometheus_export(key: str, payload: dict):
+        item = application(key)
+        if key not in prometheus or item.config["url"]:
+            raise HTTPException(403,"Source Prometheus non autorisée.")
+        try:
+            batch = vector(item.policy,payload,monitor.clock())
+        except (ValueError,KeyError,TypeError,OverflowError):
+            monitor.metrics.note("metrics","rejected")
+            raise HTTPException(422,"Série ambiguë, périmée ou hors contrat.") from None
+        results = [monitor.ingest(item,e) for e in batch]
+        return dict(statuses=[r["status"] for r in results],authority=False)
+
     def readiness():
         configured = nvidia.status()=="configured"
         return dict(nvidia_configured=configured,
@@ -271,6 +289,7 @@ def create_app(home=None, port=8790, *, profile=None, collect=True, advisor="off
                     result = monitor.ingest(item,event,span=span,lock_wait=wait)
                     refused += result["status"] == "rejected"
         except (ValueError, KeyError, TypeError, OverflowError, AttributeError):
+            monitor.metrics.note(kind,"rejected")
             raise HTTPException(422,"Lot OTLP incompatible : périmètre, version, mesure ou horodatage.") from None
         if refused:
             field = {"traces":"rejectedSpans","logs":"rejectedLogRecords","metrics":"rejectedDataPoints"}[kind]
@@ -336,7 +355,7 @@ def create_app(home=None, port=8790, *, profile=None, collect=True, advisor="off
                 item = deepcopy({k:v for k,v in original.items() if k!="conversation"})
                 item["probe"] = bool(source and source.config["url"])
                 items.append(item)
-        result = assist(compare(items,data.question.strip()),data.provider,capacity)
+        result = monitor.metrics.advisor(assist(compare(items,data.question.strip()),data.provider,capacity))
         with monitor.lock:
             if any(i["id"] not in monitor.incidents or version(i)!=version(monitor.incidents[i["id"]]) for i in items):
                 raise HTTPException(409,"Sélection modifiée. Reposez la question.")
@@ -357,11 +376,11 @@ def create_app(home=None, port=8790, *, profile=None, collect=True, advisor="off
             raise HTTPException(429,"Analyse en cours. Réessayez.")
         try:
             if data.question:
-                result = answer(item,data.question,data.provider,data.previous)
+                result = monitor.metrics.advisor(answer(item,data.question,data.provider,data.previous))
                 if result["topic"] not in ("unknown","action"):
                     monitor.remember(uid,item.get("revision",0),result)
                 return result
-            return recommend(item,data.provider)
+            return monitor.metrics.advisor(recommend(item,data.provider))
         except ValueError as exc:
             raise HTTPException(409,"Conversation modifiée. Rouvrez le dossier.") from exc
         finally:
@@ -417,6 +436,8 @@ if __name__ == "__main__":
     parser.add_argument("--shop", action="store_true", help="Enable authenticated V7 bridge")
     parser.add_argument("--advisor", choices=["off","nvidia","local"], default="off",
                         help="Optional automatic check prioritization for new incidents")
+    parser.add_argument("--prometheus-app",action="append",default=[],help="Application autorisée à importer un vecteur local")
     args = parser.parse_args()
-    uvicorn.run(create_app(port=args.port, profile=load_profile() if args.shop else None,advisor=args.advisor),
+    uvicorn.run(create_app(port=args.port, profile=load_profile() if args.shop else None,advisor=args.advisor,
+                           prometheus=args.prometheus_app),
                 host="127.0.0.1", port=args.port, access_log=False)
