@@ -38,7 +38,8 @@ from .compare import assist, compare
 from .guidance import cited_case, provenance
 from .impact import evidence as impact_evidence
 from .investigate import analysis, answer, recommend
-from .monitor import Monitor, http_policy
+from ops93.history import HistoryMonitor
+from .monitor import http_policy
 from .shop import ShopForecast, ShopInvestigations, case_observations
 
 STATIC = Path(__file__).with_name("static")
@@ -112,7 +113,7 @@ def compile_registration(data):
 def create_app(home=None, port=8790, *, profile=None, collect=True, advisor="off",sandbox=None,prometheus=(),transport="direct"):
     if sandbox is not None and (profile is not None or home is None):
         raise ValueError("Le laboratoire exige un espace isolé sans boutique.")
-    monitor = Monitor(home or ROOT/"artifacts/live",port,advisor=advisor,transport=transport)
+    monitor = HistoryMonitor(home or ROOT/"artifacts/live",port,advisor=advisor,transport=transport)
 
     @asynccontextmanager
     async def lifespan(_app):
@@ -268,6 +269,15 @@ def create_app(home=None, port=8790, *, profile=None, collect=True, advisor="off
             return dict(**item.config, transport=transport, samples=list(item.samples)[-450:], inbox=f"inbox/{key}.jsonl",
                         topology=item.graph.snapshot(item.policy,monitor.clock()),
                         contract=item.learner.base.ref)
+
+    @app.get("/api/apps/{key}/history")
+    def history(key: str, until: float | None=None, uid: str | None=None):
+        try:
+            return monitor.history(key,until,uid)
+        except KeyError:
+            raise HTTPException(404,"Application introuvable.") from None
+        except ValueError:
+            raise HTTPException(422,"Horodatage historique invalide.") from None
 
     @app.delete("/api/apps/{key}")
     def remove(key: str):
