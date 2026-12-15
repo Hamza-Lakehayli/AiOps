@@ -9,6 +9,7 @@ from uuid import uuid4
 from .agent import covered, projection
 from .operations import expire, proposal
 from .predictions import breached, outlook
+from ops951.trend import estimate
 
 LIMIT = 200
 QUIET_SECONDS = 60
@@ -66,12 +67,15 @@ class Forecasts:
         for stream in streams:
             app,service,points,field,limit,comparator = (*stream,">=") if len(stream)==5 else stream
             key = app,service,field,limit,comparator
-            raw = [(p["at"],p[field]) for p in points if now-60<=p["at"]<=now and p.get(field) is not None]
+            samples = [p for p in points if now-60<=p["at"]<=now and p.get(field) is not None]
+            raw = [(p["at"],p[field]) for p in samples]
             values = sorted(dict(raw).items())
             risk = projection(values,field,limit,now)
             if risk and any(t==risk["at"] and breached(v,limit,comparator) for t,v in raw):
                 risk = None
             view = outlook(app,service,field,limit,values,now,risk,comparator)
+            view["shadow"] = estimate([(p["at"],p[field]) for p in samples if not p.get("excluded")],
+                                      limit,now,comparator)
             current.append(view)
             muted = self.quiet.get(key)
             imminent_since = None
