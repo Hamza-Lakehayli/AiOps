@@ -38,13 +38,18 @@ def documents(paths,namespace,compiler):
         title,version = info["title"],info["version"]
         if not all(isinstance(v,str) and 0<len(v.strip())<=128 for v in (title,version)):
             raise ValueError("metadata")
-        routes = []
+        routes,critical = [],[]
         for op,_ in operations(spec):
             if len(routes)>=MAX_PASSAGES or not re.fullmatch(r"[A-Z]+ /[\w./{}:~-]{0,250}",op):
                 raise ValueError("operation")
             routes.append(op)
+            method,route = op.split(" ",1)
+            if spec["paths"][route][method.lower()].get("x-aiops-critical") is True:
+                critical.append(op)
         apis.append(dict(file=path.name,sha256=sha256(raw).hexdigest(),title=title,
                          document_version=version,operations=routes))
+        if critical:
+            apis[-1]["critical"] = critical
     if not apis:
         return compiler(other,namespace)
     if len(apis)!=1:
@@ -89,6 +94,8 @@ def assemble(base,data):
                 ref = fingerprint([doc,operation,operation])
                 policy["references"][ref] = dict(doc,locator=operation,statement=operation)
                 policy["endpoints"].append(dict(kind="endpoint",node=service,operation=operation,ref=ref))
+                if operation in spec.get("critical",[]):
+                    policy["endpoints"][-1]["critical"] = True
     if data.url:
         policy["health_probe"] = dict(url=endpoint(data.url),threshold=data.threshold)
     if data.timeout_ms:

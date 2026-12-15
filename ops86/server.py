@@ -30,6 +30,8 @@ from ops82.report import render
 from ops83.server import cases
 from ops84.policy import compile_policy
 from ops931.profiles import ProfileMonitor,assemble,documents
+from ops933.coverage import coverage
+from ops933.simulation import simulate
 from yaml import YAMLError
 from ops87.onboard import compile_documents
 from ops87.otel import normalize
@@ -95,6 +97,10 @@ class Forwarded(Strict):
     cursor: dict
 
 
+class Simulation(Strict):
+    operation_id: str = Field(pattern="^[0-9a-f]{64}$")
+
+
 def compile_registration(data):
     if not data.documents or not data.namespace or len(data.documents) > 12:
         raise ValueError("Indiquez une URL locale ou des documents et leur périmètre.")
@@ -115,6 +121,7 @@ def create_app(home=None, port=8790, *, profile=None, collect=True, advisor="off
     if sandbox is not None and (profile is not None or home is None):
         raise ValueError("Le laboratoire exige un espace isolé sans boutique.")
     monitor = ProfileMonitor(home or ROOT/"artifacts/live",port,advisor=advisor,transport=transport)
+    simulation_slot = BoundedSemaphore(1)
 
     @asynccontextmanager
     async def lifespan(_app):
@@ -302,6 +309,30 @@ def create_app(home=None, port=8790, *, profile=None, collect=True, advisor="off
             return dict(**item.config, transport=transport, samples=list(item.samples)[-450:], inbox=f"inbox/{key}.jsonl",
                         topology=item.graph.snapshot(item.policy,monitor.clock()),
                         contract=item.learner.base.ref)
+
+    @app.get("/api/apps/{key}/coverage")
+    def coverage_view(key: str):
+        with monitor.lock:
+            item = application(key)
+            return coverage(item,monitor.active.values(),monitor.clock())
+
+    @app.post("/api/apps/{key}/simulate")
+    def simulate_operation(key: str, data: Simulation):
+        if not simulation_slot.acquire(blocking=False):
+            raise HTTPException(429,"Une simulation est déjà en cours.")
+        try:
+            with monitor.lock:
+                item = application(key)
+                policy = deepcopy(item.policy)
+            result = simulate(policy,item.learner.base.ref,data.operation_id)
+            with monitor.lock:
+                if application(key) is not item:
+                    raise HTTPException(409,"Profil modifié. Actualisez la couverture.")
+            return result
+        except ValueError:
+            raise HTTPException(422,"Opération inconnue ou version manquante.") from None
+        finally:
+            simulation_slot.release()
 
     @app.get("/api/apps/{key}/history")
     def history(key: str, until: float | None=None, uid: str | None=None):

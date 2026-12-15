@@ -543,6 +543,8 @@ class Monitor:
             state = "error" if bad else "ok" if fresh else "partial"
             public_fields = {k:v for k,v in fields.items() if not (probe_error and k=="status")}
             point = dict(at=safe["at"], service=service, fields=public_fields, state=state, **public_fields)
+            if data["exclude"]:
+                point["excluded"] = True
             if operation:
                 point["operation"] = operation
             elif app.policy["endpoints"] and status is not None:
