@@ -37,7 +37,7 @@ def facts(app,case):
                 trigger=report.get("trigger"),citations=sorted(report.get("citations",{})),
                 measurements=measurements,fields=report.get("latest_fields",{}),
                 recovery_at=case.get("recovery",{}).get("at"),authority=False,
-                **{k:case[k] for k in ("operation","operation_id") if k in case})
+                **{k:case[k] for k in ("operation","operation_id","followup","verification","review_revision") if k in case})
 
 
 def prune(db,key,now):

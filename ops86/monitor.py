@@ -513,7 +513,7 @@ class Monitor:
                 if rule:
                     timeout = dict(threshold=rule["threshold"],comparator=rule["breach"],documents=rule["refs"],
                                    breach=fields["duration_ms"]>=rule["threshold"])
-                span = dict(span,start=safe["at"]-fields["duration_ms"]/1000,duration=fields["duration_ms"],
+                span = dict(span,excluded=bool(data["exclude"]),start=safe["at"]-fields["duration_ms"]/1000,duration=fields["duration_ms"],
                             event=cold["trigger"],database=measured,timeout=timeout)
                 app.graph.add(span, self.clock())
             status = fields.get("status")

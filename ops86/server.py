@@ -29,7 +29,8 @@ from ops82.investigate import run
 from ops82.report import render
 from ops83.server import cases
 from ops84.policy import compile_policy
-from ops931.profiles import ProfileMonitor,assemble,documents
+from ops931.profiles import assemble,documents
+from ops95.investigation import InvestigationMonitor
 from ops933.coverage import coverage
 from ops933.simulation import simulate
 from yaml import YAMLError
@@ -70,6 +71,13 @@ class Review(Strict):
 
 class Decision(Strict):
     decision: Literal["approved","declined"]
+
+
+class CaseReview(Strict):
+    revision: int = Field(ge=0)
+    cause: Literal["relation_lock","other","withdraw"]
+    action: Literal["none","configuration","capacity","code","other"] = "none"
+    outcome: Literal["unverified","improved","unchanged","worse"] = "unverified"
 
 
 class LabScenario(Strict):
@@ -120,7 +128,7 @@ def compile_registration(data):
 def create_app(home=None, port=8790, *, profile=None, collect=True, advisor="off",sandbox=None,prometheus=(),transport="direct"):
     if sandbox is not None and (profile is not None or home is None):
         raise ValueError("Le laboratoire exige un espace isolé sans boutique.")
-    monitor = ProfileMonitor(home or ROOT/"artifacts/live",port,advisor=advisor,transport=transport)
+    monitor = InvestigationMonitor(home or ROOT/"artifacts/live",port,advisor=advisor,transport=transport)
     simulation_slot = BoundedSemaphore(1)
 
     @asynccontextmanager
@@ -416,11 +424,18 @@ def create_app(home=None, port=8790, *, profile=None, collect=True, advisor="off
             item = cited_case(case(uid))
             source = monitor.apps.get(item["app"])
             probe = bool(source and source.config["url"])
-            return dict(**item, analysis=analysis(item),
+            return dict(**item, analysis=analysis(item),memories=monitor.memories(item),
                         provenance=provenance(item,probe),
                         impact_preview=impact_evidence(dict(item,probe=probe))[0],
                         **readiness(),
                         review=monitor.review_state(item,monitor.clock()) if item.get("proposal") else None)
+
+    @app.post("/api/incidents/{uid}/verification")
+    def verification(uid: str,data: CaseReview):
+        try:
+            return monitor.review_case(uid,data)
+        except ValueError:
+            raise HTTPException(409,"Dossier indisponible, modifié ou conclusion non étayée.") from None
 
     @app.post("/api/prevention/{uid}")
     def decide(uid: str, data: Decision):
