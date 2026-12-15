@@ -305,6 +305,13 @@ class EnvelopeValidator:
             if continuous.get("last_key"):
                 self.last_log_key = tuple(continuous["last_key"])
 
+    def close(self):
+        # Exceptions can retain this frame until the parent joins the thread.
+        # The source's SQLite connection must close in its consumer thread.
+        close = getattr(self.expected,"close",None)
+        if close:
+            close()
+
     def accept(self, payload: bytes | str) -> dict[str, Any]:
         if self.ended:
             raise ValueError("Received an envelope after end")
@@ -450,4 +457,7 @@ def consume_run(
             return result
         raise TimeoutError(f"Kafka run {run_id} ended without an end envelope")
     finally:
-        consumer.close()
+        try:
+            validator.close()
+        finally:
+            consumer.close()

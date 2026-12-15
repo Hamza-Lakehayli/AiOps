@@ -14,12 +14,12 @@ FIELDS = ("event_id","ts","location","level","component","message")
 
 
 class Pacer:
-    """Monotonic per-segment cap. Do not catch up by flooding after a stall."""
+    """Monotonic pacing with at most 20 ms of scheduler catch-up credit."""
     def __init__(self,rate,clock=time.monotonic):
         if rate not in (50,200,500):
             raise ValueError("Unsupported replay rate")
         self.clock,self.rate = clock,rate
-        self.due = clock()
+        self.due = None
         self.previous = None
         self.consumed = -1
         self.peak_lag = 0
@@ -32,12 +32,16 @@ class Pacer:
         self.peak_lag = max(self.peak_lag,envelope["seq"]-self.consumed)
         if envelope["kind"]=="log":
             now = self.clock()
-            if self.previous is not None:
-                self.due = max(self.due,now+min(2,(envelope["ts"]-self.previous)/3600))
+            if self.previous is None:
+                self.due = now
+            else:
+                # Event.wait(0.002) can take 15 ms on Windows. Carry that
+                # oversleep to the next deadline, not to all subsequent logs.
+                step = max(1/self.rate,min(2,(envelope["ts"]-self.previous)/3600))
+                self.due = max(self.due+step,now-.020)
             self.previous = envelope["ts"]
-            if stop.wait(max(0,self.due-now)):
+            if self.due>now and stop.wait(self.due-now):
                 return False
-            self.due = self.clock()+1/self.rate
         return not stop.is_set()
 
 
