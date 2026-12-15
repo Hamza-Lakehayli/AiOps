@@ -1,4 +1,10 @@
-# AiOps product roadmap
+# AiOps production roadmap
+
+| Branch | Purpose |
+|---|---|
+| [`production-vision`](https://github.com/Hamza-Lakehayli/AiOps/tree/production-vision) | Future product development. Base production work here and target this branch for integration. |
+| [`main`](https://github.com/Hamza-Lakehayli/AiOps/tree/main) | PFA presentation and report. The shared starting point is [V9.3 at `c86ee46`](https://github.com/Hamza-Lakehayli/AiOps/commit/c86ee463dabfe264ea4502d14419727b5638ed66). |
+| [`PFA`](https://github.com/Hamza-Lakehayli/AiOps/tree/PFA) | Preserved [V6 academic snapshot](https://github.com/Hamza-Lakehayli/AiOps/commit/071a43e72de80807432429b3fa2c4a0af50f301e) and original evidence. |
 
 **Product goal:** a company starts with documentation, connects current telemetry and gets a cited investigation without uploading a historical log dataset, labeling past incidents or training a customer-specific model. Answer four questions: what happened to customers, where did it originate, why do we think so, and what should we verify next? Configuration, deployment manifests, traces and verified incident history can improve the answer; none is a prerequisite for importing documentation. Intervene only when a measured response improves customer outcomes.
 
@@ -6,7 +12,34 @@
 
 **Current: [V9.3 storage and replay](v93-storage.md).** Read scoped incident facts as they were recorded at a cutoff. Keep local SQLite and direct delivery by default. The storage comparison put all four migrations on hold. The [original prevention campaign](operator-readiness-results.md) remains on hold. Production interventions are disabled.
 
-**Next: V9.4 automated MLOps.** Plan offline publication of sealed experiments, input validation and failure recovery against the [platform gates](plans/v92-platform.md#subsequent-release-gates). Keep tracking and scheduling independent of live monitoring.
+**Next: V9.3.1 — unified onboarding.** V9.3.1–V9.3.3 come before automated MLOps. The [original brief](research/competitive_research_architecture_improvement_brief.md) and [market findings](research/v93-market-findings.md) motivate this change. The [earlier platform gates](plans/v92-platform.md#subsequent-release-gates) still apply to their respective milestones.
+
+## Production priorities
+
+**Promise to test:** connect an unfamiliar application with its API description and one approved signal. Show which operations are covered, what failed, what evidence is missing and whether **the same operation** recovered. An operator should get a useful answer without supplying training data, installing a separate observability platform or configuring an AI provider.
+
+**Why this order:** in an [exploratory V9.3 test](research/v93-market-findings.md#1-where-the-product-currently-loses-the-customer), 580 catalog requests succeeded and all 20 checkout requests failed. The service-wide 3.33% error rate was below its 5% threshold. Interleaved failures opened no case. Grouped failures opened a case that catalog successes then closed. The service-level result cannot establish checkout recovery. This is a synthetic counterexample, not a field failure rate.
+
+### P0 · Make the first application useful
+
+1. **One application profile.** Accept partial documentation, a local health probe and approved telemetry together. Distinguish display names, stable service IDs, document versions, API versions and deployed releases. Save incomplete profiles as drafts. Reconcile declared and observed dependencies without treating a startup dependency as proof of a request. Never run an imported URL or business operation automatically.
+2. **Operation-specific evidence.** Bind method and matched route template to a bounded local alias within application, contract, service and release. Keep unknown routes unassigned. Preserve the alias across direct delivery, Kafka, history and isolated replay. Keep raw paths, query strings and customer identifiers out of labels and provider prompts. Maintain separate evidence for probes, synthetic tests and real requests.
+3. **Coverage in the French console.** Show critical operations first, with documented objective, latest observation, sample count, probe result, active checks, gaps and next safe check. Distinguish missing evidence from healthy traffic. Group related notifications without deleting individual cases.
+
+**Acceptance scenario:** detect both checkout failure patterns and leave the healthy control clear. Catalog traffic, a green health probe, missing data and a new deployment must never establish checkout recovery. Verify recovery with fresh successful checkout observations under the applicable rule. Report failed requests separately from distinct customers or lost sales.
+
+### P1 · Improve decisions and verify outcomes
+
+* **Evaluation before automation.** Compare rules alone, reviewed baselines and optional inference with the same evidence cutoff. Count false interruptions per service-day, affected-operation recall, useful lead, time to the first correct next check, justified abstentions, citation accuracy and total investigation cost. Keep synthetic, replay and live results separate.
+* **Active investigation.** Let the existing coordinator request one additional approved read-only measurement within a time and cost budget. Test whether it distinguishes competing explanations, such as acquisition delay versus a SQL lock. Record contradictory evidence and abstain when the measurement is unavailable.
+* **Verified operational memory.** Link recurring incidents reversibly within compatible scopes. Preserve what was known at confirmation separately from later corrections. Record the proposed cause, confirmed cause, approval, actual attempt, observed recovery and independently verified benefit as distinct facts. Track recurrence under comparable traffic after a fix.
+* **Prediction and prevention.** Compare workload-aware baselines, change-point detection and resource exhaustion forecasts against simple rules. Evaluate benign drift, sparse traffic and sudden failures separately. Keep proposals advisory; require independent action-specific trials, explicit permissions, timeout, rollback and post-checks before considering any change to execution authority.
+
+### P2 · Validate deployment and demand
+
+Start customer discovery with small French-speaking SaaS and e-commerce teams in Morocco. Interview ten teams about their last incident, existing tools, cost, missing evidence and access constraints. Observe setup against their current workflow. Test a fixed application price versus paid setup and support through pilot commitments. Treat geography, pricing and demand as hypotheses.
+
+Build toward a minimal self-hosted install from the existing root dependency pins, with an offline path and one redacted notification channel. Measure installation time, CPU, memory, disk, inference spend and support effort. Use a separate workspace per customer until access controls and shared-state isolation are independently qualified. Defer broader expansion and custom model training until evidence justifies them.
 
 ## Onboarding contract: zero history
 
@@ -38,7 +71,7 @@ Use a slow checkout as the end-to-end acceptance scenario. These are **target be
 
 Test this workflow on matched injected faults and benign controls with hidden labels, then on a second independently built application. V8 investigation targets: ≥85% top-one and ≥95% top-three accuracy on independently attributable incidents, <2% unsupported claims, 100% valid citations, P95 <30 s including collection and inference, zero cross-scope disclosures and zero unauthorized actions. Report unanswerable cases, abstention and coverage separately. Measure local and hosted inference on identical evidence. A citation match alone is not diagnosis accuracy.
 
-`main` is the product line. [`PFA`](https://github.com/Hamza-Lakehayli/AiOps/tree/PFA) preserves the academic V6 snapshot. Release names describe scope, not dates or permission to deploy. Each milestone ends with a written decision, even when a proposed capability fails its gate.
+Release names describe scope, not dates or permission to deploy. Each milestone ends with a written decision, even when a proposed capability fails its gate.
 
 **Current operational decision — V9: `review_only`.** The [temporary FIFO reserve](v9-prevention.md) met its simulated gates, but the simpler feedback policy had fewer late jobs in every regime. Execution remains confined to the disposable lab. The earlier [V7.5.4 study](v754-results.md) remains `hold`; its best staged recovery gain was 24.45% against a 30% target. Neither result authorizes actions on a customer system.
 
@@ -82,8 +115,12 @@ Test this workflow on matched injected faults and benign controls with hidden la
 | **V9.1.4 · prevention reliability** | Detect sustained violations of either queue limit, assess temporary capacity, reconcile completions and group repeated warnings. | [Plan](plans/v914-prevention-reliability.md) · [Follow-up](plans/v914-warning-followup.md) · [Results](v914-reliability.md). |
 | **V9.2 · unified telemetry and streaming** | Connect OpenTelemetry Collector, Prometheus, logs and approved infrastructure sources through one contract. Direct by default; Kafka optional. | Local `review_only`. [Guide](v92-telemetry.md) · [CI](ci.md) · [Protocol](plans/v92-transport-study.md) · [Evidence](evidence/v92-transport01.json). |
 | **V9.3 · storage and replay** | Retrieve scoped incident facts beyond the live window. Compare SQLite, PostgreSQL, Loki, Tempo and Jaeger. | Local history available. Migration `hold`: 200/200 exact reads, no local latency advantage from switching metadata or logs; secondary index recovery unqualified. [Plan](plans/v93-storage.md) · [Guide](v93-storage.md) · [Evidence](evidence/v93-storage01.json). |
-| **V9.4 · automated MLOps** | Extend existing MLflow tracking to V7–V9. Schedule offline evaluation with Prefect and validate batch datasets with Pandera where justified. | Planned. Reproduce a sealed comparison, reject corrupt input and demonstrate that scheduler or tracker failure cannot stop detection or promote a model. |
-| **V9.5 · agent orchestration and observability** | Measure evidence coverage, agent latency, fallback, rejection and cost. Evaluate LangGraph against the existing coordinator. | Planned. Compare identical cases against the investigation targets; preserve citations, privacy, abstention and deterministic offline results. |
+| **V9.3.1 · unified application profile** | Combine documentation, health checks and current signals in one scoped profile. | **Next.** Demonstrate a draft from a sparse specification, explicit version mapping, safe probe selection and a working check without training data. |
+| **V9.3.2 · operation-aware detection and recovery** | Track service and operation symptoms independently. | Planned. Pass the mixed-traffic checkout scenario above across delivery modes. Verify operation isolation and preservation through historical reads and replay. |
+| **V9.3.3 · coverage and failure simulation** | Show protection gaps and validate them in disposable application-specific scenarios. | Planned. Target four of five unfamiliar developers reaching a verified check within ten minutes after installation, unaided. Record setup time separately. Include blind faults, benign controls and missing telemetry. |
+| **V9.4 · automated MLOps** | Publish separate evaluation scorecards for detection, prediction, diagnosis and prevention. Extend existing MLflow tracking; evaluate Prefect and Pandera where justified. | Planned after V9.3.3. Reproduce sealed comparisons, reject corrupt inputs, retry idempotently and verify that tracker or scheduler failure cannot stop detection or promote a model. |
+| **V9.5 · active investigation and verified memory** | Request decisive missing evidence, revisit recurring problems and verify fixes. | Planned. Compare with the five existing specialists on identical cases. Require measurable benefit before adding agents or orchestration. Track citations, cost, latency, corrections and abstentions. |
+| **V9.5.1 · predictive intelligence and governed prevention** | Distinguish deviations from useful warnings, temporary mitigation from durable fixes and recovery from causal benefit. | Planned. Beat simple baselines on fresh workloads with bounded false alarms. Retain the original `hold` and qualify each proposed action independently in isolation. |
 | **V9.6 · CI/CD and deployment readiness** | Extend the initial GitHub Actions checks to isolated integration tests, Docker Compose packaging and release verification. | Planned. Install and roll back a versioned release on a clean host. Require independent review before deployment. |
 | **V10 · company pilot and deployment** | Onboard one external team with agreed reliability, access and operating costs. Evaluate kind, Kubernetes and Terraform for the target environment. | Planned. Named service owner, approved data boundaries, authenticated encrypted transport, independent audit, least privilege, disaster recovery and capacity tests. At least 30 days of read-only shadow operation and sufficient local incident evidence before a separate change review. |
 
@@ -120,7 +157,7 @@ Report denominators, supported exposure, censored outcomes, coverage, uncertaint
 
 **V9 evidence follow-up.** `reserve01` met the frozen simulated criteria, but always using feedback release produced fewer late jobs in every regime. A fresh holdout must compare against this simpler policy and explicitly price unnecessary starts, human approval latency and false interventions. The next qualification needs independently operated queue workloads and live post-checks. A grant in the disposable lab cannot authorize a customer service.
 
-**V9.2–V9.6 — one product, two delivery modes.** Keep direct HTTP/JSONL and scoped OTLP JSON for local use. For larger installations, place a durable relay and Kafka after validation and masking. Both paths use the same evidence, detection and decision rules and French console. Historical replay cannot update live incidents, healthy baselines or approvals. Keep training and experiment tracking off the live path. See the [technology decisions and adoption criteria](plans/v92-platform.md#technology-decisions).
+**V9.2–V9.6 — one product, two delivery modes.** Keep direct HTTP/JSONL and scoped OTLP JSON for local use. For larger installations, offer a durable relay and optional Kafka after validation and masking. Both paths use the same evidence, detection and decision rules and French console. Historical replay cannot update live incidents, healthy baselines or approvals. Keep training and experiment tracking off the live path. See the [technology decisions and adoption criteria](plans/v92-platform.md#technology-decisions).
 
 **V10 — operate with a customer.** Agree on service objectives and the cost of missed incidents versus interruptions. Test identity separation, retention, secrets rotation, failover, backup restoration, operating cost and load capacity. Integrate one application through the qualified V9.2 contract; the [V7 contract](v7-integration.md) remains the shop reference. Require reproducible evidence and a staffed escalation route before expanding targets.
 
@@ -130,3 +167,4 @@ Report denominators, supported exposure, censored outcomes, coverage, uncertaint
 - Track drift, false alarms, operator feedback and incident outcomes per service and version. Retraining creates a challenger, never an automatic replacement. Keep an independently tested rollback path.
 - Record software readiness and scientific qualification separately. A failed gate creates a specific follow-up with a new holdout. It never becomes a waiver.
 - Publish a Markdown plan before implementation and a results note afterward. Keep raw telemetry, credentials, mutable stores, private schedules and unreviewed artifacts out of Git.
+- Base future production milestone branches on `production-vision` and merge reviewed changes back there. Require Windows and Linux CI before integration. Keep the PFA presentation independent of the production backlog.

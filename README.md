@@ -1,5 +1,9 @@
 # AiOps — incident detection and controlled prevention
 
+**Production vision** · [Roadmap and acceptance criteria](docs/ROADMAP.md#production-priorities) · [Market findings and checkout experiment](docs/research/v93-market-findings.md) · [Original research brief](docs/research/competitive_research_architecture_improvement_brief.md)
+
+`production-vision` is the branch for future product work. The [PFA presentation on `main`](https://github.com/Hamza-Lakehayli/AiOps/tree/main) is based on [V9.3](docs/v93-storage.md). The [original V6 archive](https://github.com/Hamza-Lakehayli/AiOps/tree/PFA) remains on `PFA`. The next production milestone is **V9.3.1: one application profile for documents, probes and telemetry**.
+
 ## Start here — live monitoring
 
 With Python 3.13 and the root `requirements.txt` installed, run **`python -m ops86.server`** and open **[http://127.0.0.1:8790/](http://127.0.0.1:8790/)**. The first screen shows actual CPU, memory, disk, network and local probe metrics. Use **Ajouter une application** to monitor a running HTTP server or upload documentation and connect logs. For authenticated V7 shop integration start with `--shop`.
@@ -52,7 +56,7 @@ For optional NVIDIA inference, put `NVIDIA_API_KEY=` followed by your key in the
 
 **[V7.5 reliability study](docs/v75-results.md)** · [Execution plan](docs/plans/v75-reliability.md) · [Aggregate data](docs/evidence/v75-reliability01.json). Forecasting improved on matched simulated workloads, but incident notifications exceeded the operator budget. Decision: **hold**. V7.5 runs separately in read-only shadow mode; it does not replace the live V7 model or issue control permits.
 
-`main` is the development branch for the [V7 product specification](SPEC-v7.md) and [implementation plan](docs/plans/v7-incident-platform.md). It starts from the verified [academic V6 snapshot](https://github.com/Hamza-Lakehayli/AiOps/tree/PFA). V7 targets a separate reference shop and a reusable telemetry platform; its acceptance criteria are engineering targets, not production results.
+The [V7 product specification](SPEC-v7.md) and [implementation plan](docs/plans/v7-incident-platform.md) build on the verified [academic V6 snapshot](https://github.com/Hamza-Lakehayli/AiOps/tree/PFA). V7 targets a separate reference shop and a reusable telemetry platform; its acceptance criteria are engineering targets, not production results.
 
 ## V7 — Run the shop and operations console
 
