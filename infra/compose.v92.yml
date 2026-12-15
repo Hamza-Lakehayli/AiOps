@@ -1,0 +1,42 @@
+services:
+  collector:
+    profiles: [collector]
+    image: otel/opentelemetry-collector:0.140.0@sha256:6852803128c97a37fd2bafb989a04a10e3af920737d8eee998eefdfcebc698be
+    network_mode: host
+    read_only: true
+    command: ["--config=/etc/otelcol/aiops.yaml"]
+    environment:
+      AIOPS_CONSOLE_PORT: ${AIOPS_CONSOLE_PORT:-8790}
+      AIOPS_APP_KEY: ${AIOPS_APP_KEY:-catalog}
+    volumes:
+      - ./otel.v92.yaml:/etc/otelcol/aiops.yaml:ro
+  kafka:
+    profiles: [stream]
+    image: apache/kafka:4.1.1@sha256:0bc1bb2478f45b6cea78864df86acdc11e8df2c5172477819a4d12942cbe5d40
+    environment:
+      CLUSTER_ID: WqB9gh6tdx1huBzOAZeetA
+      KAFKA_NODE_ID: "1"
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: HOST://:49092,CONTROLLER://:49093,INTERNAL://:49094
+      KAFKA_ADVERTISED_LISTENERS: HOST://127.0.0.1:49092,INTERNAL://kafka:49094
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: HOST:PLAINTEXT,CONTROLLER:PLAINTEXT,INTERNAL:PLAINTEXT
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:49093
+      KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: "1"
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: "1"
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: "1"
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: "0"
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+    ports:
+      - "127.0.0.1:49092:49092"
+    volumes:
+      - telemetry:/var/lib/kafka/data
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server 127.0.0.1:49092 >/dev/null 2>&1"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+volumes:
+  telemetry:
