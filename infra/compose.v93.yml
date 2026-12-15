@@ -1,0 +1,28 @@
+# Disposable synthetic storage study. No mounts from an operator workspace.
+services:
+  postgres:
+    image: postgres:17-alpine@sha256:a77aa70e641402a21411b92b721c58d10f23b50ae5fdd2333efd22d166e1e5f7
+    ports: ["127.0.0.1:49332:5432"]
+    environment:
+      POSTGRES_PASSWORD: ${STORAGE93_PASSWORD:?Use the isolated study runner}
+      POSTGRES_DB: storage93
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "storage93"]
+      interval: 2s
+      timeout: 2s
+      retries: 20
+  loki:
+    image: grafana/loki:3.5.5@sha256:31628519045e7f28692a7ae73b4a3fd293dccb425585ed5d16ceea3b5c9592e6
+    command: ["-config.file=/etc/loki/local-config.yaml", "-auth.enabled=true", "-reporting.enabled=false"]
+    ports: ["127.0.0.1:49310:3100"]
+  tempo:
+    image: grafana/tempo:2.9.0@sha256:65a5789759435f1ef696f1953258b9bbdb18eb571d5ce711ff812d2e128288a4
+    command: ["-config.file=/etc/tempo.yaml"]
+    volumes: ["./tempo.v93.yaml:/etc/tempo.yaml:ro"]
+    ports: ["127.0.0.1:49320:3200", "127.0.0.1:49318:4318"]
+  jaeger-a:
+    image: &jaeger jaegertracing/jaeger:2.12.0@sha256:4c8423cd8fa8b727bd632f0acda2cc39118f21a4bdcef322a6c9ddbeb6dcd424
+    ports: ["127.0.0.1:49386:16686", "127.0.0.1:49319:4318"]
+  jaeger-b:
+    image: *jaeger
+    ports: ["127.0.0.1:49387:16686", "127.0.0.1:49321:4318"]
