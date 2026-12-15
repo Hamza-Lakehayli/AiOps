@@ -4,7 +4,9 @@
 
 **Operator entry point:** [Live console on port 8790](live-monitoring.md). Run `python -m ops86.server` for local host and application monitoring. Connect a loopback HTTP route or supply documentation and a current stream. The optional `--shop` bridge exposes authenticated V7 observations and investigations. See the [operator guide](v91-operator.md).
 
-**Next: [V9.2–V10 platform plan](plans/v92-platform.md).** Start basic GitHub Actions checks immediately. First get internal application metrics, logs and linked spans into the console; then prove that optional Kafka delivery preserves the same decisions under load and after outages. Keep the lightweight installation usable throughout.
+**Current: [V9.1.4 prevention reliability](plans/v914-prevention-reliability.md).** Reconcile incomplete orders, detect separate queue limits, evaluate temporary capacity and reduce repeated warnings on fresh workloads. The [original campaign](operator-readiness-results.md) remains on hold.
+
+**Next: [V9.2–V10 platform plan](plans/v92-platform.md).** Start basic GitHub Actions checks. First get internal application metrics, logs and linked spans into the console; then prove that optional Kafka delivery preserves the same decisions under load and after outages. Keep the lightweight installation usable throughout.
 
 ## Onboarding contract: zero history
 
