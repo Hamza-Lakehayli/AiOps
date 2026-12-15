@@ -1,8 +1,8 @@
 # Vérifications continues
 
 Le workflow [Console contracts](../.github/workflows/ci.yml) vérifie Linux
-et Windows sur les demandes de fusion et les envois vers `main` ou les
-branches de validation V9.2 et V9.3. Chaque tâche utilise uniquement la lecture du
+et Windows sur les demandes de fusion et les envois vers `main`, `production-vision` ou les
+branches de validation V9.2, V9.3 et V9.3.1. Chaque tâche utilise uniquement la lecture du
 dépôt, Python 3.13, Node 24 et les versions exactes des dépendances de la
 console et des tests dans `requirements.txt`. Les références des trois
 actions correspondent aux tags indiqués, vérifiés par `git ls-remote`.
@@ -16,7 +16,7 @@ Pour reproduire depuis Windows CMD à la racine, avec les dépendances installé
 node --check ops86/static/live.js
 node --check ops86/static/operator.js
 node --check ops86/static/signals.js
-python -m pytest -q tests/v93 tests/v92 tests/v91 tests/v9 tests/v88 tests/v87 tests/v86/test_live.py -rs
+python -m pytest -q tests/v931 tests/v93 tests/v92 tests/v91 tests/v9 tests/v88 tests/v87 tests/v86/test_live.py -rs
 ```
 
 Exiger les deux plateformes vertes pour la révision proposée avant fusion.

@@ -2,7 +2,7 @@
 
 **Production vision** · [Roadmap and acceptance criteria](docs/ROADMAP.md#production-priorities) · [Market findings and checkout experiment](docs/research/v93-market-findings.md) · [Original research brief](docs/research/competitive_research_architecture_improvement_brief.md)
 
-`production-vision` is the branch for future product work. The [PFA presentation on `main`](https://github.com/Hamza-Lakehayli/AiOps/tree/main) is based on [V9.3](docs/v93-storage.md). The [original V6 archive](https://github.com/Hamza-Lakehayli/AiOps/tree/PFA) remains on `PFA`. The next production milestone is **V9.3.1: one application profile for documents, probes and telemetry**.
+`production-vision` is the branch for product work. The [PFA presentation on `main`](https://github.com/Hamza-Lakehayli/AiOps/tree/main) is based on [V9.3](docs/v93-storage.md). The [original V6 archive](https://github.com/Hamza-Lakehayli/AiOps/tree/PFA) remains on `PFA`. **[V9.3.1: unified application profiles](docs/v931-onboarding.md)** supports local drafts, explicit release mapping and a companion health probe.
 
 ## Start here — live monitoring
 
