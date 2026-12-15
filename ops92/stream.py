@@ -9,6 +9,7 @@ from confluent_kafka import Consumer,KafkaException,Producer
 from confluent_kafka.admin import AdminClient,NewTopic
 
 from .outbox import Full,Outbox,encode
+from .archive import Archive
 
 
 BOOTSTRAP = "127.0.0.1:49092"
@@ -50,6 +51,7 @@ class Stream:
     def __init__(self,monitor):
         self.monitor = monitor
         self.box = Outbox(monitor.db,clock=monitor.clock)
+        self.archive = Archive(monitor.home/"telemetry-archive.sqlite",clock=monitor.clock)
         self.threads = []
         self.failed = False
 
@@ -65,7 +67,21 @@ class Stream:
         self.monitor.metrics.depth += 1
         return dict(status=status,trigger=data["source_id"],authority=False)
 
+    def archive_one(self,message):
+        # Never hold the projection lock or a spool transaction while the
+        # archive writer is busy. Each role owns its Kafka offsets.
+        with self.box.db() as db:
+            row = self.matched(db,message)
+        if row is not None:
+            self.archive.append(row)
+
+    def pending(self,app):
+        return bool(self.box.rows("app=? AND processed IS NULL",(app,),limit=1))
+
     def relay(self,producer):
+        if self.box.rows("received<?",(self.box.clock()-self.box.retention,),limit=1):
+            with self.box.db(True) as db:
+                self.box.expire(db,self.box.clock())
         rows = self.box.rows("state='queued'")
         if not rows:
             return 0
@@ -95,7 +111,7 @@ class Stream:
             if not row or row["payload"]!=encode(wire["data"]) or message.key()!=key(wire["data"]):
                 return None
             return row
-        except (TypeError,KeyError,ValueError,RecursionError):
+        except (TypeError,KeyError,ValueError,RecursionError,OverflowError):
             return None
 
     def apply(self,message):
@@ -114,7 +130,7 @@ class Stream:
                 now = monitor.clock()
                 if not app or app.learner.base.ref!=data["contract"]:
                     reason = "scope"
-                elif not 0<=now-data["at"]<=app.policy["defaults"]["max_age_s"]:
+                elif not 0<=now-data["at"]<=min(app.policy["defaults"]["max_age_s"],monitor.freshness(app.key)):
                     reason = "historical"
                 elif data["kind"] in ("business","change"):
                     reason = "unmapped"
@@ -129,6 +145,8 @@ class Stream:
                         result = monitor.project(app,data)
                         status = result["status"]
                         self.box.finish(db,row["seq"],result.get("reason",status),status=="rejected")
+                        if status=="rejected":
+                            status = "quarantined"
                         db.commit()
                     except Exception:
                         # Never re-apply a partially changed in-memory projection.
@@ -167,7 +185,9 @@ class Stream:
             except (KafkaException,TimeoutError,RuntimeError,ValueError,sqlite3.Error,BufferError):
                 with m.lock:
                     if not self.failed:
-                        m.warnings[role] = "Kafka indisponible · reprise en attente."
+                        m.warnings[role] = {"archive":"Archivage en attente de reprise.",
+                                            "analysis":"Analyse Kafka en attente de reprise.",
+                                            "relay":"Livraison Kafka en attente de reprise."}[role]
                 m.stop.wait(1)
             finally:
                 if client is not None and role!="relay":
@@ -175,7 +195,7 @@ class Stream:
 
     def start(self):
         self.monitor.metrics.depth = self.box.status()["pending"]
-        for role,handler in (("analysis",self.apply),("relay",None)):
+        for role,handler in (("analysis",self.apply),("archive",self.archive_one),("relay",None)):
             thread = Thread(target=self.work,args=(role,handler),daemon=True,name="telemetry-"+role)
             self.threads.append(thread)
             thread.start()

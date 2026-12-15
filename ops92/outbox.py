@@ -43,9 +43,16 @@ class Outbox:
                     state TEXT NOT NULL,delivered REAL,processed REAL,result TEXT);
                 CREATE INDEX IF NOT EXISTS spool_state ON spool(state,seq);
                 CREATE INDEX IF NOT EXISTS spool_time ON spool(received);
+                CREATE INDEX IF NOT EXISTS pending_apps ON spool(app) WHERE processed IS NULL;
+                CREATE TABLE IF NOT EXISTS spool_size(id INTEGER PRIMARY KEY,bytes INTEGER);
+                INSERT OR IGNORE INTO spool_size SELECT 1,coalesce(sum(length(payload)),0) FROM spool;
+                CREATE TRIGGER IF NOT EXISTS size_on_insert AFTER INSERT ON spool
+                  BEGIN UPDATE spool_size SET bytes=bytes+length(NEW.payload) WHERE id=1; END;
+                CREATE TRIGGER IF NOT EXISTS size_on_delete AFTER DELETE ON spool
+                  BEGIN UPDATE spool_size SET bytes=bytes-length(OLD.payload) WHERE id=1; END;
                 CREATE TABLE IF NOT EXISTS file_offsets(
                     source TEXT PRIMARY KEY,generation INTEGER NOT NULL,position INTEGER NOT NULL);
-                CREATE TABLE IF NOT EXISTS gaps(first REAL,last REAL,records INTEGER);
+                CREATE TABLE IF NOT EXISTS gaps(first REAL,last REAL,records INTEGER,dropped INTEGER);
             """)
             db.execute("INSERT OR IGNORE INTO transport VALUES(1,?)",(uuid4().hex,))
             self.owner = db.execute("SELECT owner FROM transport WHERE id=1").fetchone()[0]
@@ -72,7 +79,7 @@ class Outbox:
                 if old["digest"]!=data["digest"]:
                     raise ValueError("id_conflict")
                 return "duplicate"
-            used = db.execute("SELECT coalesce(sum(length(payload)),0) FROM spool").fetchone()[0]
+            used = db.execute("SELECT bytes FROM spool_size WHERE id=1").fetchone()[0]
             if used+len(payload)>self.max_bytes:
                 raise Full("spool_full")
             db.execute("INSERT INTO spool(app,uid,digest,received,payload,state) VALUES(?,?,?,?,?,'queued')",
@@ -88,10 +95,12 @@ class Outbox:
 
     def expire(self,db,now):
         cutoff = now-self.retention
-        first,last,n = db.execute("SELECT min(received),max(received),count(*) FROM spool WHERE received<?",
-                                  (cutoff,)).fetchone()
+        first,last,n,lost = db.execute("SELECT min(received),max(received),count(*),sum(processed IS NULL) "
+                                       "FROM spool WHERE received<?",(cutoff,)).fetchone()
         if n:
-            db.execute("INSERT INTO gaps VALUES(?,?,?)",(first,last,n))
+            db.execute("""INSERT INTO gaps(rowid,first,last,records,dropped) VALUES(1,?,?,?,?)
+                          ON CONFLICT(rowid) DO UPDATE SET last=excluded.last,
+                          records=records+excluded.records,dropped=dropped+excluded.dropped""",(first,last,n,lost))
             db.execute("DELETE FROM spool WHERE received<?",(cutoff,))
 
     def rows(self,where="1",params=(),limit=128):
@@ -102,9 +111,9 @@ class Outbox:
         with self.db() as db:
             states = dict(db.execute("SELECT state,count(*) FROM spool GROUP BY state"))
             n,at = db.execute("SELECT count(*),min(received) FROM spool WHERE processed IS NULL").fetchone()
-            dropped = db.execute("SELECT coalesce(sum(records),0) FROM gaps").fetchone()[0]
+            expired,dropped = db.execute("SELECT coalesce(sum(records),0),coalesce(sum(dropped),0) FROM gaps").fetchone()
             return dict(states=states,pending=n,oldest_s=max(0,self.clock()-at) if at is not None else 0,
-                        expired=dropped)
+                        expired=expired,dropped=dropped)
 
     def delivered(self,seqs):
         with self.db(True) as db:

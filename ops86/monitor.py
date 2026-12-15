@@ -2,7 +2,7 @@
 
 from collections import deque
 from concurrent.futures import ThreadPoolExecutor
-from contextlib import closing,nullcontext
+from contextlib import closing
 import json
 from math import ceil
 from pathlib import Path
@@ -236,6 +236,8 @@ class Monitor:
             at = self.confirmations.get(item["id"])
             limit = self.freshness(item["app"])
         valid = at is not None and 0 <= now-at <= limit and not item.get("contradicted")
+        if valid and self.stream and item["app"]!="host":
+            valid = not self.stream.failed and not self.stream.pending(item["app"])
         return dict(at=at,limit=limit,eligible=valid and item["proposal"]["state"]=="pending"
                     and not item.get("resolved") and not item.get("outcome"))
 
@@ -330,6 +332,8 @@ class Monitor:
                 raise ValueError("Application non modifiable.")
             if any(app == key for app, _ in self.active):
                 raise ValueError("Un incident est encore ouvert pour cette application.")
+            if self.stream and self.stream.pending(key):
+                raise ValueError("Livraisons en attente pour cette application.")
             with closing(sqlite3.connect(self.db)) as db, db:
                 db.execute("DELETE FROM apps WHERE key=?", (key,))
                 db.execute("DELETE FROM forecasts WHERE app=?", (key,))
@@ -354,16 +358,19 @@ class Monitor:
         return row
 
     def persist(self, case):
-        connection = self.projection_db
-        with (nullcontext(connection) if connection else closing(sqlite3.connect(self.db))) as db, \
-                (nullcontext() if connection else db):
-            db.execute("INSERT INTO cases VALUES(?,?) ON CONFLICT(id) DO UPDATE SET body=excluded.body",
-                       (case["id"], json.dumps(case, allow_nan=False)))
-            if len(self.incidents) > 300:
-                old = next((c["id"] for c in self.incidents.values() if c["resolved"]), None)
-                if old:
-                    db.execute("DELETE FROM cases WHERE id=?", (old,))
-                    del self.incidents[old]
+        if self.projection_db is not None:
+            return self._save_case(self.projection_db,case)
+        with closing(sqlite3.connect(self.db)) as db,db:
+            self._save_case(db,case)
+
+    def _save_case(self,db,case):
+        db.execute("INSERT INTO cases VALUES(?,?) ON CONFLICT(id) DO UPDATE SET body=excluded.body",
+                   (case["id"], json.dumps(case, allow_nan=False)))
+        if len(self.incidents) > 300:
+            old = next((c["id"] for c in self.incidents.values() if c["resolved"]), None)
+            if old:
+                db.execute("DELETE FROM cases WHERE id=?", (old,))
+                del self.incidents[old]
 
     def detect(self, app, service, bad, reason, report, log, limit=2, span=None, measured_at=None):
         key = app, service

@@ -205,6 +205,10 @@ def create_app(home=None, port=8790, *, profile=None, collect=True, advisor="off
 
     @app.get("/metrics")
     def metrics():
+        if monitor.stream:
+            state = monitor.stream.box.status()
+            monitor.metrics.depth = state["pending"]
+            monitor.metrics.dropped = state["dropped"]
         return PlainTextResponse(monitor.metrics.render(),media_type="text/plain; version=0.0.4")
 
     @app.post("/api/apps/{key}/prometheus")
