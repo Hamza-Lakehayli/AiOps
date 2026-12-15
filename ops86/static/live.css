@@ -215,6 +215,16 @@ summary{font-weight:600;font-size:.9rem;cursor:pointer}
 pre,code{font: .8rem/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
 pre{padding:13px;background:var(--bg);max-height:320px;overflow:auto}
 dialog{padding:0;width:min(620px,94vw);max-height:90dvh;color:var(--ink)}
+dialog:has(.coverage){width:min(980px,96vw)}
+.coverage .toolbar{justify-content:space-between;margin-bottom:12px}
+.coverage .scroll{margin-top:16px}
+.coverage td,.coverage th{white-space:normal;vertical-align:top;padding:12px;overflow-wrap:anywhere}
+.coverage td small{display:block;margin-top:4px}
+.coverage .simulation,.coverage td p{margin:8px 0}
+.coverage .simulation{scroll-margin-top:72px}
+.coverage .simulation .scroll{margin-top:6px}
+.coverage .simulation td,.coverage .simulation th{padding:5px}
+.coverage code{white-space:nowrap}
 dialog::backdrop{background:oklch(19% .05 250 / .5)}
 dialog .panelHead{position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--line);z-index:2}
 dialog h2{font-size:1.18rem}

@@ -89,13 +89,21 @@ function overview(d) {
     if(d.forecasts.length>1) task.append(link("Autres prévisions","predictions"));
     tasks.append(task);
   }
+  const reminders=new Map();
   for(const i of decisions.filter(i=>i.id!==risk?.id).slice(0,2)) {
-    tasks.append(group("task",badge("Décision","warn"),link(targetName(i),planLink(i)),el("p",i.proposal.plan)));
+    const task=group("task",badge("Décision","warn"),link(targetName(i),planLink(i)),el("p",i.proposal.plan));
+    if(i.operation_id) reminders.set(i.id,task);
+    tasks.append(task);
   }
   const needsSignal=d.apps.filter(a=>["stale","waiting","partial"].includes(appStatus(a)));
   for(const c of open.slice(0,3)) {
-      tasks.append(group("task",status("open"),link([c.name,c.service,c.operation].filter(Boolean).join(" · "),"incidents/"+c.app+"/"+c.id),
-      el("p",c.investigation.finding || label(c.reason))));
+    const href="incidents/"+c.app+"/"+c.id;
+    if(reminders.has(c.id)) {
+      reminders.get(c.id).append(link("Voir l’incident · "+label(c.reason),href));
+    } else {
+      tasks.append(group("task",status("open"),link([c.name,c.service,c.operation].filter(Boolean).join(" · "),href),
+        el("p",c.investigation.finding || label(c.reason))));
+    }
   }
   if (!open.length && !decisions.length) {
     for (const app of needsSignal.slice(0,3)) {

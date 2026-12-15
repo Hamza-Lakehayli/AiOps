@@ -125,7 +125,7 @@ function rows(title,heads,data) {
   scroll.setAttribute("aria-label",title);
   const table = el("table");
   if (["Applications","Événements","Projections","Processus","Comparaison des trajectoires simulées",
-    "Scores par modèle","Tendances suivies","Écarts appris"].includes(title)) table.className="responsiveRows";
+    "Scores par modèle","Tendances suivies","Écarts appris","Couverture HTTP","Essais isolés"].includes(title)) table.className="responsiveRows";
   if(title==="Événements") table.classList.add("logRows");
   const tr = table.createTHead().insertRow();
   heads.forEach(text => {
@@ -432,7 +432,7 @@ function appsTable(apps) {
       const errors=el("span",a.url?`Échecs sonde : ${ratio(a.probe_failures,a.probe_count)}`:`5xx : ${ratio(a.server_errors,a.responses)}`);
       if(a.url) errors.append(el("small",`HTTP 5xx : ${ratio(a.server_errors,a.responses)} · Transport : ${a.transports}`));
       return [title,status(appStatus(a)),a.count,duration(a.p95),errors,stamp(a.at),
-        btn("Détails",()=>openApp(a.key))];
+        group("actions",btn("Détails",()=>openApp(a.key)),coverageButton(a))];
     }));
 }
 function ratio(count,total) {
@@ -671,6 +671,105 @@ function register(draft=null) {
     });
   };
 }
+function coverageButton(app) {
+  const control=btn("Couverture",()=>openCoverage(app.key));
+  control.setAttribute("aria-label","Couverture · "+app.name);
+  return control;
+}
+const coverageLabels={
+  unbound:["Version inconnue","Vérifier la version déployée dans le profil."],
+  missing:["Sans mesure","Vérifier la méthode HTTP et le modèle de route envoyé."],
+  stale:["Mesure périmée","Vérifier le dernier envoi et l’horloge de la source."],
+  partial:["Mesure incomplète","Vérifier la présence du statut et de la durée si un délai est défini."],
+  sparse:["Peu de mesures","Attendre une seconde observation complète sur cette opération."],
+  observed:["Observée","Comparer la dernière réponse aux limites du service."]
+};
+const scenarioNames={normal:"Trafic normal",transient:"Erreur isolée",outage:"Erreurs persistantes",
+  gap:"Collecte interrompue",missing:"Aucune mesure",timeout:"Délai dépassé",unassigned:"Succès non attribués"};
+
+function simulationButton(key,row,result) {
+  const run=btn("Simuler hors ligne",()=>guarded(run,async token=>{
+    result.textContent="Vérification dans un espace temporaire…";
+    try {
+      const data=await api(`apps/${key}/simulate`,{operation_id:row.operation_id});
+      if(token!==state.modal) return;
+      const count=data.results.filter(r=>r.passed).length;
+      const table=rows("Essais isolés",["Scénario","Attendu","Obtenu","Bilan"],data.results.map(r=>[
+        scenarioNames[r.scenario],el("code",r.expected),el("code",r.actual),
+        badge(r.passed?"Conforme":"Écart",r.passed?"":"error")]));
+      result.replaceChildren(el("h3",`Simulation · ${data.service} · ${data.operation} · ${count}/${data.results.length} conformes`),
+        el("p","Une position par étape : - aucun dossier, O ouvert, R résolu, ! doublon. Un silence compte pour une étape."),table);
+      result.scrollIntoView({block:"nearest"});
+    } catch(err) {
+      result.textContent="Simulation interrompue.";
+      throw err;
+    }
+  }));
+  run.disabled=!row.version;
+  run.setAttribute("aria-label",`Simuler hors ligne · ${row.service} · ${row.operation}`);
+  return run;
+}
+
+async function openCoverage(key) {
+  const token=modal("Couverture · "+appName(key),el("p","Lecture des observations…"));
+  try {
+    const data=await api(`apps/${key}/coverage`);
+    if(token!==state.modal) return;
+    const ops=data.operations;
+    const seen=ops.filter(r=>r.state==="observed").length;
+    const probe=data.probe;
+    const box=group("coverage",
+      group("toolbar",el("strong",`Observations au ${instant(data.at)}`),btn("Actualiser",()=>openCoverage(key))),
+      pair("Sonde indépendante",probe?`${label(probe.state)} · ${stamp(probe.at)}`:"Non configurée"),
+      el("p","Une sonde disponible ne prouve pas le bon fonctionnement des opérations."));
+    if(!ops.length) {
+      box.append(empty("Aucune opération déclarée. Pour suivre les routes, associez une spécification OpenAPI à un service versionné."),
+        btn("Voir le profil",()=>openApp(key)));
+    } else {
+      box.append(pair("Au moins deux mesures complètes récentes",`${seen} / ${ops.length}`),
+        el("p",`Fenêtre de 60 s · ${data.unattributed} réponses non attribuées · ${data.excluded} observations exclues. Une opération observée peut être en échec.`),
+        el("p","Contrôle : deux erreurs 5xx ou deux dépassements consécutifs. Le délai individuel vient du service. La simulation utilise uniquement des données synthétiques, sans requête à la cible."));
+      if(data.buffer_full) box.append(el("p","Mémoire pleine : les comptages peuvent être incomplets.","notice"));
+      const list=el("div");
+      const result=el("div",null,"simulation");
+      result.setAttribute("role","status");
+      function show(page) {
+        result.replaceChildren();
+        const chunk=ops.slice(page*8,page*8+8);
+        const table=rows("Couverture HTTP",["Opération et objectif","Mesures · 60 s","Vérification"],chunk.map(r=>{
+          const [stateText,next]=coverageLabels[r.state];
+          const name=group("",el("strong",r.operation),el("small",`${r.service} · ${r.version || "—"}`),
+            el("small",r.timeout_ms==null?"5xx · délai non défini":`5xx · durée < ${duration(r.timeout_ms)}`));
+          if(r.critical) name.prepend(badge("Critique","warn"));
+          const samples=group("",badge(stateText,r.state==="observed"?"neutral":"warn"),
+            el("small",`${r.complete} complètes / ${r.count}`),el("small",stamp(r.at)));
+          if(r.at!=null) samples.append(el("small",`HTTP ${r.status??"—"} · ${duration(r.duration_ms)}`));
+          const checks=group("",el("p",next));
+          if(r.incident) checks.prepend(btn("Incident ouvert",()=>{
+            $("dialog").close();navigate("incidents",key+"/"+r.incident);
+          },"danger"));
+          checks.append(simulationButton(key,r,result));
+          return [name,samples,checks];
+        }));
+        list.replaceChildren(table);
+        if(ops.length>8) {
+          const prev=btn("Précédent",()=>show(page-1)),next=btn("Suivant",()=>show(page+1));
+          prev.disabled=page===0;next.disabled=(page+1)*8>=ops.length;
+          list.append(group("pager",prev,el("span",`${page+1} / ${Math.ceil(ops.length/8)}`),next));
+          table.focus();
+        }
+      }
+      box.append(list,result);
+      show(0);
+    }
+    $("body").replaceChildren(box);
+  } catch(err) {
+    if(token===state.modal) {
+      $("dialogError").textContent=errorText(err);
+      $("body").replaceChildren(btn("Réessayer",()=>openCoverage(key)));
+    }
+  }
+}
 async function openApp(key) {
   const token=modal(appName(key),el("p","Chargement…"));
   try {
@@ -696,7 +795,7 @@ async function openApp(key) {
         el("h3","Suivre un fichier texte sur ce poste"),el("p","Remplacez le chemin et le service. Seules les nouvelles lignes sont lues."),
         el("pre",`python -m ops86.forward ${key} ${service} --port ${location.port} --follow "C:\\Logs\\service.log"`));
     }
-    const actions=group("actions");
+    const actions=group("actions",btn("Couverture",()=>openCoverage(key)));
     for (const v of ["live","logs","learning"]) actions.append(btn(pages[v][0],()=>{
       $("dialog").close();navigate(v,key);
     }));
