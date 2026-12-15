@@ -111,6 +111,25 @@ function liveModels(d) {
   const content=panel("Modèles en direct",box,items.length?rows("Tendances suivies",
     ["Composant","Indicateur","Mesure","Seuil","Projection linéaire","Relevé"],items):
     empty("Aucune mesure instantanée compatible avec cette projection."));
+  const reasons={invalid:"Valeurs invalides",ambiguous:"Valeurs contradictoires",stale:"Aucune mesure fraîche",
+    gap:"Collecte interrompue",insufficient:"Fenêtres incomplètes",reached:"Seuil atteint",
+    reversal:"Hausse non soutenue",change:"Rupture de pente",noise:"Variation trop faible",
+    outside:"Hors horizon",margin:"Marge positive",late:"Préparation trop longue"};
+  const comparisons=current.filter(r=>r.shadow).map(r=>{
+    const s=r.shadow;
+    const margin=s.margin_s==null?"—":`${number(s.margin_s)} s`;
+    return [r.app==="host"?appName(r.app):targetName(r),label(r.field),
+      s.eta_s==null?"—":`${number(s.eta_s)} s`,margin,
+      badge(reasons[s.state] || "Indisponible",s.state==="late"?"warn":"neutral")];
+  });
+  if(comparisons.length) {
+    const shadow=el("details");
+    shadow.append(el("summary","Tendance robuste · comparaison expérimentale"),
+      el("p","Trois fenêtres de 10 s. Marge = délai estimé moins 30 s de préparation, hors temps de décision. Un tiret indique une abstention."),
+      el("p","Qualification refusée : trop de fausses veilles. Aucun plan ne découle de cette estimation.","notice"),
+      rows("Tendances suivies",["Composant","Indicateur","Délai estimé","Marge","Diagnostic"],comparisons));
+    content.append(group("pad",shadow));
+  }
   const learned=(d.baselines || []).filter(visible).flatMap(r=>r.bands.map(b=>{
     const key=b.field==="status"?"error_rate":b.field;
     return [targetName(r),label(key),measure(key,b.value),measure(key,b.median),measure(key,b.upper),stamp(r.at)];
