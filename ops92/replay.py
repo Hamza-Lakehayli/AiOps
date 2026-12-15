@@ -38,7 +38,8 @@ def replay(policy,archive,until=None):
             clock = data["at"]
             result = monitor.project(app,data)
             facts.append(dict(seq=row["seq"],at=clock,received=data["received_at"],
-                              available=row["available"],status=result["status"]))
-        cases = [dict(service=c["service"],reason=c["reason"],opened=c["opened"],resolved=c["resolved"])
+                              available=row["available"],status=result["status"],operation_id=data.get("operation_id")))
+        cases = [dict(service=c["service"],reason=c["reason"],opened=c["opened"],resolved=c["resolved"],
+                      operation=c.get("operation"),operation_id=c.get("operation_id"))
                  for c in monitor.incidents.values()]
     return dict(historical=True,authority=False,observations=facts,incidents=cases,gaps=batch["gaps"])

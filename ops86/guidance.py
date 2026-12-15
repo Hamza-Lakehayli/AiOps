@@ -59,6 +59,8 @@ def criteria(case):
     if case["app"]=="host":
         return [f"{case['service'].upper()} < {number(facts['threshold'])} %"]
     checks = []
+    if case.get("operation"):
+        checks.append("réponse HTTP 2xx sur "+case["operation"])
     for item in facts.get("evidence",{}).values():
         if (item["service"]!=case["service"] or not item["breach"]
                 or item.get("comparator") not in (">=",">") or item.get("metric") not in METRICS):
@@ -69,7 +71,7 @@ def criteria(case):
         checks.append(f"{title} {op} {number(value)} {unit}".strip())
     if case["reason"] in ("Délai de connexion dépassé","Connexion impossible"):
         checks.append("réponse de la route de santé sans erreur")
-    elif case["reason"].startswith("HTTP "):
+    elif case["reason"].startswith("HTTP ") and not case.get("operation"):
         checks.append("réponse HTTP sans erreur")
     return checks
 

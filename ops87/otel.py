@@ -7,6 +7,7 @@ import re
 from ops84.extract import fingerprint
 from ops812.graph import COMPUTE
 from .signals import validate_wait
+from ops932.operations import resolve
 
 FORMAT = {
     "traces": ("resourceSpans", "scopeSpans", "spans"),
@@ -86,6 +87,12 @@ def normalize(policy, kind, body, now):
                             raise ValueError("Invalid span")
                         event.update(trace=trace, duration_ms=(end-start)/1e6, id=fingerprint([kind, trace, sid]))
                         fields = attributes(item)
+                        operation = None
+                        if item.get("kind") in (2,"SPAN_KIND_SERVER"):
+                            operation = resolve(policy,service,fields.get("http.request.method",fields.get("http.method")),
+                                                fields.get("http.route"))
+                            if operation:
+                                event["method"],event["route"] = operation.split(" ",1)
                         status = fields.get("http.response.status_code", fields.get("http.status_code"))
                         if status is not None:
                             event["status"] = integer(status)
@@ -96,6 +103,8 @@ def normalize(policy, kind, body, now):
                         span = dict(key=fingerprint([trace,sid]), parent=fingerprint([trace,parent]) if parent else None,
                                     service=service, at=at, trace=fingerprint([namespace,trace]),
                                     content=fingerprint([service, start, end, parent, status, wait]))
+                        if operation:
+                            span["content"] = fingerprint([span["content"],operation])
                     elif kind == "logs":
                         text = item["body"]["stringValue"]
                         if not isinstance(text,str) or not 0 < len(text) <= 4096:

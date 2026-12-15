@@ -36,7 +36,8 @@ def facts(app,case):
                 contradicted=bool(case.get("contradicted")),review=(case.get("proposal") or {}).get("state"),
                 trigger=report.get("trigger"),citations=sorted(report.get("citations",{})),
                 measurements=measurements,fields=report.get("latest_fields",{}),
-                recovery_at=case.get("recovery",{}).get("at"),authority=False)
+                recovery_at=case.get("recovery",{}).get("at"),authority=False,
+                **{k:case[k] for k in ("operation","operation_id") if k in case})
 
 
 def prune(db,key,now):

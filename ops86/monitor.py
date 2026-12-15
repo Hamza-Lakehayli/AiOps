@@ -26,6 +26,7 @@ from ops88.reasoning import finding
 from ops9.shadow import Planner, pressure
 from ops92.envelope import as_record,prepare
 from ops92.metrics import Metrics
+from ops932.operations import identity,lookup,observe,scope
 from .agent import Host, Inbox, endpoint, probe
 from .forecasts import Forecasts
 from .guidance import RECOVERY_COUNT, provenance
@@ -194,7 +195,7 @@ class Monitor:
                     item["investigation"].update(verdict=item["inquiry"]["verdict"],finding=finding(item["inquiry"]))
                 self.incidents[item["id"]] = item
                 if not item["resolved"]:
-                    self.active[item["app"], item["service"]] = item
+                    self.active[scope(item)] = item
                     if item["investigation"]["status"] == "pending":
                         item["investigation"]["provider"] = advisor
                         self.ready.set()
@@ -216,7 +217,7 @@ class Monitor:
                 snapshot = dict(case)
             report = self.metrics.advisor(prioritize(snapshot))
             with self.lock:
-                if not self.stop.is_set() and self.active.get((case["app"],case["service"])) is case:
+                if not self.stop.is_set() and self.active.get(scope(case)) is case:
                     case["investigation"] = report
                     case["advisor_at"] = self.clock()
                     try:
@@ -254,7 +255,7 @@ class Monitor:
             app = self.apps.get(item["app"])
             public["evidenceKind"] = "probe" if app and app.config["url"] else "event"
             public["provenance"] = provenance(item,public["evidenceKind"]=="probe")
-            last, at, _, streak = self.streaks.get((item["app"],item["service"]),(0,0,None,0))
+            last, at, _, streak = self.streaks.get(scope(item),(0,0,None,0))
             fresh = 0<=now-last<=self.freshness(item["app"]) and 0<=now-at<=self.freshness(item["app"])
             public["healthy_streak"] = (item.get("recovery",{}).get("consecutive") if item["resolved"]
                                         else max(0,-streak) if fresh else 0)
@@ -373,7 +374,7 @@ class Monitor:
                 del self.incidents[old]
 
     def detect(self, app, service, bad, reason, report, log, limit=2, span=None, measured_at=None):
-        key = app, service
+        key = identity(app,service,report.get("operation_id"))
         now = self.clock()
         at = measured_at if measured_at is not None else report.get("at",now)
         gap = self.freshness(app)
@@ -389,6 +390,8 @@ class Monitor:
         if not case and streak==1:
             self.onsets[key] = first_signal(self.apps.get(app),service,at,now,reason,report,
                                              self.forecasts.active.values(),limit)
+            if report.get("operation_id"):
+                self.onsets[key].update(baseline=None,projections=[])
         elif not bad:
             self.onsets.pop(key,None)
         if not case and streak >= limit:
@@ -396,6 +399,9 @@ class Monitor:
                         name=self.apps[app].config["name"] if app in self.apps else "Machine locale",
                          reason=reason, evidence=report, trace=log.get("trace"), authority=False)
             case["onset"] = self.onsets.pop(key,None)
+            if report.get("operation_id"):
+                case.update(operation=report["operation"],operation_id=report["operation_id"])
+                case["confirmed_at"] = at
             if case["onset"]:
                 case["onset"]["recovery_required"] = RECOVERY_COUNT
             case["inquiry"] = coordinate(case,self.apps.get(app),span,self.host)
@@ -466,6 +472,7 @@ class Monitor:
                 raise ValueError("scope")
             if data["kind"] in ("business","change"):
                 return dict(status="unmapped",trigger=data["source_id"],authority=False)
+            operation = lookup(app.policy,data)
             now = app.learner.clock()
             while app.identities and next(iter(app.identities.values()))[0]<=now-60:
                 del app.identities[next(iter(app.identities))]
@@ -536,6 +543,10 @@ class Monitor:
             state = "error" if bad else "ok" if fresh else "partial"
             public_fields = {k:v for k,v in fields.items() if not (probe_error and k=="status")}
             point = dict(at=safe["at"], service=service, fields=public_fields, state=state, **public_fields)
+            if operation:
+                point["operation"] = operation
+            elif app.policy["endpoints"] and status is not None:
+                point["operation"] = None
             if app.config["url"]:
                 point.update(probe_error=probe_error,contract_status=status,
                              probe_failed=failed if status is not None or probe_error else None)
@@ -547,9 +558,11 @@ class Monitor:
             if app.config["url"]:
                 message = probe_error or f"GET · HTTP {status}"
             log = self.log(app.key,service,"error" if bad else "info" if fresh or not direct else "warn",
-                            message or reason or "Mesure reçue", fields=public_fields,
-                           trace=safe["trace"][:12] if safe["trace"] else None, event=cold["trigger"])
-            if not direct:
+                             message or reason or "Mesure reçue", fields=public_fields,
+                             trace=safe["trace"][:12] if safe["trace"] else None, event=cold["trigger"])
+            if "operation" in point:
+                log["operation"] = point["operation"]
+            if not direct and not operation:
                 return cold
             snapshot = dict(cold, latest_fields=fields)
             if measured:
@@ -559,7 +572,22 @@ class Monitor:
             if bad:
                 topology = app.graph.snapshot(app.policy, self.clock())
                 snapshot["observed_links"] = [edge for edge in topology["links"]
-                                              if service in (edge["source"], edge["target"])]
+                                               if service in (edge["source"], edge["target"])]
+            if operation and data["exclude"]:
+                return cold
+            if operation:
+                observe(self,app,data,operation,snapshot,log,span)
+                if not direct:
+                    return cold
+                # Do not open a second service case for the same individual
+                # HTTP error. Aggregate and resource checks remain independent.
+                other = [v for v in breaches if v["metric"]!="timeout"]
+                if failed or reason=="timeout":
+                    if not other:
+                        self.detect(app.key,service,None,None,snapshot,{},measured_at=safe["at"])
+                        return cold
+                    reason = other[0]["metric"]
+                    log = dict(log)
             # A real 5xx may also be the first breached rolling window. Keep
             # this second observation separate from a streak of failed requests.
             prior = app.rate_onsets.pop(service,None)
@@ -643,6 +671,12 @@ class Monitor:
     def snapshot(self):
         with self.lock:
             now = self.clock()
+            affected = {(c["app"],c["service"]) for c in self.active.values() if c.get("operation_id")}
+            apps = [a.describe(now) for a in self.apps.values()]
+            for item in apps:
+                for service in item["services"]:
+                    if (item["key"],service["name"]) in affected and service["status"]!="stale":
+                        service["status"] = "error"
             return dict(at=now, started=self.started, host=self.host.info, points=list(self.host.samples),
                         transport=self.transport,delivery=self.stream.box.status() if self.stream else None,
                          processes=self.host.processes, warnings=dict(self.warnings), advisor=self.advisor,
@@ -654,6 +688,6 @@ class Monitor:
                          forecast_history=list(self.forecasts.history),
                          reserve_estimates=[dict(v,app=a.key) for a in self.apps.values()
                             for v in a.planner.visible(now) if (a.key,v["service"]) not in self.active],
-                        apps=[a.describe(now) for a in self.apps.values()],
+                        apps=apps,
                          incidents=[self.present(item,now) for item in reversed(self.incidents.values())],
                         logs=list(self.logs)[:300], authority=False)

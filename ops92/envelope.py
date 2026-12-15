@@ -9,6 +9,7 @@ from ops85.patterns import template
 from ops85.stream import FLAGS
 from ops87.signals import validate_wait
 from ops9.shadow import pressure
+from ops932.operations import alias,resolve
 
 KINDS = ("logs","metrics","traces","business","change")
 PROBE_ERRORS = ("Connexion impossible","Délai de connexion dépassé")
@@ -18,6 +19,7 @@ def prepare(policy,record,span,lock_wait,received_at,*,probe_error=None):
     if not isinstance(record,dict) or type(received_at) not in (int,float) or not math.isfinite(received_at):
         raise ValueError("schema")
     source = dict(record)
+    method,route = source.pop("method",None),source.pop("route",None)
     kind = source.pop("kind",None)
     flags = source.pop("exclude",[])
     if not isinstance(flags,list) or any(not isinstance(v,str) or v not in FLAGS for v in flags):
@@ -63,6 +65,9 @@ def prepare(policy,record,span,lock_wait,received_at,*,probe_error=None):
                 version=source["version"],kind=kind,source_id=source_id,at=safe["at"],
                 fields=safe["fields"],exclude=sorted(set(flags)),trace=safe["trace"],span=span,
                 lock_wait=lock_wait,code=safe["code"],shape=shape,queue_window=window,probe_error=probe_error)
+    operation = resolve(policy,service,method,route)
+    if operation and not probe_error and ("status" in safe["fields"] or "duration_ms" in safe["fields"]):
+        data.update(schema=2,operation_id=alias(validator.ref,service,operation))
     return dict(data,received_at=received_at,digest=fingerprint(data))
 
 
