@@ -2,7 +2,7 @@ name: Console contracts
 on:
   pull_request:
   push:
-    branches: [main, plan/v92-platform]
+    branches: [main, plan/v92-platform, plan/v93-storage]
   workflow_dispatch:
 
 permissions:
@@ -36,7 +36,7 @@ jobs:
           from pathlib import Path
           import subprocess, sys
           names = {"fastapi","uvicorn","pydantic","httpx","psutil","pypdf","python-docx","PyYAML","pytest",
-                   "numpy","scikit-learn"}
+                   "numpy","scikit-learn","confluent-kafka"}
           pins = [s for s in Path("requirements.txt").read_text().splitlines() if s.partition("==")[0] in names]
           if len(pins)!=len(names):
               raise SystemExit("Check console pins in requirements.txt")
@@ -47,4 +47,4 @@ jobs:
           node --check ops86/static/operator.js
           node --check ops86/static/signals.js
       - name: Test offline console
-        run: python -m pytest -q tests/v91 tests/v9 tests/v88 tests/v87 tests/v86/test_live.py
+        run: python -m pytest -q tests/v93 tests/v92 tests/v91 tests/v9 tests/v88 tests/v87 tests/v86/test_live.py -rs

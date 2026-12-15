@@ -1,0 +1,99 @@
+{
+  "report": {
+    "decision": {
+      "authority": false,
+      "jaeger": "hold",
+      "log_parity": true,
+      "loki": "hold",
+      "migration": false,
+      "postgres": "hold",
+      "tempo": "hold",
+      "trace_parity": true
+    },
+    "logs": {
+      "archive": {
+        "bytes": 114688,
+        "empty": 0,
+        "exact": 20,
+        "p50_ms": 2.2482,
+        "p95_ms": 3.1738,
+        "queries": 20
+      },
+      "envelopes": 100,
+      "loki": {
+        "empty": 0,
+        "exact": 20,
+        "p50_ms": 13.283,
+        "p95_ms": 16.3883,
+        "queries": 20,
+        "visible": true
+      }
+    },
+    "memory": {
+      "jaeger-a": "13.2MiB",
+      "jaeger-b": "20.74MiB",
+      "loki": "67.48MiB",
+      "postgres": "33.07MiB",
+      "tempo": "40.02MiB"
+    },
+    "metadata": {
+      "postgres": {
+        "checks": {
+          "deleted": true,
+          "expired": true,
+          "foreign_read_blocked": true,
+          "foreign_write_blocked": true,
+          "restored": true,
+          "rollback": true
+        },
+        "empty": 0,
+        "exact": 60,
+        "p50_ms": 1.4164,
+        "p95_ms": 2.7412,
+        "queries": 60
+      },
+      "revisions": 600,
+      "sqlite": {
+        "bytes": 311296,
+        "checks": {
+          "deleted": true,
+          "expired": true,
+          "foreign_read_blocked": true,
+          "foreign_write_blocked": true,
+          "restored": true,
+          "rollback": true
+        },
+        "empty": 0,
+        "exact": 60,
+        "p50_ms": 0.2134,
+        "p95_ms": 0.2371,
+        "queries": 60
+      }
+    },
+    "traces": {
+      "jaeger": {
+        "empty": 0,
+        "exact": 20,
+        "p50_ms": 3.9233,
+        "p95_ms": 4.3716,
+        "queries": 20,
+        "visible": true
+      },
+      "spans": 40,
+      "tempo": {
+        "empty": 0,
+        "exact": 20,
+        "p50_ms": 7.4936,
+        "p95_ms": 15.033,
+        "queries": 20,
+        "visible": true
+      }
+    },
+    "versions": {
+      "psycopg": "3.3.5",
+      "python": "3.13.0",
+      "sqlite": "3.45.3"
+    }
+  },
+  "seal": "e77632edf322e45ca65c06267f1664b51e31a8d63fc9f516514e74ab6fc6b77c"
+}
