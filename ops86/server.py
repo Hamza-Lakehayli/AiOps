@@ -29,6 +29,8 @@ from ops82.investigate import run
 from ops82.report import render
 from ops83.server import cases
 from ops84.policy import compile_policy
+from ops931.profiles import ProfileMonitor,assemble,documents
+from yaml import YAMLError
 from ops87.onboard import compile_documents
 from ops87.otel import normalize
 from ops9.results import summary as prevention_summary
@@ -38,7 +40,6 @@ from .compare import assist, compare
 from .guidance import cited_case, provenance
 from .impact import evidence as impact_evidence
 from .investigate import analysis, answer, recommend
-from ops93.history import HistoryMonitor
 from .monitor import http_policy
 from .shop import ShopForecast, ShopInvestigations, case_observations
 
@@ -53,6 +54,11 @@ class Registration(Strict):
     namespace: str | None = None
     documents: dict[str,str] | None = None
     discover: bool = False
+    service: str | None = Field(default=None,pattern=r"^[a-z][a-z0-9_-]{0,63}$")
+    release: str | None = Field(default=None,pattern=r"^v?[0-9][a-zA-Z0-9._-]{0,62}$")
+    api_version: str | None = Field(default=None,pattern=r"^[a-zA-Z0-9._-]{1,64}$")
+    timeout_ms: int | None = Field(default=None,ge=1,le=3600000)
+    revision: str | None = Field(default=None,pattern=r"^[a-f0-9]{32}$")
 
 
 class Review(Strict):
@@ -90,10 +96,7 @@ class Forwarded(Strict):
 
 
 def compile_registration(data):
-    if data.url and not data.documents:
-        endpoint(data.url)
-        return http_policy(data.key,data.threshold)
-    if data.url or not data.documents or not data.namespace or len(data.documents) > 12:
+    if not data.documents or not data.namespace or len(data.documents) > 12:
         raise ValueError("Indiquez une URL locale ou des documents et leur périmètre.")
     with TemporaryDirectory() as tmp:
         paths = []
@@ -105,15 +108,13 @@ def compile_registration(data):
                 raise ValueError("Nom réservé ou en double.")
             path.write_bytes(base64.b64decode(encoded, validate=True))
             paths.append(path)
-        if data.discover:
-            return compile_documents(paths, data.namespace)
-        return compile_policy(paths, data.namespace)
+        return documents(paths,data.namespace,compile_documents if data.discover else compile_policy)
 
 
 def create_app(home=None, port=8790, *, profile=None, collect=True, advisor="off",sandbox=None,prometheus=(),transport="direct"):
     if sandbox is not None and (profile is not None or home is None):
         raise ValueError("Le laboratoire exige un espace isolé sans boutique.")
-    monitor = HistoryMonitor(home or ROOT/"artifacts/live",port,advisor=advisor,transport=transport)
+    monitor = ProfileMonitor(home or ROOT/"artifacts/live",port,advisor=advisor,transport=transport)
 
     @asynccontextmanager
     async def lifespan(_app):
@@ -157,7 +158,7 @@ def create_app(home=None, port=8790, *, profile=None, collect=True, advisor="off
                 return JSONResponse({"detail":"Origine refusée."},status_code=403)
             if request.method == "POST":
                 size = request.headers.get("content-length", "")
-                limit = 12*1024*1024 if request.url.path in ("/api/apps","/api/preview") else 16384
+                limit = 12*1024*1024 if request.url.path in ("/api/apps","/api/preview","/api/drafts") else 16384
                 if "/v1/" in request.url.path:
                     limit = 512*1024
                 if not size.isdigit() or len(size)>9 or int(size)>limit:
@@ -253,14 +254,46 @@ def create_app(home=None, port=8790, *, profile=None, collect=True, advisor="off
 
     @app.post("/api/preview")
     @app.post("/api/apps")
+    @app.post("/api/drafts")
     def register(data: Registration, request: Request):
         try:
-            policy = compile_registration(data)
-            if request.url.path.endswith("preview"):
-                return policy
-            return monitor.register(data.key,data.name,data.url,policy)
-        except (OSError, ValueError, KeyError, TypeError, AttributeError, RecursionError):
+            base = compile_registration(data) if data.documents else None
+            with monitor.lock:
+                draft = monitor.draft(data.key)
+                if data.revision!=(draft and draft["revision"]):
+                    raise HTTPException(409,"Brouillon modifié. Rouvrez-le depuis Applications.")
+                if draft and not base:
+                    base = draft["base"]
+                    if data.namespace!=base["namespace"]:
+                        raise HTTPException(422,"Périmètre modifié : importez à nouveau les documents.")
+                if base:
+                    policy = assemble(base,data)
+                    if request.url.path=="/api/drafts":
+                        return monitor.save_draft(data,base)
+                elif data.url and not any((data.service,data.release,data.timeout_ms,data.api_version,
+                                            data.namespace,request.url.path=="/api/drafts")):
+                    endpoint(data.url)
+                    policy = http_policy(data.key,data.threshold)
+                else:
+                    raise ValueError("source")
+                if request.url.path.endswith("preview"):
+                    return policy
+                return monitor.register(data.key,data.name,None if base else data.url,policy)
+        except (OSError, ValueError, KeyError, TypeError, AttributeError, RecursionError, YAMLError, OverflowError) as exc:
+            messages = {"release_conflict":"La version déployée contredit le service documenté.",
+                        "one_spec":"Importez une seule spécification OpenAPI par profil.",
+                        "missing_mapping":"Indiquez le service associé à la limite.",
+                        "without_spec":"La correspondance manuelle nécessite un fichier OpenAPI.",
+                        "duplicate_timeout":"Le délai est déjà défini dans les documents."}
+            if str(exc) in messages:
+                raise HTTPException(422,messages[str(exc)]) from None
             raise HTTPException(422,"Vérifiez l’adresse locale, les déclarations, le périmètre et les doublons.") from None
+
+    @app.delete("/api/drafts/{key}")
+    def discard(key: str,revision: str):
+        if not monitor.discard(key,revision):
+            raise HTTPException(409,"Brouillon absent ou modifié.")
+        return dict(removed=True)
 
     @app.get("/api/apps/{key}")
     def app_detail(key: str):
