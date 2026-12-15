@@ -30,7 +30,7 @@ from ops82.report import render
 from ops83.server import cases
 from ops84.policy import compile_policy
 from ops931.profiles import assemble,documents
-from ops95.investigation import InvestigationMonitor
+from ops952.queues import QueueMonitor
 from ops933.coverage import coverage
 from ops933.simulation import simulate
 from yaml import YAMLError
@@ -128,7 +128,7 @@ def compile_registration(data):
 def create_app(home=None, port=8790, *, profile=None, collect=True, advisor="off",sandbox=None,prometheus=(),transport="direct"):
     if sandbox is not None and (profile is not None or home is None):
         raise ValueError("Le laboratoire exige un espace isolé sans boutique.")
-    monitor = InvestigationMonitor(home or ROOT/"artifacts/live",port,advisor=advisor,transport=transport)
+    monitor = QueueMonitor(home or ROOT/"artifacts/live",port,advisor=advisor,transport=transport)
     simulation_slot = BoundedSemaphore(1)
 
     @asynccontextmanager
