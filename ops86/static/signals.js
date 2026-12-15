@@ -130,6 +130,31 @@ function liveModels(d) {
       rows("Tendances suivies",["Composant","Indicateur","Délai estimé","Marge","Diagnostic"],comparisons));
     content.append(group("pad",shadow));
   }
+  const queues=(d.queue_evidence || []).filter(visible);
+  if(queues.length) {
+    const reasons={stale:"Mesure périmée",interval:"Intervalle de 5 s requis",gap:"Collecte interrompue",
+      conflict:"Horodatage contradictoire",inconsistent:"Bilan des tâches incohérent",
+      insufficient:"Historique insuffisant",unconfirmed:"Pression non confirmée",
+      stalled:"Progression interrompue",divergent:"Âge et débits divergents",
+      reached:"Limite atteinte",outside:"Hors horizon",projected:"Franchissement projeté"};
+    const causes={demand:"Hausse des arrivées",slowdown:"Baisse du débit traité",unknown:"Origine indéterminée"};
+    const box=group("pad",el("h3","Files · analyse conjointe"),
+      el("p","Trois intervalles de 5 s. Hypothèse à débits constants, sans droit d’intervention. La référence temporaire ne modifie pas l’apprentissage."));
+    for(const q of queues) {
+      const row=group("sourceLine",el("strong",targetName(q)),pair("Dernier relevé",stamp(q.at)),
+        pair("Projection",reasons[q.state]));
+      if(q.depth!=null) row.append(pair("Profondeur",`${q.depth} tâches`),
+        pair("Âge de tête / limite",`${number(q.age_s)} s / ${number(q.limit_s)} s`),
+        pair("Arrivées / fins par seconde",`${number(q.arrivals_s)} / ${number(q.completed_s)}`));
+      if(q.prior_end!=null) row.append(pair(`Référence · ${stamp(q.prior_end)}`,
+        `${number(q.prior_arrivals_s)} / ${number(q.prior_completed_s)} par seconde`));
+      if(q.cause) row.append(pair("Hypothèse",causes[q.cause]));
+      if(q.eta_s!=null) row.append(pair("Délai estimé",`${number(q.eta_s)} s`),
+        pair("Marge après 30 s de préparation",`${number(q.margin_s)} s`));
+      box.append(row);
+    }
+    content.append(box);
+  }
   const learned=(d.baselines || []).filter(visible).flatMap(r=>r.bands.map(b=>{
     const key=b.field==="status"?"error_rate":b.field;
     return [targetName(r),label(key),measure(key,b.value),measure(key,b.median),measure(key,b.upper),stamp(r.at)];

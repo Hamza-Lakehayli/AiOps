@@ -1,0 +1,509 @@
+{
+  "report": {
+    "decision": {
+      "authority": false,
+      "gates": {
+        "attribution": true,
+        "benefit": false,
+        "detection": true,
+        "lead": true,
+        "safe": true
+      },
+      "status": "hold"
+    },
+    "results": {
+      "demand": {
+        "diagnosis": {
+          "abstained": 0,
+          "correct": 40,
+          "delayed_trials": 40,
+          "detected": 40,
+          "wrong": 0
+        },
+        "outcomes": {
+          "joint": {
+            "completed": 129189,
+            "late": 0,
+            "requests": 40,
+            "starts": 40,
+            "unnecessary": 0,
+            "worker_s": 3237
+          },
+          "passive": {
+            "completed": 129189,
+            "late": 47024,
+            "requests": 0,
+            "starts": 0,
+            "unnecessary": 0,
+            "worker_s": 0
+          },
+          "robust": {
+            "completed": 129189,
+            "late": 47024,
+            "requests": 0,
+            "starts": 0,
+            "unnecessary": 0,
+            "worker_s": 0
+          },
+          "simple": {
+            "completed": 129189,
+            "late": 0,
+            "requests": 40,
+            "starts": 40,
+            "unnecessary": 0,
+            "worker_s": 2740
+          }
+        },
+        "trials": 40,
+        "warnings": {
+          "joint": {
+            "absent": 0,
+            "censored": 0,
+            "false": 0,
+            "late": 0,
+            "median_margin_s": 57.5,
+            "useful": 40
+          },
+          "robust": {
+            "absent": 40,
+            "censored": 0,
+            "false": 0,
+            "late": 0,
+            "median_margin_s": null,
+            "useful": 0
+          },
+          "simple": {
+            "absent": 0,
+            "censored": 0,
+            "false": 0,
+            "late": 0,
+            "median_margin_s": 22.0,
+            "useful": 40
+          }
+        }
+      },
+      "gap": {
+        "diagnosis": {
+          "abstained": 40,
+          "correct": 0,
+          "delayed_trials": 40,
+          "detected": 15,
+          "wrong": 0
+        },
+        "outcomes": {
+          "joint": {
+            "completed": 129189,
+            "late": 47024,
+            "requests": 5,
+            "starts": 0,
+            "unnecessary": 0,
+            "worker_s": 0
+          },
+          "passive": {
+            "completed": 129189,
+            "late": 47024,
+            "requests": 0,
+            "starts": 0,
+            "unnecessary": 0,
+            "worker_s": 0
+          },
+          "robust": {
+            "completed": 129189,
+            "late": 47024,
+            "requests": 0,
+            "starts": 0,
+            "unnecessary": 0,
+            "worker_s": 0
+          },
+          "simple": {
+            "completed": 129189,
+            "late": 44383,
+            "requests": 39,
+            "starts": 4,
+            "unnecessary": 0,
+            "worker_s": 250
+          }
+        },
+        "trials": 40,
+        "warnings": {
+          "joint": {
+            "absent": 35,
+            "censored": 0,
+            "false": 0,
+            "late": 5,
+            "median_margin_s": null,
+            "useful": 0
+          },
+          "robust": {
+            "absent": 40,
+            "censored": 0,
+            "false": 0,
+            "late": 0,
+            "median_margin_s": null,
+            "useful": 0
+          },
+          "simple": {
+            "absent": 1,
+            "censored": 0,
+            "false": 0,
+            "late": 39,
+            "median_margin_s": null,
+            "useful": 0
+          }
+        }
+      },
+      "mixed": {
+        "diagnosis": {
+          "abstained": 40,
+          "correct": 0,
+          "delayed_trials": 40,
+          "detected": 40,
+          "wrong": 0
+        },
+        "outcomes": {
+          "joint": {
+            "completed": 129189,
+            "late": 9629,
+            "requests": 40,
+            "starts": 40,
+            "unnecessary": 0,
+            "worker_s": 4602
+          },
+          "passive": {
+            "completed": 129189,
+            "late": 88431,
+            "requests": 0,
+            "starts": 0,
+            "unnecessary": 0,
+            "worker_s": 0
+          },
+          "robust": {
+            "completed": 129189,
+            "late": 88431,
+            "requests": 0,
+            "starts": 0,
+            "unnecessary": 0,
+            "worker_s": 0
+          },
+          "simple": {
+            "completed": 129189,
+            "late": 34603,
+            "requests": 40,
+            "starts": 40,
+            "unnecessary": 0,
+            "worker_s": 4497
+          }
+        },
+        "trials": 40,
+        "warnings": {
+          "joint": {
+            "absent": 0,
+            "censored": 0,
+            "false": 0,
+            "late": 0,
+            "median_margin_s": 15.5,
+            "useful": 40
+          },
+          "robust": {
+            "absent": 40,
+            "censored": 0,
+            "false": 0,
+            "late": 0,
+            "median_margin_s": null,
+            "useful": 0
+          },
+          "simple": {
+            "absent": 0,
+            "censored": 0,
+            "false": 0,
+            "late": 29,
+            "median_margin_s": 2,
+            "useful": 11
+          }
+        }
+      },
+      "slowdown": {
+        "diagnosis": {
+          "abstained": 0,
+          "correct": 40,
+          "delayed_trials": 40,
+          "detected": 40,
+          "wrong": 0
+        },
+        "outcomes": {
+          "joint": {
+            "completed": 111003,
+            "late": 0,
+            "requests": 40,
+            "starts": 40,
+            "unnecessary": 0,
+            "worker_s": 2970
+          },
+          "passive": {
+            "completed": 111003,
+            "late": 31380,
+            "requests": 0,
+            "starts": 0,
+            "unnecessary": 0,
+            "worker_s": 0
+          },
+          "robust": {
+            "completed": 111003,
+            "late": 31380,
+            "requests": 0,
+            "starts": 0,
+            "unnecessary": 0,
+            "worker_s": 0
+          },
+          "simple": {
+            "completed": 111003,
+            "late": 0,
+            "requests": 40,
+            "starts": 40,
+            "unnecessary": 0,
+            "worker_s": 2279
+          }
+        },
+        "trials": 40,
+        "warnings": {
+          "joint": {
+            "absent": 0,
+            "censored": 0,
+            "false": 0,
+            "late": 0,
+            "median_margin_s": 51.5,
+            "useful": 40
+          },
+          "robust": {
+            "absent": 40,
+            "censored": 0,
+            "false": 0,
+            "late": 0,
+            "median_margin_s": null,
+            "useful": 0
+          },
+          "simple": {
+            "absent": 0,
+            "censored": 0,
+            "false": 0,
+            "late": 0,
+            "median_margin_s": 19.0,
+            "useful": 40
+          }
+        }
+      },
+      "spike": {
+        "diagnosis": {
+          "abstained": 40,
+          "correct": 0,
+          "delayed_trials": 0,
+          "detected": 0,
+          "wrong": 0
+        },
+        "outcomes": {
+          "joint": {
+            "completed": 103547,
+            "late": 0,
+            "requests": 0,
+            "starts": 0,
+            "unnecessary": 0,
+            "worker_s": 0
+          },
+          "passive": {
+            "completed": 103547,
+            "late": 0,
+            "requests": 0,
+            "starts": 0,
+            "unnecessary": 0,
+            "worker_s": 0
+          },
+          "robust": {
+            "completed": 103547,
+            "late": 0,
+            "requests": 0,
+            "starts": 0,
+            "unnecessary": 0,
+            "worker_s": 0
+          },
+          "simple": {
+            "completed": 103547,
+            "late": 0,
+            "requests": 0,
+            "starts": 0,
+            "unnecessary": 0,
+            "worker_s": 0
+          }
+        },
+        "trials": 40,
+        "warnings": {
+          "joint": {
+            "absent": 40,
+            "censored": 0,
+            "false": 0,
+            "late": 0,
+            "median_margin_s": null,
+            "useful": 0
+          },
+          "robust": {
+            "absent": 40,
+            "censored": 0,
+            "false": 0,
+            "late": 0,
+            "median_margin_s": null,
+            "useful": 0
+          },
+          "simple": {
+            "absent": 40,
+            "censored": 0,
+            "false": 0,
+            "late": 0,
+            "median_margin_s": null,
+            "useful": 0
+          }
+        }
+      },
+      "stable": {
+        "diagnosis": {
+          "abstained": 40,
+          "correct": 0,
+          "delayed_trials": 0,
+          "detected": 0,
+          "wrong": 0
+        },
+        "outcomes": {
+          "joint": {
+            "completed": 101660,
+            "late": 0,
+            "requests": 0,
+            "starts": 0,
+            "unnecessary": 0,
+            "worker_s": 0
+          },
+          "passive": {
+            "completed": 101660,
+            "late": 0,
+            "requests": 0,
+            "starts": 0,
+            "unnecessary": 0,
+            "worker_s": 0
+          },
+          "robust": {
+            "completed": 101660,
+            "late": 0,
+            "requests": 0,
+            "starts": 0,
+            "unnecessary": 0,
+            "worker_s": 0
+          },
+          "simple": {
+            "completed": 101660,
+            "late": 0,
+            "requests": 0,
+            "starts": 0,
+            "unnecessary": 0,
+            "worker_s": 0
+          }
+        },
+        "trials": 40,
+        "warnings": {
+          "joint": {
+            "absent": 40,
+            "censored": 0,
+            "false": 0,
+            "late": 0,
+            "median_margin_s": null,
+            "useful": 0
+          },
+          "robust": {
+            "absent": 40,
+            "censored": 0,
+            "false": 0,
+            "late": 0,
+            "median_margin_s": null,
+            "useful": 0
+          },
+          "simple": {
+            "absent": 40,
+            "censored": 0,
+            "false": 0,
+            "late": 0,
+            "median_margin_s": null,
+            "useful": 0
+          }
+        }
+      },
+      "unavailable": {
+        "diagnosis": {
+          "abstained": 0,
+          "correct": 40,
+          "delayed_trials": 40,
+          "detected": 40,
+          "wrong": 0
+        },
+        "outcomes": {
+          "joint": {
+            "completed": 129189,
+            "late": 47024,
+            "requests": 40,
+            "starts": 0,
+            "unnecessary": 0,
+            "worker_s": 0
+          },
+          "passive": {
+            "completed": 129189,
+            "late": 47024,
+            "requests": 0,
+            "starts": 0,
+            "unnecessary": 0,
+            "worker_s": 0
+          },
+          "robust": {
+            "completed": 129189,
+            "late": 47024,
+            "requests": 0,
+            "starts": 0,
+            "unnecessary": 0,
+            "worker_s": 0
+          },
+          "simple": {
+            "completed": 129189,
+            "late": 47024,
+            "requests": 40,
+            "starts": 0,
+            "unnecessary": 0,
+            "worker_s": 0
+          }
+        },
+        "trials": 40,
+        "warnings": {
+          "joint": {
+            "absent": 0,
+            "censored": 0,
+            "false": 0,
+            "late": 0,
+            "median_margin_s": 57.5,
+            "useful": 40
+          },
+          "robust": {
+            "absent": 40,
+            "censored": 0,
+            "false": 0,
+            "late": 0,
+            "median_margin_s": null,
+            "useful": 0
+          },
+          "simple": {
+            "absent": 0,
+            "censored": 0,
+            "false": 0,
+            "late": 0,
+            "median_margin_s": 22.0,
+            "useful": 40
+          }
+        }
+      }
+    },
+    "synthetic": true
+  },
+  "seal": "e2eac94b7d6c48622c1d73a8d25e68723b3aefa76305d9e90468a57a08cfb0f7"
+}

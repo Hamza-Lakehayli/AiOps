@@ -2,7 +2,7 @@ name: Console contracts
 on:
   pull_request:
   push:
-    branches: [main, production-vision, plan/v92-platform, plan/v93-storage, plan/v931-onboarding, plan/v932-operations, plan/v933-coverage, plan/v94-mlops, plan/v95-investigation, plan/v951-prediction]
+    branches: [main, production-vision, plan/v92-platform, plan/v93-storage, plan/v931-onboarding, plan/v932-operations, plan/v933-coverage, plan/v94-mlops, plan/v95-investigation, plan/v951-prediction, plan/v952-intelligence]
   workflow_dispatch:
 
 permissions:
@@ -47,10 +47,12 @@ jobs:
           node --check ops86/static/operator.js
           node --check ops86/static/signals.js
       - name: Test offline console
-        run: python -m pytest -q tests/v951 tests/v95 tests/v94 tests/v933 tests/v932 tests/v931 tests/v93 tests/v92 tests/v91 tests/v9 tests/v88 tests/v87 tests/v86/test_live.py -rs
+        run: python -m pytest -q tests/v952 tests/v951 tests/v95 tests/v94 tests/v933 tests/v932 tests/v931 tests/v93 tests/v92 tests/v91 tests/v9 tests/v88 tests/v87 tests/v86/test_live.py -rs
       - name: Recompute sealed offline scorecards
         run: python -m lab94 verify
       - name: Reproduce forecast and FIFO comparisons
         run: |
           python -m lab951.study run
           python -m lab951.study verify
+          python -m lab952.study run
+          python -m lab952.study verify
