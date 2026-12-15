@@ -1,0 +1,50 @@
+name: Console contracts
+on:
+  pull_request:
+  push:
+    branches: [main, plan/v92-platform]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  console:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@83679a892e2d95755f2dac6acb0bfd1e9ac5d548 # v6.1.0
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238 # v6.2.0
+        with:
+          node-version: "24"
+      - name: Install pinned console dependencies
+        shell: python
+        run: |
+          from pathlib import Path
+          import subprocess, sys
+          names = {"fastapi","uvicorn","pydantic","httpx","psutil","pypdf","python-docx","PyYAML","pytest",
+                   "numpy","scikit-learn"}
+          pins = [s for s in Path("requirements.txt").read_text().splitlines() if s.partition("==")[0] in names]
+          if len(pins)!=len(names):
+              raise SystemExit("Check console pins in requirements.txt")
+          subprocess.check_call([sys.executable,"-m","pip","install",*pins])
+      - name: Check browser scripts
+        run: |
+          node --check ops86/static/live.js
+          node --check ops86/static/operator.js
+          node --check ops86/static/signals.js
+      - name: Test offline console
+        run: python -m pytest -q tests/v91 tests/v9 tests/v88 tests/v87 tests/v86/test_live.py
