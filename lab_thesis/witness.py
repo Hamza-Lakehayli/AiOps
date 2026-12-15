@@ -98,8 +98,10 @@ def inspect_arm(run,arm,secret,*,interrupted=False):
         else:
             raise ValueError("duplicate or unordered receipt")
     counts["completed"] = len(done)
-    if len(times)!=len(accepted) or done.keys()!=arm["outputs"].keys():
-        raise ValueError("missing receipts")
+    if len(times)!=len(accepted):
+        raise ValueError("missing acceptance receipt")
+    if done.keys()!=arm["outputs"].keys():
+        raise ValueError("report without completion receipt")
     exit_at = arm["exit_at"]
     failure = None
     if exit_at is not None:

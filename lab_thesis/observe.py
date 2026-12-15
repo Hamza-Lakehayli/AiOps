@@ -26,6 +26,7 @@ class Target:
         self.exit = None
         self.timeline = []
         self.last_observation = None
+        self.last_queue = None
 
     def observe(self,t,frame,alive):
         self.now = frame["elapsed"]
@@ -33,13 +34,18 @@ class Target:
             self.reserve = None
             self.watch.ingest(self.identity,frame,self.now,alive=False)
             return
-        if (not 0<=self.now-frame["measured"]<=5 or
-                self.last_observation is not None and frame["measured"]<=self.last_observation):
+        # Queue counters are sampled independently by the orders observer.
+        # A worker still processing a 1 s job may repeat a fresh heartbeat.
+        queue_at = frame.get("queue_at",frame["measured"])
+        if (not 0<=self.now-frame["measured"]<=5 or not -.5<=self.now-queue_at<=5
+                or self.last_observation is not None and frame["measured"]<self.last_observation
+                or self.last_queue is not None and queue_at<=self.last_queue):
             self.reserve = self.previous = None
             self.watch.invalidate()
             self.app.planner.invalidate("rendu",EPOCH+self.now)
             return
         self.last_observation = frame["measured"]
+        self.last_queue = queue_at
         if t%2==0:
             self.watch.ingest(self.identity,frame,self.now)
         if t%5==0:
@@ -51,10 +57,18 @@ class Target:
                     arrivals=frame["accepted"]-self.previous["accepted"],
                     completed=frame["completed"]-self.previous["completed"])
             self.previous = frame
-            self.monitor.ingest(self.app,event)
+            result = self.monitor.ingest(self.app,event)
+            if result["status"]=="rejected":
+                self.reserve = self.previous = None
+                self.app.planner.invalidate("rendu",EPOCH+self.now)
+                return
             self.reserve = next(iter(self.monitor.snapshot()["reserve_estimates"]),None)
-            if self.reserve and not self.timeline:
-                self.timeline.append(dict(kind="queue",at=self.now,eta=self.reserve["eta"]))
+            if self.reserve and not any(e["kind"]=="queue" for e in self.timeline):
+                self.timeline.append(dict(kind="queue",at=self.now,eta=self.reserve["eta"],
+                                          strategy=self.reserve["strategy"]))
+            if self.monitor.active and not any(e["kind"]=="incident" for e in self.timeline):
+                case = self.monitor.active["render","rendu"]
+                self.timeline.append(dict(kind="incident",at=self.now,reason=case["reason"]))
 
 
 class Shadow:

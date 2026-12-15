@@ -103,8 +103,9 @@ function liveModels(d) {
   const visible=x=>!state.selected || x.app===state.selected;
   const current=(d.outlooks || []).filter(visible);
   const states={waiting:"En attente",stale:"Mesure périmée",reached:"Seuil déjà atteint",insufficient:"Série incomplète",
-    no_crossing:"Aucune projection",imminent:"Imminent",near:"Proche"};
+    no_crossing:"Aucune projection",imminent:"Imminent",near:"Proche",quiet:"Répétition filtrée"};
   const box=group("pad",el("p","La projection linéaire estime un délai jusqu’au seuil sur 3 minutes. Elle exige 6 points sur au moins 10 s, sans lacune de plus de 10 s. Elle ne donne pas de probabilité."));
+  if(current.some(r=>r.state==="quiet")) box.append(el("p","Après un retrait, une projection proche sur la même règle est filtrée pendant 60 s au plus. Une aggravation, une rupture de collecte ou un franchissement réarme la veille. L’historique reste consultable."));
   const items=current.map(r=>[r.app==="host"?appName(r.app):targetName(r),label(r.field),forecastMeasure(r,r.value),forecastMeasure(r,r.threshold),
     r.eta_s==null?states[r.state]:`${number(r.eta_s)} s`,stamp(r.at)]);
   const content=panel("Modèles en direct",box,items.length?rows("Tendances suivies",

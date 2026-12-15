@@ -79,7 +79,7 @@ class Protection(Shadow):
                 if self.setup is None:
                     self.setup = now
                     self.history.append(("setup",now))
-                if now-self.setup<30:
+                if now-self.setup<30 or not 0<=now-target.now<=5:
                     return
                 family,lease = "queue",min(180,reserve["worker_seconds"])
             self.action = dict(run=run.uid,id=token_hex(16),identity=arm.identity,family=family,
@@ -113,7 +113,9 @@ class Protection(Shadow):
             if frame["reserve_done"]>self.reserve_done:
                 self.reserve_done = frame["reserve_done"]
                 self.last_progress = now
-                a["relief"] = frame["oldest"]<=.8*a["trigger"]
+                if not a["relief"] and frame["oldest"]<=.8*a["trigger"]:
+                    self.history.append(("relief",now))
+                    a["relief"] = True
             elif now-self.last_progress>=10 and frame["accepted"]>frame["completed"]:
                 self.release = True
                 a["cancelled"] = True

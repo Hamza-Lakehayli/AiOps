@@ -22,14 +22,21 @@ def score(run,records,keys,protected,family):
         raise ValueError("cross-target action")
     outcome = verdict(run,control,trial,[keys[1-protected],keys[protected]],family)
     if family=="queue":
+        # Verify actual reserve progress, subsequent rollback and deadline
+        # improvement independently of the controller's relief flag.
+        frames = trial["frames"]
+        worked = action and any(f.get("action")==action["id"] and f["reserve_done"]>0 for f in frames)
+        retired = worked and frames[-1]["restored"] and not frames[-1]["reserve"]
         outcome = "fewer_late" if (action and action.get("restored") and not action.get("cancelled")
-                  and action["family"]=="queue" and any(f["reserve_done"] for f in trial["frames"])
+                  and action["family"]=="queue" and retired and not a["failure"] and not b["failure"]
+                  and action["effective"] is not None and action["warning"]+30<=action["requested"]<=action["effective"]
                   and b["completed"]==a["completed"]==len(run.offers) and b["late"]<a["late"]) else "no_benefit"
     if family in CONTROLS:
         outcome = "control"
     for i,r in enumerate(records):
         times = sorted((row["at"]-row["sent"])*1000 for row in r["responses"])
         arms[i].update(p95_ms=round(times[(95*len(times)-1)//100],2),
+                       retries=r.get("retries",0),
                        completion_ratio=arms[i]["completed"]/len(run.offers))
     effect = action and action["effective"]
     return dict(result=outcome,control=a,protected=b,action=bool(action),effect=effect,

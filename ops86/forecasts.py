@@ -49,7 +49,7 @@ class Forecasts:
         self.outlooks = [r for r in self.outlooks if r["app"]!=app]
         self.active = {k:f for k,f in self.active.items() if f["app"] != app}
         self.settling = {k:f for k,f in self.settling.items() if f["app"] != app}
-        self.quiet = {k:f for k,f in self.quiet.items() if f["app"] != app}
+        self.quiet = {k:f for k,f in self.quiet.items() if k[0] != app}
         self.history = deque((f for f in self.history if f["app"] != app),maxlen=LIMIT)
 
     def finish(self, item, now, outcome, final):
@@ -73,19 +73,30 @@ class Forecasts:
                 risk = None
             view = outlook(app,service,field,limit,values,now,risk,comparator)
             current.append(view)
-            previous = self.quiet.get(key)
-            if previous:
+            muted = self.quiet.get(key)
+            imminent_since = None
+            if muted:
+                previous = muted["previous"]
                 # Never suppress a new climb after a real breach or lost coverage.
                 if (not covered(values,now) or values[0][0]>previous["ended"]+10
-                        or now-previous["ended"]>=QUIET_SECONDS or
-                        any(t>=previous["ended"] and breached(v,limit,comparator) for t,v in raw)):
+                        or any(t>=previous["ended"] and breached(v,limit,comparator) for t,v in raw)):
                     del self.quiet[key]
-                elif risk:
-                    escalated = (risk["band"]=="imminent" and previous["band"]=="near"
-                                 or risk["value"]>=previous["value"]+.08*limit)
-                    if escalated:
-                        del self.quiet[key]
+                else:
+                    # Group notifications only. A fresh sustained episode must
+                    # still mature independently of the prior, closed proposal.
+                    if risk and risk["band"]=="imminent":
+                        if not 0<=risk["at"]-muted.get("last",risk["at"])<=10:
+                            muted.pop("since",None)
+                        imminent_since = muted.setdefault("since",risk["at"])
+                        muted["last"] = risk["at"]
                     else:
+                        muted.pop("since",None)
+                    if now-previous["ended"]>=QUIET_SECONDS or risk and (
+                            risk["band"]=="imminent" and previous["band"]=="near"
+                            or risk["value"]>=previous["value"]+.08*limit
+                            or imminent_since is not None and risk["at"]-imminent_since>=10):
+                        del self.quiet[key]
+                    elif risk:
                         view.update(state="quiet",eta_s=None,prior_id=previous["id"])
                         risk = None
             # A single dip ends the projection, but only fresh, sustained
@@ -117,7 +128,7 @@ class Forecasts:
                             self.settling[key] = old
                     self.finish(old,now,outcome,final)
                     if self.repeat_filter and outcome in ("eased","withdrawn"):
-                        self.quiet[key] = old
+                        self.quiet[key] = dict(previous=old)
                     changes.append(old)
                     del self.active[key]
                     old = None
@@ -136,7 +147,7 @@ class Forecasts:
                 old.update(risk)
             old["published"] = now
             if risk["band"] == "imminent":
-                old.setdefault("imminent_since",risk["at"])
+                old.setdefault("imminent_since",risk["at"] if imminent_since is None else imminent_since)
                 if risk["at"]-old["imminent_since"] >= 10 and "proposal" not in old:
                     old["proposal"] = proposal(field,now,"Vérifier la tendance et le seuil sur de nouvelles mesures.")
             else:

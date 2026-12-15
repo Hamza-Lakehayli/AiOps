@@ -5,16 +5,50 @@ import hmac
 import json
 import os
 from pathlib import Path
+import sqlite3
 import time
 from threading import Event,Thread
 
 from shop.common import canonical,transaction
-from shop.worker import claim_next,complete_once,renew
+from shop.worker import claim_next,renew
 
 
 PAGES = {"memory":20,"scratch":6,"queue":1,"healthy":1}
 SCRATCH = Path("/scratch")
 MEMORY = Path("/sys/fs/cgroup/memory.current")
+
+
+def retry_busy(operation,*args):
+    """Retry only a rolled-back database operation, never rendering or file writes."""
+    for delay in (.05,.15,None):
+        try:
+            return operation(*args)
+        except sqlite3.OperationalError as exc:
+            if delay is None or getattr(exc,"sqlite_errorcode",0)&255 not in (sqlite3.SQLITE_BUSY,sqlite3.SQLITE_LOCKED):
+                raise
+            time.sleep(delay)
+
+
+def commit_report(store,claim,report):
+    """The shop claim fence and experimental output must commit as one unit."""
+    with transaction(store) as db:
+        now = time.time()
+        changed = db.execute("UPDATE jobs SET finished=1 WHERE order_id=? AND owner=? AND epoch=? "
+                             "AND finished=0 AND expires>?",(claim.order_id,claim.owner,claim.epoch,now))
+        if changed.rowcount!=1:
+            return False
+        db.execute("INSERT INTO reports VALUES(?,?,?,?)",
+                   (claim.order_id,report["order"],report["preview"],report["pages"]))
+        if db.execute("UPDATE orders SET status='completed',completed_at=? WHERE id=? AND status='accepted'",
+                      (now,claim.order_id)).rowcount!=1:
+            raise RuntimeError("Missing accepted order")
+        db.execute("INSERT INTO receipts(order_id,stage,at) VALUES(?,'completed',?)",(claim.order_id,now))
+        return True
+
+
+def load_payload(store,order_id):
+    with transaction(store,write=False) as db:
+        return json.loads(db.execute("SELECT payload FROM orders WHERE id=?",(order_id,)).fetchone()[0])
 
 
 def render(payload,count):
@@ -60,20 +94,16 @@ class Renderer:
         return dict(order=key,pages=PAGES[self.mode],preview=digest.hexdigest())
 
     def work(self,store,owner="primary"):
-        claim = claim_next(store,owner)
+        claim = retry_busy(claim_next,store,owner)
         if not claim:
             return False
-        with transaction(store,write=False) as db:
-            payload = json.loads(db.execute("SELECT payload FROM orders WHERE id=?",(claim.order_id,)).fetchone()[0])
+        payload = retry_busy(load_payload,store,claim.order_id)
         report = self.report(payload)
-        if not renew(store,claim):
+        if not retry_busy(renew,store,claim):
             raise RuntimeError("Lost worker claim")
         if self.mode=="queue":
             time.sleep(1)
-        with transaction(store) as db:
-            db.execute("INSERT INTO reports VALUES(?,?,?,?)",
-                       (claim.order_id,report["order"],report["preview"],report["pages"]))
-        if not complete_once(store,claim):
+        if not retry_busy(commit_report,store,claim,report):
             raise RuntimeError("Incomplete worker receipt")
         return True
 

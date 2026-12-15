@@ -30,6 +30,7 @@ from .guidance import RECOVERY_COUNT, provenance
 from .investigate import analysis, observations
 from .operations import expire, prioritize, triage
 from .predictions import baseline, first_signal, incident_summary
+from .queues import LivePlanner,explain_limit,queue_report
 
 BUILTIN = "aiops"
 DEFAULTS = {"cpu":90, "ram":90, "disk":95}
@@ -94,7 +95,7 @@ class Application:
         self.rate_onsets = {}
         self.errors = 0
         self.graph = TraceMap()
-        self.planner = Planner()
+        self.planner = LivePlanner()
         self.transport = Lock()
         self.client = None
 
@@ -145,8 +146,9 @@ class Application:
 
 
 class Monitor:
-    def __init__(self, home, port, clock=time.time, advisor="off"):
+    def __init__(self, home, port, clock=time.time, advisor="off", *, legacy_fifo=False):
         self.home, self.clock = home, clock
+        self.legacy_fifo = legacy_fifo
         self.advisor = advisor
         self.ready = Event()
         self.host = Host()
@@ -172,6 +174,8 @@ class Monitor:
             for raw, in db.execute("SELECT config FROM apps"):
                 config = json.loads(raw)
                 self.apps[config["key"]] = Application(home, config)
+                if legacy_fifo:
+                    self.apps[config["key"]].planner = Planner()
             for raw, in db.execute("SELECT body FROM cases ORDER BY rowid"):
                 item = json.loads(raw)
                 if "inquiry" not in item:
@@ -301,6 +305,8 @@ class Monitor:
                     a.policy["namespace"] == policy["namespace"] for a in self.apps.values()):
                 raise ValueError("Application déjà inscrite ou capacité atteinte.")
             app = Application(self.home, config)
+            if self.legacy_fifo:
+                app.planner = Planner()
             with closing(sqlite3.connect(self.db)) as db, db:
                 db.execute("INSERT INTO apps VALUES(?,?)", (key, json.dumps(config)))
             self.apps[key] = app
@@ -373,6 +379,8 @@ class Monitor:
             if case["onset"]:
                 case["onset"]["recovery_required"] = RECOVERY_COUNT
             case["inquiry"] = coordinate(case,self.apps.get(app),span,self.host)
+            if report.get("queue_symptom"):
+                explain_limit(case["inquiry"],service,reason,report["queue_symptom"])
             case["evidence_at"] = self.clock()
             case["diagnostic"] = analysis(case)
             triage(case,self.advisor)
@@ -451,6 +459,8 @@ class Monitor:
                 app.graph.add(span, self.clock())
             status = fields.get("status")
             failed = bool(probe_error or status is not None and status >= (400 if app.config["url"] else 500))
+            if not self.legacy_fifo and not failed and ("queue_depth" in fields or "oldest_age_s" in fields):
+                cold = queue_report(app.policy,safe,cold)
             trigger = cold["status"] in ("symptom","suspected","conflicting")
             # A correlated log or unrelated gauge can explain a previous breach,
             # but it is not another measurement of that breach.
@@ -463,10 +473,14 @@ class Monitor:
             reason = probe_error or (f"HTTP {status}" if failed else None)
             if not reason and bad:
                 mechanism = cold["possible_mechanism"] if cold["location"]==service else None
-                reason = mechanism or safe["code"] or next(
+                reason = mechanism or safe["code"] or cold.get("queue_metric") or next(
                     (v["metric"] for v in breaches), "Signal contradictoire")
             fresh = (status is not None and "duration_ms" in fields if app.config["url"] else
                      direct and bool(fields) and cold["status"] == "within_observed_limits")
+            if not self.legacy_fifo and (app.key,service) in self.active:
+                required = set(app.policy["required"].get(service,())) & {"queue_depth","oldest_age_s"}
+                if required and not required<=fields.keys():
+                    fresh = False
             state = "error" if bad else "ok" if fresh else "partial"
             public_fields = {k:v for k,v in fields.items() if not (probe_error and k=="status")}
             point = dict(at=safe["at"], service=service, fields=public_fields, state=state, **public_fields)

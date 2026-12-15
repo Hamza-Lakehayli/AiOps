@@ -44,14 +44,18 @@ def test_stalled_progress_and_loss_are_separate(tmp_path):
         assert not w.ingest("one",sample(t),t)
 
 
-@pytest.mark.parametrize("arrivals,eligible",[(9,True),(10,False)])
-def test_scoped_worker_queue_is_based_on_real_completed_windows(tmp_path,arrivals,eligible):
+@pytest.mark.parametrize("arrivals,strategy",[(9,"drain"),(10,"contain"),(15,None)])
+def test_scoped_worker_queue_is_based_on_real_completed_windows(tmp_path,arrivals,strategy):
     from lab_thesis.observe import Target
     target = Target(tmp_path,"worker")
     for t in range(0,55,5):
         point = dict(sample(t),elapsed=t,accepted=arrivals*t//5,completed=t,oldest=t*(1-5/arrivals))
         target.observe(t,point,True)
-    assert bool(target.reserve)==eligible
+    assert (target.reserve or {}).get("strategy")==strategy
+    if strategy=="contain":
+        assert target.reserve["assisted_wait_s"]<90<target.reserve["passive_wait_s"]
+        assert target.reserve["assisted_depth"]>=target.reserve["depth"]
+        assert not target.reserve["authority"]
     target.observe(52,dict(point,elapsed=52),True)
     assert target.reserve is None
     target.observe(55,dict(sample(55),elapsed=55,oldest=0,accepted=110,completed=110),True)

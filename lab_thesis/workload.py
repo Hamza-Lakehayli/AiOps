@@ -28,6 +28,25 @@ def expected(job,count):
     return digest.hexdigest()
 
 
+def checkout(http,auth,job,start):
+    """One bounded retry with the identical order key; keep first-attempt errors visible."""
+    sent = time.monotonic()-start
+    codes = []
+    for attempt in range(2):
+        try:
+            response = http.post("/checkout",json=job.body(),headers=auth)
+            code = response.status_code
+            uid = response.json()["order_id"] if code==201 else None
+        except httpx.HTTPError:
+            code,uid = 0,None
+        codes.append(code)
+        if code not in (0,503,504) or attempt:
+            break
+        time.sleep(.1)
+    return dict(key=job.key,digest=job.digest(),sent=sent,at=time.monotonic()-start,
+                status=code,order_id=uid,attempt_status=codes)
+
+
 def client():
     """Runs in the observer, separated from the store and worker."""
     with httpx.Client(base_url="http://gateway:8000",trust_env=False,timeout=4) as http:
@@ -37,22 +56,12 @@ def client():
         config = json.loads(input())
         origin = config["origin"]
         start = time.monotonic()+origin-time.time()
-        def submit(job):
-            sent = time.monotonic()-start
-            try:
-                response = http.post("/checkout",json=job.body(),headers=auth)
-                code = response.status_code
-                uid = response.json()["order_id"] if code==201 else None
-            except httpx.HTTPError:
-                code,uid = 0,None
-            return dict(key=job.key,digest=job.digest(),sent=sent,at=time.monotonic()-start,
-                        status=code,order_id=uid)
         # A slow response must not shift the following scheduled offers.
         with ThreadPoolExecutor(8) as pool:
             pending = []
             for job in schedule(config["seed"],config["times"]):
                 time.sleep(max(0,start+job.at-time.monotonic()))
-                pending.append(pool.submit(submit,job))
+                pending.append(pool.submit(checkout,http,auth,job,start))
             for future in pending:
                 print(json.dumps(future.result()),flush=True)
         input()
@@ -82,13 +91,13 @@ def observer():
                 reports = db.execute("SELECT request_key,r.digest,r.preview,r.pages FROM reports r JOIN orders o ON o.id=r.id").fetchall()
                 print(json.dumps([list(r) for r in reports]),flush=True)
                 break
-            row = db.execute("""SELECT count(*),sum(status='completed'),min(CASE WHEN status='accepted' THEN accepted_at END),
-                              sum(status IN ('accepted','completed')) FROM orders""").fetchone()
+            row = db.execute("""SELECT count(*),sum(status='completed'),min(CASE WHEN status='accepted' THEN accepted_at END)
+                              FROM orders WHERE status IN ('accepted','completed')""").fetchone()
             latest = db.execute("""SELECT o.request_key,r.digest,r.preview,r.pages,c.at
                 FROM receipts c JOIN orders o ON o.id=c.order_id JOIN reports r ON r.id=o.id
                 WHERE c.stage='completed' ORDER BY c.seq DESC LIMIT 1""").fetchone()
         signal = json.loads(STORE.with_suffix(".json").read_text())
-        print(json.dumps(dict(signal,accepted=row[0],completed=row[1] or 0,accepted_orders=row[3] or 0,
+        print(json.dumps(dict(signal,accepted=row[0],completed=row[1] or 0,accepted_orders=row[0],queue_at=time.time(),
                               latest=list(latest) if latest else None,
                               oldest=0 if row[2] is None else time.time()-row[2])),flush=True)
 
@@ -140,7 +149,11 @@ def state(arm):
     if result["Running"]:
         return None
     logs = arm.compose("logs","--tail","24","worker")
+    category = next((name for text,name in (("database is locked","store_busy"),("Lost worker claim","claim_lost"),
+                    ("Incomplete worker receipt","claim_expired"),("IntegrityError","store_integrity"),
+                    ("[Errno 28]","capacity"),("MemoryError","allocation")) if text in logs),"unknown")
     return dict(exit_code=result["ExitCode"],oom=result["OOMKilled"],
+                error_category=category,
                 enospc="[Errno 28]" in logs and "renderer.py" in logs,
                 finished=datetime.fromisoformat(result["FinishedAt"]).timestamp())
 
@@ -181,7 +194,7 @@ def _measure(arms,seed,times,duration,callback,pool,clients,readers):
                 send(proc,"sample")
             for i,proc in enumerate(readers):
                 frame = json.loads(proc.stdout.readline())
-                frame.update(measured=frame["at"]-origin,elapsed=run.elapsed())
+                frame.update(measured=frame["at"]-origin,queue_at=frame["queue_at"]-origin,elapsed=run.elapsed())
                 frames[i].append(frame)
                 if callback:
                     callback(run,i,arms[i],t,frame,proc)
@@ -205,7 +218,8 @@ def _measure(arms,seed,times,duration,callback,pool,clients,readers):
             exit_state = state(arm)
             end = frames[i][-1]
             result = dict(run=run.uid,identity=arm.identity,final_identity=arm.identity,restart_count=0,
-                          operator_stop=False,observed_until=end["elapsed"],utc_origin=origin,
+                           operator_stop=False,observed_until=end["elapsed"],utc_origin=origin,
+                           retries=sum(len(r["attempt_status"])-1 for r in responses),
                           responses=responses,receipts=receipts,outputs=outputs,frames=frames[i],
                           exit_at=None,exit_code=None,oom=False,enospc=False,lost_progress=False)
             if exit_state:

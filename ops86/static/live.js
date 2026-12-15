@@ -21,7 +21,7 @@ const labels = {
   resolved:"Résolu",open:"En cours",info:"INFO",warn:"ATTENTION",cpu:"Processeur",ram:"Mémoire",disk:"Disque",
   incoming:"Entrant",outgoing:"Sortant",status:"Code HTTP",duration_ms:"Durée (ms)",cpu_ratio:"Ratio CPU",
   oldest_age_s:"Âge de tête (s)",db_used:"Connexions occupées",db_wait_ms:"Attente SQL (ms)",
-  queue_depth:"File",timeout:"Délai dépassé",error_rate:"Taux d’erreur",latency_p95:"Latence P95",
+  queue_depth:"Profondeur de file",timeout:"Délai dépassé",error_rate:"Taux d’erreur",latency_p95:"Latence P95",
   pool_pressure:"Pression sur les connexions",cpu_pressure:"Pression CPU",backlog:"File engorgée",
   db_limit:"Limite de connexions",db_wait:"Attente SQL",oldest_age:"Âge de tête",calls:"appelle",
   writes:"écrit dans",reads:"lit dans",consumes:"consomme",produces:"alimente",stored_in:"stockée dans",
@@ -754,9 +754,11 @@ function reserveView(items) {
   const box=group("pad",el("p","Projection à débits constants · simulation sans permission d’exécution."));
   for(const p of items) {
     box.append(group("trialBlock",el("strong",targetName(p)),
+      el("p",p.strategy==="contain"?"Limiter la croissance · vidage non garanti":"Résorber la file · estimation"),
       el("p",`${p.depth} tâches · âge ${number(p.age)} s · seuil ${number(p.deadline_s)} s · franchissement projeté dans ${number(p.eta)} s`),
       el("p",`Entrées ${number(p.arrivals)}/s · sorties ${number(p.throughput)}/s · capacité de réserve déclarée ${number(p.capacity)}/s`),
       el("p",`Après ${p.setup} s de préparation et ${p.worker_seconds} s de renfort : ${number(p.assisted_depth)} tâches estimées contre ${number(p.passive_depth)} sans renfort.`),
+      ...(p.strategy==="contain"?[el("p",`Délai de service projeté en fin de bail : ${number(p.assisted_wait_s)} s avec renfort, ${number(p.passive_wait_s)} s sans renfort.`)]:[]),
       el("p","Responsable : exploitant de la file. Vérifier les reçus, puis retirer le renfort en cas de dégradation ou à expiration.")));
   }
   return panel("Scénarios de capacité · observation",box);

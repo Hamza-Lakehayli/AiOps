@@ -63,6 +63,7 @@ def exercise(family,seed,folder,slot=None,*,publish=None,stop=None,home=None):
             def callback(run,i,arm,t,frame,proc):
                 # The live witness can inspect a receipt, the controller cannot.
                 telemetry = {k:v for k,v in frame.items() if k not in ("latest","accepted_orders")}
+                telemetry["accepted"] = frame["accepted_orders"]
                 if stop and stop.is_set():
                     control.stop()
                     raise InterruptedError("operator stop")
@@ -98,7 +99,8 @@ def exercise(family,seed,folder,slot=None,*,publish=None,stop=None,home=None):
                 "isolation" in str(exc) or "Trial command" in str(exc) or "services remain" in str(exc)):
             row["invalid"] = "isolation"
         if isinstance(exc,ValueError) and str(exc) in ("different offer or invalid elapsed time","invalid signature",
-                "missing receipts","invalid run or process continuity","unmatched receipt","cross-target action",
+                "missing acceptance receipt","report without completion receipt","invalid run or process continuity",
+                "unmatched receipt","cross-target action",
                 "incorrect output","duplicate or unordered receipt","missing completion or inconsistent liveness"):
             row["invalid"] = str(exc)
         if isinstance(exc,KeyboardInterrupt):

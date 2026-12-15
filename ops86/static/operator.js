@@ -25,7 +25,8 @@ function activity(items) {
       if(at!=null) events.push({kind,at,title,detail,href,item});
     };
     const event={ACQUISITION_TIMEOUT:"Délai d’acquisition dépassé",DB_ACQUIRE_TIMEOUT:"Délai d’acquisition dépassé",
-      timeout:item.evidenceKind==="probe"?"Délai HTTP dépassé":"Délai dépassé",error_rate:"Taux d’erreur glissant dépassé"};
+      timeout:item.evidenceKind==="probe"?"Délai HTTP dépassé":"Délai dépassé",error_rate:"Taux d’erreur glissant dépassé",
+      queue_depth:"Profondeur de file dépassée",oldest_age:"Âge de tête dépassé"};
     add("detection",item.opened,event[item.reason] || label(item.reason),item.reason);
     if(item.evidence_at) {
       const details=Object.entries(item.investigation.specialists || {}).filter(([,n])=>n)

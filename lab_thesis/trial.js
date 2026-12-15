@@ -7,7 +7,8 @@ const stages={starting:"Création des boutiques…",running:"En direct",stopping
   stopped:"Essai arrêté",invalid:"Essai non concluant",completed:"Essai terminé"};
 const events={watch:"Première projection",confirmed:"Risque confirmé",vanished:"Arrêt du travailleur constaté",
   stalled:"Progression interrompue",requested:"Intervention demandée",acknowledged:"Changement observé",
-  relief:"Pression réduite",restored:"Configuration initiale rétablie",queue:"Réserve envisageable",setup:"Préparation"};
+  relief:"Pression réduite",restored:"Configuration initiale rétablie",queue:"Réserve envisageable",setup:"Préparation",
+  incident:"Limite de file dépassée"};
 const outcomes={prevented:"Panne évitée sur cette paire",unproven:"Prévention non démontrée",failed:"Échec de la protection",
   inconclusive:"Aucune panne témoin démontrée",no_benefit:"Aucun gain attribuable",
   fewer_late:"Moins de retards avec renfort",control:"Contrôle terminé"};
@@ -36,7 +37,7 @@ function card(key,lane,active){
       `${active?"Dernier relevé":"Dernière mesure de l’essai"} : ${num(lane.elapsed)} s · ${lost?"signal périmé":"âge "+num(lane.age)+" s"}`,lost?"lost":""),
     el("h3","Commandes"),el("p",`${lane.accepted_orders} acceptées · ${lane.completed} terminées`,"counts"),
     el("p",lane.receipt?`Dernier reçu contrôlé : ${lane.receipt}`:"Aucun reçu de fin vérifié"),
-    el("p",`Âge de la plus ancienne : ${num(lane.oldest)} s`),el("h3","Ressources du travailleur"));
+    el("p",`${num(lane.accepted_orders-lane.completed)} en attente ou en cours · âge de tête : ${num(lane.oldest)} s`),el("h3","Ressources du travailleur"));
   for(const [field,title] of [["memory","Mémoire"],["scratch","Stockage temporaire"]]){
     const limit=lane[field+"_limit"],v=lane[field];
     const bar=el("progress","");
@@ -63,7 +64,8 @@ function render(trial){
   $("pair").replaceChildren(...Object.keys(names).map(k=>card(k,trial.lanes[k],live)));
   $("timeline").hidden=false;
   $("timeline").querySelector("ol").replaceChildren(...trial.events.map(e=>{
-    const field=e.field==="memory_pct"?" · mémoire":e.field==="scratch_pct"?" · stockage":"";
+    const field=e.field==="memory_pct"?" · mémoire":e.field==="scratch_pct"?" · stockage":
+      e.reason==="oldest_age"?" · âge":e.reason==="queue_depth"?" · profondeur":e.strategy==="contain"?" · limiter la croissance":"";
     const row=el("li",`${names[e.lane]} · ${events[e.kind] || e.kind}${field}${e.eta!=null?` · seuil projeté dans ${num(e.eta)} s`:""}`);
     row.prepend(el("time",`${num(e.at)} s`));return row;
   }));
@@ -75,7 +77,7 @@ function render(trial){
     if(r.score){
       for(const [key,name] of Object.entries(names)){
         const arm=r.score[key];
-        $("outcome").append(el("p",`${name} : ${arm.completed}/${arm.offered} terminées · ${arm.failed+arm.rejected} erreurs client · ${arm.late} retards · P95 ${num(arm.p95_ms)} ms`));
+        $("outcome").append(el("p",`${name} : ${arm.completed}/${arm.offered} terminées · ${arm.failed+arm.rejected} erreurs finales · ${arm.retries || 0} nouvelles tentatives · ${arm.late} retards · P95 ${num(arm.p95_ms)} ms`));
       }
       if(r.score.lead!=null) $("outcome").append(el("p",`Préavis avant l’arrêt témoin : ${num(r.score.lead)} s · délai d’intervention : ${num(r.score.latency)} s`));
       else if(!r.score.action) $("outcome").append(el("p","Aucune intervention déclenchée."));

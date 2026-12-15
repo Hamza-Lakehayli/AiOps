@@ -28,6 +28,7 @@ CHECKS = {
     "visibility":"Vérifier les mesures absentes et la fraîcheur de la collecte.",
 }
 REASONS = dict(pool_pressure="pression sur les connexions", backlog="file engorgée", cpu_pressure="pression CPU",
+               queue_depth="profondeur de file hors limite",oldest_age="âge de tête hors limite",
                timeout="délai dépassé", latency_p95="latence P95", error_rate="taux d’erreur")
 METRICS = dict(db_limit="connexions occupées", db_wait="attente SQL (ms)", queue_depth="profondeur de file",
                oldest_age="âge de tête (s)",cpu="ratio CPU",timeout="durée (ms)",latency_p95="P95 (ms)",

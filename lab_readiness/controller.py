@@ -24,7 +24,8 @@ class Controller:
         self.time = 0
         self.monitor = None
         if arm=="candidate":
-            self.monitor = Monitor(home,18790,lambda:EPOCH+self.time)
+            # FIFO-1 was registered against the original joint detector and drain-only policy.
+            self.monitor = Monitor(home,18790,lambda:EPOCH+self.time,legacy_fifo=True)
             self.monitor.register("render","Rendu",None,POLICY)
             self.app = self.monitor.apps["render"]
             self.app.learner.clock = self.app.learner.journal.clock = self.monitor.clock
