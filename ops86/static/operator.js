@@ -62,7 +62,7 @@ function activityList(events,withLinks=true) {
       when.prepend(el("small",eventDay.toLocaleDateString("fr-FR",{day:"numeric",month:"short"})));
     when.dateTime=new Date(e.at*1000).toISOString();
     when.title=instant(e.at);
-    const source=`${e.item.name} · ${e.item.service}`;
+    const source=[e.item.name,e.item.service,e.item.operation].filter(Boolean).join(" · ");
     const title=withLinks?link(e.title,e.href):el("strong",e.title);
     if(withLinks) title.setAttribute("aria-label",`${e.title} · ${source} · ${instant(e.at)}`);
     row.append(when,group("",title,el("small",source),el("p",e.detail)));
@@ -94,7 +94,7 @@ function overview(d) {
   }
   const needsSignal=d.apps.filter(a=>["stale","waiting","partial"].includes(appStatus(a)));
   for(const c of open.slice(0,3)) {
-    tasks.append(group("task",status("open"),link(`${c.name} · ${c.service}`,"incidents/"+c.app+"/"+c.id),
+      tasks.append(group("task",status("open"),link([c.name,c.service,c.operation].filter(Boolean).join(" · "),"incidents/"+c.app+"/"+c.id),
       el("p",c.investigation.finding || label(c.reason))));
   }
   if (!open.length && !decisions.length) {
@@ -182,7 +182,7 @@ function serviceMap(app) {
         if(source) parts.push(el("small",`${source.file} · ${source.locator}`),el("pre",source.statement));
       }
       for(const c of state.data.incidents.filter(c=>c.app===app.key && c.service===name && !c.resolved))
-        parts.push(btn("Consulter l’incident",()=>openCase(c.id)));
+        parts.push(btn(c.operation || "Consulter l’incident",()=>openCase(c.id)));
       if(service) parts.push(btn("Voir les logs",()=>{
         $("dialog").close();navigate("logs",app.key+"/"+name);
       },"primary"));

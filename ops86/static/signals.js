@@ -244,6 +244,8 @@ function incidentDetails(c) {
   const entry=caseDetail(c);
   const r=c.investigation,p=c.proposal,det=c.detection;
   const why=group("incidentBlock",el("h3","Comment et pourquoi ?"));
+  if(c.operation) why.append(pair("Opération concernée",c.operation),
+    el("p","Seuls les succès de cette opération peuvent confirmer son rétablissement."));
   const change=c.current_signal;
   if(change) {
     const value=v=>change.field==="status"?`HTTP ${v}`:measure(change.field,v);
@@ -355,8 +357,9 @@ function incidentTable(items,shop=false) {
     trigger.dataset.key=key;
     trigger.setAttribute("aria-controls",content.id);
     trigger.append(icon("right"),el("span",shop?c.name:label(c.reason)));
-    trigger.setAttribute("aria-label",`${shop?c.name:label(c.reason)} · ${c.service} · ${instant(c.opened)}`);
-    const component=shop?c.service:c.app==="host"?"Machine locale":`${c.name} · ${c.service}`;
+    const source=c.operation?`${c.service} · ${c.operation}`:c.service;
+    trigger.setAttribute("aria-label",`${shop?c.name:label(c.reason)} · ${source} · ${instant(c.opened)}`);
+    const component=shop?c.service:c.app==="host"?"Machine locale":`${c.name} · ${source}`;
     const stateLabel=shop?c.state:c.resolved?"resolved":"open";
     const durationText=stateLabel==="resolved" && !c.resolved?"—":elapsedTime((c.resolved || state.data.at)-c.opened);
     let control=trigger;

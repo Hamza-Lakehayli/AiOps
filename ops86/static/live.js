@@ -445,7 +445,8 @@ function logTable(logs,query="") {
       const b=btn("Ouvrir",()=>openLog(r));
       b.dataset.key=r.id;
       return [el("span",stamp(r.at),"mono"),el("span",r.level==="error"?"ERREUR":label(r.level),"level "+r.level),
-        appName(r.app),r.service,highlight(r.message,query),duration(r.fields?.duration_ms),b];
+         appName(r.app),"operation" in r?`${r.service} · ${r.operation || "Non attribuée"}`:r.service,
+         highlight(r.message,query),duration(r.fields?.duration_ms),b];
     }));
 }
 function openLog(r) {
@@ -714,7 +715,7 @@ async function openApp(key) {
   } catch(err) { if (token===state.modal) $("dialogError").textContent=errorText(err); }
 }
 const forecastMeasure=(f,v)=>v==null?"—":f.app==="host"?percent(v):measure(f.field,v);
-const targetName=item=>`${appName(item.app)} · ${item.service==="machine"?label(item.field):item.service}`;
+const targetName=item=>[appName(item.app),item.service==="machine"?label(item.field):item.service,item.operation].filter(Boolean).join(" · ");
 function forecastHistory(items) {
   if (!items.length) return empty("Les prévisions terminées apparaîtront ici avec leur motif de clôture.");
   return group("",...items.map(f=>{
@@ -1153,7 +1154,7 @@ function selectionView(agent,all) {
   if(agent.dataset.scope!==key) {
     agent.dataset.scope=key;
     scope.replaceChildren(...items.map((c,i)=>{
-      const text=`${"ABCDE"[i]} · ${c.service} · ${instant(c.opened)}`;
+      const text=["ABCDE"[i],c.service,c.operation,instant(c.opened)].filter(Boolean).join(" · ");
       const b=btn(text+" ×",()=>changeSelection(c.id),"caseChip");
       b.setAttribute("aria-label","Retirer "+text);
       return b;
@@ -1429,7 +1430,7 @@ function drawView() {
     const q=$("search").value.toLowerCase();
     const seconds=Number($("logTime").value);
     const filtered=d.logs.filter(r=>(!seconds || d.at-r.at<=seconds) && (!state.selected || state.selected===r.app) && (!$("level").value || $("level").value===r.level)
-      && `${r.service} ${r.message} ${r.trace || ""} ${appName(r.app)}`.toLowerCase().includes(q));
+      && `${r.service} ${r.operation || ""} ${r.message} ${r.trace || ""} ${appName(r.app)}`.toLowerCase().includes(q));
     const list=panel(`Événements · ${filtered.length}`,pager(filtered,items=>logTable(items,q),innerWidth<=860?10:25));
     replace(out,list);
   } else if (page==="predictions") {

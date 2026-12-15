@@ -2,7 +2,7 @@ name: Console contracts
 on:
   pull_request:
   push:
-    branches: [main, production-vision, plan/v92-platform, plan/v93-storage, plan/v931-onboarding]
+    branches: [main, production-vision, plan/v92-platform, plan/v93-storage, plan/v931-onboarding, plan/v932-operations]
   workflow_dispatch:
 
 permissions:
@@ -47,4 +47,4 @@ jobs:
           node --check ops86/static/operator.js
           node --check ops86/static/signals.js
       - name: Test offline console
-        run: python -m pytest -q tests/v931 tests/v93 tests/v92 tests/v91 tests/v9 tests/v88 tests/v87 tests/v86/test_live.py -rs
+        run: python -m pytest -q tests/v932 tests/v931 tests/v93 tests/v92 tests/v91 tests/v9 tests/v88 tests/v87 tests/v86/test_live.py -rs
