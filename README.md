@@ -6,6 +6,8 @@ With Python 3.13 and the root `requirements.txt` installed, run **`python -m ops
 
 [Live console guide](docs/live-monitoring.md) · [V9.1 operator workflows](docs/v91-operator.md) · [Investigation screenshot](docs/evidence/v91-investigation.png)
 
+**[V9.1.4 · Prevention reliability](docs/v914-reliability.md).** Three new paired queue trials completed all 630 purchases per arm: 133 late without reinforcement, zero late with a leased consumer. Both storage trials passed; the healthy control required no intervention. This limited lab check is separate from the original 60 pairs. [Live demonstration](docs/thesis-demo.md) · [Aggregate evidence](docs/evidence/v914-reliability.json).
+
 **[Operator readiness](docs/operator-readiness-results.md)** · [Roadmap](docs/ROADMAP.md). Start offline with `python -m ops86.server` or use `python -m ops86.server --advisor nvidia` for assisted investigation. In **Incidents**, check up to five cases and ask « Ces incidents sont-ils liés ? ». Expansion and selection are independent. The latest paired FIFO qualification is **hold**; operational decisions never execute changes.
 
 For optional NVIDIA inference, put `NVIDIA_API_KEY=` followed by your key in the Git-ignored `.env` beside `requirements.txt`. A non-empty process variable takes priority. Run `python -m ops8.nvidia check` for a local check or `python -m ops8.nvidia probe` to test connectivity. [Windows setup](docs/v8-investigation.md).

@@ -4,7 +4,7 @@
 
 **Operator entry point:** [Live console on port 8790](live-monitoring.md). Run `python -m ops86.server` for local host and application monitoring. Connect a loopback HTTP route or supply documentation and a current stream. The optional `--shop` bridge exposes authenticated V7 observations and investigations. See the [operator guide](v91-operator.md).
 
-**Current: [V9.1.4 prevention reliability](plans/v914-prevention-reliability.md).** Reconcile incomplete orders, detect separate queue limits, evaluate temporary capacity and reduce repeated warnings on fresh workloads. The [original campaign](operator-readiness-results.md) remains on hold.
+**Current: [V9.1.4 prevention reliability](v914-reliability.md).** The fresh six-pair laboratory check passed. The [original campaign](operator-readiness-results.md) remains on hold. Production interventions are disabled.
 
 **Next: [V9.2–V10 platform plan](plans/v92-platform.md).** Start basic GitHub Actions checks. First get internal application metrics, logs and linked spans into the console; then prove that optional Kafka delivery preserves the same decisions under load and after outages. Keep the lightweight installation usable throughout.
 
@@ -79,6 +79,7 @@ Test this workflow on matched injected faults and benign controls with hidden la
 | **V9.1.1 · impact questions** | Distinguish failed probes, possible user impact and the customer evidence needed for confirmation. | [Plan](plans/v911-impact.md) · [Operator guide](v91-operator.md). |
 | **V9.1.2 · incidents and model comparisons** | Follow an incident through recovery in one expandable row and compare forecasts by source, horizon and unit. | [Plan](plans/v912-incident-predictions.md) · [Operator guide](v91-operator.md). |
 | **V9.1.3 · explanation provenance** | Distinguish observed measurements, documented procedures, local policies and generated advice in each incident. | [Plan](plans/v913-guidance.md) · [Operator guide](v91-operator.md). |
+| **V9.1.4 · prevention reliability** | Detect sustained violations of either queue limit, assess temporary capacity, reconcile completions and group repeated warnings. | [Plan](plans/v914-prevention-reliability.md) · [Follow-up](plans/v914-warning-followup.md) · [Results](v914-reliability.md). |
 | **V9.2 · unified telemetry and streaming** | Connect OpenTelemetry Collector, Prometheus, logs and approved infrastructure sources through one contract. Direct by default; Kafka optional. | Planned. [Delivery tasks](plans/v92-platform.md#tasks): CI first, transport parity, scoped retries, historical replay isolation, independent consumers and load/outage tests. |
 | **V9.3 · storage and replay** | Retain and retrieve scoped incident history beyond the live window. Keep SQLite locally; evaluate PostgreSQL, Loki and Tempo or Jaeger for larger installations. | Planned. Rebuild the same case as of its original cutoff, test restore and deletion, measure cost and prove no cross-scope access or live side effects. |
 | **V9.4 · automated MLOps** | Extend existing MLflow tracking to V7–V9. Schedule offline evaluation with Prefect and validate batch datasets with Pandera where justified. | Planned. Reproduce a sealed comparison, reject corrupt input and demonstrate that scheduler or tracker failure cannot stop detection or promote a model. |

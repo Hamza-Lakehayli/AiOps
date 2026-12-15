@@ -24,6 +24,24 @@ Omettre `--shop` sans profil V7 et `--advisor nvidia` pour les analyses automati
 
 ## Explorer sans perdre le contexte
 
+### V9.1.4 · Files et avertissements répétés
+
+Deux dépassements consécutifs de **la même limite** de profondeur ou d’âge
+peuvent ouvrir un incident. Le dossier distingue le symptôme mesuré de
+l’hypothèse d’engorgement conjoint. Lire **Signal actuel** si l’autre limite
+est franchie plus tard. Un relevé partiel ne suffit pas à confirmer le retour.
+
+Dans **Prévention**, une estimation de réserve distingue la réduction de
+la file de la limitation de sa croissance. Le délai de service calculé à
+débits constants n’est pas l’âge de tête observé. Une approbation sur 8790
+reste sans exécution. Les [essais V9.1.4](v914-reliability.md) utilisent une
+boutique jetable isolée.
+
+Dans **Prévisions**, « Répétition filtrée » indique qu’un signal proche
+du précédent a été regroupé après son retrait. Le premier signal reste
+dans l’historique. La surveillance continue : dix secondes de risque
+imminent soutenu peuvent produire une nouvelle proposition.
+
 ### V9.1.3 · Origine des explications
 
 Dans [Incidents](http://127.0.0.1:8790/#incidents), déplier une ligne puis ouvrir **Preuves et chronologie**. Les étiquettes indiquent comment lire chaque passage :

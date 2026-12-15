@@ -1,7 +1,9 @@
 # Soutenance · essai en direct
 
-**Verdict de campagne : `hold`.** Les deux mécanismes ont des succès mesurés
-en laboratoire, mais l’expérience sur la file n’a pas établi de bénéfice.
+**Verdict de la campagne initiale : `hold`.** Les deux mécanismes ont des
+succès mesurés en laboratoire, mais l’expérience initiale sur la file n’a
+pas établi de bénéfice. Les [six nouvelles paires V9.1.4](v914-reliability.md)
+qualifient séparément la révision du laboratoire.
 [Bilan chiffré](operator-readiness-results.md) · [Protocole](thesis-live-protocol.md)
 · [Transfert indépendant](thesis-transfer.md) · [BGL historique](bgl-continuous.md)
 
