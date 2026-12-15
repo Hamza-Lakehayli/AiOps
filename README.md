@@ -6,6 +6,8 @@
 
 ## Start here — live monitoring
 
+**[V9.4 · Offline evaluation](docs/v94-mlops.md)** — `python -m lab94 verify` reproduces 27 historical scorecards. Tracking and scheduling run independently from the console.
+
 **[V9.3.3 · Coverage and isolated simulation](docs/v933-coverage.md)** — select **Applications → Couverture** to inspect missing evidence and test a declared operation without calling it.
 
 With Python 3.13 and the root `requirements.txt` installed, run **`python -m ops86.server`** and open **[http://127.0.0.1:8790/](http://127.0.0.1:8790/)**. The first screen shows actual CPU, memory, disk, network and local probe metrics. Use **Ajouter une application** to monitor a running HTTP server or upload documentation and connect logs. For authenticated V7 shop integration start with `--shop`.
