@@ -7,8 +7,14 @@
 Windows, Python 3.13.0, Node 25.1.0, Chrome local. Les essais ont utilisé
 des dossiers temporaires. [Référence](operator-readiness-baseline.md) :
 407 réussites, huit tests d’intégration ignorés. Le moteur Linux de Docker
-est inaccessible sur cette machine ; le test du broker Kafka échoue. Les
-essais réels Kafka/MinIO/Spark ne sont pas qualifiés.
+était inaccessible au premier contrôle. Après démarrage, les cinq tests
+Kafka optionnels ont réussi séparément (`LOGML_DEMO_REAL_KAFKA=1`, 478,66 s).
+Les trois essais MinIO/Spark restent non vérifiés.
+
+Le 15 décembre, le [rejeu historique complet](bgl-continuous.md) sur Kafka
+a rapproché 482 331 événements uniques et 379 243 décisions après pause
+et interruption du consommateur. La règle anticipe 23/78 épisodes avec
+préavis évaluable et 23/1 592 au total. Aucun crédit de prévention.
 
 `python -m pytest -q tests -rs --tb=short` : **452 réussites, 8 tests
 ignorés** (5 Kafka, 3 lakehouse) en 103,18 s. Les scripts de la console

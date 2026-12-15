@@ -48,8 +48,28 @@ dans les six dernières secondes. Empreinte chaînée des identifiants ordonnés
 `9ae67e6222f0cc9971b6af6ca00bad66b9430aebc8c4c57a99533a7cf9dbcb9d`.
 Durée 50,338 s, première décision à 12,846 s, 9 581,9 événements/s en
 moyenne, pic échantillonné du processus 190,3 Mio (hors rapprochement final).
-Le broker local étant inaccessible, transport, reprise et retard Kafka restent
-**non vérifiés**. Aucun accès à la base opérationnelle par le vérificateur.
+Cette mesure hors réseau exclut le transport. Aucun accès à la base
+opérationnelle par le vérificateur.
+
+## Transport Kafka · 15 décembre 2026
+
+Le premier essai a dépassé le délai de deux heures. Sous Windows, 500
+attentes individuelles prenaient 7,485 s au lieu d’une seconde. Après
+correction de la cadence monotone et de la fermeture du lecteur SQLite
+sur le thread consommateur, la sonde a confirmé `KAFKA_ROUNDTRIP_OK`.
+
+`python -m lab_readiness.bgl_verify --full --interrupt` a ensuite terminé
+en **1 885,764 s** (31 min 25,764 s), avec un plafond de 500 événements/s,
+un débit moyen de 255,8 événements/s et une première décision à 33,134 s.
+Pic échantillonné du processus Python : 205,1 Mio. Écart maximal échantillonné
+entre lignes acquittées et traitées : 2 047. Ce compteur n’est pas un délai.
+Pause dans la pointe, interruption volontaire du consommateur après reprise,
+puis restauration du dernier point validé : mêmes 482 331 identifiants dans
+le même ordre, même empreinte, mêmes 61 841 ticks et mêmes résultats par
+emplacement qu’en lecture directe. Les trois segments ont partagé le même
+identifiant logique. Les volumes du broker de vérification ont été retirés.
+
+## Qualité historique · commune aux deux essais
 
 Sur 24 150 lignes de 3 444 emplacements de la cohorte : 379 243 décisions,
 avec égalité par emplacement de l’horodatage, de l’effectif et du score de
