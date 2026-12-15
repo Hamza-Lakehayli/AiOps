@@ -124,7 +124,7 @@
       </div>
       <section id="view" hidden></section>
       <div id="loading" role="status">Lecture des mesures…</div>
-      <footer>AiOps · Observation locale <span>V9.1.4</span></footer>
+      <footer>AiOps · Observation locale <span>V9.3.1</span></footer>
     </main>
   </div>
   <dialog id="dialog" aria-labelledby="dialogTitle">
@@ -135,7 +135,7 @@
     <form id="newApp" autocomplete="off">
       <label>Nom de l’application<input name="name" autocomplete="off" required maxlength="64" placeholder="Mon API"></label>
       <label>Identifiant local<input name="key" required maxlength="40" pattern="[a-z][a-z0-9_\-]{0,39}" placeholder="mon-api"></label>
-      <label>Mode de collecte<select name="type"><option value="http">Sonde HTTP locale</option><option value="docs">Documentation + JSON / OpenTelemetry</option></select></label>
+      <label>Sources<select name="type"><option value="http">Sonde HTTP locale</option><option value="docs">Documentation + JSON / OpenTelemetry</option><option value="combined">Documentation + télémétrie + sonde locale</option></select></label>
       <fieldset id="httpFields">
         <label>URL de santé<input name="url" type="url" required autocomplete="off" placeholder="http://127.0.0.1:8000/health"></label>
         <label>Délai maximal en ms<input name="threshold" type="number" min="10" max="60000" value="500" required></label>
@@ -145,10 +145,21 @@
         <label>Périmètre<input name="namespace" required autocomplete="off" placeholder="organisation/environnement/parcours/application"></label>
         <label class="discovery"><input type="checkbox" name="discover" checked> Déduire les règles du texte et de la configuration</label>
         <label>Documents locaux<input name="files" type="file" multiple required accept=".md,.txt,.docx,.pdf,.json,.yaml,.yml"></label>
-        <p>Exemple : « The catalog API runs version v14.1. The request timeout is 300 milliseconds. » Relisez les extraits et les seuils avant connexion.</p>
+        <p id="fileHint">Importez un guide, un manifeste ou une spécification OpenAPI. Aucune adresse importée ne sera appelée.</p>
+        <details id="binding">
+          <summary>OpenAPI · associer un service et sa version</summary>
+          <p>La version du document ne prouve pas la version déployée. Vérifiez les valeurs sur l’application.</p>
+          <label>Service de télémétrie<input name="service" maxlength="64" placeholder="orders"></label>
+          <label>Version déployée<input name="release" maxlength="63" placeholder="v1.4.7"></label>
+          <label>Version de l’API (facultatif)<input name="api_version" maxlength="64" placeholder="v1"></label>
+          <label>Délai du service en ms (si absent du guide)<input name="timeout_ms" type="number" min="1" max="3600000"></label>
+        </details>
       </fieldset>
       <div id="preview" aria-live="polite"></div>
-      <button class="primary" id="submitApp">Vérifier les règles</button>
+      <div class="actions">
+        <button class="primary" id="submitApp">Vérifier les règles</button>
+        <button type="button" id="saveDraft" hidden>Enregistrer le brouillon</button>
+      </div>
     </form>
   </template>
 </body>

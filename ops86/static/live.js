@@ -427,6 +427,7 @@ function appsTable(apps) {
       title.dataset.key=a.key;
       const text=el("span",a.name);
       text.append(el("small",a.url || a.namespace));
+      if(a.health) text.append(el("small",`Sonde locale : ${label(a.health.state)} · ${stamp(a.health.at)}`));
       title.append(glyph(a.url?"pulse":"box"),text);
       const errors=el("span",a.url?`Échecs sonde : ${ratio(a.probe_failures,a.probe_count)}`:`5xx : ${ratio(a.server_errors,a.responses)}`);
       if(a.url) errors.append(el("small",`HTTP 5xx : ${ratio(a.server_errors,a.responses)} · Transport : ${a.transports}`));
@@ -466,6 +467,19 @@ function openLog(r) {
 function contractView(p) {
   const items = [pair("Périmètre",p.namespace),pair("Composants",Object.keys(p.nodes).length),
     pair("Contrôles",p.checks.length),pair("Codes documentés",p.signatures.length)];
+  if (p.api_document) {
+    const spec=p.api_document;
+    items.push(pair("Document OpenAPI",`${spec.title} · ${spec.document_version}`),
+      pair("Version de l’API",spec.api_version || "Non précisée"),
+      pair("Service déployé",spec.release?`${spec.service} · ${spec.release}`:"Association à compléter"));
+    if(!spec.service) {
+      const list=el("details");
+      list.append(el("summary",`Opérations à associer · ${spec.operations.length}`));
+      for(const op of spec.operations) list.append(el("p",op));
+      items.push(list);
+    }
+  }
+  if(p.health_probe) items.push(pair("Sonde indépendante",`${p.health_probe.url} · ${p.health_probe.threshold} ms`));
   if(p.transformations?.length) {
     const d=el("details");
     d.append(el("summary",`Interprétations à vérifier · ${p.transformations.length}`));
@@ -505,6 +519,8 @@ function contractView(p) {
     d.append(el("summary",`${p.gaps.length} point(s) à vérifier`));
     const explanations={unknown_dependency:"Dépendance non déclarée",undocumented_version:"Version manquante",
       no_documented_checks:"Aucun contrôle",unparsed:"Passage non interprété",missing_service:"Service non identifié",
+      mapping_required:"Associez le service OpenAPI et sa version déployée.",
+      probe_only_coverage:"Seule la disponibilité de la sonde est contrôlée.",
       invalid_unit_or_value:"Valeur ou unité non reconnue",no_runnable_checks:"Aucun contrôle utilisable",
       pool_needs_occupancy_and_wait:"Occupation et attente nécessaires"};
     for (const g of p.gaps) {
@@ -556,10 +572,11 @@ function telemetryFields(p,key) {
     el("pre",`${location.origin}/api/apps/${key}`));
   return items;
 }
-function register() {
-  modal("Ajouter une application",$("register").content.cloneNode(true));
+function register(draft=null) {
+  modal(draft?"Reprendre le brouillon":"Ajouter une application",$("register").content.cloneNode(true));
   const form=$("newApp"),fields=form.elements,submit=$("submitApp");
-  let reviewed=null, revision=0;
+  const save=$("saveDraft");
+  let reviewed=null, revision=0,ready=false;
   fields.name.oninput=()=>{
     if (fields.key.dataset.manual) return;
     fields.key.value=fields.name.value.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()
@@ -567,21 +584,46 @@ function register() {
   };
   fields.key.oninput=()=>fields.key.dataset.manual="yes";
   fields.type.onchange=()=>{
-    const docs=fields.type.value==="docs";
-    $("httpFields").hidden=$("httpFields").disabled=docs;
+    const docs=fields.type.value!=="http";
+    $("httpFields").hidden=$("httpFields").disabled=fields.type.value==="docs";
     $("docFields").hidden=$("docFields").disabled=!docs;
     if(docs && !fields.namespace.value && fields.key.value) fields.namespace.value=`local/live/service/${fields.key.value}`;
   };
   form.oninput=()=>{
     revision++;
     reviewed=null;
+    save.hidden=true;
+    ready=false;
     $("preview").replaceChildren();
     submit.textContent="Vérifier les règles";
   };
+  if(draft) {
+    fields.type.value=draft.url?"combined":"docs";
+    fields.type.options[0].disabled=true;
+    for(const key of ["name","key","namespace","url","threshold","service","release","api_version","timeout_ms"])
+      fields[key].value=draft[key]??"";
+    fields.key.readOnly=true;
+    fields.key.dataset.manual="yes";
+    fields.discover.checked=draft.discover;
+    fields.files.required=false;
+    $("fileHint").textContent="Sans nouvel import, les éléments extraits sont conservés. Sélectionner des fichiers remplace tous les documents.";
+    $("binding").open=!!draft.service;
+    fields.type.onchange();
+  }
+  save.onclick=()=>guarded(save,async token=>{
+    if(!reviewed) return;
+    submit.disabled=true;
+    try {
+      await api("drafts",reviewed);
+      if(state.modal!==token) return;
+      $("dialog").close();navigate("apps");await refresh();
+    } finally {submit.disabled=false;}
+  });
   form.onsubmit=e=>{
     e.preventDefault();
     guarded(submit,async token=>{
-      if (reviewed) {
+      if (reviewed && ready) {
+        save.hidden=true;
         const config=await api("apps",reviewed);
         if (state.modal!==token) return;
         $("dialog").close();
@@ -592,10 +634,15 @@ function register() {
         return;
       }
       const startRevision=revision,data={name:fields.name.value,key:fields.key.value};
-      if (fields.type.value==="http") {
+      if(draft) data.revision=draft.revision;
+      if (fields.type.value!=="docs") {
         data.url=fields.url.value;
         data.threshold=Number(fields.threshold.value);
-      } else {
+      }
+      if (fields.type.value!=="http") {
+        for(const key of ["service","release","api_version"])
+          if(fields[key].value.trim()) data[key]=fields[key].value.trim();
+        if(fields.timeout_ms.value) data.timeout_ms=Number(fields.timeout_ms.value);
         data.namespace=fields.namespace.value;
         data.discover=fields.discover.checked;
         data.documents={};
@@ -609,10 +656,16 @@ function register() {
       const policy=await api("preview",data);
       if (token!==state.modal || startRevision!==revision) return;
       $("preview").replaceChildren(el("h3","Contrat généré"),...contractView(policy),el("h3","Services reconnus"),...appMap(policy));
-      if (policy.gaps.some(g=>g.reason==="no_runnable_checks")) throw new Error("Ajoutez un service versionné et une limite ou un code d’erreur.");
-      if (data.documents) $("preview").append(...telemetryFields(policy,data.key));
+      ready=!policy.gaps.some(g=>g.reason==="no_runnable_checks");
+      save.hidden=!data.documents;
+      if (!ready) {
+        if(policy.api_document) $("binding").open=true;
+        $("preview").append(el("p",policy.api_document?
+          "Complétez la correspondance OpenAPI et ajoutez un délai ou une sonde. Vous pouvez aussi enregistrer un brouillon sans collecte.":
+          "Ajoutez un service versionné et une limite ou un code d’erreur. Le brouillon reste hors supervision.","notice"));
+      } else if (data.documents) $("preview").append(...telemetryFields(policy,data.key));
       reviewed=data;
-      submit.textContent="Démarrer la surveillance";
+      submit.textContent=ready?"Démarrer la surveillance":"Vérifier à nouveau";
       submit.scrollIntoView({block:"nearest"});
     });
   };
@@ -622,10 +675,17 @@ async function openApp(key) {
   try {
     const data=await api(`apps/${key}`);
     if (token!==state.modal) return;
-    const children=[pair("Source",data.url || "Flux JSON local")];
+    const children=[pair("Source",data.url || (data.policy.health_probe?
+      "Télémétrie et sonde locale":"Télémétrie applicative"))];
     if (!data.url) {
       const p=data.policy;
-      const service=Object.keys(p.required).find(k=>p.nodes[k].version && p.required[k].length);
+      const service=Object.keys(p.required).find(k=>p.nodes[k].version && p.required[k].length)
+        || Object.keys(p.required).find(k=>p.nodes[k].version);
+      if(p.health_probe) {
+        const health=state.data.apps.find(a=>a.key===key)?.health;
+        children.push(pair("Dernière sonde",health?.at?`${label(health.state)} · ${health.error || "HTTP "+health.status} · ${duration(health.duration_ms)} · ${stamp(health.at)}`:"En attente"),
+          el("p","La sonde est indépendante du trafic et ne clôt pas les incidents applicatifs."));
+      }
       const sample={namespace:p.namespace,service,version:p.nodes[service].version,id:"id-unique",at:"ISO-8601 UTC"};
       children.push(el("h3","Connecter les mesures"),el("p","Ajouter une ligne JSON par événement dans ce fichier local :"),
         el("pre","artifacts/live/"+data.inbox),el("p",`Ou POST /api/apps/${key}/events · en-têtes X-AiOps: live et Content-Type: application/json.`),
@@ -1350,9 +1410,21 @@ function drawView() {
         panel("Processus par mémoire résidente",rows("Processus",["Processus","PID","Mémoire"],
           d.processes.map(p=>[p.name,p.pid,bytes(p.ram)])))));
   } else if (page==="apps") {
+    const drafts=(d.drafts||[]).map(item=>{
+      const discard=btn("Supprimer",()=>{
+        const confirm=btn("Confirmer",()=>guarded(confirm,async()=>{
+          await api(`drafts/${item.key}?revision=${item.revision}`,null,"DELETE");
+          $("dialog").close();await refresh();
+        }),"danger");
+        modal("Supprimer le brouillon ?",el("p",item.name),confirm);
+      });
+      return group("reportRow",el("strong",item.name),el("p",item.namespace),
+        group("actions",btn("Reprendre",()=>register(item)),discard));
+    });
     replace(out,panel("Applications · "+d.apps.length,appsTable(d.apps)),
-      panel("Connecter une source",group("pad",el("p","Utilisez une sonde HTTP pour tester la disponibilité d’un serveur local. Pour suivre ses journaux et ses mesures internes, importez la documentation puis connectez le flux JSON dans sa fiche."),
-        group("actions",btn("Ajouter une application",register),link("Voir la carte","map")))));
+      ...(drafts.length?[panel("Brouillons · aucune collecte",...drafts)]:[]),
+      panel("Connecter une source",group("pad",el("p","Associez les documents et les mesures internes à une sonde de disponibilité locale, ou activez chaque source séparément."),
+        group("actions",btn("Ajouter une application",()=>register()),link("Voir la carte","map")))));
   } else if (page==="logs") {
     const q=$("search").value.toLowerCase();
     const seconds=Number($("logTime").value);
@@ -1516,7 +1588,7 @@ $("appFilter").onchange=e=>navigate(state.page,e.target.value);
 $("search").oninput=$("level").onchange=$("logTime").onchange=()=>{state.pageIndex=0;if(state.data) drawView();};
 $("outcome").onchange=$("incidentStatus").onchange=$("activityType").onchange=()=>{state.pageIndex=0;if(state.data) drawView();};
 $("period").onchange=()=>{if(state.data) drawView();};
-$("add").onclick=register;
+$("add").onclick=()=>register();
 $("closeDialog").onclick=()=>$("dialog").close();
 $("dialog").onclose=()=>{state.modal++;$("body").replaceChildren();};
 $("menuButton").onclick=()=>menu(true);
