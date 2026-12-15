@@ -1,0 +1,145 @@
+{
+  "report": {
+    "authority": false,
+    "decision": "review_only",
+    "full_refused": true,
+    "load": [
+      {
+        "archived": true,
+        "audit": {
+          "different": 0,
+          "duplicate_decisions": 0,
+          "extra": 0,
+          "incident_parity": true,
+          "lost": 0,
+          "unauthorized": 0
+        },
+        "controls": [
+          [
+            "duplicate",
+            "id_conflict",
+            "version",
+            "clock"
+          ],
+          [
+            "duplicate",
+            "id_conflict",
+            "version",
+            "clock"
+          ]
+        ],
+        "cpu_s": 1.531,
+        "drained": true,
+        "elapsed_s": 10.101,
+        "incidents": 2,
+        "input_digest": "69bac30a2850d982e9dd9751b98ed030ca11e9ccc779bd9f1fe22af60752d880",
+        "max_age_s": 4.008,
+        "max_pending": 21,
+        "modes": {
+          "direct": {
+            "p50_ms": 1.242,
+            "p95_ms": 10.613,
+            "processed": 50,
+            "rate": 5.0
+          },
+          "kafka": {
+            "p50_ms": 254.882,
+            "p95_ms": 4007.403,
+            "processed": 50,
+            "rate": 5.0
+          }
+        },
+        "peak_sampled_mib": 47.57,
+        "samples": [
+          {
+            "direct": 25,
+            "kafka": 25
+          },
+          {
+            "direct": 25,
+            "kafka": 25
+          }
+        ],
+        "slow_task_overlap": true,
+        "submitted": 50,
+        "target": 5
+      },
+      {
+        "archived": true,
+        "audit": {
+          "different": 0,
+          "duplicate_decisions": 0,
+          "extra": 0,
+          "incident_parity": true,
+          "lost": 0,
+          "unauthorized": 0
+        },
+        "controls": [
+          [
+            "duplicate",
+            "id_conflict",
+            "version",
+            "clock"
+          ],
+          [
+            "duplicate",
+            "id_conflict",
+            "version",
+            "clock"
+          ]
+        ],
+        "cpu_s": 4.422,
+        "drained": true,
+        "elapsed_s": 10.252,
+        "incidents": 17,
+        "input_digest": "a123dfd7e89ea6932fe66d0d8516f816375260ddc53419f91b47081ed508b46e",
+        "max_age_s": 0.357,
+        "max_pending": 8,
+        "modes": {
+          "direct": {
+            "p50_ms": 1.34,
+            "p95_ms": 11.093,
+            "processed": 200,
+            "rate": 20.0
+          },
+          "kafka": {
+            "p50_ms": 232.368,
+            "p95_ms": 444.147,
+            "processed": 200,
+            "rate": 19.554
+          }
+        },
+        "peak_sampled_mib": 49.12,
+        "samples": [
+          {
+            "direct": 100,
+            "kafka": 100
+          },
+          {
+            "direct": 100,
+            "kafka": 100
+          }
+        ],
+        "slow_task_overlap": null,
+        "submitted": 200,
+        "target": 20
+      }
+    ],
+    "outage": {
+      "acknowledged": 12,
+      "archived": true,
+      "drained": true,
+      "fresh": 4,
+      "fresh_incidents": 1,
+      "isolated": true,
+      "oldest_s": 59.164,
+      "pending": 12,
+      "quarantined": 12,
+      "recovery_s": 0.672,
+      "replayed": 12,
+      "resumed": true,
+      "seconds": 60.007
+    }
+  },
+  "seal": "b37c776fa9d3599430ec8e09f1d86a0f6a437378acfbc881667b64f0c9328e69"
+}
