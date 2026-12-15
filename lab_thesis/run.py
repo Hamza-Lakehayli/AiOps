@@ -61,6 +61,8 @@ def exercise(family,seed,folder,slot=None,*,publish=None,stop=None,home=None):
             row["slot"] = protected
             control = Protection(home or Path(tmp),arms,protected,enabled=family!="unavailable")
             def callback(run,i,arm,t,frame,proc):
+                # The live witness can inspect a receipt, the controller cannot.
+                telemetry = {k:v for k,v in frame.items() if k not in ("latest","accepted_orders")}
                 if stop and stop.is_set():
                     control.stop()
                     raise InterruptedError("operator stop")
@@ -71,7 +73,7 @@ def exercise(family,seed,folder,slot=None,*,publish=None,stop=None,home=None):
                     control.targets[i].watch.invalidate()
                     control.targets[i].reserve = None
                 else:
-                    control(run,i,arm,t,frame,proc)
+                    control(run,i,arm,t,telemetry,proc)
                 if publish:
                     publish(run,i,arm.identity,protected,frame,control)
             run,records = measure(arms,seed,times,duration,callback)

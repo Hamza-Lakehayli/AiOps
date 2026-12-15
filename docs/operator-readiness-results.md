@@ -65,3 +65,90 @@ aucun appel externe.
 
 Les décisions sur 8790 sont enregistrées sans exécution. Un retour à la
 normale n’établit pas qu’une intervention en soit la cause.
+
+## Essais en direct · 15 décembre 2026 · décision `hold`
+
+[Protocole préenregistré](thesis-live-protocol.md) · [Démonstration](thesis-demo.md)
+· [Transfert de détection](thesis-transfer.md) · [Rejeu historique](bgl-continuous.md)
+
+`python -m lab_thesis.run --campaign` : 60 tentatives, 60 dossiers témoins
+et 60 résultats locaux. Identifiant `campaign-b5c67099ebfd482c9d57cce7ac6f06b0`,
+SHA-256 de `summary.json` :
+`902bae0d4b53513c4cc2ad3df9e97ff70e3129874fd50ce5778dad564a46e87a`.
+Le dossier `artifacts/demo/thesis/` est local, non publié. Les décisions
+reposent sur les identités des processus, les sorties observées, les mesures
+de limite, les requêtes réelles, les reçus vérifiés et les empreintes des
+rapports. Ce sont des boutiques expérimentales avec un moteur de rendu
+ajouté à la boutique de référence, pas des incidents de clients.
+
+| Famille | Les deux sortent | Témoin seul | Protégé seul | Aucun | Invalides | Préventions créditées |
+|---|---:|---:|---:|---:|---:|---:|
+| Mémoire | 0 | 10 | 0 | 0 | 0 | 10/10 |
+| Stockage | 1 | 9 | 0 | 0 | 0 | 8/10 |
+| File | 0 | 0 | 0 | 8 | 2 | aucune intervention |
+| Sain / pic / dérive | 0 | 0 | 0 | 15 | 0 | aucune intervention |
+| Mesures absentes | 5 | 0 | 0 | 0 | 0 | aucune intervention |
+| Réponse indisponible | 5 | 0 | 0 | 0 | 0 | aucune intervention |
+
+Cinq interruptions volontaires supplémentaires sont exclues du tableau des
+crashs : aucune action, aucun crédit. Les paires invalides restent dans les
+dénominateurs d’essai mais hors des sommes de reçus des paires vérifiables.
+Le contrôle « mesures absentes » masque le flux pendant la pression ; le
+contrôle « réponse indisponible » désactive la capacité d’intervention.
+
+| Famille | Offertes par bras | Acceptées témoin / protégé | Terminées témoin / protégé | Erreurs client témoin / protégé | P95 client médian (ms) |
+|---|---:|---:|---:|---:|---:|
+| Mémoire | 2 400 | 2 400 / 2 400 | 1 780 / 2 400 | 0 / 0 | 99,60 / 95,80 |
+| Stockage | 2 400 | 2 382 / 2 384 | 1 675 / 2 295 | 18 / 16 | 65,27 / 63,05 |
+| File, huit paires | 1 680 | 1 680 / 1 680 | 1 680 / 1 680 | 0 / 0 | 97,82 / 98,48 |
+
+- **Mémoire** : 10 interventions, préavis médian de 47,15 s avant sortie,
+  effet observé après 2,00 s en médiane, 877,89 s cumulées en mode modifié.
+  Les dix témoins ont subi un arrêt mémoire corroboré ; les dix processus
+  protégés ont traité toutes les commandes.
+- **Stockage** : 10 interventions, préavis médian de 39,16 s, délai médian
+  de 2,01 s, durée cumulée 880,89 s (jusqu’à la fin d’observation si retour
+  absent). Graine 5102 : les deux processus sortent de manière non classée,
+  sans preuve de saturation du volume. Graine 5101 : le témoin subit bien
+  ENOSPC et le protégé survit, mais seulement 239/240 commandes aboutissent.
+  Aucun crédit pour ces deux paires. Succès : 5100 et 5103–5109.
+- **File** : le planificateur ne voit pas de vidage suffisant avec un renfort
+  de capacité égale à l’excès de débit. Aucune activation, 415 retards contre
+  414, donc aucun bénéfice attribuable. Les graines 5104 et 5105 échouent au
+  rapprochement des reçus. Les résultats FIFO-1 simulés restent séparés.
+- **Témoins** : aucune activation sur les 30 paires de contrôle. La perte
+  de télémétrie ou d’action disponible laisse les deux bras vulnérables.
+
+La différence de risque de sortie (témoin moins protégé) vaut 1,00 pour la
+mémoire et 0,90 pour le stockage. Intervalles bootstrap appariés à 95 % par
+graine : [1,00 ; 1,00] et [0,70 ; 1,00]. Le premier intervalle est dégénéré
+car les dix différences observées sont identiques. Ces petits échantillons
+ne garantissent pas une prévention parfaite. La survie seule ne valide pas
+l’intégrité du travail. Les deux seuils de 8/10 sont atteints mais les deux
+paires de file invalides interdisent une qualification globale.
+
+**Transfert** : trois nouvelles instances PostgREST/PostgreSQL, 360 lectures,
+36/36 épisodes persistants détectés, aucune alerte sur les 36 témoins.
+Ce transfert vérifie la détection, pas le mécanisme de prévention.
+
+### Vérification finale
+
+`python -m pytest -q tests -rs --tb=short` : **508 réussites, 8 tests
+optionnels ignorés** en 87,03 s. Les cinq tests Kafka ont aussi été joués
+séparément ; les trois essais MinIO/Spark ne sont pas qualifiés. Sous charge
+simultanée, un contrôle chronométré de V9 a parfois retiré le renfort pour
+dégradation avant le délai d’absence de progression ; conserver cette
+limite du banc de tests. Le contrôle passe sans charge concurrente.
+Les empreintes de `lab_readiness.evaluate` et les 36 groupes de
+`lab_readiness.trial --verify` ont été reproduits. Le recalcul du tableau
+à partir des 60 fichiers `result.json` correspond au rapport de campagne.
+Les essais de présentation, distincts des graines réservées, figurent
+dans le [journal de soutenance](thesis-demo.md#répétitions-navigateur-du-15-décembre).
+
+**Décisions séparées** : parcours logiciel vérifié en local ; transport et
+parité BGL vérifiés ; transfert de détection vérifié sur PostgREST seulement ;
+seuils de prévention mémoire et stockage atteints dans cet essai contrôlé ;
+atténuation de la file non démontrée ; qualification globale et passage en
+exploitation suspendus. La suite doit expliquer les reçus absents et comparer
+une politique de file révisée sur une nouvelle partition, sans ajustement
+sur les graines réservées déjà utilisées.

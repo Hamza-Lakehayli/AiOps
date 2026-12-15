@@ -82,9 +82,14 @@ def observer():
                 reports = db.execute("SELECT request_key,r.digest,r.preview,r.pages FROM reports r JOIN orders o ON o.id=r.id").fetchall()
                 print(json.dumps([list(r) for r in reports]),flush=True)
                 break
-            row = db.execute("SELECT count(*),sum(status='completed'),min(CASE WHEN status='accepted' THEN accepted_at END) FROM orders").fetchone()
+            row = db.execute("""SELECT count(*),sum(status='completed'),min(CASE WHEN status='accepted' THEN accepted_at END),
+                              sum(status IN ('accepted','completed')) FROM orders""").fetchone()
+            latest = db.execute("""SELECT o.request_key,r.digest,r.preview,r.pages,c.at
+                FROM receipts c JOIN orders o ON o.id=c.order_id JOIN reports r ON r.id=o.id
+                WHERE c.stage='completed' ORDER BY c.seq DESC LIMIT 1""").fetchone()
         signal = json.loads(STORE.with_suffix(".json").read_text())
-        print(json.dumps(dict(signal,accepted=row[0],completed=row[1] or 0,
+        print(json.dumps(dict(signal,accepted=row[0],completed=row[1] or 0,accepted_orders=row[3] or 0,
+                              latest=list(latest) if latest else None,
                               oldest=0 if row[2] is None else time.time()-row[2])),flush=True)
 
 

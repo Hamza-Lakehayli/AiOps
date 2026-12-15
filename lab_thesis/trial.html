@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Essai en direct · AiOps</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/live.css">
+  <link rel="stylesheet" href="/trial.css">
+  <script src="/trial.js" defer></script>
+</head>
+<body>
+  <header>
+    <strong>AiOps</strong><span>Laboratoire isolé</span>
+    <a href="/workspace#incidents" target="_blank" rel="noopener">Incidents et agent ↗</a>
+  </header>
+  <main>
+    <div class="heading"><h1>Essai en direct</h1><span id="status" role="status" class="pill neutral">Connexion…</span></div>
+    <p>Deux boutiques traitent les mêmes achats générés. Seule la copie protégée peut recevoir une intervention limitée.</p>
+    <form class="panel pad" id="controls">
+      <label>Charge<select id="family">
+        <option value="memory">Cache mémoire</option>
+        <option value="scratch">Stockage temporaire</option>
+        <option value="queue">File de traitement</option>
+        <option value="healthy">Témoin sain</option>
+      </select></label>
+      <label>Graine<input id="seed" type="number" min="0" max="2147483647" required placeholder="À choisir"></label>
+      <button class="primary" id="start" disabled>Lancer un essai</button>
+      <button type="button" class="danger" id="stop" disabled>Arrêter</button>
+    </form>
+    <p id="issue" role="alert"></p>
+    <p id="identity">Aucun essai lancé. Les résultats précédents ne sont pas chargés.</p>
+    <div id="pair"></div>
+    <section id="outcome" aria-live="polite" hidden class="panel pad"></section>
+    <section id="timeline" hidden class="panel pad"><h2>Chronologie des mesures et interventions</h2><ol></ol></section>
+    <footer>Expérience locale · Les reçus signés sont rapprochés à la fin. Une alerte seule ne démontre pas une panne évitée.</footer>
+  </main>
+</body>
+</html>
