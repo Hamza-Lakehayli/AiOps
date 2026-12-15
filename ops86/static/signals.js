@@ -240,6 +240,79 @@ function timeline(c,first,detected,resolved) {
     ["Rétablissement",resolved?instant(resolved):c.state==="resolved"?"Heure indisponible":"En cours"]
   ].map(([name,value])=>group("",el("small",name),el("strong",value))));
 }
+const reviewText={relation_lock:"Contention SQL",other:"Autre",none:"Aucune",configuration:"Configuration",
+  capacity:"Capacité",code:"Code",unverified:"Non vérifié",improved:"Amélioration observée",
+  unchanged:"Sans changement",worse:"Dégradation"};
+
+function reviewSummary(v) {
+  return `Cause : ${reviewText[v.cause]} · Action : ${reviewText[v.action]} · Résultat : ${reviewText[v.outcome]}`;
+}
+
+function reviewDialog(c) {
+  const options=keys=>select(keys.map(k=>[k,reviewText[k]]));
+  const cause=select([["","Choisir après vérification"],...(c.followup.state==="supported"?
+    ["relation_lock","other"]:["other"]).map(k=>[k,reviewText[k]])]);
+  cause.required=true;
+  const action=options(["none","configuration","capacity","code","other"]);
+  const outcome=options(["unverified","improved","unchanged","worse"]);
+  const form=el("form");
+  for(const [name,k,input] of [["Cause vérifiée","cause",cause],["Action réellement tentée","action",action],
+                              ["Résultat vérifié","outcome",outcome]]) {
+    const field=el("label",name);
+    input.name=k;
+    if(c.verification) input.value=c.verification[k];
+    field.append(input);
+    form.append(field);
+  }
+  action.onchange=()=>{
+    outcome.disabled=action.value==="none";
+    if(outcome.disabled) outcome.value="unverified";
+  };
+  action.onchange();
+  const save=btn("Confirmer la revue",()=>submit(false),"primary");
+  const revoke=btn("Retirer la confirmation",()=>submit(true),"danger");
+  function submit(withdraw) {
+    if(!withdraw && !form.reportValidity()) return;
+    guarded(save,async token=>{
+      revoke.disabled=true;
+      try {
+        const data=withdraw?{cause:"withdraw"}:{cause:cause.value,action:action.value,outcome:outcome.value};
+        await api(`incidents/${c.id}/verification`,{...data,revision:c.review_revision||0});
+        state.caseCache.clear();
+        if(token===state.modal) $("dialog").close();
+        await refresh();
+      } finally {revoke.disabled=false;}
+    });
+  }
+  modal("Revue du dossier clos",el("p",targetName(c)),el("p",
+    "Confirmez uniquement les faits vérifiés indépendamment. Cette revue locale ne lance aucune action."),
+    form,group("actions",save,...(c.verification?[revoke]:[])));
+}
+
+function followupView(c,entry) {
+  const result=c.followup,memories=entry.data?.memories || [];
+  if(!result && !memories.length) return [];
+  const box=group("incidentBlock");
+  if(result) {
+    box.append(el("h3","Contrôle complémentaire · "+instant(result.at)),
+      badge(result.state==="supported"?"Contention SQL étayée":"Attente sous la limite","neutral"),
+      el("p",`${result.service} ${result.version} · attente ${duration(result.wait_ms)} (limite ${duration(result.limit_ms)}) pendant un appel de ${duration(result.duration_ms)} (limite ${duration(result.timeout_ms)}).`),
+      el("p","Segment enfant reçu après la confirmation. La transaction responsable reste inconnue."));
+    const refs=el("details");
+    refs.append(el("summary","Références du contrôle"),el("pre",
+      `Événements parent et enfant\n${result.events.join("\n")}\nRéférences documentaires\n${result.documents.join("\n")}`));
+    box.append(refs);
+    if(c.verification) box.append(el("p","Revue opérateur · "+instant(c.verification.at)),el("p",reviewSummary(c.verification)));
+    if(c.resolved) box.append(btn(c.verification?"Corriger la revue":"Consigner une vérification",()=>reviewDialog(c)));
+  }
+  if(memories.length) {
+    box.append(el("h3","Dossiers antérieurs vérifiés"),el("p","Contexte uniquement : la cause peut différer."));
+    for(const v of memories) box.append(group("sourceLine",
+      btn("Dossier clos le "+instant(v.resolved),()=>openCase(v.id)),el("p",reviewSummary(v))));
+  }
+  return [box];
+}
+
 function incidentDetails(c) {
   const entry=caseDetail(c);
   const r=c.investigation,p=c.proposal,det=c.detection;
@@ -276,7 +349,7 @@ function incidentDetails(c) {
   action.append(el("h3","Prévention à étudier"),planView(c));
   const actions=group("actions",link("Logs associés",`logs/${c.app}/${c.trace || c.service}`),link("Prévisions de la source","predictions/"+c.app));
   if(p) actions.append(link(p.state==="pending"?(eligible(c)?"Examiner le plan":"Plan suspendu"):"Décision du plan",planLink(c)));
-  const body=group("incidentBody",timeline(c,c.onset?.at,c.opened,c.resolved),group("incidentGrid",why,action,incidentPrediction(c),recoveryView(c)),inlineEvidence(c,entry),actions);
+  const body=group("incidentBody",timeline(c,c.onset?.at,c.opened,c.resolved),group("incidentGrid",why,action,incidentPrediction(c),recoveryView(c)),...followupView(c,entry),inlineEvidence(c,entry),actions);
   if(state.citation?.id===c.id) body.prepend(el("p",state.citation.text,"notice citation"));
   return body;
 }

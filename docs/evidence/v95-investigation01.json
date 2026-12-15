@@ -1,0 +1,43 @@
+{
+  "report": {
+    "answerable": 20,
+    "arms": {
+      "direct": {
+        "abstain": 60,
+        "cited": 20,
+        "correct": 80,
+        "errors": 0,
+        "opposed": 10,
+        "p95_ms": 0.0689,
+        "supported": 10,
+        "unjustified": 0
+      },
+      "graph": {
+        "abstain": 60,
+        "cited": 20,
+        "correct": 80,
+        "errors": 0,
+        "opposed": 10,
+        "p95_ms": 2.409,
+        "supported": 10,
+        "unjustified": 0
+      },
+      "initial": {
+        "abstain": 80,
+        "cited": 0,
+        "correct": 60,
+        "errors": 20,
+        "opposed": 0,
+        "p95_ms": 0.004,
+        "supported": 0,
+        "unjustified": 0
+      }
+    },
+    "authority": false,
+    "controls": 60,
+    "decision": "local_read_only",
+    "synthetic": true,
+    "trials": 80
+  },
+  "seal": "6be63c3b78f501014ab0a1ef4e5055ff22c52dc31d8ab0ee67c7705d6285a9b0"
+}

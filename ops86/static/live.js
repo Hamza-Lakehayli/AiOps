@@ -1178,7 +1178,9 @@ function openCase(uid) {
   location.hash=`incidents/${item.app}/${uid}`;
 }
 function caseDetail(item) {
-  const uid=item.id,version=[item.resolved,item.investigation.status,item.proposal?.state,item.current_signal?.category].join(":");
+  const uid=item.id,version=[item.resolved,item.investigation.status,item.proposal?.state,item.current_signal?.category,
+    item.followup?.at,item.review_revision,state.data.incidents.filter(c=>c.app===item.app && c.review_revision)
+      .map(c=>`${c.id}.${c.review_revision}`).join(",")].join(":");
   const old=state.caseCache.get(uid);
   if(old?.version===version) return old;
   const entry={version};
