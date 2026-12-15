@@ -24,6 +24,7 @@ from ops87.signals import diagnose, persistence
 from ops88.agents import coordinate
 from ops88.reasoning import finding
 from ops9.shadow import Planner, pressure
+from ops92.envelope import as_record,prepare
 from .agent import Host, Inbox, endpoint, probe
 from .forecasts import Forecasts
 from .guidance import RECOVERY_COUNT, provenance
@@ -96,6 +97,7 @@ class Application:
         self.errors = 0
         self.graph = TraceMap()
         self.planner = LivePlanner()
+        self.identities = {}
         self.transport = Lock()
         self.client = None
 
@@ -426,6 +428,30 @@ class Monitor:
         with self.lock:
             if self.apps.get(app.key) is not app:
                 raise ValueError("Application supprimée.")
+            try:
+                data = prepare(app.policy,event,span,lock_wait,app.learner.clock(),probe_error=probe_error)
+            except ValueError as exc:
+                app.errors += 1
+                reason = str(exc) if re.fullmatch("[a-z_]{1,40}",str(exc)) else "invalid_measurement"
+                self.log(app.key,"agent","warn","Événement refusé : "+reason)
+                return app.learner.base.reject(reason)
+            return self.project(app,data)
+
+    def project(self,app,data):
+        with self.lock:
+            if self.apps.get(app.key) is not app or app.learner.base.ref!=data["contract"]:
+                raise ValueError("scope")
+            if data["kind"] in ("business","change"):
+                return dict(status="unmapped",trigger=data["source_id"],authority=False)
+            now = app.learner.clock()
+            while app.identities and next(iter(app.identities.values()))[0]<=now-60:
+                del app.identities[next(iter(app.identities))]
+            previous = app.identities.get(data["source_id"])
+            if previous and previous[1]!=data["digest"]:
+                app.errors += 1
+                return app.learner.base.reject("id_conflict")
+            event = as_record(data)
+            span,lock_wait,probe_error = data["span"],data["lock_wait"],data["probe_error"]
             window = None
             if isinstance(event,dict) and "queue_window" in event:
                 event = dict(event)
@@ -442,6 +468,9 @@ class Monitor:
                 self.log(app.key,"agent","warn","Événement refusé : "+cold["reason"])
                 return cold
             safe = next(reversed(app.learner.base.events.values()))
+            app.identities[data["source_id"]] = now,data["digest"]
+            if len(app.identities)>app.policy["defaults"]["max_events"]:
+                del app.identities[next(iter(app.identities))]
             fields, service = safe["fields"], safe["service"]
             if window:
                 app.planner.update(service,window)
