@@ -58,7 +58,11 @@ def forward(client, key, service, source, follow,*,cursor_db=None,discover=False
             if not pending:
                 time.sleep(.2)
                 continue
-            reply = client.post("/api/apps/"+key+"/events",json=pending["event"])
+            if config.get("transport")=="kafka":
+                reply = client.post("/api/apps/"+key+"/forward",
+                                    json=dict(event=pending["event"],cursor=pending["cursor"]))
+            else:
+                reply = client.post("/api/apps/"+key+"/events",json=pending["event"])
             if reply.status_code!=422 or reply.json().get("detail")!="duplicate":
                 reply.raise_for_status()
             tail.acknowledge(pending)
