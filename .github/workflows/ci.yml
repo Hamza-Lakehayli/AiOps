@@ -2,7 +2,7 @@ name: Console contracts
 on:
   pull_request:
   push:
-    branches: [main, production-vision, plan/v92-platform, plan/v93-storage, plan/v931-onboarding, plan/v932-operations, plan/v933-coverage, plan/v94-mlops, plan/v95-investigation, plan/v951-prediction, plan/v952-intelligence]
+    branches: [main, production-vision, 'plan/v9*']
   workflow_dispatch:
 
 permissions:
@@ -47,7 +47,7 @@ jobs:
           node --check ops86/static/operator.js
           node --check ops86/static/signals.js
       - name: Test offline console
-        run: python -m pytest -q tests/v952 tests/v951 tests/v95 tests/v94 tests/v933 tests/v932 tests/v931 tests/v93 tests/v92 tests/v91 tests/v9 tests/v88 tests/v87 tests/v86/test_live.py -rs
+        run: python -m pytest -q tests/v96 tests/v952 tests/v951 tests/v95 tests/v94 tests/v933 tests/v932 tests/v931 tests/v93 tests/v92 tests/v91 tests/v9 tests/v88 tests/v87 tests/v86/test_live.py -rs
       - name: Recompute sealed offline scorecards
         run: python -m lab94 verify
       - name: Reproduce forecast and FIFO comparisons
@@ -56,3 +56,65 @@ jobs:
           python -m lab951.study verify
           python -m lab952.study run
           python -m lab952.study verify
+
+  delivery:
+    needs: console
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      AIOPS_REAL_KAFKA: "1"
+      AIOPS_STORAGE93: "1"
+      AIOPS_OTELCOL: ${{ github.workspace }}/.ci-tools/otelcol
+      SCANNER: aquasec/trivy:0.69.3@sha256:bcc376de8d77cfe086a917230e818dc9f8528e3c852f7b1aff648949b6258d1c
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@83679a892e2d95755f2dac6acb0bfd1e9ac5d548
+        with:
+          python-version: "3.13"
+      - name: Install release checks from root pins
+        shell: python
+        run: |
+          import subprocess,sys
+          from pathlib import Path
+          sys.path.insert(0,str(Path.cwd()))
+          from delivery96.dependencies import pins
+          root = Path("requirements.txt")
+          extras = {"pytest","playwright","confluent-kafka","psycopg[binary]","numpy","scikit-learn"}
+          packages = pins(root)+[s for s in root.read_text().splitlines() if s.partition("==")[0] in extras]
+          subprocess.run([sys.executable,"-m","pip","install",*packages],check=True)
+      - name: Verify Collector and start dedicated Kafka
+        run: |
+          mkdir .ci-tools
+          curl -fsSL --retry 3 https://github.com/open-telemetry/opentelemetry-collector-releases/releases/download/v0.140.0/otelcol_0.140.0_linux_amd64.tar.gz -o .ci-tools/collector.tgz
+          echo "28cf97cd9c73c83d716e41f4b967c049b297ac83edb3efd4ea0322513f592a88  .ci-tools/collector.tgz" | sha256sum -c -
+          tar xzf .ci-tools/collector.tgz -C .ci-tools
+          docker compose -p ci96 -f infra/compose.v92.yml --profile stream up -d --wait kafka
+      - name: Collector, Kafka and storage integration
+        run: python -m pytest -q tests/v92/test_collector.py tests/v92/test_stream.py tests/v92/test_isolation.py tests/v932 tests/v93/test_signals.py -rs
+      - name: Stop broker
+        if: always()
+        run: docker compose -p ci96 -f infra/compose.v92.yml --profile stream down --volumes
+      - name: Build and exercise upgrade and rollback
+        run: |
+          docker build -f infra/Dockerfile.v96 -t aiops-console:9.6.0 .
+          python -m lab96.drill
+      - name: Scan isolated image archive
+        run: |
+          mkdir release
+          docker image save -o release/console.tar aiops-console:9.6.0
+          docker run --rm -v "$PWD/release:/scan:ro" "$SCANNER" image --quiet --scanners secret --exit-code 1 --input /scan/console.tar
+          docker run --rm -v "$PWD/release:/scan:ro" "$SCANNER" image --quiet --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 --input /scan/console.tar
+          cp infra/compose.v96.yml release/
+          cd release
+          sha256sum console.tar compose.v96.yml > SHA256SUMS
+      - name: Store verified candidate for review
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: aiops-console-9.6.0-${{ github.sha }}
+          path: release/
+          if-no-files-found: error
+          retention-days: 7
