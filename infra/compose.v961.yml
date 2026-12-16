@@ -1,0 +1,25 @@
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.3@sha256:d4b6ba7b426d96b94d4b47d631d6eaa435c86a4857785491522aec92c51bc222
+    command: ["start-dev","--import-realm"]
+    environment:
+      KC_HOSTNAME: http://localhost:18080
+      KC_BOOTSTRAP_ADMIN_USERNAME: aiops-admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_BOOTSTRAP_ADMIN_PASSWORD:?Définir le secret administrateur Keycloak}
+    ports:
+      - "127.0.0.1:18080:8080"
+    volumes:
+      - identity:/opt/keycloak/data
+      - ./aiops-realm.json:/opt/keycloak/data/import/aiops-realm.json:ro
+  console:
+    extends:
+      file: compose.v96.yml
+      service: console
+    image: aiops-console:9.6.1
+    environment:
+      AIOPS_AUTH: keycloak
+    depends_on: [keycloak]
+volumes:
+  primary:
+  recovery:
+  identity:

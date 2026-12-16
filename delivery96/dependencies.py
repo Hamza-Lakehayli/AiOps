@@ -6,7 +6,7 @@ import sys
 
 
 def pins(path):
-    names = {"fastapi","uvicorn","pydantic","httpx","psutil","pypdf","python-docx","PyYAML"}
+    names = {"fastapi","uvicorn","pydantic","httpx","psutil","pypdf","python-docx","PyYAML","PyJWT[crypto]"}
     lines = [line for line in path.read_text(encoding="utf8").splitlines()
              if line.partition("==")[0] in names]
     if len(lines)!=len(names) or {line.partition("==")[0] for line in lines}!=names:

@@ -125,12 +125,23 @@ def compile_registration(data):
         return documents(paths,data.namespace,compile_documents if data.discover else compile_policy)
 
 
-def create_app(home=None, port=8790, *, profile=None, collect=True, advisor="off",sandbox=None,prometheus=(),transport="direct",offline=False):
+def create_app(home=None, port=8790, *, profile=None, collect=True, advisor="off",sandbox=None,prometheus=(),transport="direct",offline=False,keycloak=False,container=False):
+    auth = None
+    if keycloak:
+        from ops961.auth import Keycloak
+        auth = Keycloak(port,container)
     if offline and (profile or advisor!="off" or sandbox):
         raise ValueError("Édition hors ligne incompatible avec ces options.")
     if sandbox is not None and (profile is not None or home is None):
         raise ValueError("Le laboratoire exige un espace isolé sans boutique.")
-    monitor = QueueMonitor(home or ROOT/"artifacts/live",port,advisor=advisor,transport=transport)
+    workspace = home or ROOT/"artifacts/live"
+    marker = workspace/".keycloak-required"
+    if auth:
+        workspace.mkdir(parents=True,exist_ok=True)
+        marker.touch(exist_ok=True)
+    elif marker.exists():
+        raise ValueError("Cet espace requiert Keycloak. Démarrez avec --keycloak.")
+    monitor = QueueMonitor(workspace,port,advisor=advisor,transport=transport)
     simulation_slot = BoundedSemaphore(1)
 
     @asynccontextmanager
@@ -182,7 +193,10 @@ def create_app(home=None, port=8790, *, profile=None, collect=True, advisor="off
                     return JSONResponse({"detail":"Requête trop grande."},status_code=413)
                 if request.headers.get("content-type","").split(";")[0] != "application/json":
                     return JSONResponse({"detail":"JSON requis."},status_code=415)
-        response = await call_next(request)
+        response = await auth.guard(request) if auth else None
+        if response is None:
+            response = await call_next(request)
+        response.headers["Referrer-Policy"] = "no-referrer"
         response.headers["Cache-Control"] = "no-store"
         response.headers["Content-Security-Policy"] = ("default-src 'self'; img-src 'self' data:; "
             "object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'")
@@ -251,8 +265,9 @@ def create_app(home=None, port=8790, *, profile=None, collect=True, advisor="off
                     chat_provider="local" if advisor=="local" or not configured else "nvidia")
 
     @app.get("/api/live")
-    def snapshot():
+    def snapshot(request: Request):
         return dict(**monitor.snapshot(), **readiness(), shop_enabled=bool(profile),
+                    account=getattr(request.state,"account",None),
                     sandbox=sandbox.snapshot() if sandbox is not None else None,
                     qualification=qualification)
 
@@ -555,11 +570,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=8790)
     parser.add_argument("--shop", action="store_true", help="Enable authenticated V7 bridge")
+    parser.add_argument("--keycloak",action="store_true",help="Exiger une connexion Keycloak")
     parser.add_argument("--advisor", choices=["off","nvidia","local"], default="off",
                         help="Optional automatic check prioritization for new incidents")
     parser.add_argument("--prometheus-app",action="append",default=[],help="Application autorisée à importer un vecteur local")
     parser.add_argument("--transport",choices=["direct","kafka"],default="direct")
     args = parser.parse_args()
     uvicorn.run(create_app(port=args.port, profile=load_profile() if args.shop else None,advisor=args.advisor,
-                           prometheus=args.prometheus_app,transport=args.transport),
+                           prometheus=args.prometheus_app,transport=args.transport,keycloak=args.keycloak),
                 host="127.0.0.1", port=args.port, access_log=False)

@@ -1,6 +1,6 @@
 services:
   console:
-    image: ${AIOPS_IMAGE:-aiops-console:9.6.0}
+    image: ${AIOPS_IMAGE:-aiops-console:9.6.1}
     build:
       context: ..
       dockerfile: infra/Dockerfile.v96
@@ -24,7 +24,7 @@ services:
     stop_grace_period: 15s
   maintenance:
     profiles: [maintenance]
-    image: ${AIOPS_IMAGE:-aiops-console:9.6.0}
+    image: ${AIOPS_IMAGE:-aiops-console:9.6.1}
     entrypoint: ["python","-m","delivery96.recovery"]
     network_mode: none
     read_only: true

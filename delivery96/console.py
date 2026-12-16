@@ -11,7 +11,12 @@ from .recovery import owner
 
 
 def console(home,port):
-    app = create_app(home,port,advisor="off",offline=True)
+    options = {}
+    if os.environ.get("AIOPS_AUTH","local")!="local":
+        if os.environ["AIOPS_AUTH"]!="keycloak":
+            raise ValueError("Invalid authentication mode")
+        options.update(keycloak=True,container=True)
+    app = create_app(home,port,advisor="off",offline=True,**options)
 
     @app.get("/health/ready")
     def ready():
