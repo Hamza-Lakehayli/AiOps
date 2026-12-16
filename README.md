@@ -6,6 +6,8 @@
 
 ## Start here — live monitoring
 
+**[V9.6 · Packaged console](docs/v96-delivery.md)** — for the local, rules-only edition, run `docker compose -p aiops96 -f infra/compose.v96.yml up -d --build --wait console` and open http://127.0.0.1:18960/. This uses its own volume and monitors the container environment.
+
 **[V9.4 · Offline evaluation](docs/v94-mlops.md)** — `python -m lab94 verify` reproduces 27 historical scorecards. Tracking and scheduling run independently from the console.
 
 **[V9.3.3 · Coverage and isolated simulation](docs/v933-coverage.md)** — select **Applications → Couverture** to inspect missing evidence and test a declared operation without calling it.

@@ -10,9 +10,9 @@
 
 **Operator entry point:** [Live console on port 8790](live-monitoring.md). Run `python -m ops86.server` for local host and application monitoring. Connect a loopback HTTP route or supply documentation and a current stream. The optional `--shop` bridge exposes authenticated V7 observations and investigations. See the [operator guide](v91-operator.md).
 
-**Current: [V9.5.2 queue intelligence](v952-intelligence.md).** Joint evidence distinguishes demand from throughput loss in controlled trials. Prevention remains on `hold` because of additional reserve cost. The [five-developer usability target](v933-coverage.md#essai-utilisateur) remains unmeasured. SQLite and direct delivery remain the defaults. The [original prevention campaign](operator-readiness-results.md) remains on hold. Production interventions are disabled.
+**Current: [V9.6 local delivery](v96-delivery.md).** Direct-only packaged console with offline recovery and a release review gate. The [five-developer usability target](v933-coverage.md#essai-utilisateur) remains unmeasured. The [original prevention campaign](operator-readiness-results.md) remains on hold. Production interventions are disabled.
 
-**Next: V9.6 delivery readiness.** Plan isolated release packaging, installation, recovery and rollback drills. The prediction hold remains in force. See the [original brief](research/competitive_research_architecture_improvement_brief.md) and [market findings](research/v93-market-findings.md).
+**Next: pilot prerequisites.** Independent installation review, field onboarding, access control and shared-state recovery must precede any V10 customer deployment. See the [original brief](research/competitive_research_architecture_improvement_brief.md) and [market findings](research/v93-market-findings.md).
 
 ## Production priorities
 
@@ -122,7 +122,7 @@ Release names describe scope, not dates or permission to deploy. Each milestone 
 | **V9.5 · active investigation and verified memory** | Check one late child span, retain operator-confirmed outcomes and revisit compatible cases. | Local, read-only SQL pilot. [Plan](plans/v95-investigation.md) · [Results](v95-investigation.md) · [Evidence](evidence/v95-investigation01.json). No demonstrated benefit from graph orchestration. |
 | **V9.5.1 · predictive intelligence and governed prevention** | Compare advance warnings and bounded reserve policies on fresh synthetic workloads. | `hold`. [Protocol](plans/v951-prediction.md) · [Results](v951-prediction.md) · [Evidence](evidence/v951-forecast01.json). No new action qualified. |
 | **V9.5.2 · joint queue intelligence** | Distinguish demand surges from throughput loss and estimate usable lead. | Read-only. [Plan](plans/v952-intelligence.md) · [Results](v952-intelligence.md) · [Evidence](evidence/v952-queueintel01.json). Intervention `hold`. |
-| **V9.6 · CI/CD and deployment readiness** | Extend the initial GitHub Actions checks to isolated integration tests, Docker Compose packaging and release verification. | Planned. Install and roll back a versioned release on a clean host. Require independent review before deployment. |
+| **V9.6 · CI/CD and deployment readiness** | Isolated integration tests, Docker Compose packaging and release verification. | [Plan](plans/v96-delivery.md) · [Local candidate and rollback](v96-delivery.md). Independent review pending. |
 | **V10 · company pilot and deployment** | Onboard one external team with agreed reliability, access and operating costs. Evaluate kind, Kubernetes and Terraform for the target environment. | Planned. Named service owner, approved data boundaries, authenticated encrypted transport, independent audit, least privilege, disaster recovery and capacity tests. At least 30 days of read-only shadow operation and sufficient local incident evidence before a separate change review. |
 
 ### Starting evidence
