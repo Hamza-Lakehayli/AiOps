@@ -1048,6 +1048,10 @@ function evidenceChat(c,ids=[c.id]) {
     engine.options[0].textContent="NVIDIA · clé absente";
   }
   engine.value=state.chatProvider || c.chat_provider || "off";
+  if(state.data.offline) {
+    engine.value="off";
+    engine.disabled=true;
+  }
   if(engine.selectedOptions[0]?.disabled) engine.value="off";
   engine.onchange=()=>{state.chatProvider=engine.value;};
   engine.setAttribute("aria-label","Conseiller");

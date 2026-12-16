@@ -1,0 +1,39 @@
+services:
+  console:
+    image: ${AIOPS_IMAGE:-aiops-console:9.6.0}
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile.v96
+    environment:
+      AIOPS_PORT: "${AIOPS_PORT:-18960}"
+    ports:
+      - "127.0.0.1:${AIOPS_PORT:-18960}:${AIOPS_PORT:-18960}"
+    volumes:
+      - ${AIOPS_SLOT:-primary}:/srv/artifacts
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os,urllib.request; urllib.request.urlopen('http://127.0.0.1:'+os.environ['AIOPS_PORT']+'/health/ready',timeout=3)"]
+      interval: 5s
+      timeout: 4s
+      retries: 8
+    stop_grace_period: 15s
+  maintenance:
+    profiles: [maintenance]
+    image: ${AIOPS_IMAGE:-aiops-console:9.6.0}
+    entrypoint: ["python","-m","delivery96.recovery"]
+    network_mode: none
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    volumes:
+      - ${AIOPS_SLOT:-primary}:/srv/artifacts
+      - backups:/backup
+volumes:
+  primary:
+  recovery:
+  backups:

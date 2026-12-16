@@ -125,7 +125,9 @@ def compile_registration(data):
         return documents(paths,data.namespace,compile_documents if data.discover else compile_policy)
 
 
-def create_app(home=None, port=8790, *, profile=None, collect=True, advisor="off",sandbox=None,prometheus=(),transport="direct"):
+def create_app(home=None, port=8790, *, profile=None, collect=True, advisor="off",sandbox=None,prometheus=(),transport="direct",offline=False):
+    if offline and (profile or advisor!="off" or sandbox):
+        raise ValueError("Édition hors ligne incompatible avec ces options.")
     if sandbox is not None and (profile is not None or home is None):
         raise ValueError("Le laboratoire exige un espace isolé sans boutique.")
     monitor = QueueMonitor(home or ROOT/"artifacts/live",port,advisor=advisor,transport=transport)
@@ -242,6 +244,8 @@ def create_app(home=None, port=8790, *, profile=None, collect=True, advisor="off
         return dict(statuses=[r["status"] for r in results],authority=False)
 
     def readiness():
+        if offline:
+            return dict(nvidia_configured=False,chat_provider="off",offline=True)
         configured = nvidia.status()=="configured"
         return dict(nvidia_configured=configured,
                     chat_provider="local" if advisor=="local" or not configured else "nvidia")
@@ -453,6 +457,8 @@ def create_app(home=None, port=8790, *, profile=None, collect=True, advisor="off
 
     @app.post("/api/incidents/compare/ask")
     def ask_group(data: GroupQuery):
+        if offline and data.provider!="off":
+            raise HTTPException(403,"Cette édition utilise les règles locales.")
         if (not data.question.strip() or len(set(data.ids))!=len(data.ids)
                 or any(not re.fullmatch("[a-f0-9]{32}",uid) for uid in data.ids)):
             raise HTTPException(422,"Sélection ou question invalide.")
@@ -476,6 +482,8 @@ def create_app(home=None, port=8790, *, profile=None, collect=True, advisor="off
 
     @app.post("/api/incidents/{uid}/ask")
     def ask(uid: str, data: Query):
+        if offline and data.provider!="off":
+            raise HTTPException(403,"Cette édition utilise les règles locales.")
         with monitor.lock:
             item = cited_case(case(uid))
             source = monitor.apps.get(item["app"])

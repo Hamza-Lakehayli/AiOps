@@ -1,0 +1,13 @@
+**
+!requirements.txt
+!ops*/*.py
+!ops86/static/*.js
+!ops86/static/*.css
+!ops86/static/index.html
+!ops86/static/forecast-example.json
+!lab7/evidence.py
+!lab812/evaluate.py
+!lab82/*.py
+!docs/evidence/v9-reserve01.json
+!docs/evidence/v9-audit.json
+!delivery96/*.py
