@@ -16,7 +16,7 @@ Pour reproduire depuis Windows CMD à la racine, avec les dépendances installé
 node --check ops86/static/live.js
 node --check ops86/static/operator.js
 node --check ops86/static/signals.js
-python -m pytest -q tests/v96 tests/v952 tests/v951 tests/v95 tests/v94 tests/v933 tests/v932 tests/v931 tests/v93 tests/v92 tests/v91 tests/v9 tests/v88 tests/v87 tests/v86/test_live.py -rs
+python -m pytest -q tests/v961 tests/v96 tests/v952 tests/v951 tests/v95 tests/v94 tests/v933 tests/v932 tests/v931 tests/v93 tests/v92 tests/v91 tests/v9 tests/v88 tests/v87 tests/v86/test_live.py -rs
 python -m lab94 verify
 python -m lab951.study run
 python -m lab951.study verify
@@ -36,5 +36,6 @@ dans un environnement séparé. La CI légère recalcule les fiches sans ces out
 
 Une fois la matrice verte, le travail Linux `delivery` active le Collector,
 Kafka et les magasins jetables, puis vérifie le [paquet V9.6](v96-delivery.md)
-dans Chrome. Le scan porte sur l’archive de l’image, sans montage de la
+dans Chrome et teste le [domaine Keycloak](v961-keycloak.md) jetable.
+Le scan porte sur l’archive de l’image de la console, sans montage de la
 socket Docker. Les demandes de fusion ne publient pas de livrable.

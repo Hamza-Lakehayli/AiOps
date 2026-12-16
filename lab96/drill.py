@@ -17,7 +17,7 @@ from playwright.sync_api import expect,sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "72397652a942b926e2a9dfb029cb9bb46e14da97"
-IMAGE = "aiops-console:9.6.0"
+IMAGE = "aiops-console:9.6.1"
 URL = "http://127.0.0.1:18960"
 
 
@@ -92,7 +92,7 @@ def browser():
         errors = []
         page.on("pageerror",lambda exc:errors.append(type(exc).__name__))
         page.goto(URL+"/#incidents")
-        expect(page.locator("footer")).to_contain_text("V9.6.0")
+        expect(page.locator("footer")).to_contain_text("V9.6.1")
         page.get_by_role("button",name="Délai dépassé · routing").click()
         expect(page.get_by_text("À la confirmation",exact=True).first).to_be_visible()
         page.goto(URL+"/#apps")

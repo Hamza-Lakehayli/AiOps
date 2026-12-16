@@ -167,6 +167,10 @@ async function api(path, data, method, token) {
   const res = await fetch("/api/"+path,{method:method || (data ? "POST":"GET"),headers,cache:"no-store",
     body:data ? JSON.stringify(data) : undefined,signal:AbortSignal.timeout(
       path.endsWith("/ask") && data?.provider==="local"?85000:path.includes("ask") || path.startsWith("shop/") ? 30000 : 10000)});
+  if(res.status===401 && !token && !path.startsWith("shop")) {
+    location.replace("/");
+    throw new Error("Session expirée.");
+  }
   if (!res.ok) {
     const error = await res.json().catch(()=>({}));
     throw new Error(res.status===401 ? "Clé de lecture V7 requise." : error.detail || "Requête refusée.");
@@ -193,6 +197,25 @@ async function guarded(control, callback) {
   try { await callback(token); }
   catch(err) { if (token === state.modal) $("dialogError").textContent = errorText(err); }
   finally { control.disabled = false; }
+}
+function viewer() {
+  return state.data?.account?.role==="viewer";
+}
+let sessionExpiry;
+function sessionInfo(account) {
+  const button=$("account");
+  button.hidden=!account;
+  if(!account) return;
+  button.textContent=viewer()?"Lecture seule":"Opérateur";
+  button.onclick=()=>{
+    const logout=btn("Se déconnecter",()=>guarded(logout,async()=>{
+      await api("logout",{});
+      location.replace("/");
+    }),"danger");
+    modal("Compte Keycloak",pair("Accès",button.textContent),pair("Fin de session",instant(account.expires)),logout);
+  };
+  clearTimeout(sessionExpiry);
+  sessionExpiry=setTimeout(()=>location.replace("/"),Math.max(1000,account.expires*1000-Date.now()));
 }
 function appName(key) {
   return state.data.apps.find(a=>a.key===key)?.name || (key === "host" ? "Machine locale":key);
@@ -705,7 +728,7 @@ function simulationButton(key,row,result) {
       throw err;
     }
   }));
-  run.disabled=!row.version;
+  run.disabled=viewer() || !row.version;
   run.setAttribute("aria-label",`Simuler hors ligne · ${row.service} · ${row.operation}`);
   return run;
 }
@@ -800,7 +823,7 @@ async function openApp(key) {
       $("dialog").close();navigate(v,key);
     }));
     children.push(actions,el("h3","Documentation et limites"),...contractView(data.policy));
-    if (key!=="aiops") {
+    if (key!=="aiops" && !viewer()) {
       const remove=btn("Retirer de la supervision",()=>{
         const confirm=btn("Confirmer le retrait",()=>guarded(confirm,async()=>{
           await api("apps/"+key,null,"DELETE");
@@ -993,7 +1016,7 @@ function preventionList(items,pending) {
           group("actions",confirm,btn("Annuler",()=>$("dialog").close())));
         if (decision==="approved") confirm.dataset.approval=item.id;
       },decision==="approved"?"primary":"");
-      control.disabled=decision==="approved" && !available;
+      control.disabled=viewer() || decision==="approved" && !available;
       if(decision==="approved") control.classList.add("approval");
       control.dataset.key=item.id+decision;
       actions.append(control);
@@ -1039,6 +1062,7 @@ function caseFindings(c) {
   return box;
 }
 function evidenceChat(c,ids=[c.id]) {
+  if(viewer()) return el("p","Accès en lecture seule. Les questions sont réservées aux opérateurs.");
   const uid=c.id;
   const multiple=ids.length>1;
   const elapsed=ms=>ms>=1000?`${number(ms/1000)} s`:duration(ms);
@@ -1417,7 +1441,7 @@ function learning(items) {
           content.push(pair(label(field),measure(field,v)+(band?` · médiane ${measure(field,band.median)} · limite ${measure(field,band.upper)}`:"")));
         }
         content.push(el("h3","Motifs masqués et nouveautés"),el("pre",JSON.stringify({motifs:w.templates,nouveautés:comparison.novelty},null,2)));
-        if(waiting?.phase==="pending"){
+        if(waiting?.phase==="pending" && !viewer()){
           const actions=group("actions");
           for (const [decision,text] of [["healthy","Valider comme saine"],["reject","Écarter"]]) {
             const b=btn(text,()=>guarded(b,async()=>{
@@ -1516,7 +1540,7 @@ function drawView() {
         panel("Processus par mémoire résidente",rows("Processus",["Processus","PID","Mémoire"],
           d.processes.map(p=>[p.name,p.pid,bytes(p.ram)])))));
   } else if (page==="apps") {
-    const drafts=(d.drafts||[]).map(item=>{
+    const drafts=(viewer()?[]:d.drafts||[]).map(item=>{
       const discard=btn("Supprimer",()=>{
         const confirm=btn("Confirmer",()=>guarded(confirm,async()=>{
           await api(`drafts/${item.key}?revision=${item.revision}`,null,"DELETE");
@@ -1530,7 +1554,7 @@ function drawView() {
     replace(out,panel("Applications · "+d.apps.length,appsTable(d.apps)),
       ...(drafts.length?[panel("Brouillons · aucune collecte",...drafts)]:[]),
       panel("Connecter une source",group("pad",el("p","Associez les documents et les mesures internes à une sonde de disponibilité locale, ou activez chaque source séparément."),
-        group("actions",btn("Ajouter une application",()=>register()),link("Voir la carte","map")))));
+        group("actions",...(viewer()?[]:[btn("Ajouter une application",()=>register())]),link("Voir la carte","map")))));
   } else if (page==="logs") {
     const q=$("search").value.toLowerCase();
     const seconds=Number($("logTime").value);
@@ -1629,7 +1653,7 @@ function render() {
     $("filters").hidden=true;
     $("description").textContent="Essais isolés sur des tâches synthétiques · accord humain obligatoire";
   }
-  $("add").hidden=!["home","apps"].includes(page);
+  $("add").hidden=viewer() || !["home","apps"].includes(page);
   const filter=$("appFilter");
   const options=[["","Toutes les applications"],...d.apps.map(a=>[a.key,a.name])];
   if (["logs","incidents","prevention","predictions","activity"].includes(page)) options.push(["host","Machine locale"]);
@@ -1665,6 +1689,7 @@ async function refresh() {
     state.online=true;
     state.received=Date.now();
     state.data=data;
+    sessionInfo(data.account);
     const fresh=data.at-data.points.at(-1)?.at < 8;
     $("live").textContent=fresh?"En direct":"En attente";
     $("live").className="pill"+(fresh?"":" warn");

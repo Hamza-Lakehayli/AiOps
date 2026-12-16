@@ -300,6 +300,8 @@ footer{display:flex;justify-content:space-between;padding:12px 0;font-size:.76re
   .logLine{max-width:260px}
 }
 @media(max-width:560px){
+  header:has(#account:not([hidden])) #page{display:none}
+  #account{padding-inline:8px;font-size:.8rem}
   :root{--space:13px}
   #clock{display:none}
   .liveTools{gap:6px}

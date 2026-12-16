@@ -36,7 +36,7 @@ jobs:
           from pathlib import Path
           import subprocess, sys
           names = {"fastapi","uvicorn","pydantic","httpx","psutil","pypdf","python-docx","PyYAML","pytest",
-                   "numpy","scikit-learn","confluent-kafka"}
+                   "numpy","scikit-learn","confluent-kafka","PyJWT[crypto]"}
           pins = [s for s in Path("requirements.txt").read_text().splitlines() if s.partition("==")[0] in names]
           if len(pins)!=len(names):
               raise SystemExit("Check console pins in requirements.txt")
@@ -47,7 +47,7 @@ jobs:
           node --check ops86/static/operator.js
           node --check ops86/static/signals.js
       - name: Test offline console
-        run: python -m pytest -q tests/v96 tests/v952 tests/v951 tests/v95 tests/v94 tests/v933 tests/v932 tests/v931 tests/v93 tests/v92 tests/v91 tests/v9 tests/v88 tests/v87 tests/v86/test_live.py -rs
+        run: python -m pytest -q tests/v961 tests/v96 tests/v952 tests/v951 tests/v95 tests/v94 tests/v933 tests/v932 tests/v931 tests/v93 tests/v92 tests/v91 tests/v9 tests/v88 tests/v87 tests/v86/test_live.py -rs
       - name: Recompute sealed offline scorecards
         run: python -m lab94 verify
       - name: Reproduce forecast and FIFO comparisons
@@ -99,22 +99,23 @@ jobs:
         run: docker compose -p ci96 -f infra/compose.v92.yml --profile stream down --volumes
       - name: Build and exercise upgrade and rollback
         run: |
-          docker build -f infra/Dockerfile.v96 -t aiops-console:9.6.0 .
+          docker build -f infra/Dockerfile.v96 -t aiops-console:9.6.1 .
           python -m lab96.drill
+          python -m lab961.keycloak
       - name: Scan isolated image archive
         run: |
           mkdir release
-          docker image save -o release/console.tar aiops-console:9.6.0
+          docker image save -o release/console.tar aiops-console:9.6.1
           docker run --rm -v "$PWD/release:/scan:ro" "$SCANNER" image --quiet --scanners secret --exit-code 1 --input /scan/console.tar
           docker run --rm -v "$PWD/release:/scan:ro" "$SCANNER" image --quiet --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 --input /scan/console.tar
-          cp infra/compose.v96.yml release/
+          cp infra/compose.v96.yml infra/compose.v961.yml infra/aiops-realm.json release/
           cd release
-          sha256sum console.tar compose.v96.yml > SHA256SUMS
+          sha256sum console.tar compose.v96.yml compose.v961.yml aiops-realm.json > SHA256SUMS
       - name: Store verified candidate for review
         if: github.event_name != 'pull_request'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: aiops-console-9.6.0-${{ github.sha }}
+          name: aiops-console-9.6.1-${{ github.sha }}
           path: release/
           if-no-files-found: error
           retention-days: 7

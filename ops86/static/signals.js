@@ -347,7 +347,7 @@ function followupView(c,entry) {
       `Événements parent et enfant\n${result.events.join("\n")}\nRéférences documentaires\n${result.documents.join("\n")}`));
     box.append(refs);
     if(c.verification) box.append(el("p","Revue opérateur · "+instant(c.verification.at)),el("p",reviewSummary(c.verification)));
-    if(c.resolved) box.append(btn(c.verification?"Corriger la revue":"Consigner une vérification",()=>reviewDialog(c)));
+    if(c.resolved && !viewer()) box.append(btn(c.verification?"Corriger la revue":"Consigner une vérification",()=>reviewDialog(c)));
   }
   if(memories.length) {
     box.append(el("h3","Dossiers antérieurs vérifiés"),el("p","Contexte uniquement : la cause peut différer."));
